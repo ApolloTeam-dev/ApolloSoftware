@@ -1,4 +1,5 @@
 ; Tools/ApolloFloppy - read by ApolloUpdate, see README.md
 OS.1.3=ApolloOS,AmigaOS
+OS.1.2=ApolloOS,AmigaOS
 MINCORE=
 DESCRIPTION=Apollo Virtual Floppy Loader
