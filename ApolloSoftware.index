@@ -5,7 +5,7 @@ Cores/IceDrake-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=IceDrake Core
 Cores/MantiCore-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=MantiCore Core
 Cores/StandAlone-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=StandAlone Core
 Cores/UniCorn-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=UniCorn Core
-Drivers/AmiTCP	OS=AmigaOS,OtherOS	OS.4.1.8=AmigaOS	DESCRIPTION=TCP/IP Stack
+Drivers/AmiTCP	OS=AmigaOS	DESCRIPTION=TCP/IP Stack
 Drivers/arne.audio	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=AHI Audio Driver
 Drivers/cd.device	OS=AmigaOS,OtherOS	DESCRIPTION=CD32-Driver
 Drivers/Keymaps	OS=ApolloOS,AmigaOS	DESCRIPTION=Keyboard Configurations
@@ -17,7 +17,7 @@ Drivers/vampiregfx.card	OS=AmigaOS,OtherOS	DESCRIPTION=Picasso 96 RTG Driver
 FileSystems/exfat-handler	OS=AmigaOS,OtherOS	DESCRIPTION=Ex-FAT Filesystem
 FileSystems/fat95	OS=AmigaOS,OtherOS	DESCRIPTION=FAT Filesystem
 FileSystems/ODFileSystem	OS=AmigaOS,OtherOS	DESCRIPTION=CD (ISO9660) Filesystem
-Icons/def_SDROM	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Default SD-Card Icon
+Icons/def_SDROM	OS=ApolloOS,AmigaOS	DESCRIPTION=Default SD-Card Icon
 Libraries/68040.library	OS=AmigaOS,OtherOS	DESCRIPTION=68040.library for the AC68080
 Libraries/680x0.library	OS=AmigaOS,OtherOS	DESCRIPTION=680x0.library, Apollo AC68080 support
 Libraries/AmiSSL	OS=ApolloOS,AmigaOS	DESCRIPTION=AmiSSL 5.27 - OpenSSL 3.6 as a shared library:\nTLS/HTTPS for ApolloUpdate and network programs
