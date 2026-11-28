@@ -36,7 +36,7 @@ Tools/ApolloAMP	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=SAGA Audioplayer
 Tools/ApolloControl	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Apollo V4 Settings
 Tools/ApolloExpROM	OS=ApolloOS,AmigaOS,OtherOS	MINCORE=12500	DESCRIPTION=Flash/Dump Expansion ROM ($F0)
 Tools/ApolloFlash	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Flash Core or ROM
-Tools/ApolloFloppy	OS=ApolloOS,AmigaOS,OtherOS	OS.1.3=ApolloOS,AmigaOS	DESCRIPTION=Apollo Virtual Floppy Loader
+Tools/ApolloFloppy	OS=ApolloOS,AmigaOS	DESCRIPTION=Apollo Virtual Floppy Loader
 Tools/ApolloMap	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Map ROM (SoftKick)
 Tools/ApolloMax	OS=ApolloOS,AmigaOS	DESCRIPTION=Resize CF-Card to maximum size
 Tools/ApolloMon	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=CPU Monitoring Widget
