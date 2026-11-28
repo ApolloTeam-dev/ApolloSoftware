@@ -1,3 +1,4 @@
 ; Drivers/Keymaps - read by ApolloUpdate, see README.md
+OS.1.0=ApolloOS,AmigaOS
 MINCORE=
 DESCRIPTION=Keyboard Configurations
