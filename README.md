@@ -269,7 +269,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  | CPU Monitoring Widget |
 | Tools | ApolloUpdate | **0.125** | - | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  | Fast & Easy Remote VNC Application |
-| Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  | Set SAGA Display ToolTypes |
+| Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | - | ✓ | ✓ | ✓ |  | Apollo MouseWheel Driver |
 | Tools | GiggleDisk | **1.23** | - | ✓ | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
@@ -280,5 +280,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-51 items: 40 for ApolloOS, 50 for AmigaOS, 42 for OtherOS.
+51 items: 40 for ApolloOS, 50 for AmigaOS, 41 for OtherOS.
 <!-- releases:end -->
