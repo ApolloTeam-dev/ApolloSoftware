@@ -237,7 +237,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | ROM | ROM | **R9.6-RC06** | R9.9-RC04-beta | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.4-beta |  | ✓ | ✓ |  | vampire.resource |
-| Drivers | AmiTCP | **4.1.8** | - |  | ✓ | ✓ |  | TCP/IP Stack |
+| Drivers | AmiTCP | **4.1.8** (OtherOS: 4.1.7) | - |  | ✓ | ✓ |  | TCP/IP Stack |
 | Drivers | arne.audio | **4.23** | 4.50-beta | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ | ✓ | ✓ |  | Keyboard Configurations |
@@ -265,7 +265,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ |  | Flash Core or ROM |
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  | Apollo Virtual Floppy Loader |
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
-| Tools | ApolloMax | **1.0** | - | ✓ | ✓ | ✓ |  | Resize CF-Card to maximum size |
+| Tools | ApolloMax | **1.0** | - | ✓ | ✓ |  |  | Resize CF-Card to maximum size |
 | Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  | CPU Monitoring Widget |
 | Tools | ApolloUpdate | **0.125** | - | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  | Fast & Easy Remote VNC Application |
@@ -280,5 +280,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  | Default SD-Card Icon |
 
-51 items: 40 for ApolloOS, 50 for AmigaOS, 47 for OtherOS.
+51 items: 40 for ApolloOS, 50 for AmigaOS, 46 for OtherOS.
 <!-- releases:end -->

@@ -5,7 +5,7 @@ Cores/IceDrake-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=IceDrake Core
 Cores/MantiCore-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=MantiCore Core
 Cores/StandAlone-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=StandAlone Core
 Cores/UniCorn-Core	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=UniCorn Core
-Drivers/AmiTCP	OS=AmigaOS,OtherOS	DESCRIPTION=TCP/IP Stack
+Drivers/AmiTCP	OS=AmigaOS,OtherOS	OS.4.1.8=AmigaOS	DESCRIPTION=TCP/IP Stack
 Drivers/arne.audio	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=AHI Audio Driver
 Drivers/cd.device	OS=AmigaOS,OtherOS	DESCRIPTION=CD32-Driver
 Drivers/Keymaps	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Keyboard Configurations
@@ -38,7 +38,7 @@ Tools/ApolloExpROM	OS=ApolloOS,AmigaOS,OtherOS	MINCORE=12500	DESCRIPTION=Flash/D
 Tools/ApolloFlash	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Flash Core or ROM
 Tools/ApolloFloppy	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Apollo Virtual Floppy Loader
 Tools/ApolloMap	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Map ROM (SoftKick)
-Tools/ApolloMax	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Resize CF-Card to maximum size
+Tools/ApolloMax	OS=ApolloOS,AmigaOS	DESCRIPTION=Resize CF-Card to maximum size
 Tools/ApolloMon	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=CPU Monitoring Widget
 Tools/ApolloUpdate	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Apollo Update Manager for ApolloOS and AmigaOS
 Tools/ApolloVNC	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Fast & Easy Remote VNC Application
