@@ -1,3 +1,4 @@
 ; Tools/ApolloMax - read by ApolloUpdate, see README.md
+OS.1.0=ApolloOS,AmigaOS
 MINCORE=
 DESCRIPTION=Resize CF-Card to maximum size
