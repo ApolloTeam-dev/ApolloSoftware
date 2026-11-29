@@ -259,7 +259,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | FileSystems | fat95 | **4.0** | - |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ |  |  | Plex Audio Client |
-| Tools | ApolloAMP | **26.9R1** | - | ✓ | ✓ | ✓ |  | SAGA Audioplayer |
+| Tools | ApolloAMP | **26.9R1** | - | ✓ | ✓ |  |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.23-beta | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
 | Tools | ApolloExpROM | **1.1** | 1.2-beta | ✓ | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ |  | Flash Core or ROM |
@@ -268,7 +268,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | ApolloMax | **1.0** | - | ✓ | ✓ |  |  | Resize CF-Card to maximum size |
 | Tools | ApolloMon | **1.0e** | - | ✓ | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloUpdate | **0.125** | - | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
-| Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  | Fast & Easy Remote VNC Application |
+| Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | - | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
 | Tools | GiggleDisk | **1.23** | - | ✓ | ✓ | ✓ |  | RDB Mountlist Creator |
@@ -280,5 +280,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-51 items: 40 for ApolloOS, 50 for AmigaOS, 37 for OtherOS.
+51 items: 40 for ApolloOS, 50 for AmigaOS, 35 for OtherOS.
 <!-- releases:end -->
