@@ -258,7 +258,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | FileSystems | exfat-handler | **1.11** | - |  | ✓ | ✓ |  | Ex-FAT Filesystem |
 | FileSystems | fat95 | **4.0** | - |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
-| Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  | Plex Audio Client |
+| Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.9R1** | - | ✓ | ✓ | ✓ |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.23-beta | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
 | Tools | ApolloExpROM | **1.1** | 1.2-beta | ✓ | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
@@ -280,5 +280,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-51 items: 40 for ApolloOS, 50 for AmigaOS, 38 for OtherOS.
+51 items: 40 for ApolloOS, 50 for AmigaOS, 37 for OtherOS.
 <!-- releases:end -->
