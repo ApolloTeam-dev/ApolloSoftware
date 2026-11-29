@@ -46,7 +46,7 @@ Tools/ApolloWHDSet	OS=ApolloOS,AmigaOS	DESCRIPTION=Set SAGA Display ToolTypes
 Tools/ApolloWheel	OS=ApolloOS,AmigaOS	DESCRIPTION=Apollo MouseWheel Driver
 Tools/GiggleDisk	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=RDB Mountlist Creator
 Tools/i2clock	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Load/Save date & time to RTC
-Tools/RiVA	OS=ApolloOS,AmigaOS,OtherOS	OS.0.63R4=ApolloOS,AmigaOS	DESCRIPTION=SAGA Videoplayer
+Tools/RiVA	OS=ApolloOS,AmigaOS	DESCRIPTION=SAGA Videoplayer
 Tools/UAEMap	OS=ApolloOS,AmigaOS,OtherOS	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS,AmigaOS	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS,AmigaOS,OtherOS	OS.20.1.7190=AmigaOS,OtherOS	OS.19.2.6915=ApolloOS	DESCRIPTION=Amiga game retro-installation software launcher.
