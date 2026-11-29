@@ -1,4 +1,5 @@
 ; Tools/RiVA - read by ApolloUpdate, see README.md
 OS.0.63R4=ApolloOS,AmigaOS
+OS.0.63R3=ApolloOS,AmigaOS
 MINCORE=
 DESCRIPTION=SAGA Videoplayer
