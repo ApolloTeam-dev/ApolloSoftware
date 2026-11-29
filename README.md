@@ -266,7 +266,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
 | Tools | ApolloMax | **1.0** | - | ✓ | ✓ |  |  | Resize CF-Card to maximum size |
-| Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  | CPU Monitoring Widget |
+| Tools | ApolloMon | **1.0e** | - | ✓ | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloUpdate | **0.125** | - | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
@@ -280,5 +280,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-51 items: 40 for ApolloOS, 50 for AmigaOS, 39 for OtherOS.
+51 items: 40 for ApolloOS, 50 for AmigaOS, 38 for OtherOS.
 <!-- releases:end -->
