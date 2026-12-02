@@ -146,7 +146,7 @@ DESCRIPTION=One line of text, shown in the bubble help of ApolloUpdate.
 | Key | |
 |---|---|
 | `OS.<release>` | the OSes of one release, when it is not for all three: one or more of `ApolloOS`, `AmigaOS` and `OtherOS`, comma separated (no other names). Without it a release is for every OS. A Name is for the OSes of its releases, and each OS gets the newest release that is for it: `OS.20.1.7190=AmigaOS,OtherOS` keeps ApolloOS on the release before 20.1.7190. Not for Cores (every OS) and ROM (ROM: ApolloOS, EXP: AmigaOS and OtherOS) |
-| `MANAGED` | `Yes` when ApolloTeam (or one of its members) maintains it, else `No`; required. The Manager's "Managed by ApolloTeam" tick. Who and where is kept in the team's ApolloSoftware-Sources, never here |
+| `MANAGED` | `Yes` when ApolloTeam (or one of its members) maintains it, else `No`; required. The Manager's "Managed by ApolloTeam" tick, its Apollo column (from `ApolloSoftware.index`). Who and where is kept in the team's ApolloSoftware-Sources, never here |
 | `MINCORE` | the lowest Apollo core it runs on (core number); ApolloUpdate shows the entry in blue and does not install it on an older core |
 | `MINCORE.<release>` | the same for one release, overrides `MINCORE` |
 | `DESCRIPTION` | one line, at most 100 characters (the check refuses a longer one); ApolloUpdate wraps it at about 48 characters per line, `\n` forces a break. Plain ASCII: typographic quotes and accents are converted |
