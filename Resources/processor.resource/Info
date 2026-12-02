@@ -4,5 +4,6 @@ OS.44.4=AmigaOS,OtherOS
 OS.44.4-beta=AmigaOS,OtherOS
 OS.44.6-beta=AmigaOS,OtherOS
 OS.44.7-beta=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=processor.resource

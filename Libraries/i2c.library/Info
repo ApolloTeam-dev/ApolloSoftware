@@ -1,3 +1,4 @@
 ; Libraries/i2c.library - read by ApolloUpdate, see README.md
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=I2C Chip Library

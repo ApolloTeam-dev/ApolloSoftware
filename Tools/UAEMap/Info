@@ -1,3 +1,4 @@
 ; Tools/UAEMap - read by ApolloUpdate, see README.md
+MANAGED=No
 MINCORE=
 DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)

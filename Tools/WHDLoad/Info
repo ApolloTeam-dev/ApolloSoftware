@@ -1,5 +1,6 @@
 ; Tools/WHDLoad - read by ApolloUpdate, see README.md
 OS.20.1.7190=AmigaOS,OtherOS
 OS.19.2.6915=ApolloOS
+MANAGED=No
 MINCORE=
 DESCRIPTION=Amiga game retro-installation software launcher.

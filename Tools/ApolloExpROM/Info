@@ -1,3 +1,4 @@
 ; Tools/ApolloExpROM - read by ApolloUpdate, see README.md
+MANAGED=Yes
 MINCORE=12500
 DESCRIPTION=Flash/Dump Expansion ROM ($F0)

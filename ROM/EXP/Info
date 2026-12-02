@@ -1,3 +1,4 @@
 ; ROM/EXP - read by ApolloUpdate, see README.md
+MANAGED=No
 MINCORE=12500
 DESCRIPTION=AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases

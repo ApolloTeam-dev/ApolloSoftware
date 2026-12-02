@@ -1,5 +1,6 @@
 ; Tools/ApolloWheel - read by ApolloUpdate, see README.md
 OS.0.1i=ApolloOS,AmigaOS
 OS.0.1b=ApolloOS,AmigaOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Apollo MouseWheel Driver

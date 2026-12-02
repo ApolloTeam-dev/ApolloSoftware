@@ -2,4 +2,5 @@
 OS.0.9=ApolloOS
 OS.1.0=ApolloOS
 MINCORE.1.0=12000
+MANAGED=Yes
 DESCRIPTION=CyberGraphics RTG Driver

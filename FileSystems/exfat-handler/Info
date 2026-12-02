@@ -1,4 +1,5 @@
 ; FileSystems/exfat-handler - read by ApolloUpdate, see README.md
 OS.1.11=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Ex-FAT Filesystem

@@ -2,5 +2,6 @@
 OS.1.60=AmigaOS,OtherOS
 OS.1.61=AmigaOS,OtherOS
 OS.2.0-beta=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Picasso 96 RTG Driver

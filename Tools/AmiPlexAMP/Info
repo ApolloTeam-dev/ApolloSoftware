@@ -1,4 +1,5 @@
 ; Tools/AmiPlexAMP - read by ApolloUpdate, see README.md
 OS.0.54=ApolloOS,AmigaOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Plex Audio Client

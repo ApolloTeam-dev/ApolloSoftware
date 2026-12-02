@@ -1,3 +1,4 @@
 ; Cores/StandAlone-Core - read by ApolloUpdate, see README.md
+MANAGED=No
 MINCORE=
 DESCRIPTION=StandAlone Core

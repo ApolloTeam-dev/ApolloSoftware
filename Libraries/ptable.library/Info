@@ -1,3 +1,4 @@
 ; Libraries/ptable.library - read by ApolloUpdate, see README.md
+MANAGED=No
 MINCORE=
 DESCRIPTION=ptable.library is part of fat95 (4.0+) filesystem
