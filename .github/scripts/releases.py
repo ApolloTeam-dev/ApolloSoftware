@@ -384,7 +384,7 @@ def scan(root, avl=False):
             else:
                 errors.append(f"{cat}/{name}: no Info file (at least DESCRIPTION="
                               + (" and AVL=Bronze" if avl else "") + ")")
-                info = {"OS": list(OSES), "AVL": None, "MINCORE": "",
+                info = {"OS": list(OSES), "AVL": None, "MANAGED": "No", "MINCORE": "",
                         "DESCRIPTION": ""}
             if cat == "Cores":         # the core itself: for every system, no minimal core
                 for key in [k for k in info if k.startswith("MINCORE") and info[k]]:
@@ -762,7 +762,7 @@ def index(names, avl=False, root="."):
     KEY=VALUE fields; the description wrapped, its line breaks as "\\n"."""
     out = [f"; {INDEX} - generated from the Info files by "
            ".github/scripts/releases.py, do not edit",
-           "; Category/Name<TAB>OS=...<TAB>OS.<release>=...<TAB>AVL=...<TAB>MINCORE=..."
+           "; Category/Name<TAB>OS=...<TAB>OS.<release>=...<TAB>AVL=...<TAB>MANAGED=...<TAB>MINCORE=..."
            "<TAB>MINCORE.<release>=...<TAB>DESCRIPTION=line\\nline"]
     for cat, name, tags, releases, info in names:
         f = [f"{cat}/{name}", "OS=" + ",".join(o for o in OSES if o in tags)]
@@ -771,6 +771,7 @@ def index(names, avl=False, root="."):
                 f.append(f"OS.{r}=" + ",".join(info["OS." + r]))
         if info["AVL"]:
             f.append("AVL=" + info["AVL"])
+        f.append("MANAGED=" + info["MANAGED"])
         if info["MINCORE"]:
             f.append("MINCORE=" + info["MINCORE"])
         for r in releases:
