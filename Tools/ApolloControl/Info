@@ -1,3 +1,4 @@
 ; Tools/ApolloControl - read by ApolloUpdate, see README.md
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Apollo V4 Settings

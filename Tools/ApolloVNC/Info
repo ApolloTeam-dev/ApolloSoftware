@@ -1,4 +1,5 @@
 ; Tools/ApolloVNC - read by ApolloUpdate, see README.md
 OS.26.6R1=ApolloOS,AmigaOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Fast & Easy Remote VNC Application

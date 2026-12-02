@@ -2,5 +2,6 @@
 OS.40.49=AmigaOS,OtherOS
 OS.40.50=AmigaOS,OtherOS
 OS.40.51-beta=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Vampire support: V4 chip/fast RAM, FPU

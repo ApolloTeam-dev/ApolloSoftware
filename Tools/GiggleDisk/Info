@@ -1,3 +1,4 @@
 ; Tools/GiggleDisk - read by ApolloUpdate, see README.md
+MANAGED=No
 MINCORE=
 DESCRIPTION=RDB Mountlist Creator

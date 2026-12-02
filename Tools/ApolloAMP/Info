@@ -1,4 +1,5 @@
 ; Tools/ApolloAMP - read by ApolloUpdate, see README.md
 OS.26.9R1=ApolloOS,AmigaOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=SAGA Audioplayer

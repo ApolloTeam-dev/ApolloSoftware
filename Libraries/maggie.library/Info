@@ -1,3 +1,4 @@
 ; Libraries/maggie.library - read by ApolloUpdate, see README.md
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Maggie 3DFX API library

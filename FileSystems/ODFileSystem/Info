@@ -1,4 +1,5 @@
 ; FileSystems/ODFileSystem - read by ApolloUpdate, see README.md
 OS.0.8.0=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=CD (ISO9660) Filesystem

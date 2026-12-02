@@ -1,3 +1,4 @@
 ; Tools/WHDLoadWrapper - read by ApolloUpdate, see README.md
+MANAGED=No
 MINCORE=
 DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date

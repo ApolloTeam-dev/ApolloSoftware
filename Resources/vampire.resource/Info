@@ -1,5 +1,6 @@
 ; Resources/vampire.resource - read by ApolloUpdate, see README.md
 OS.45.3=AmigaOS,OtherOS
 OS.45.4-beta=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=vampire.resource

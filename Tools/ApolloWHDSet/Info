@@ -1,4 +1,5 @@
 ; Tools/ApolloWHDSet - read by ApolloUpdate, see README.md
 OS.0.3.3=ApolloOS,AmigaOS
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Set SAGA Display ToolTypes

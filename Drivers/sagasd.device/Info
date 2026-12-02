@@ -3,5 +3,6 @@ OS.2.44-beta=AmigaOS,OtherOS
 OS.2.43-beta=AmigaOS,OtherOS
 OS.2.42-beta=AmigaOS,OtherOS
 OS.2.41=AmigaOS,OtherOS
+MANAGED=Yes
 MINCORE=12000
 DESCRIPTION=SD-Card Driver

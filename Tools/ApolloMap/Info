@@ -1,3 +1,4 @@
 ; Tools/ApolloMap - read by ApolloUpdate, see README.md
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Map ROM (SoftKick)

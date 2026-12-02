@@ -1,3 +1,4 @@
 ; Tools/ApolloFlash - read by ApolloUpdate, see README.md
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=Flash Core or ROM
