@@ -47,6 +47,9 @@ Layout (the contract with the ApolloUpdate client):
                                       newest release for it. A Name is for
                                       the systems of its releases
         AVL=Bronze|Silver|Gold        ApolloSoftware-AVL only, required there
+        MANAGED=Yes|No                Yes: ApolloTeam (or one of its members)
+                                      maintains it; who and where is in
+                                      ApolloSoftware-Sources
         MINCORE=                      lowest Apollo core it runs on (number)
         MINCORE.<release>=            the same for one release
         DESCRIPTION=                  one line, at most 100 characters
@@ -76,7 +79,7 @@ import unicodedata
 
 OSES = webpage.OS_NAMES   # ApolloOS, AmigaOS, OtherOS (an AmigaOS with its own conventions)
 TIERS = ("Bronze", "Silver", "Gold")                  # low to high
-KEYS = ("AVL", "MINCORE", "DESCRIPTION")   # and OS.<release>, MINCORE.<release>
+KEYS = ("AVL", "MANAGED", "MINCORE", "DESCRIPTION")   # and OS.<release>, MINCORE.<release>
 INFO = "Info"
 ROM_CATS = {"Cores": "ApolloUpdate/Cores", "ROM": "ApolloUpdate"}   # flashed: not SYS:
 ROMS = {"ROM": (OSES, (1048576, 1048576)),        # the Names in ROM: their systems (every
@@ -306,6 +309,12 @@ def read_info(path, label, releases, avl, errors, warnings):
             errors.append(f"{label}: AVL={tier} - AVL entries belong in ApolloSoftware-AVL, "
                           "not in the public repository")
         info["AVL"] = None
+
+    managed = info.get("MANAGED", "")
+    match = [v for v in ("Yes", "No") if v.lower() == managed.lower()]
+    if not match:
+        errors.append(f"{label}: MANAGED={managed or '?'} - needs MANAGED=Yes or MANAGED=No")
+    info["MANAGED"] = match[0] if match else "No"
 
     for key in [k for k in info if k.startswith("MINCORE")]:
         if info[key] and not info[key].isdigit():
@@ -710,11 +719,11 @@ def create_info(root, avl, warnings):
             lines = [f"; {cat}/{name} - read by ApolloUpdate, see README.md"]
             if avl:
                 lines.append("AVL=" + TIERS[0])
-            lines += ["MINCORE=", "DESCRIPTION="]
+            lines += ["MANAGED=Yes", "MINCORE=", "DESCRIPTION="]
             open(os.path.join(npath, INFO), "w", newline="\n").write("\n".join(lines) + "\n")
             made.append(f"{cat}/{name}")
             warnings.append(f"{cat}/{name}: new Name - made its Info (all systems"
-                            + (f", AVL={TIERS[0]}" if avl else "") + "): check it, fill in DESCRIPTION "
+                            + (f", AVL={TIERS[0]}" if avl else "") + ", MANAGED=Yes): check it, fill in DESCRIPTION "
                             "(and the owner in ApolloSoftware-Sources)")
     return made
 
