@@ -100,7 +100,9 @@ SYS: [Libs]/icon.library  38 KB  x         the files of the selected OS
 - **Set Folder** sets the SYS: drawer (default SYS:Tools) for chosen files
   whose name gives no drawer (`.library`: Libs, `.device`: Devs, ...) and
   that the release before did not have elsewhere. Choose Folder and Choose
-  ZIP keep the paths they contain.
+  ZIP keep the paths they contain; a path that does not start in a SYS:
+  drawer goes below the Set Folder drawer (`ApolloAMP+FE/Radio/x` ->
+  `Tools/ApolloAMP+FE/Radio/x`).
 - **ROM Module** puts the one file into the `EXP/` (or `ROM/`) drawer: built
   into that ROM, never copied to SYS:. The ROM choice shows only when it is
   ticked.
