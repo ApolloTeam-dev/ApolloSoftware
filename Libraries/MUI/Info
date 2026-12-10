@@ -1,5 +1,5 @@
 ; Libraries/MUI - read by ApolloUpdate, see README.md
-OS.5.0=ApolloOS,AmigaOS
+OS.5.0=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use

@@ -1,6 +1,6 @@
 ; Drivers/sagagfx.hidd - read by ApolloUpdate, see README.md
-OS.0.9=ApolloOS
-OS.1.0=ApolloOS
+OS.0.9=ApolloOS-R9.6,ApolloOS-R10
+OS.1.0=ApolloOS-R9.6,ApolloOS-R10
 MINCORE.1.0=12000
 MANAGED=Yes
 DESCRIPTION=CyberGraphics RTG Driver

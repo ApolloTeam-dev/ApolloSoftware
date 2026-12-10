@@ -1,5 +1,5 @@
 ; Libraries/AmiSSL - read by ApolloUpdate, see README.md
-OS.5.27=ApolloOS,AmigaOS
+OS.5.27=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs

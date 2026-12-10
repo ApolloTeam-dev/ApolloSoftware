@@ -1,5 +1,5 @@
 ; Tools/ApolloMon - read by ApolloUpdate, see README.md
-OS.1.0e=ApolloOS,AmigaOS
+OS.1.0e=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=Yes
 MINCORE=
 DESCRIPTION=CPU Monitoring Widget

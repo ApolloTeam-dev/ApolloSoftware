@@ -1,6 +1,6 @@
 ; Libraries/icon.library - read by ApolloUpdate, see README.md
-OS.46.4=ApolloOS,AmigaOS
-OS.46.4.605=ApolloOS,AmigaOS
+OS.46.4=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+OS.46.4.605=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=

@@ -31,7 +31,7 @@ Layout (the contract with the ApolloUpdate client):
         per line - each an existing release whose file(s) are in its
         ROM/ resp. EXP/ drawer. (The EXP header with the
         ROM id and version is made from the version, not listed.)
-    Category / Name / Release / ApolloOS|AmigaOS|OtherOS / <to SYS:>
+    Category / Name / Release / ApolloOS-R9.6|ApolloOS-R10|AmigaOS|OtherOS / <to SYS:>
                                            a system drawer: that system
                                            installs only this drawer, the
                                            others what is outside them
@@ -43,7 +43,7 @@ Layout (the contract with the ApolloUpdate client):
     /EXP (the collision check uses that path).
     Category / Name / Info            KEY=VALUE lines, ";" comments:
         OS.<release>=AmigaOS,OtherOS  the systems of one release, when not
-                                      all three; each system gets the
+                                      all four; each system gets the
                                       newest release for it. A Name is for
                                       the systems of its releases
         AVL=Bronze|Silver|Gold        ApolloSoftware-AVL only, required there
@@ -77,7 +77,7 @@ from webpage import kept, min_core, os_notes, rel_oses, release_beta, shown
 import textwrap
 import unicodedata
 
-OSES = webpage.OS_NAMES   # ApolloOS, AmigaOS, OtherOS (an AmigaOS with its own conventions)
+OSES = webpage.OS_NAMES   # ApolloOS-R9.6, ApolloOS-R10, AmigaOS, OtherOS (an AmigaOS with its own conventions)
 TIERS = ("Bronze", "Silver", "Gold")                  # low to high
 KEYS = ("AVL", "MANAGED", "MINCORE", "DESCRIPTION")   # and OS.<release>, MINCORE.<release>
 INFO = "Info"
@@ -280,7 +280,7 @@ def read_info(path, label, releases, avl, errors, warnings):
     for key in ("MINCORE", "DESCRIPTION"):
         info.setdefault(key, "")
 
-    # OS.<release>: the systems of one release (all three without); the
+    # OS.<release>: the systems of one release (all four without); the
     # Name is for the systems of its releases
     for key in [k for k in info if k.startswith("OS.")]:
         rel_os = [o.strip() for o in info[key].split(",") if o.strip()]
@@ -401,7 +401,7 @@ def scan(root, avl=False):
 
 
 def sys_drawers(root, cat, name, rel):
-    """The system drawers of a release (ApolloOS/, AmigaOS/, OtherOS/): each
+    """The system drawers of a release (ApolloOS-R9.6/, ApolloOS-R10/, AmigaOS/, OtherOS/): each
     holds what that system installs instead of the rest of the release"""
     if cat in ROM_CATS:
         return []

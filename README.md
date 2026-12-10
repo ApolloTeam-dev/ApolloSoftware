@@ -56,15 +56,24 @@ Example (multiple files):
 - Tools/ApolloExplorer/1.4.0/Tools/ApolloExplorer
 - Tools/ApolloExplorer/1.4.0/Tools/ApolloExplorer.info
 
+### The OSes
+
+There are four OSes: **ApolloOS-R9.6**, **ApolloOS-R10**, **AmigaOS** and
+**OtherOS** (an AmigaOS with its own places for software). ApolloUpdate
+tells the two ApolloOS lines apart by the release name in the running ROM
+("AOSV" at $F800A0): R9.9-RCxx (the R10 port) and R10 or newer are
+ApolloOS-R10, anything older (R9.6-RCxx, or a ROM without a release name,
+such as R9.5) is ApolloOS-R9.6.
+
 ### Files for one OS
 
-A release can hold a drawer named after an OS (`ApolloOS/`, `AmigaOS/`,
-`OtherOS/`), with that OS's own SYS: tree. That OS installs only what is in
+A release can hold a drawer named after an OS (`ApolloOS-R9.6/`,
+`ApolloOS-R10/`, `AmigaOS/`, `OtherOS/`), with that OS's own SYS: tree. That OS installs only what is in
 its drawer; the other OSes install what is outside the OS drawers. OtherOS
 (an AmigaOS with its own places for software) keeps RiVA in
 SYS:Utilities, not in SYS:Tools:
 
-- Tools/RiVA/0.63R4/Tools/RiVA - ApolloOS and AmigaOS
+- Tools/RiVA/0.63R4/Tools/RiVA - ApolloOS-R9.6, ApolloOS-R10 and AmigaOS
 - Tools/RiVA/0.63R4/OtherOS/Utilities/RiVA - OtherOS
 
 An OS drawer is only for an OS the release is for (`OS.<release>`), and it
@@ -78,8 +87,8 @@ pull request that a Maintainer merges. After the OS step (the OSes the
 release is for), its Files step shows:
 
 ```
-OS: [*ApolloOS*] [AmigaOS] [OtherOS]       the ticked OSes, the first selected
-[x] Same as ApolloOS                       for any OS but the first
+OS: [*ApolloOS-R9.6*] [ApolloOS-R10] [AmigaOS] [OtherOS]   the ticked OSes, the first selected
+[x] Same as ApolloOS-R9.6                  for any OS but the first
 [ Set Folder | Choose Files | Choose Folder | Choose ZIP ]
 SYS: [Libs]/icon.library  38 KB  x         the files of the selected OS
 ```
@@ -145,7 +154,7 @@ DESCRIPTION=One line of text, shown in the bubble help of ApolloUpdate.
 
 | Key | |
 |---|---|
-| `OS.<release>` | the OSes of one release, when it is not for all three: one or more of `ApolloOS`, `AmigaOS` and `OtherOS`, comma separated (no other names). Without it a release is for every OS. A Name is for the OSes of its releases, and each OS gets the newest release that is for it: `OS.20.1.7190=AmigaOS,OtherOS` keeps ApolloOS on the release before 20.1.7190. Not for Cores (every OS) and ROM (ROM: ApolloOS, EXP: AmigaOS and OtherOS) |
+| `OS.<release>` | the OSes of one release, when it is not for all four: one or more of `ApolloOS-R9.6`, `ApolloOS-R10`, `AmigaOS` and `OtherOS`, comma separated (no other names). Without it a release is for every OS. A Name is for the OSes of its releases, and each OS gets the newest release that is for it: `OS.20.1.7190=AmigaOS,OtherOS` keeps ApolloOS-R9.6 and ApolloOS-R10 on the release before 20.1.7190. Not for Cores and ROM (both for every OS) |
 | `MANAGED` | `Yes` when ApolloTeam (or one of its members) maintains it, else `No`; required. The Manager's "Managed by ApolloTeam" tick, its Apollo column (from `ApolloSoftware.index`). Who and where is kept in the team's ApolloSoftware-Sources, never here |
 | `MINCORE` | the lowest Apollo core it runs on (core number); ApolloUpdate shows the entry in blue and does not install it on an older core |
 | `MINCORE.<release>` | the same for one release, overrides `MINCORE` |

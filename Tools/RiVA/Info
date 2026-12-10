@@ -1,6 +1,6 @@
 ; Tools/RiVA - read by ApolloUpdate, see README.md
-OS.0.63R4=ApolloOS,AmigaOS
-OS.0.63R3=ApolloOS,AmigaOS
+OS.0.63R4=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+OS.0.63R3=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=Yes
 MINCORE=
 DESCRIPTION=SAGA Videoplayer

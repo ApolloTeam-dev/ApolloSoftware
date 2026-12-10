@@ -1,5 +1,5 @@
 ; Tools/VaMP3 - read by ApolloUpdate, see README.md
-OS.1.1=ApolloOS,AmigaOS
+OS.1.1=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=MUI MP3 Player
