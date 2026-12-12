@@ -84,33 +84,11 @@ Then add and commit as usual.
 
 ## Related repositories
 
-These five ApolloTeam-dev repositories belong together. Clone them side by
-side in one folder (`~/ApolloProjects/` on the team's Macs):
-
-| Repository | Visibility | What |
-|---|---|---|
-| ApolloSoftware | public | The software library (Category/Name/Version/SYS-root). Its workflow checks it and publishes apolloupdate.com. |
-| ApolloSoftware-AVL | private | The same for Apollo-Vampire-Lair members (Bronze/Silver/Gold). |
-| ApolloSoftware-Sources | private, team only | Owners and source locations of every entry, plus the overview PDF. Never copy its contents elsewhere. |
-| ApolloUpdate | private | The MUI updater on the V4. It reads both libraries. Release it with `make release`. |
-| ApolloSoftware-Manager | private | The web wizard at apolloupdate.com/manager. It opens pull requests, and Maintainers merge them. |
-
-```sh
-for r in ApolloSoftware ApolloSoftware-AVL ApolloSoftware-Sources ApolloUpdate ApolloSoftware-Manager; do
-    git clone --recurse-submodules https://github.com/ApolloTeam-dev/$r.git
-done
-```
-
-These must change together:
-- `releases.py` `version_cmp` and ApolloUpdate `Repo_VersionCmp`;
-- `romlink.py` and the Manager's `romBuild()` / `romPackedSize()`;
-- the OS list and limits in `releases.py` and the Manager's `app.js`;
-- the scripts in `ApolloSoftware/.github/scripts`, which are copied into
-  ApolloSoftware-AVL.
-
-A layout change goes into all of them at once. Nothing is in production
-yet, so never write migration code.
+ApolloSoftware is one of five ApolloTeam-dev repositories that belong together
+(ApolloUpdate, ApolloSoftware, ApolloSoftware-AVL, ApolloSoftware-Sources,
+ApolloSoftware-Manager). The family's rules, the code that has twins in
+the other repositories, its roadmap and working facts are in the main
+repository, ApolloUpdate: `CLAUDE.md`, `ROADMAP.md` and `MEMORY.md`.
 
 Knowledge about Apollo V4 itself (68080, SAGA, ApolloOS, ApolloCrossDev) is
-in ApolloKnowledgeBase (github.com/ApolloTeam-dev/ApolloKnowledgeBase). It
-is a submodule of ApolloUpdate.
+in ApolloKnowledgeBase (github.com/ApolloTeam-dev/ApolloKnowledgeBase).
