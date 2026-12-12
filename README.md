@@ -272,7 +272,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | FileSystems | fat95 | **4.0** | - |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
-| Tools | ApolloAMP | **26.9R1** | - | ✓ | ✓ | ✓ |  | 12800 | SAGA Audioplayer |
+| Tools | ApolloAMP | **26.12R1** | - | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.23-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
 | Tools | ApolloExpROM | **1.1** | 1.2-beta | ✓ | ✓ | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Flash Core or ROM |
