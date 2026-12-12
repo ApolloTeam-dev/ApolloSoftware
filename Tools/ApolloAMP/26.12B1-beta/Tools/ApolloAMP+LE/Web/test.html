@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApolloAMPWeb test</title>
+<style>
+  body { font: 14px/1.4 sans-serif; margin: 16px; background: #222; color: #ddd; }
+  button { font: inherit; padding: 6px 12px; margin: 2px; }
+  #title { font-size: 18px; color: #fff; margin: 8px 0; }
+  #pos { width: 100%; }
+  ol { max-height: 300px; overflow: auto; background: #111; padding: 8px 8px 8px 40px; }
+  li { cursor: pointer; }
+  li.cur { color: #4f4; }
+  .row { margin: 6px 0; }
+  #log { font: 12px monospace; color: #888; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h3>ApolloAMPWeb &ndash; server test</h3>
+<div id="title">-</div>
+<div class="row"><span id="status">-</span> &middot; <span id="time">0:00</span> / <span id="dur">-</span>
+  &middot; <span id="fmt"></span></div>
+<input id="pos" type="range" min="0" max="1000" value="0">
+<div class="row">
+  <button data-c="prev">|&lt;</button><button data-c="play">Play</button><button data-c="pause">Pause</button>
+  <button data-c="stop">Stop</button><button data-c="next">&gt;|</button>
+  <label><input id="rep" type="checkbox"> Repeat</label>
+  <label><input id="shuf" type="checkbox"> Shuffle</label>
+</div>
+<div class="row">Volume <input id="vol" type="range" min="0" max="255"> Balance <input id="bal" type="range" min="0" max="100"></div>
+<ol id="pl"></ol>
+<div id="log"></div>
+<script>
+"use strict";
+const token = new URLSearchParams(location.search).get("t") || "";
+const tq = token ? "t=" + encodeURIComponent(token) : "";
+const $ = id => document.getElementById(id);
+let state = {}, plv = -1, dragging = false;
+
+function api(path) { return path + (path.includes("?") ? "&" : "?") + tq; }
+function cmd(c, v) {
+  fetch(api("/api/cmd?c=" + c + (v !== undefined ? "&v=" + Math.round(v) : "")), { method: "POST" })
+    .catch(e => log("cmd " + c + ": " + e));
+}
+function log(s) { $("log").textContent = s + "\n" + $("log").textContent.slice(0, 2000); }
+function mmss(ms) { if (ms < 0) return "-"; const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+document.querySelectorAll("button[data-c]").forEach(b => b.onclick = () => cmd(b.dataset.c));
+$("rep").onchange = e => cmd("rep", e.target.checked ? 1 : 0);
+$("shuf").onchange = e => cmd("shuf", e.target.checked ? 1 : 0);
+$("vol").onchange = e => cmd("vol", e.target.value);
+$("bal").onchange = e => cmd("bal", e.target.value);
+$("pos").oninput = () => dragging = true;
+$("pos").onchange = e => { dragging = false; if (state.dur > 0) cmd("seek", state.dur * e.target.value / 1000); };
+
+async function loadPlaylist() {
+  const r = await fetch(api("/api/playlist"));
+  const p = await r.json();
+  const ol = $("pl"); ol.textContent = "";
+  p.titles.forEach((t, i) => {
+    const li = document.createElement("li");
+    li.textContent = t[0] + (t[1] >= 0 ? "  (" + mmss(t[1]) + ")" : "");
+    li.ondblclick = () => cmd("playn", i);
+    if (i === p.current) li.className = "cur";
+    ol.appendChild(li);
+  });
+}
+
+function show(s) {
+  state = s;
+  $("title").textContent = s.title || "-";
+  $("status").textContent = s.status;
+  $("time").textContent = mmss(s.pos);
+  $("dur").textContent = mmss(s.dur);
+  $("fmt").textContent = s.kbps ? s.kbps + " kbps, " + s.khz + " kHz" + (s.ch === 1 ? ", mono" : s.ch === 2 ? ", stereo" : "") : "";
+  if (!dragging && s.dur > 0) $("pos").value = Math.round(1000 * s.pos / s.dur);
+  $("vol").value = s.vol; $("bal").value = s.bal;
+  $("rep").checked = !!s.rep; $("shuf").checked = !!s.shuf;
+  if (s.plv !== plv) { plv = s.plv; loadPlaylist().catch(e => log("playlist: " + e)); }
+  document.querySelectorAll("#pl li").forEach((li, i) => li.className = i === s.num ? "cur" : "");
+}
+
+const es = new EventSource(api("/api/events"));
+es.addEventListener("state", e => show(JSON.parse(e.data)));
+es.onerror = () => log("event stream: reconnecting");
+</script>
+</body>
+</html>
