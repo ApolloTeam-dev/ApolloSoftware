@@ -14,7 +14,7 @@
 ;DebugKey=$5b        ;rawkey code to quit with coredump (debug)
 ExecuteStartup=Execute S:WHDLoad-Startup ;command to execute on WHDLoad startup
 ExecuteCleanup=Execute S:WHDLoad-Cleanup ;command to execute on WHDLoad exit
-ExecutePostDisk=Execute S:WHDLoad-PostDisk ;command to execute on WHDLoad after splash
+;ExecutePostDisk=Execute S:WHDLoad-PostDisk ;command to execute on WHDLoad after splash
 ;Expert           ;selects expert mode
 FreezeKey=$46       ;rawkey code to enter HrtMon/TK
 ;FullChip         ;save/restore complete chip memory
