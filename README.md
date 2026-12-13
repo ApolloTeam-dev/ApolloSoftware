@@ -271,6 +271,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | FileSystems | exfat-handler | **1.11** | - |  |  | ✓ | ✓ |  | Ex-FAT Filesystem |
 | FileSystems | fat95 | **4.0** | - |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
+| Tools | AmiFire | **-** | 0.9.561-beta | ✓ | ✓ | ✓ |  |  | AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R1** | - | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.23-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
@@ -293,5 +294,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-51 items: 40 for ApolloOS-R9.6, 40 for ApolloOS-R10, 50 for AmigaOS, 34 for OtherOS.
+52 items: 41 for ApolloOS-R9.6, 41 for ApolloOS-R10, 51 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
