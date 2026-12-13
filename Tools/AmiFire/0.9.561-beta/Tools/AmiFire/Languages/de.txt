@@ -1,0 +1,924 @@
+# AmiFire - Deutsch. Wygenerowane przez tools/lang_gen.py z tools/lang_de.py - nie edytuj recznie.
+Prywatna karta	Privater Tab
+Nowa karta	Neuer Tab
+Motyw: %s	Thema: %s
+plik za duzy	Datei zu groß
+Zainstalowano motyw: %s	Thema installiert: %s
+nie moge czytac %s	%s kann nicht gelesen werden
+Nie znaleziono pliku %s (ani w %s)	Datei %s nicht gefunden (auch nicht in %s)
+Za malo pamieci	Nicht genug Speicher
+Nie znaleziono motywu %s na addons.mozilla.org (%s)	Thema %s auf addons.mozilla.org nicht gefunden (%s)
+Nie moge pobrac motywu: %s	Thema kann nicht geladen werden: %s
+Jasny	Hell
+Ciemny	Dunkel
+Szary	Grau
+bez limitu	ohne Grenze
+tak	ja
+nie	nein
+Zestaw "%s" ustawi:\n\n	Das Set "%s" stellt ein:\n\n
+* %s: %s (teraz: %s)\n	* %s: %s (jetzt: %s)\n
+\n* - zmiana. Kazda opcje mozna potem zmienic osobno.\nAmiFire uruchomi sie ponownie z nowymi ustawieniami.	\n* - Änderung. Jede Option kann später einzeln geändert werden.\nAmiFire startet mit den neuen Einstellungen neu.
+<small><b>%lu KB</b> z %lu KB &nbsp; <font color=#5B5B66>szczyt %lu KB, %s	<small><b>%lu KB</b> von %lu KB &nbsp; <font color=#5B5B66>Spitze %lu KB, %s
+, odmow %lu, uspien %lu	, Ablehnungen %lu, Schlafphasen %lu
+%ld uzytkownikow	%ld Nutzer
+Szukaj	Suchen
+Strona %d	Seite %d
+Bezchmurnie	Klar
+Lekkie zachmurzenie	Leicht bewoelkt
+Pochmurno	Bewoelkt
+Mgla	Nebel
+Mzawka	Nieselregen
+Marznacy deszcz	Eisregen
+Deszcz	Regen
+Snieg	Schnee
+Przelotny deszcz	Regenschauer
+Przelotny snieg	Schneeschauer
+Burza	Gewitter
+Miasto (puste = bez pogody)	Stadt (leer = kein Wetter)
+Zapisz	Speichern
+wiatr	Wind
+jutro	morgen
+pojutrze	uebermorgen
+ (%lu min temu)	 (vor %lu Min.)
+ (%lu godz. temu)	 (vor %lu Std.)
+ (%lu dni temu)	 (vor %lu Tagen)
+Dodaj kanal	Feed hinzufügen
+[x] tak	[x] ja
+[ ] nie	[ ] nein
+wersja %s Beta - stale aktualizowana	Version %s Beta - laufend aktualisiert
+Adres strony	Seitenadresse
+Nazwa (mozna pominac)	Name (optional)
+Dodaj	Hinzufügen
+Opis problemu (co jest zle, co powinno byc):	Beschreibung des Problems (was ist falsch, wie sollte es aussehen):
+Dziennik startu (tez poprzedniego uruchomienia - po zawieszeniu)	Startprotokoll (auch vom vorherigen Start - nach einem Absturz)
+Dziennik JavaScript	JavaScript-Protokoll
+Dziennik diagnostyczny (Ustawienia: Dziennik diagnostyczny)	Diagnoseprotokoll (Einstellungen: Diagnoseprotokoll)
+Zrodlo strony (HTML)	Seitenquelltext (HTML)
+Arkusze CSS strony	Stylesheets der Seite (CSS)
+Uklad strony (pozycje tekstu i ramek)	Seitenlayout (Text- und Rahmenpositionen)
+Wyslij i pokaz link	Senden und Link zeigen
+brak polaczenia	keine Verbindung
+nie moge otworzyc pliku	Datei kann nicht geöffnet werden
+plik binarny - pominiety	Binärdatei - übersprungen
+Pusto - wpisz tekst albo zaznacz dziennik	Leer - Text eingeben oder ein Protokoll wählen
+Zaden serwis nie przyjal tekstu:	Kein Dienst hat den Text angenommen:
+Laczenie...	Verbinde...
+Buforowanie...	Puffern...
+Odtwarzanie	Wiedergabe
+Blad	Fehler
+Zatrzymane	Gestoppt
+MP3, %d kb/s, %ld Hz, %s, bufor %d%%, %lu:%02lu	MP3, %d kb/s, %ld Hz, %s, Puffer %d%%, %lu:%02lu
+, przerw: %lu	, Aussetzer: %lu
+, odebrano %lu KB	, empfangen %lu KB
+Glosnosc	Lautstärke
+<p>Twoja wersja: <b>%s</b></p>	<p>Deine Version: <b>%s</b></p>
+<p>Dostepna nowa wersja: <b>%s</b> &nbsp; <a href="about:set?update_now=1"><b>Aktualizuj teraz</b></a></p>	<p>Neue Version verfügbar: <b>%s</b> &nbsp; <a href="about:set?update_now=1"><b>Jetzt aktualisieren</b></a></p>
+<p>Masz najnowsza wersje (na serwerze: %s).</p>	<p>Du hast die neueste Version (auf dem Server: %s).</p>
+%d zapisanych	%d gespeichert
+%d stron	%d Seiten
+Dzisiaj	Heute
+Wczoraj	Gestern
+ukryj	verbergen
+pokaz	zeigen
+<a href="about:passwords?del=%d">[usun]</a></td></tr>	<a href="about:passwords?del=%d">[löschen]</a></td></tr>
+szyfrowany (ChaCha20, PBKDF2-SHA256 %lu iteracji, HMAC).	verschlüsselt (ChaCha20, PBKDF2-SHA256 %lu Iterationen, HMAC).
+Ustawienia	Einstellungen
+Dodatek	Add-on
+%ld KB, pobrana %s	%ld KB, geladen %s
+Wczytane reguly (Filters): %d adresow, %d ukrywania, %lu KB RAM.	Geladene Regeln (Filters): %d Adressen, %d Ausblenden, %lu KB RAM.
+Zarzadzaj dodatkami	Add-ons verwalten
+Zainstaluj	Installieren
+Wybierz...	Auswählen...
+Domyslna	Standard
+nie wybrano	nicht gewählt
+<b>%lu,%lu MB</b> w %lu plikach (%.120s) &nbsp; <a href="about:set?cache_clear=1">Wyczysc</a>	<b>%lu,%lu MB</b> in %lu Dateien (%.120s) &nbsp; <a href="about:set?cache_clear=1">Leeren</a>
+<b>%d</b> &nbsp; <a href="about:history">Pokaz</a> &nbsp; <a href="about:set?history_clear=1">Wyczysc</a>	<b>%d</b> &nbsp; <a href="about:history">Anzeigen</a> &nbsp; <a href="about:set?history_clear=1">Leeren</a>
+<b>%d</b> &nbsp; <a href="about:set?cookies_clear=1">Wyczysc</a>	<b>%d</b> &nbsp; <a href="about:set?cookies_clear=1">Leeren</a>
+<b>%s</b> &nbsp; <a href="about:set?update_now=1">Sprawdz teraz</a> &nbsp; <a href="about:update">Lista zmian</a>	<b>%s</b> &nbsp; <a href="about:set?update_now=1">Jetzt prüfen</a> &nbsp; <a href="about:update">Änderungen</a>
+<li><b>%s</b> %dx%d, %lu B, typ %d: %s %s%s %s</li>	<li><b>%s</b> %dx%d, %lu B, Typ %d: %s %s%s %s</li>
+%d plikow	%d Dateien
+<br><small>JavaScript: <b>%lu KB</b>%s</small>	<br><small>JavaScript: <b>%lu KB</b>%s</small>
+ (strona na zywo)	 (Live-Seite)
+<b>%lu KB</b> (stron ze skryptami: %d)	<b>%lu KB</b> (Seiten mit Skripten: %d)
+<title>Problem z wczytaniem strony</title><h1>Hmm. Nie mozemy wczytac tej strony.</h1><p>%.300s</p><p>Adres: %.500s</p><ul><li>Sprawdz, czy stos TCP/IP jest uruchomiony.</li><li>Dla https:// potrzebny jest AmiSSL.</li></ul><p><a href="%.500s">Sprobuj ponownie</a></p>	<title>Problem beim Laden der Seite</title><h1>Hmm. Diese Seite kann nicht geladen werden.</h1><p>%.300s</p><p>Adresse: %.500s</p><ul><li>Prüfen Sie, ob der TCP/IP-Stack läuft.</li><li>Für https:// wird AmiSSL benötigt.</li></ul><p><a href="%.500s">Erneut versuchen</a></p>
+Wideo	Video
+Pauza / dalej	Pause / weiter
+Czas i pobieranie: pasek stanu na dole okna	Zeit und Download: Statusleiste unten im Fenster
+Wideo %dp: pobieranie %s - potem odtwarzacz	Video %dp: lade %s - danach der Player
+Wideo %dp: pobieranie %s	Video %dp: lade %s
+brak pamieci	kein Speicher
+Obrazek	Bild
+Przerwano (Esc / STOP)	Abgebrochen (Esc / STOP)
+Zaimportowano zakladek: %d (pominiete powtorki: %d) - limit pliku, reszta pominieta	Importierte Lesezeichen: %d (Duplikate übersprungen: %d) - Dateigrenze erreicht, Rest übersprungen
+Zaimportowano zakladek: %d (pominiete powtorki: %d)	Importierte Lesezeichen: %d (Duplikate übersprungen: %d)
+Maksymalnie %s kart	Höchstens %s Tabs
+Karta byla uspiona (brak RAM) - wczytuje ponownie...	Tab wurde schlafen gelegt (wenig RAM) - wird neu geladen...
+Motyw: instalowanie...	Thema: installiere...
+Motyw: pytam addons.mozilla.org o %s...	Thema: frage addons.mozilla.org nach %s...
+Motyw: pobieranie %s	Thema: lade %s
+Motyw zainstalowany	Thema installiert
+Motyw: blad instalacji	Thema: Installation fehlgeschlagen
+Pamiec JS wyczyszczona, usunieto plikow: %s	JS-Cache geleert, entfernte Dateien: %s
+Menadzer hasel: tworzenie sejfu...	Passwort-Manager: Tresor wird erstellt...
+Menadzer hasel: otwieranie sejfu...	Passwort-Manager: Tresor wird geöffnet...
+Menadzer hasel: blad zapisu/odczytu sejfu	Passwort-Manager: Lese-/Schreibfehler im Tresor
+Menadzer hasel: zle haslo glowne	Passwort-Manager: falsches Hauptpasswort
+Menadzer hasel: wypelniono logowanie dla %s	Passwort-Manager: Anmeldung für %s ausgefüllt
+Menadzer hasel: kliknij pole hasla, aby wypelnic	Passwort-Manager: zum Ausfüllen auf das Passwortfeld klicken
+Menadzer hasel: sejf zablokowany	Passwort-Manager: Tresor gesperrt
+Menadzer hasel: nie moge zapisac sejfu	Passwort-Manager: Tresor kann nicht gespeichert werden
+Menadzer hasel: nie bede pytac na %s	Passwort-Manager: keine Nachfrage mehr auf %s
+Menadzer hasel: zapisano haslo dla %s	Passwort-Manager: Passwort für %s gespeichert
+Menadzer hasel: zmiana hasla glownego...	Passwort-Manager: Hauptpasswort wird geändert...
+Menadzer hasel: haslo glowne zmienione	Passwort-Manager: Hauptpasswort geändert
+Menadzer hasel: blad zapisu	Passwort-Manager: Schreibfehler
+Menadzer hasel: usunieto %s	Passwort-Manager: %s entfernt
+Motywy: pytam addons.mozilla.org...	Themen: frage addons.mozilla.org...
+Pobieram ikonke %s...	Lade Symbol %s...
+Ikonka zapisana	Symbol gespeichert
+Brak ikonki - kafelek z litera	Kein Symbol - Kachel mit Buchstabe
+Pobieram kanal %s...	Lade Feed %s...
+Odswiezanie wiadomosci... %s	Nachrichten werden aktualisiert... %s
+To nie jest kanal RSS ani strona z kanalem: %s	Kein RSS-Feed und keine Seite mit Feed: %s
+Szukam miasta %s...	Suche Stadt %s...
+Pobieram pogode...%s	Lade Wetter...%s
+Pobieram wiadomosc dla uzytkownikow...%s	Lade Nachricht fuer Benutzer...%s
+Radio gra tylko na Amidze (program Plugins/AmiRadio).	Radio spielt nur auf dem Amiga (Programm Plugins/AmiRadio).
+Radio: zatrzymane	Radio: angehalten
+Radio: ta stacja nadaje w formacie %s - AmiRadio odtwarza MP3 i AAC	Radio: dieser Sender sendet im Format %s - AmiRadio spielt MP3 und AAC
+Radio: odtwarzanie %s (sterowanie: about:radio)	Radio: spielt %s (Steuerung: about:radio)
+Nie moge uruchomic programu Plugins/AmiRadio.	Programm Plugins/AmiRadio kann nicht gestartet werden.
+Wklejka: wysylanie (%s)...	Paste: wird gesendet (%s)...
+Wklejka: %s	Paste: %s
+Open FM: pobieram liste stacji...	Open FM: lade die Senderliste...
+Open FM: szukam strumienia stacji %s...	Open FM: suche den Stream des Senders %s...
+Sprawdzam aktualizacje...	Suche nach Updates...
+Pobieranie... %s KB	Lade... %s KB
+Blokada reklam: pobieranie listy %s...	Werbeblocker: Liste %s wird geladen...
+Blokada reklam: nie moge pobrac listy %s	Werbeblocker: Liste %s kann nicht geladen werden
+Blokada reklam: lista pobrana (%s regul)	Werbeblocker: Liste geladen (%s Regeln)
+Pobieranie stylow (%s)...	Lade Stile (%s)...
+WebSocket: %s	WebSocket: %s
+WebSocket: polaczono %s	WebSocket: verbunden %s
+WebSocket: blad %s	WebSocket: Fehler %s
+JavaScript: %s	JavaScript: %s
+JavaScript: wylaczony dla tej strony (prawy przycisk - JavaScript na tej stronie)	JavaScript: für diese Seite aus (Rechtsklick - JavaScript auf dieser Seite)
+JavaScript: ta strona nie jest na liscie (prawy przycisk - JavaScript na tej stronie)	JavaScript: diese Seite steht nicht auf der Liste (Rechtsklick - JavaScript auf dieser Seite)
+JavaScript: pominiety na tej stronie (wymaga pelnej przegladarki)	JavaScript: auf dieser Seite übersprungen (braucht einen vollen Browser)
+JavaScript: pominiety - strona wieksza niz limit (opcja dodatku JS)	JavaScript: übersprungen - Seite größer als das Limit (Option des JS-Add-ons)
+JavaScript: pominiety - strona za duza dla tego procesora (opcja dodatku JS)	JavaScript: übersprungen - Seite zu groß für diesen Prozessor (Option des JS-Add-ons)
+JavaScript: pobieranie %s	JavaScript: lade %s
+JavaScript: skrypt za duzy (limit w opcjach dodatku JS): %s	JavaScript: Skript zu groß (Limit in den Optionen des JS-Add-ons): %s
+JavaScript: wykonywanie skryptow...	JavaScript: führe Skripte aus...
+Wideo: laczenie...	Video: verbinde...
+YouTube: pobieranie adresu filmu...	YouTube: Videoadresse wird geholt...
+Wideo: szukam pliku MP4...	Video: suche die MP4-Datei...
+Wideo: za dlugi adres pliku	Video: Dateiadresse zu lang
+Wideo: nie moge zaczac pobierania %s	Video: kann den Download nicht starten %s
+Dodatek: %s	Add-on: %s
+Za malo pamieci, zeby otworzyc strone	Nicht genug Speicher, um die Seite zu öffnen
+Nie powiodlo sie: %s	Fehlgeschlagen: %s
+Nie moge usunac pliku	Datei kann nicht gelöscht werden
+Historia wyczyszczona	Chronik gelöscht
+Pobieranie zrodla %s...	Lade Quelltext von %s...
+Zrodlo uciete do 2 MB	Quelltext auf 2 MB gekürzt
+Laczenie z %s...	Verbinde mit %s...
+Pobieranie: %s	Download: %s
+Nie moge zaczac pobierania %s	Download von %s kann nicht gestartet werden
+Zatrzymano - pokazano to, co zdazylo przyjsc	Angehalten - angezeigt wird, was bisher kam
+Przetwarzanie strony...	Verarbeite Seite...
+JavaScript: strona po skryptach pusta - pokazano wersje bez skryptow	JavaScript: Seite nach Skripten leer - ohne Skripte angezeigt
+Strona za duza - pokazano tylko poczatek (limit pamieci karty)	Seite zu groß - nur der Anfang wird angezeigt (Speicherlimit des Tabs)
+Za malo pamieci na te strone	Nicht genug Speicher für diese Seite
+Gotowe (%s)	Fertig (%s)
+Zaznaczono	Angekreuzt
+Odznaczono	Nicht angekreuzt
+JavaScript: brak skryptu dla tego elementu (wlacz dodatek JS)	JavaScript: kein Skript für dieses Element (JS-Add-on aktivieren)
+JavaScript...	JavaScript...
+JavaScript: dodatek nie odpowiada	JavaScript: Add-on antwortet nicht
+JavaScript: strona po skrypcie pusta - zostaje poprzednia	JavaScript: Seite nach Skript leer - vorherige bleibt
+Gotowe	Fertig
+Nie moge zapisac zgloszenia	Meldung kann nicht gespeichert werden
+Zgloszenie zapisane: %s - wyslij ten plik	Meldung gespeichert: %s - diese Datei senden
+Tlumaczenie strony... %s	Seite wird übersetzt... %s
+Strona przetlumaczona (oryginal: Odswiez) %s	Seite übersetzt (Original: Neu laden) %s
+Nic do tlumaczenia na tej stronie%s	Nichts zu übersetzen auf dieser Seite%s
+Tlumaczenie nie powiodlo sie: %s	Übersetzung fehlgeschlagen: %s
+Zmiana szerokosci okna - przeliczam style strony...	Fensterbreite geändert - Seitenstile werden neu berechnet...
+Strona jest juz w zakladkach	Seite ist bereits ein Lesezeichen
+Za duzo zakladek	Zu viele Lesezeichen
+Dodano do zakladek: %s	Lesezeichen gesetzt: %s
+Zakladki: nie moge przeczytac pliku %s	Lesezeichen: Datei %s kann nicht gelesen werden
+Zakladki: nie moge zapisac pliku	Lesezeichen: Datei kann nicht gespeichert werden
+Zakladki: w pliku nie znaleziono zakladek (eksport HTML z przegladarki albo plik Bookmarks)	Lesezeichen: keine Lesezeichen in der Datei (HTML-Export eines Browsers oder Datei Bookmarks)
+Usunieto z zakladek: %s	Aus Lesezeichen entfernt: %s
+[ Zainstaluj ]	[ Installieren ]
+<title>Motywy</title><h1>Motywy z Firefoksa</h1>	<title>Themen</title><h1>Firefox-Themen</h1>
+Szukaj:	Suche:
+<p><b>Galeria potrzebuje AmiSSL (https).</b></p>	<p><b>Die Galerie braucht AmiSSL (https).</b></p>
+<p><b>Nie moge pobrac listy motywow z addons.mozilla.org.</b></p>	<p><b>Themenliste von addons.mozilla.org kann nicht geladen werden.</b></p>
+<p>Nic nie znaleziono.</p>	<p>Nichts gefunden.</p>
+Poprzednie	Zurück
+Nastepne	Weiter
+<p><small>Motywy z addons.mozilla.org (Mozilla). Grafika bez animacji; tla JPEG jeszcze nie.</small></p>	<p><small>Themen von addons.mozilla.org (Mozilla). Grafik ohne Animation; noch keine JPEG-Hintergründe.</small></p>
+Ukryj	Ausblenden
+Pogoda	Wetter
+Dodaj pogode na stronie startowej	Wetter zur Startseite hinzufuegen
+Pobieram pogode...	Lade Wetter...
+Nie znaleziono miasta - popraw nazwe (Edytuj).	Stadt nicht gefunden - Namen korrigieren (Bearbeiten).
+Nie udalo sie pobrac pogody.	Wetter konnte nicht geladen werden.
+Odswiez	Neu laden
+Dodaj kanaly wiadomosci (RSS)	Nachrichten-Feeds hinzufügen (RSS)
+Wiadomosci	Nachrichten
+Nie udalo sie pobrac - sprawdz adres.	Laden fehlgeschlagen - Adresse prüfen.
+Brak wpisow - kliknij Odswiez.	Keine Einträge - Neu laden klicken.
+Kanaly wiadomosci (RSS)	Nachrichten-Feeds (RSS)
+Adres kanalu RSS/Atom albo zwyklej strony (kanal zostanie znaleziony). Najwyzej 6 kanalow.	Adresse eines RSS/Atom-Feeds oder einer normalen Seite (der Feed wird gefunden). Höchstens 6 Feeds.
+Odswiezaj przy starcie:	Beim Start neu laden:
+Szybko dodaj:	Schnell hinzufügen:
+Tryb bezpieczny (SAFEMODE).	Abgesicherter Modus (SAFEMODE).
+Poprzednie uruchomienie AmiFire zakonczylo sie awaria - wlaczono tryb bezpieczny.	AmiFire ist beim letzten Mal abgestürzt - abgesicherter Modus ist an.
+Tymczasowo wszystko zostalo wylaczone (wlasny ekran, motyw, ikonki stron, JavaScript) - uruchom AmiFire bez SAFEMODE, zeby wszystko wrocilo do normy.	Vorübergehend ist alles aus (eigener Bildschirm, Theme, Seitensymbole, JavaScript) - AmiFire ohne SAFEMODE starten, damit alles wieder normal ist.
+Tymczasowo wszystko zostalo wylaczone (wlasny ekran, motyw, ikonki stron, JavaScript) - uruchom przegladarke ponownie, zeby wszystko wrocilo do normy.	Vorübergehend ist alles aus (eigener Bildschirm, Theme, Seitensymbole, JavaScript) - Browser neu starten, damit alles wieder normal ist.
+Ikonka strony pobiera sie przy dodawaniu. &lt; &gt; przesuwa kafelek, x usuwa.	Das Seitensymbol wird beim Hinzufügen geladen. &lt; &gt; verschiebt eine Kachel, x entfernt sie.
+Pobierz brakujace ikonki	Fehlende Symbole laden
+Wiadomosci od autora AmiFire	Nachrichten vom AmiFire-Autor
+Edytuj skroty	Verknüpfungen bearbeiten
+Pomoc	Hilfe
+<p><small><b>Uwaga:</b> brak AmiSSL - strony https:// nie zadzialaja. Zainstaluj AmiSSL 5 z Aminetu.</small></p>	<p><small><b>Hinweis:</b> kein AmiSSL - https://-Seiten funktionieren nicht. AmiSSL 5 aus dem Aminet installieren.</small></p>
+Wpisz adres albo szukana fraze w pasku adresu u gory (Amiga+L) i nacisnij Return. Strona startowa ma kafelki ulubionych stron - dodasz je przez "Edytuj skroty". Menu (trzy kreski po prawej) otwiera historie, zakladki, hasla, dodatki, motywy i ustawienia.	Adresse oder Suchbegriff oben in die Adressleiste eingeben (Amiga+L) und Return drücken. Die Startseite hat Kacheln mit Lieblingsseiten - hinzufügen über "Verknüpfungen bearbeiten". Das Menü (drei Striche rechts) öffnet Chronik, Lesezeichen, Passwörter, Add-ons, Themes und Einstellungen.
+Wylacz obrazki albo zewnetrzne arkusze CSS w Ustawieniach (grupa Szybkosc), ustaw mniejszy limit obrazkow i wlacz pamiec podreczna.	Bilder oder externes CSS in den Einstellungen (Gruppe Geschwindigkeit) deaktivieren, kleineres Bildlimit setzen und Cache aktivieren.
+Dodatki	Add-ons
+Strona startowa	Startseite
+Bledy, pomysly i opinie o przegladarce zglaszaj w watku AmiFire na forum PPA.pl:	Fehler, Ideen und Meinungen zum Browser im AmiFire-Thema im PPA.pl-Forum melden:
+Wklej tekst albo dzienniki	Text oder Protokolle einfügen
+Dodatek Wklejka jest wylaczony.	Das Add-on Paste ist ausgeschaltet.
+Gotowe. Wyslij ten link (np. na forum albo do autora):	Fertig. Diesen Link weitergeben (z. B. im Forum oder an den Autor):
+[ Skopiuj link do schowka ]	[ Link in die Zwischenablage ]
+Nowa wklejka	Neuer Paste
+Tekst (i wybrane dzienniki AmiFire) trafia do publicznego serwisu (dpaste.org, a gdy odmowi - bpa.st, p.ip.fi albo paste.c-net.org) - dostaniesz link do wyslania. Wklejka jest publiczna przez 30 dni: nie wklejaj hasel ani danych osobowych.	Der Text (und die gewählten AmiFire-Protokolle) geht an einen öffentlichen Dienst (dpaste.org, bei Ablehnung bpa.st, p.ip.fi oder paste.c-net.org) - du bekommst einen Link zum Weitergeben. Der Paste ist 30 Tage öffentlich: keine Passwörter oder persönlichen Daten einfügen.
+Ta strona nie zostala zapisana - wczytaj ja ponownie i jeszcze raz wybierz "Zglos problem ze strona".	Diese Seite wurde nicht gespeichert - neu laden und erneut "Problem mit dieser Seite melden" wählen.
+Bez dziennika diagnostycznego zgloszenie nie zawiera samej strony (HTML, CSS, uklad).	Ohne Diagnoseprotokoll enthält die Meldung die Seite selbst nicht (HTML, CSS, Layout).
+[ Wczytaj strone ponownie ]	[ Seite neu laden ]
+[ Wlacz dziennik i wczytaj strone ponownie ]	[ Protokoll aktivieren und Seite neu laden ]
+Pliki tekstowe do dolaczenia (sciezki oddzielone spacja, np. S:Startup-Sequence S:User-Startup):	Textdateien anhängen (Pfade durch Leerzeichen getrennt, z. B. S:Startup-Sequence S:User-Startup):
+[ Wybierz pliki... ]	[ Dateien wählen... ]
+Open FM - stacje	Open FM - Sender
+Dodatki Radio i Open FM musza byc wlaczone.	Die Add-ons Radio und Open FM müssen eingeschaltet sein.
+Kliknij stacje - zagra w AmiRadio (strumien prosto z serwera Open FM, bez odtwarzacza strony).	Sender anklicken - er spielt in AmiRadio (Stream direkt vom Open-FM-Server, ohne den Player der Seite).
+Stacje radiowe	Radiosender
+Stacje muzyczne	Musiksender
+<title>Radio</title>	<title>Radio</title>
+Radio	Radio
+<p>Dodatek Radio jest wylaczony.</p><p><a href="about:addons">Dodatki</a></p></td></tr></table>	<p>Das Radio-Add-on ist ausgeschaltet.</p><p><a href="about:addons">Add-ons</a></p></td></tr></table>
+<p>Radio gra tylko na Amidze (program Plugins/AmiRadio).</p></td></tr></table>	<p>Radio spielt nur auf dem Amiga (Programm Plugins/AmiRadio).</p></td></tr></table>
+<p><b>Nie moge uruchomic programu Plugins/AmiRadio.</b></p></td></tr></table>	<p><b>Kann das Programm Plugins/AmiRadio nicht starten.</b></p></td></tr></table>
+Pobierz mpega.library z Aminetu	mpega.library von Aminet laden
+(68020/68030 - najszybsza)	(68020/68030 - am schnellsten)
+mpega.library na libmad	mpega.library auf libmad-Basis
+(68040/68060 - lepsza jakosc)	(68040/68060 - bessere Qualität)
+Rozpakuj i skopiuj z katalogu libs do LIBS: plik dla swojego procesora (mpega020.library, mpega040.library albo mpega060.library - nazwy nie trzeba zmieniac), potem kliknij Graj.	Entpacken und die Datei für deine CPU aus dem Verzeichnis libs nach LIBS: kopieren (mpega020.library, mpega040.library oder mpega060.library - Umbenennen nicht nötig), dann Abspielen klicken.
+Stacja:	Sender:
+Teraz gra:	Es läuft:
+[ Stop ]	[ Stopp ]
+[ Graj ]	[ Abspielen ]
+[ Ciszej ]	[ Leiser ]
+[ Glosniej ]	[ Lauter ]
+[ Odswiez ]	[ Aktualisieren ]
+Strumien:	Stream:
+Ustawienia radia	Radio-Einstellungen
+(wyjscie AHI/Paula, czestotliwosc, mono, jakosc, bufor)	(Ausgabe AHI/Paula, Frequenz, Mono, Qualität, Puffer)
+<p><b>Brak stosu TCP/IP - nie moge sprawdzic aktualizacji.</b></p>	<p><b>Kein TCP/IP-Stack - Aktualisierung kann nicht geprüft werden.</b></p>
+Nie moge sprawdzic aktualizacji:	Aktualisierung kann nicht geprüft werden:
+Lista zmian	Änderungen
+<p>Nie moge pobrac listy zmian z serwera.</p>	<p>Die Änderungsliste kann nicht vom Server geladen werden.</p>
+Pelna lista zmian	Vollständige Änderungsliste
+<title>Pusta strona</title>	<title>Leere Seite</title>
+<p align=center><small><b>Uwaga:</b> brak stosu TCP/IP (Roadshow, AmiTCP, Miami).</small></p>	<p align=center><small><b>Hinweis:</b> kein TCP/IP-Stack (Roadshow, AmiTCP, Miami).</small></p>
+<title>Wesprzyj AmiFire</title>	<title>AmiFire unterstützen</title>
+Wesprzyj AmiFire	AmiFire unterstützen
+Podoba Ci sie AmiFire? Postaw autorowi kawe! Zeskanuj kod telefonem. Dziekuje!	Gefällt dir AmiFire? Spendiere dem Autor einen Kaffee! Code mit dem Handy scannen. Danke!
+Nowa zakladka: prawy przycisk na stronie albo na karcie - Dodaj do zakladek.	Neues Lesezeichen: Rechtsklick auf die Seite oder einen Tab - Zu Lesezeichen hinzufügen.
+Importuj z pliku...	Aus Datei importieren...
+Chrome, Brave, Firefox: eksport HTML albo plik Bookmarks	Chrome, Brave, Firefox: HTML-Export oder Datei Bookmarks
+">Usun</a></td></tr>	">Entfernen</a></td></tr>
+Brak zakladek	Keine Lesezeichen
+<title>Prywatna karta</title><table width=100% cellpadding=12 bgcolor=#25003e><tr><td><font color=#ffffff><h1>Przegladasz prywatnie</h1><p>AmiFire nie zapamieta w tej karcie historii, ciasteczek ani hasel. Strony nie trafia do cache na dysku. Ciasteczka znikna, gdy zamkniesz ostatnia karte prywatna.</p><p>Pobrane pliki i zakladki zostaja. Tryb prywatny nie ukrywa Cie przed strona, dostawca internetu ani siecia.</p></font></td></tr></table>	<title>Privater Tab</title><table width=100% cellpadding=12 bgcolor=#25003e><tr><td><font color=#ffffff><h1>Sie surfen privat</h1><p>AmiFire speichert in diesem Tab weder Chronik noch Cookies oder Passwörter. Seiten landen nicht im Festplatten-Cache. Cookies werden gelöscht, wenn Sie den letzten privaten Tab schließen.</p><p>Downloads und Lesezeichen bleiben erhalten. Privates Surfen verbirgt Sie nicht vor Websites, Ihrem Internetanbieter oder dem Netzwerk.</p></font></td></tr></table>
+Szukaj w historii	Chronik durchsuchen
+Pokaz wszystko	Alle anzeigen
+Wyczysc cala historie	Gesamte Chronik löschen
+Czysc historie starsza niz	Verlauf löschen, wenn älter als
+Zapamietywanie wylaczone	Chronik ist ausgeschaltet
+wlacz	aktivieren
+Nic nie znaleziono.	Nichts gefunden.
+Historia jest pusta.	Die Chronik ist leer.
+<title>Hasla</title><h1>Menadzer hasel</h1>	<title>Passwörter</title><h1>Passwort-Manager</h1>
+<p><b>Dodatek wylaczony</b> - wlacz go w panelu dodatkow (puzzel obok menu).</p>	<p><b>Add-on ausgeschaltet</b> - schalten Sie es im Add-on-Panel ein (Puzzleteil neben dem Menü).</p>
+<p>Sejf jest zablokowany. <a href="about:passwords?unlock">Odblokuj</a></p>	<p>Der Tresor ist gesperrt. <a href="about:passwords?unlock">Entsperren</a></p>
+<p>Brak sejfu. Zostanie utworzony przy pierwszym zapisie hasla (albo: <a href="about:passwords?unlock">utworz teraz</a>).</p>	<p>Noch kein Tresor. Er wird beim Speichern des ersten Passworts erstellt (oder: <a href="about:passwords?unlock">jetzt erstellen</a>).</p>
+<p><a href="about:passwords?lock">Zablokuj sejf</a> &nbsp; <a href="about:passwords?master">Zmien haslo glowne</a></p><table cellpadding=3><tr><th align=left>Strona</th><th align=left>Uzytkownik</th><th align=left>Haslo</th><th></th></tr>	<p><a href="about:passwords?lock">Tresor sperren</a> &nbsp; <a href="about:passwords?master">Hauptpasswort ändern</a></p><table cellpadding=3><tr><th align=left>Seite</th><th align=left>Benutzer</th><th align=left>Passwort</th><th></th></tr>
+<tr><td colspan=4>Brak zapisanych hasel</td></tr>	<tr><td colspan=4>Keine gespeicherten Passwörter</td></tr>
+Hasla glownego nie da sie odzyskac.	Das Hauptpasswort kann nicht wiederhergestellt werden.
+Wlaczony	Aktiv
+<a href="about:preferences">Ustawienia przegladarki</a>	<a href="about:preferences">Browser-Einstellungen</a>
+Dodatek w przygotowaniu - zacznie dzialac w kolejnej wersji.	Add-on in Vorbereitung - funktioniert in einer kommenden Version.
+usun	entfernen
+Wyczysc pamiec JS	JS-Cache leeren
+[ Wybierz program... ]	[ Programm wählen... ]
+jeszcze nie pobrana	noch nicht geladen
+wylaczona	aus
+Pobierz teraz	Jetzt laden
+<a href="about:addons">Wszystkie dodatki</a>	<a href="about:addons">Alle Add-ons</a>
+<a href="about:bookmarks">Pokaz zakladki</a>	<a href="about:bookmarks">Lesezeichen anzeigen</a>
+<a href="about:set?dl_dir_pick=1">Wybierz...</a> &nbsp; <a href="about:set?dl_dir_def=1">Domyslny</a>	<a href="about:set?dl_dir_pick=1">Wählen...</a> &nbsp; <a href="about:set?dl_dir_def=1">Standard</a>
+[ wlaczony ]	[ aktiv ]
+Uzyj	Verwenden
+plik w Themes	Datei in Themes
+<a href="about:themes"><b>Galeria motywow</b></a> (about:themes)	<a href="about:themes"><b>Theme-Galerie</b></a> (about:themes)
+&nbsp; <a href="about:set?ui_font_pick=1">Wybierz...</a>	&nbsp; <a href="about:set?ui_font_pick=1">Auswählen...</a>
+<a href="about:set?screen_pick=1">Wybierz tryb...</a>	<a href="about:set?screen_pick=1">Modus wählen...</a>
+<a href="about:passwords">Menedzer hasel</a>	<a href="about:passwords">Passwort-Manager</a>
+<a href="about:images">Diagnostyka obrazkow</a> &nbsp; <a href="about:memory">Pamiec</a>	<a href="about:images">Bilddiagnose</a> &nbsp; <a href="about:memory">Speicher</a>
+<title>Obrazki</title><h1>about:images</h1><p>Obrazki ze wszystkich otwartych kart:</p><ul>	<title>Bilder</title><h1>about:images</h1><p>Bilder aus allen offenen Tabs:</p><ul>
+<li>Brak obrazkow w innych kartach. Otworz strone, potem about:images w nowej karcie.</li>	<li>Keine Bilder in anderen Tabs. Öffnen Sie eine Seite, dann about:images in einem neuen Tab.</li>
+</ul><p>Typy: 1 GIF, 2 PNG, 3 JPEG, 4 BMP, 5 ILBM, 6 WebP, 7 SVG. Blad 'brak datatypu' = zainstaluj datatype PNG/JPEG (np. z Aminetu albo OS 3.2).</p>	</ul><p>Typen: 1 GIF, 2 PNG, 3 JPEG, 4 BMP, 5 ILBM, 6 WebP, 7 SVG. Fehler 'kein Datatype' = PNG/JPEG-Datatype installieren (z.B. aus dem Aminet oder OS 3.2).</p>
+Otworz katalog pobierania	Download-Ordner öffnen
+Wyczysc liste	Liste leeren
+strona	Seite
+Katalog	Ordner
+Usun plik	Datei löschen
+Wstrzymaj	Pausieren
+Wznow pobieranie	Download fortsetzen
+Usun z listy	Aus Liste entfernen
+Brak pobranych plikow	Keine Downloads
+ta strona (about:memory)	diese Seite (about:memory)
+pusta	leer
+brak stron ze skryptami	keine Seiten mit Skripten
+Przywroc	Wiederherstellen
+<title>Nieznana strona</title><h1>Nie ma takiej strony about:</h1>	<title>Unbekannte Seite</title><h1>Keine solche about:-Seite</h1>
+Aktualizacja	Aktualisierung
+Zakladki	Lesezeichen
+Historia	Chronik
+Pobrane pliki	Downloads
+Pamiec	Speicher
+Jak zaczac	Erste Schritte
+Skroty klawiszowe	Tastenkürzel
+Szybkosc na wolnej Amidze	Tempo auf einem langsamen Amiga
+Bledy i opinie	Fehler und Meinungen
+Zainstalowane dodatki	Installierte Add-ons
+Ogolne	Allgemein
+JavaScript na wybranych stronach	JavaScript auf ausgewählten Seiten
+Pamiec skryptow	Skript-Cache
+Listy filtrow	Filterlisten
+Ukryte elementy	Ausgeblendete Elemente
+Gotowe zestawy	Voreinstellungen
+Wyglad	Aussehen
+Ekran	Bildschirm
+Szybkosc	Geschwindigkeit
+Pamiec podreczna	Cache
+Prywatnosc	Datenschutz
+System	System
+Karty	Tabs
+Program	Programm
+Dodaj strone (zawsze JS)	Seite hinzufügen (immer JS)
+Pamiec bajtkodu JS	JS-Bytecode-Cache
+Odtwarzacz (polecenie)	Player (Befehl)
+Ustaw opcje pod moja Amige	Optionen für meinen Amiga setzen
+Jezyk / Language	Sprache / Language
+Wyszukiwarka w pasku adresu	Suchmaschine in der Adressleiste
+Wersja DuckDuckGo	DuckDuckGo-Version
+Przedstawiaj sie jako (User-Agent)	Ausgeben als (User-Agent)
+Katalog pobierania	Download-Ordner
+Motyw	Thema
+Motywy z Firefoksa	Firefox-Themen
+Zainstaluj motyw (adres AMO, .xpi albo plik)	Theme installieren (AMO-Adresse, .xpi oder Datei)
+Czcionka interfejsu (karty, pasek adresu, menu)	Schrift der Oberfläche (Tabs, Adressleiste, Menüs)
+Czcionki stron	Seitenschriften
+Czcionka stron (tryb "Jedna czcionka")	Seitenschrift (Modus "Eine Schrift")
+Ikony paska (wstecz, dalej, odswiez)	Symbolleiste (zurück, vor, neu laden)
+Kursory (raczka nad linkiem, zegarek)	Mauszeiger (Hand über Links, Uhr)
+Otwieraj na	Öffnen auf
+Tryb wlasnego ekranu	Modus des eigenen Bildschirms
+Overscan wlasnego ekranu	Overscan des eigenen Bildschirms
+Obrazki z wyprzedzeniem	Bilder im Voraus laden
+Przeciaganie kart i zakladek z paska mysza	Tabs und Lesezeichen der Leiste mit der Maus verschieben
+Najwiekszy pobierany obrazek	Größtes geladenes Bild
+Najwiecej miejsca na dysku	Maximaler Speicherplatz
+Zajete	Belegt
+Ciasteczka	Cookies
+Hasla	Passwörter
+Wersja	Version
+Narzedzia	Werkzeuge
+Wolny RAM	Freier RAM
+Interfejs (karty, historia, pobierania)	Oberfläche (Tabs, Chronik, Downloads)
+JavaScript razem	JavaScript gesamt
+Podpowiedzi adresow z historii przy wpisywaniu	Adressvorschläge aus der Chronik beim Tippen
+Wygladzanie czcionek TrueType (ekrany RTG, 15/16/24 bit)	TrueType-Schriften geglättet (RTG-Bildschirme, 15/16/24 Bit)
+Polskie znaki (fonty ISO-8859-2)	Polnische Zeichen (ISO-8859-2-Fonts)
+Kolorowanie skladni w zrodle strony (HTML, CSS, JavaScript)	Syntaxhervorhebung im Seitenquelltext (HTML, CSS, JavaScript)
+Ikonki stron na kartach	Seitensymbole auf Tabs
+Zaokraglone rogi kart i paska adresu	Abgerundete Ecken bei Tabs und Adressleiste
+Pasek zakladek pod paskiem adresu	Lesezeichen-Symbolleiste unter der Adressleiste
+Przycisk kodu QR strony (otwarcie adresu na telefonie)	QR-Code-Schaltfläche (Seite auf dem Handy öffnen)
+Podglad strony pod karta po najechaniu mysza (jak w Firefoksie)	Seitenvorschau unter dem Tab beim Darüberfahren mit der Maus (wie in Firefox)
+Przewijanie zgrane z odswiezaniem ekranu (mniej rozdarc obrazu na AGA/ECS; na kartach RTG zwykle bez zmian)	Scrollen synchron mit der Bildwiederholung (weniger Bildrisse auf AGA/ECS; auf RTG-Karten meist ohne Wirkung)
+Zapamietaj pozycje i rozmiar okna (Workbench)	Fensterposition und -größe merken (Workbench)
+Tryb bezpieczny po nieudanym zamknieciu (reset, zawieszenie)	Abgesicherter Modus nach unsauberem Beenden (Reset, Absturz)
+Pytaj o tryb przy starcie	Beim Start nach dem Modus fragen
+Strony w odcieniach szarosci (ekran 16 kolorow: szybsze przewijanie na AGA)	Seiten in Graustufen (16-Farben-Bildschirm: schnelleres Scrollen auf AGA)
+Ladowanie obrazkow	Bilder laden
+Style CSS (wyglad stron)	CSS-Stile (Aussehen der Seite)
+Zewnetrzne arkusze CSS (wiecej polaczen)	Externe CSS-Stylesheets (mehr Verbindungen)
+Wbudowane dekodery PNG i JPEG (NIE = datatype systemu)	Eingebaute PNG- und JPEG-Decoder (NEIN = System-Datatype)
+Efekty po najechaniu mysza (:hover) na ikony menu	Mouseover-Effekte (:hover) bei Menue-Symbolen
+Tlo w kratke z gradientow CSS (wolniejsze malowanie)	Gitter-Hintergruende aus CSS-Verlaeufen (langsameres Zeichnen)
+Gradienty w tle (NIE = jeden sredni kolor; wiecej pamieci)	Hintergrund-Verlaeufe (NEIN = eine Durchschnittsfarbe; mehr Speicher)
+Animowane GIF-y (NIE = tylko pierwsza klatka)	Animierte GIFs (NEIN = nur erstes Bild)
+Linki target=_blank w nowej karcie	Links mit target=_blank in neuem Tab
+Zapisuj obrazki i style na dysku	Bilder und Stile auf der Festplatte behalten
+Zapamietuj odwiedzone strony	Besuchte Seiten merken
+Przyjmuj ciasteczka (logowanie, ochrona przed botami)	Cookies annehmen (Anmeldungen, Bot-Schutz)
+Sprawdzaj nowa wersje przy starcie	Beim Start nach neuer Version suchen
+Dziennik diagnostyczny (PROGDIR:Log/AmiFire.log)	Diagnoseprotokoll (PROGDIR:Log/AmiFire.log)
+Opcjonalnie dziala tez Ctrl+klawisz (np. Ctrl+T zamiast Amiga+T).	Wahlweise geht auch Strg+Taste (z. B. Strg+T statt Amiga+T).
+Ustawienia dodatku otwiera tez ikonka zebatki obok niego w panelu dodatkow.	Die Add-on-Einstellungen öffnet auch das Zahnrad daneben im Add-on-Bereich.
+Ten dodatek nie ma jeszcze ustawien.	Dieses Add-on hat noch keine Einstellungen.
+Domena z listy obejmuje tez swoje poddomeny (ms.now = www.ms.now). Wpis wygrywa z ustawieniem "Zezwalaj tylko na strony z bialej listy". Szybko: prawy przycisk na stronie - "JavaScript na tej stronie".	Eine Domain auf der Liste gilt auch für ihre Subdomains (ms.now = www.ms.now). Ein Eintrag hat Vorrang vor "Nur Seiten aus der Whitelist erlauben". Schnell: Rechtsklick auf der Seite - "JavaScript auf dieser Seite".
+Lista jest pusta.	Die Liste ist leer.
+Lista jest pelna - usun jakis wpis.	Die Liste ist voll - entferne einen Eintrag.
+AmiFire zapisuje skompilowane skrypty (bajtkod) w Cache/JS - kolejne wejscie na strone jest szybsze. Wyczysc, gdy strona z JS dziala dziwnie po aktualizacji albo brakuje miejsca na dysku.	AmiFire speichert kompilierte Skripte (Bytecode) in Cache/JS - der naechste Besuch einer Seite ist schneller. Leeren, wenn sich eine Seite mit JS nach einem Update seltsam verhaelt oder der Speicherplatz knapp wird.
+Na koncu polecenia AmiFire dopisze plik w cudzyslowie, np. Work:MPlayer/MPlayer -vo cgx_wpa	AmiFire hängt die Datei in Anführungszeichen an den Befehl an, z.B. Work:MPlayer/MPlayer -vo cgx_wpa
+Brak. Prawy przycisk na elemencie strony: Zablokuj element...	Keine. Rechtsklick auf ein Seitenelement: Element blockieren...
+Dodatek wylaczony - listy nie sa wczytane (0 KB RAM).	Add-on aus - Listen nicht geladen (0 KB RAM).
+Klikniecie pokaze liste zmian (animowane GIF-y, najwiekszy obrazek, obrazki z wyprzedzeniem, pamiec podreczna na dysku, czcionki TrueType i wygladzanie) - po potwierdzeniu AmiFire uruchomi sie ponownie. Pozniej mozna zmienic kazda opcje osobno.	Ein Klick zeigt die Liste der Änderungen (animierte GIFs, größtes Bild, Bilder im Voraus, Festplatten-Cache, TrueType-Schriften und Glättung) - nach der Bestätigung startet AmiFire neu. Jede Option kann später einzeln geändert werden.
+Jako Firefox serwery oddaja zwykle pelne strony. Jako AmiFire niektore pokaza wersje uproszczona (lzejsza i szybsza), inne moga odmowic.	Als Firefox liefern Server meist volle Seiten. Als AmiFire zeigen manche eine vereinfachte Version (leichter und schneller), andere lehnen ab.
+Tu trafiaja pobrane pliki. Mozna wpisac sciezke (np. Work:Downloads) albo wybrac katalog.	Hier landen heruntergeladene Dateien. Pfad eingeben (z.B. Work:Downloads) oder Verzeichnis wählen.
+Jasny i Ciemny jak w Firefoksie, Szary w stylu Workbencha. Motywy z Firefoksa: kolory i grafika w naglowku (bez animacji; obrazki PNG, GIF i SVG, JPEG jeszcze nie). Pliki z PROGDIR:Themes wystarczy podac z nazwy, np. neko.xpi.	Hell und Dunkel wie in Firefox, Grau im Workbench-Stil. Firefox-Themes: Farben und Kopfgrafik (ohne Animation; PNG-, GIF- und SVG-Bilder, noch kein JPEG). Dateien in PROGDIR:Themes genügen mit Namen, z. B. neko.xpi.
+AmiFire Sans: czcionka TrueType z PROGDIR:Fonts, wygladzana na ekranach RTG. Zmiana dziala po ponownym uruchomieniu AmiFire. Jesli AmiFire wywraca sie przy starcie z czcionka systemowa (np. z latka wygladzania AfA), wybierz topaz albo inna czcionke bitmapowa.	AmiFire Sans: TrueType-Schrift aus PROGDIR:Fonts, auf RTG-Bildschirmen geglättet. Wirkt nach Neustart von AmiFire. Stürzt AmiFire beim Start mit der Systemschrift ab (z. B. mit dem AfA-Glättungspatch), topaz oder eine andere Bitmap-Schrift wählen.
+Dowolna czcionka Amigi (bitmapowa) dla tekstu stron, gdy wybrana jest "Jedna czcionka". Rozmiary naglowkow liczone od niej. Zmiana dziala po ponownym uruchomieniu AmiFire.	Beliebige Amiga-Schrift (Bitmap) für den Seitentext, wenn "Eine Schrift" gewählt ist. Überschriftengrößen richten sich danach. Wirkt nach einem Neustart von AmiFire.
+Wiele czcionek: bezszeryfowa, szeryfowa i staloszerokosciowa z PROGDIR:Fonts, pogrubienie prawdziwe, szerokosci liter jak Arial/Times/Courier - tekst lamie sie jak w Firefoksie. Kazdy rozmiar przygotowywany raz, potem rysowany tak szybko jak zwykla czcionka. Polskie znaki: wlacz ponizej.	Mehrere Schriften: serifenlos, Serifen und Festbreite aus PROGDIR:Fonts, echter Fettdruck, Buchstabenbreiten wie Arial/Times/Courier - Text bricht um wie in Firefox. Jede Größe wird einmal vorbereitet und dann so schnell wie eine normale Schrift gezeichnet. Polnische Zeichen: unten aktivieren.
+Ikonka to jeszcze jedno male pobranie na strone - na wolnej Amidze mozna wylaczyc.	Das Symbol ist ein weiterer kleiner Download pro Seite - auf einem langsamen Amiga abschaltbar.
+Overscan Extreme: ekran do ok. 736x566 (PAL hires) bez przewijania - wybierz potem taki rozmiar w trybie ekranu.	Overscan Extreme: Bildschirm bis ca. 736x566 (PAL hires) ohne Scrollen - dann diese Größe im Bildschirmmodus wählen.
+Wlasny ekran: np. 16/24 bit na karcie RTG (obrazki w pelnych kolorach) albo nizsza rozdzielczosc na wolniejszej Amidze. Zmiana ekranu dziala po ponownym uruchomieniu AmiFire.	Eigener Bildschirm: z. B. 16/24 Bit auf einer RTG-Karte (Bilder in voller Farbe) oder geringere Auflösung auf einem langsameren Amiga. Wirkt nach Neustart von AmiFire.
+Cala strona od razu: po wczytaniu wszystkie obrazki strony sa pobierane i rozpakowywane do pamieci - przewijanie bez czekania, ale potrzeba duzo wiecej pamieci Fast (limit pamieci karty nadal obowiazuje).	Ganze Seite sofort: nach dem Laden werden alle Bilder der Seite geladen und in den Speicher entpackt - Scrollen ohne Warten, braucht aber viel mehr Fast-Speicher (das Speicherlimit des Tabs gilt weiterhin).
+Wylaczenie obrazkow i zewnetrznych CSS najbardziej przyspiesza wczytywanie na wolnym laczu i oszczedza RAM. Zmiany dzialaja od nastepnej strony.	Bilder und externes CSS deaktivieren beschleunigt das Laden bei langsamer Verbindung am meisten und spart RAM. Änderungen gelten ab der nächsten Seite.
+Obrazki i style raz pobrane biora sie z dysku, a nie z sieci. Wazne tyle, ile kaze serwer (inaczej obrazki 7 dni, style 1 dzien). Po przekroczeniu limitu usuwane sa najdawniej uzywane pliki.	Einmal geladene Bilder und Stile kommen von der Festplatte statt aus dem Netz. Gültig so lange wie vom Server angegeben (sonst Bilder 7 Tage, Stile 1 Tag). Über dem Limit werden die am längsten unbenutzten Dateien gelöscht.
+Zapisuje kroki dekodowania obrazkow od razu na dysk - po awarii ostatnia linia pokazuje, co sie dzialo; strona trafia do AmiFire.last.html i .last.css. Spowalnia, wlaczaj tylko do szukania bledow.	Schreibt Schritte der Bilddekodierung sofort auf die Festplatte - nach einem Absturz zeigt die letzte Zeile, was passiert ist; die Seite landet in AmiFire.last.html und .last.css. Bremst, nur zur Fehlersuche aktivieren.
+Kliknij opcje, zeby ja zmienic. Ustawienia zapisuja sie w ENVARC:AmiFire.prefs.	Option anklicken, um sie zu ändern. Einstellungen werden in ENVARC:AmiFire.prefs gespeichert.
+Karty w tle sa usypiane od najstarszej, gdy brakuje RAM-u. Po powrocie strona wczytuje sie ponownie.	Hintergrund-Tabs werden bei RAM-Mangel schlafen gelegt, der älteste zuerst. Beim Zurückkehren wird die Seite neu geladen.
+TAK	JA
+NIE	NEIN
+wlaczony	eingeschaltet
+wylaczony	ausgeschaltet
+zawsze JS	immer JS
+nigdy JS	nie JS
+Google	Google
+DuckDuckGo	DuckDuckGo
+Lite (najlzejsza)	Lite (am leichtesten)
+HTML (ladniejsza)	HTML (schöner)
+Firefox	Firefox
+AmiFire	AmiFire
+Systemowa	System
+topaz 8	topaz 8
+AmiFire Sans 12	AmiFire Sans 12
+AmiFire Sans 14	AmiFire Sans 14
+AmiFire Sans 16	AmiFire Sans 16
+Jedna czcionka (szybsza)	Eine Schrift (schneller)
+Wiele czcionek TrueType (jak na stronie)	Mehrere TrueType-Schriften (wie auf der Seite)
+Domyslne	Standard
+Trojkaty	Dreiecke
+Grube	Fett
+Klasyczne	Klassisch
+Kontrastowe	Kontrastreich
+WORKBENCH	WORKBENCH
+WLASNY EKRAN	EIGENER BILDSCHIRM
+Tekst	Text
+Standard	Standard
+Maksymalny	Maximal
+Extreme (Video)	Extreme (Video)
+Tylko widoczne	Nur sichtbare
+Ekran nad i pod widokiem	Ein Bildschirm darüber und darunter
+Cala strona od razu	Ganze Seite sofort
+Ekskluzywnie (karta jedzie z kursorem)	Elegant (Tab folgt dem Mauszeiger)
+Prosto	Einfach
+Wylaczone	Aus
+Bez limitu	Ohne Limit
+1 dzien	1 Tag
+Tydzien	Woche
+30 dni	30 Tage
+Nigdy	Nie
+JASNY	HELL
+CIEMNY	DUNKEL
+SZARY	GRAU
+aktywna	aktiv
+w tle	Hintergrund
+uspiona	schlafend
+przypieta	fixiert
+czeka	wartet
+pobrany	geladen
+wyswietlony	angezeigt
+BLAD	FEHLER
+za duzy	zu groß
+Popularne	Beliebt
+Najlepiej oceniane	Am besten bewertet
+Najnowsze	Neueste
+Amiga+T / Amiga+W	Amiga+T / Amiga+W
+nowa karta / zamknij karte	neuer Tab / Tab schließen
+Amiga+Tab	Amiga+Tab
+nastepna karta	nächster Tab
+Amiga+Shift+P	Amiga+Umschalt+P
+nowa karta prywatna	neuer privater Tab
+Amiga+L	Amiga+L
+pasek adresu (adres albo szukana fraza)	Adressleiste (Adresse oder Suchbegriff)
+Amiga+R	Amiga+R
+odswiez strone	Seite neu laden
+Backspace	Rücktaste
+wstecz	zurück
+Shift+Backspace	Shift+Backspace
+w pasku adresu i w polu: usun caly tekst	in Adressleiste und Feldern: ganzen Text löschen
+Strzalki, spacja, kolko myszy	Pfeile, Leertaste, Mausrad
+przewijanie	Scrollen
+Page Up/Down, Shift+strzalka	Bild auf/ab, Umschalt+Pfeil
+o strone	eine Seite
+Strzalka w lewo/prawo, Shift+kolko	Pfeil links/rechts, Umschalt+Mausrad
+strona szersza niz okno: przewijanie w bok	Seite breiter als das Fenster: seitlich scrollen
+Home/End, Amiga+strzalka	Pos1/Ende, Amiga+Pfeil
+poczatek / koniec strony	Anfang / Ende der Seite
+Shift+klik na linku	Umschalt+Klick auf Link
+otworz w nowej karcie	in neuem Tab öffnen
+Amiga+H	Amiga+H
+historia	Chronik
+Amiga+D	Amiga+D
+dodaj zakladke	Lesezeichen hinzufügen
+Prawy przycisk myszy	Rechte Maustaste
+menu (link, obrazek, strona)	Menü (Link, Bild, Seite)
+Help	Help
+ta strona	diese Seite
+Amiga+Q	Amiga+Q
+zakoncz	beenden
+Obrazki	Bilder
+Animowane GIF-y	Animierte GIFs
+Najwiekszy obrazek	Größtes Bild
+Pamiec podreczna na dysku	Festplatten-Cache
+Miejsce na dysku	Platz auf der Festplatte
+Czcionki TrueType na stronach	TrueType-Schriften auf Seiten
+Wygladzanie czcionek	Schriftglättung
+Zewnetrzne style CSS	Externe CSS-Stile
+Efekty po najechaniu mysza (:hover)	Mouseover-Effekte (:hover)
+Podglad kart	Tab-Vorschau
+Tlo w kratke z gradientow CSS	Gitter-Hintergruende aus CSS-Verlaeufen
+Gradienty w tle	Hintergrund-Verlaeufe
+Wpisz adres lub szukaj	Adresse oder Suchbegriff eingeben
+Brak zakladek - Ctrl+D dodaje strone	Keine Lesezeichen - Strg+D fügt die Seite hinzu
+Znajdz na stronie	Auf der Seite suchen
+Nie znaleziono	Nicht gefunden
+Rozwin menu (kliknij)	Menü öffnen (Klick)
+Wyslij formularz (kliknij)	Formular senden (klicken)
+Karta: %lu KB  JS: %lu KB  Wolne: %lu KB	Tab: %lu KB  JS: %lu KB  Frei: %lu KB
+Karta: %lu KB  Wolne: %lu KB	Tab: %lu KB  Frei: %lu KB
+O programie AmiFire	Über AmiFire
+Wersja %s	Version %s
+Kompilacja: %s, %s	Erstellt: %s, %s
+Autor: Rafal "Terror" Fajfrowski	Autor: Rafal "Terror" Fajfrowski
+Anuluj	Abbrechen
+Menadzer hasel	Passwort-Manager
+Zle haslo. Podaj haslo glowne:	Falsches Passwort. Hauptpasswort eingeben:
+Podaj haslo glowne:	Hauptpasswort eingeben:
+Odblokowuje zapisane hasla (sejf szyfrowany).	Entsperrt gespeicherte Passwörter (verschlüsselter Tresor).
+Menadzer hasel - nowy sejf	Passwort-Manager - neuer Tresor
+Ustal haslo glowne:	Hauptpasswort wählen:
+Zapamietaj je - nie da sie go odzyskac.	Merken Sie es sich - es kann nicht wiederhergestellt werden.
+Powtorz haslo glowne:	Hauptpasswort wiederholen:
+Hasla sie roznia - sprobuj jeszcze raz.	Passwörter stimmen nicht überein - bitte erneut versuchen.
+Logowanie FTP	FTP-Anmeldung
+Serwer %s wymaga logowania.	Server %s verlangt eine Anmeldung.
+Uzytkownik:	Benutzer:
+Haslo:	Passwort:
+Zaloguj	Anmelden
+Zaktualizowac zapisane haslo dla\n%s (%s)?	Gespeichertes Passwort aktualisieren für\n%s (%s)?
+Zapisac haslo dla\n%s (%s)?	Passwort speichern für\n%s (%s)?
+bez nazwy uzytkownika	kein Benutzername
+Aktualizuj|Nie	Aktualisieren|Nein
+Zapisz|Nigdy dla tej strony|Nie teraz	Speichern|Nie für diese Seite|Jetzt nicht
+Pliki sa zapisane w katalogu:\n%s	Dateien werden gespeichert in:\n%s
+Nie moge otworzyc pliku:\n%s	Datei kann nicht geöffnet werden:\n%s
+Trwa pobieranie plikow (%s).\nZakonczyc i przerwac pobieranie?	Downloads laufen (%s).\nBeenden und Downloads abbrechen?
+Zakoncz|Anuluj	Beenden|Abbrechen
+Pokaz wszystkie pobrane	Alle Downloads anzeigen
+  (w przygotowaniu)	  (demnächst)
+Motywy	Themen
+Pobierz motywy...	Themen holen...
+(plik .xpi)	(.xpi-Datei)
+Kod QR tej strony	QR-Code dieser Seite
+Zeskanuj telefonem, aby otworzyc te strone	Mit dem Handy scannen, um diese Seite zu öffnen
+Adres za dlugi na kod QR	Adresse zu lang für einen QR-Code
+Brak adresu strony	Keine Seitenadresse
+Usun z zakladek	Lesezeichen entfernen
+JavaScript na tej stronie: wylacz	JavaScript für diese Seite deaktivieren
+Ukryj pasek zakladek	Lesezeichen-Symbolleiste ausblenden
+Skopiowano do schowka: %.120s	In die Zwischenablage kopiert: %.120s
+Nie moge zapisac do schowka	Zwischenablage kann nicht beschrieben werden
+Zrzut: zaznacz mysza prostokat (klik - caly widok) - Esc albo prawy przycisk: anuluj	Bildschirmfoto: Rechteck mit der Maus aufziehen (Klick - ganze Ansicht) - Esc oder rechte Taste: Abbruch
+Zrzut %dx%d zapisany: %.100s	Bildschirmfoto %dx%d gespeichert: %.100s
+Nie moge zapisac zrzutu	Bildschirmfoto kann nicht gespeichert werden
+Za malo pamieci na zrzut	Zu wenig Speicher für das Bildschirmfoto
+Nie moge usunac pliku:\n%s	Datei kann nicht gelöscht werden:\n%s
+Ukryc ten element na tej stronie?\n\n%.300s\n\nWyzej - wiekszy element, ktory go zawiera.	Dieses Element auf dieser Seite ausblenden?\n\n%.300s\n\nHöher - das größere Element, das es enthält.
+Zablokuj element	Element blockieren
+Ukryj|Wyzej|Anuluj	Ausblenden|Höher|Abbrechen
+Ukryj|Anuluj	Ausblenden|Abbrechen
+Zablokowano: %.200s (Filters/custom.txt)	Blockiert: %.200s (Filters/custom.txt)
+Nie moge zapisac reguly do Filters/custom.txt	Kann die Regel nicht in Filters/custom.txt speichern
+%s - bedzie w kolejnej wersji	%s - kommt in einer späteren Version
+%s: wlaczony - zacznie dzialac w kolejnej wersji	%s: eingeschaltet - funktioniert in einer späteren Version
+%s: %s (od nastepnej strony)	%s: %s (ab der nächsten Seite)
+Motyw zmieniony	Thema geändert
+Anulowano: %s	Abgebrochen: %s
+JavaScript zatrzymany (Esc) - odswiez strone, zeby uruchomic ponownie	JavaScript angehalten (Esc) - Seite neu laden, um es wieder zu starten
+Skopiowano do schowka (%ld znakow)	In die Zwischenablage kopiert (%ld Zeichen)
+Zatrzymano (obrazki: %d z %d)	Angehalten (Bilder: %d von %d)
+AmiFire - tryb ekranu	AmiFire - Bildschirmmodus
+Instalowanie: %s (%ld%%)	Installiere: %s (%ld%%)
+Instalowanie... (%ld%%)	Installiere... (%ld%%)
+Aktualizacja AmiFire	AmiFire-Update
+Dostepna nowa wersja AmiFire!	Eine neue Version von AmiFire ist verfügbar!
+Nowa wersja: %s   (masz %s)	Neue Version: %s   (Sie haben %s)
+Sprawdzanie przy starcie wylaczysz w Ustawieniach.	Die Prüfung beim Start lässt sich in den Einstellungen deaktivieren.
+Kliknij Pobierz, zeby zaktualizowac.	Klicken Sie auf Laden, um zu aktualisieren.
+Pobierz	Laden
+Polaczenie przerwane - kliknij Pobierz, zeby sprobowac ponownie.	Verbindung unterbrochen - zum erneuten Versuch auf Herunterladen klicken.
+Pobieranie: %ld KB z %ld KB (%ld%%)	Lade: %ld KB von %ld KB (%ld%%)
+Pobieranie: %ld KB	Lade: %ld KB
+Blad pobierania - sprobuj pozniej.	Fehler beim Laden - später erneut versuchen.
+Pobrano %ld KB (100%%). Instalowanie...	%ld KB geladen (100%%). Installiere...
+Blad: %s	Fehler: %s
+Gotowe! Zainstalowano wersje %s (stara: .old).	Fertig! Version %s installiert (die alte: .old).
+Restartuj	Neustart
+Nie moge uruchomic ponownie - zrob to recznie.	Neustart nicht möglich - bitte von Hand starten.
+Laczenie z %s ...	Verbinde mit %s ...
+Aktualizacja: brak stosu TCP/IP	Update: kein TCP/IP-Stack
+Aktualizacja: %s	Update: %s
+Masz najnowsza wersje AmiFire	Sie haben die neueste Version von AmiFire
+JavaScript: dodatek wymaga procesora 68020 lub lepszego	JavaScript: das Add-on braucht einen 68020 oder besser
+JavaScript: brak programu %s	JavaScript: Programm %s fehlt
+JavaScript: stara wersja dodatku - skopiuj Plugins/AmigaJS* z paczki AmiFire	JavaScript: alte Version des Add-ons - Plugins/AmigaJS* aus dem AmiFire-Paket kopieren
+JavaScript: przekroczony limit czasu (%d s) - strona bez skryptow	JavaScript: Zeitlimit überschritten (%d s) - Seite ohne Skripte
+JavaScript: wersja z FPU zawiesila sie - od nastepnego uruchomienia AmiFire wersja bez FPU	JavaScript: die FPU-Version hing - ab dem nächsten Start von AmiFire die Version ohne FPU
+JavaScript: dodatek nie odpowiada - wylaczony do ponownego uruchomienia AmiFire	JavaScript: Add-on reagiert nicht - deaktiviert bis zum Neustart von AmiFire
+Przerywam JavaScript...	JavaScript wird abgebrochen...
+Radio:	Radio:
+Gotowy zestaw	Fertiges Set
+Tak - Restart|Nie	Ja - Neustart|Nein
+Zestaw zapisany - uruchom AmiFire ponownie	Set gespeichert - AmiFire neu starten
+JavaScript: nowe ustawienie dziala od nastepnej strony (bez restartu AmiFire)	JavaScript: neue Einstellung gilt ab der nächsten Seite (ohne Neustart von AmiFire)
+AmiFire - katalog pobierania	AmiFire - Download-Verzeichnis
+AmiFire - program odtwarzacza filmow	AmiFire - Videoplayer-Programm
+AmiFire - pliki do wklejki (Shift: kilka)	AmiFire - Dateien für den Paste (Shift: mehrere)
+AmiFire - import zakladek (HTML albo Bookmarks)	AmiFire - Lesezeichen importieren (HTML oder Bookmarks)
+AmiFire - czcionka stron	AmiFire - Seitenschrift
+AmiFire - czcionka interfejsu	AmiFire - Schrift der Oberfläche
+AmiFire: nie moge utworzyc strefy pamieci interfejsu (wolne: %lu KB)\n	AmiFire: Speicherzone der Oberfläche kann nicht erstellt werden (frei: %lu KB)\n
+Tryb bezpieczny (SAFEMODE)	Abgesicherter Modus (SAFEMODE)
+Poprzednie uruchomienie zakonczylo sie awaria - tryb bezpieczny (do ponownego uruchomienia)	Letzter Start endete mit einem Absturz - abgesicherter Modus (bis zum nächsten Start)
+lekka przegladarka dla Amigi	schlanker Browser für den Amiga
+Obrazki: %d z %d	Bilder: %d von %d
+Pobrano: %s	Heruntergeladen: %s
+Nowa karta prywatna	Neuer privater Tab
+Pobrane	Downloads
+O programie	Über
+Wesprzyj (Donate)	Spenden (Donate)
+Minimalizuj	Minimieren
+Zakoncz	Beenden
+Pokaz w folderze	Im Ordner zeigen
+Przejdz do strony pobierania	Zur Download-Seite
+Usun plik z dysku	Datei von der Festplatte löschen
+Usun z historii	Aus der Liste entfernen
+Otworz obrazek w nowej karcie	Bild in neuem Tab öffnen
+Zapisz obrazek	Bild speichern
+Kopiuj adres obrazka	Bildadresse kopieren
+Zrzut fragmentu...	Bereich aufnehmen...
+Zablokuj element...	Element blockieren...
+Otworz odnosnik w nowej karcie	Link in neuem Tab öffnen
+Zapisz odnosnik	Link speichern
+Kopiuj adres odnosnika	Linkadresse kopieren
+Kopiuj	Kopieren
+Wklej	Einfügen
+Wklej i przejdz	Einfügen und öffnen
+Zaznacz wszystko	Alles auswählen
+Wstecz	Zurück
+Dalej	Vor
+Dodaj do zakladek	Lesezeichen für diese Seite
+Pokaz zrodlo strony	Seitenquelltext anzeigen
+Przetlumacz strone	Seite übersetzen
+Przetlumacz zaznaczenie	Auswahl übersetzen
+JavaScript na tej stronie: wlacz	JavaScript für diese Seite aktivieren
+Zglos problem ze strona	Problem mit dieser Seite melden
+Odswiez karte	Tab neu laden
+Duplikuj karte	Tab duplizieren
+Kopiuj adres	Adresse kopieren
+Zamknij karte	Tab schließen
+Zamknij inne karty	Andere Tabs schließen
+Pokaz pasek zakladek	Lesezeichen-Symbolleiste anzeigen
+Otworz	Öffnen
+Otworz w nowej karcie	In neuem Tab öffnen
+Lekka przegladarka WWW dla Amigi	Schlanker Webbrowser für den Amiga
+w stylu Firefoksa	im Stil von Firefox
+Obrazek za duzy - limit w Ustawieniach	Bild zu groß - Limit in den Einstellungen
+Obrazek niedostepny	Bild nicht verfügbar
+Nie moge zapisac do %.40s	Schreiben nach %.40s nicht möglich
+Blad sieci	Netzwerkfehler
+Wstrzymano	Pausiert
+Polaczenie przerwane	Verbindung verloren
+Nie moge uruchomic odtwarzacza	Kann den Player nicht starten
+Brak miejsca na dysku?	Festplatte voll?
+%s - Ukonczono	%s - Abgeschlossen
+%s z %s - %s, mozna wznowic	%s von %s - %s, kann fortgesetzt werden
+%s - %s, mozna wznowic	%s - %s, kann fortgesetzt werden
+Anulowano	Abgebrochen
+Plik usuniety	Datei gelöscht
+%s - %s, ponawiam za %lu s	%s - %s, neuer Versuch in %lu s
+serwer nie odpowiada	Server antwortet nicht
+zly plik wersji	fehlerhafte Versionsdatei
+za malo pamieci	nicht genug Speicher
+nie moge zapisac %s	%s kann nicht geschrieben werden
+pobrany plik nie jest programem Amigi	die geladene Datei ist kein Amiga-Programm
+nie moge zmienic nazwy %s	%s kann nicht umbenannt werden
+uszkodzona paczka zip	beschädigtes Zip-Archiv
+za duzo plikow w paczce	zu viele Dateien im Paket
+za malo pamieci na rozpakowanie	nicht genug Speicher zum Entpacken
+nie moge rozpakowac %s	%s kann nicht entpackt werden
+blad sumy kontrolnej: %s	Prüfsummenfehler: %s
+AmiFire w paczce nie jest programem Amigi	AmiFire im Archiv ist kein Amiga-Programm
+pusta paczka	leeres Archiv
+nie wszystkie pliki podmieniono	nicht alle Dateien wurden ersetzt
+nie moge czytac paczki	Archiv kann nicht gelesen werden
+Nie moge wyslac zapytania	Anfrage kann nicht gesendet werden
+Serwer nic nie odeslal	Der Server hat nichts zurückgeschickt
+To nie jest odpowiedz HTTP	Das ist keine HTTP-Antwort
+Brak pamieci	Kein Speicher
+Pliki z dysku mozna otwierac tylko z paska adresu	Dateien von der Festplatte lassen sich nur über die Adressleiste öffnen
+Nie moge otworzyc pliku %.100s	Datei %.100s kann nicht geöffnet werden
+Zly adres: %s	Falsche Adresse: %s
+Zle przekierowanie	Ungültige Weiterleitung
+Za duzo przekierowan	Zu viele Weiterleitungen
+Blad rozpakowania (gzip)	Fehler beim Entpacken (gzip)
+Serwer FTP nie otworzyl polaczenia danych	FTP-Server hat keine Datenverbindung geöffnet
+Nazwa	Name
+Rozmiar	Größe
+Data	Datum
+katalog wyzej	übergeordneter Ordner
+Serwer FTP odmowil polaczenia: %s	FTP-Server hat die Verbindung abgelehnt: %s
+Serwer FTP wymaga hasla	FTP-Server verlangt ein Passwort
+Logowanie FTP nieudane: %s	FTP-Anmeldung fehlgeschlagen: %s
+Serwer FTP: %s	FTP-Server: %s
+polaczenie przerwane	Verbindung abgebrochen
+Nie ma takiego katalogu: %s	Ordner nicht gefunden: %s
+Nie ma takiego pliku: %s	Datei nicht gefunden: %s
+(bez tytulu)	(ohne Titel)
+Kanal nie ma wpisow.	Der Feed hat keine Einträge.
+[ Sluchaj radia ]	[ Radio hören ]
+Pokaz spis tresci	Inhaltsverzeichnis anzeigen
+Ogladaj w AmiFire	In AmiFire ansehen
+Ogladanie: wlacz dodatek Wideo	Zum Ansehen: Erweiterung Video aktivieren
+wyswietlen	Aufrufe
+Adres filmu (do programu odtwarzajacego):	Videoadresse (für ein Abspielprogramm):
+Podobne filmy	Ähnliche Videos
+Brak filmow na tej stronie.	Keine Videos auf dieser Seite.
+Wpisz, czego szukasz.	Gib ein, was du suchst.
+Brak stosu TCP/IP (bsdsocket.library)	Kein TCP/IP-Stack (bsdsocket.library)
+HTTPS wymaga AmiSSL 5.x/6.x	HTTPS braucht AmiSSL 5.x/6.x
+Nie znaleziono serwera %s	Server %s nicht gefunden
+socket() nie dziala	socket() fehlgeschlagen
+Przerwano	Abgebrochen
+Nie moge polaczyc z %s:%d	Verbindung zu %s:%d nicht möglich
+Open FM: wszystkie stacje - kliknij i sluchaj w AmiRadio	Open FM: alle Sender - anklicken und in AmiRadio hoeren
+[ Wideo %dp ] Odtworz w nowej karcie	[ Video %dp ] In neuem Tab abspielen
+[ Wideo %dp ] Pobierz plik MP4	[ Video %dp ] MP4-Datei laden
+JavaScript	JavaScript
+Skrypty na stronach (AmigaJS)	Skripte auf Seiten (AmigaJS)
+Wyszukiwarki bez JavaScriptu	Suchmaschinen ohne JavaScript
+Google w wersji podstawowej (bez JS), gdy odmowi - DuckDuckGo Lite; linki z wynikow prosto do celu.	Google in der Basisversion (ohne JS), DuckDuckGo Lite bei Ablehnung; Ergebnislinks führen direkt zum Ziel.
+Blokada reklam	Werbeblocker
+Nie pobiera reklam i licznikow, ukrywa reklamy na stronach (listy EasyList w PROGDIR:Filters). Prawy przycisk na elemencie: Zablokuj element.	Lädt keine Werbung und Tracker, blendet Werbung auf Seiten aus (EasyList-Listen in PROGDIR:Filters). Rechtsklick auf ein Element: Element blockieren.
+Zapamietuje loginy i hasla (sejf szyfrowany haslem glownym) i wypelnia je przy logowaniu. Lista: about:passwords.	Merkt sich Anmeldungen und Passwörter (Tresor mit Hauptpasswort verschlüsselt) und füllt sie beim Anmelden aus. Liste: about:passwords.
+Bez okienek o ciasteczkach	Keine Cookie-Fenster
+Ukrywa okienka i paski zgody na ciasteczka (RODO), nie pobiera ich skryptow; YouTube i Google bez strony zgody (odmowa sledzenia).	Blendet Cookie-Zustimmungsfenster und -leisten (DSGVO) aus und lädt deren Skripte nicht; YouTube und Google ohne Zustimmungsseite (Tracking abgelehnt).
+Lekkie wersje stron	Leichte Versionen von Seiten
+Otwiera wersje tekstowe ciezkich stron: Reddit (z kanalu RSS), CNN Lite, NPR Text, DuckDuckGo Lite, pliki GitHuba jako tekst. Szybciej i bez JavaScriptu.	Öffnet Textversionen umfangreicher Seiten: Reddit (aus RSS), CNN Lite, NPR Text, DuckDuckGo Lite, GitHub-Dateien als Text. Schneller und ohne JavaScript.
+YouTube bez JavaScriptu	YouTube ohne JavaScript
+Wyszukiwanie, kanaly i strony filmow YouTube jako lekka strona: tytul, opis, kanal, wyswietlenia, miniatury, podobne filmy. Filmy osadzone na stronach - miniatura z odnosnikiem. Z dodatkiem Wideo: ogladanie filmow w AmiFire (Ogladaj).	YouTube-Suche, Kanäle und Videoseiten als leichte Seite: Titel, Beschreibung, Kanal, Aufrufe, Vorschaubilder, ähnliche Videos. Eingebettete Videos - Vorschaubild mit Link. Mit der Erweiterung Video: Videos in AmiFire ansehen (Ansehen).
+Tlumacz strone	Seite übersetzen
+Prawy przycisk na stronie: Przetlumacz strone. Tekst idzie do darmowego tlumacza Google (translate.googleapis.com) i wraca na swoje miejsce - uklad, obrazki i linki zostaja. Oryginal: Odswiez.	Rechtsklick auf eine Seite: Seite übersetzen. Der Text geht an den kostenlosen Google-Übersetzer (translate.googleapis.com) und kommt an seinen Platz zurück - Layout, Bilder und Links bleiben. Original: Neu laden.
+Radio (AmiRadio)	Radio (AmiRadio)
+Radio internetowe: strumienie MP3 (Icecast/Shoutcast, playlisty .pls/.m3u) z odnosnikow i odtwarzaczy na stronach. Gra osobny program Plugins/AmiRadio przez AHI albo Paule; potrzebna mpega.library. Stan i glosnosc: about:radio.	Internetradio: MP3-Streams (Icecast/Shoutcast, Playlisten .pls/.m3u) aus Links und Playern auf Seiten. Gespielt vom separaten Programm Plugins/AmiRadio über AHI oder Paula; benötigt mpega.library. Status und Lautstärke: about:radio.
+Open FM	Open FM
+Stacje open.fm w AmiRadio: na kazdej stronie open.fm niebieski pasek "Sluchaj radia" (lista wszystkich stacji: about:openfm) - strumien prosto z serwera Open FM, bez ciezkiego odtwarzacza strony i reklam przed startem. Strona open.fm bez JavaScriptu (szybko). Stacje AAC - potrzebne FPU.	Open-FM-Sender in AmiRadio: ein blauer Balken "Radio hören" auf jeder open.fm-Seite (Liste aller Sender: about:openfm) - der Stream kommt direkt vom Open-FM-Server, ohne den ressourcenhungrigen Player der Seite und ohne Werbung vor dem Start. open.fm-Seiten ohne JavaScript (schnell). AAC-Sender - eine FPU ist nötig.
+Strony filmow z plikami MP4 (pornhub, redtube, youporn i podobne): niebieski pasek "Wideo" - pobierz film w wybranej jakosci do katalogu pobierania albo odtworz go w nowej karcie (wlasny dekoder H.264, dzwiek AAC przez Paule).	Videoseiten mit MP4-Dateien (pornhub, redtube, youporn und ähnliche): blaue Leiste "Video" - Film in der gewählten Qualität im Download-Ordner sichern oder in einem neuen Tab abspielen (eigener H.264-Decoder, AAC-Ton ueber Paula).
+Zrzut fragmentu	Bereichs-Bildschirmfoto
+Prawy przycisk na stronie: Zrzut fragmentu... - zaznacz mysza prostokat (klik: caly widok strony), obrazek PNG trafia do katalogu pobierania (zrzut-data-godzina.png).	Rechte Maustaste auf der Seite: Bereich aufnehmen... - ein Rechteck mit der Maus aufziehen (Klick: die ganze sichtbare Seite), das PNG-Bild landet im Download-Ordner (zrzut-Datum-Uhrzeit.png).
+Anubis (weryfikacja stron)	Anubis (Seitenpruefung)
+Strony chronione przez Anubis (np. forum EAB) wymagaja od przegladarki obliczen (proof of work) w JavaScripcie z web workers. Dodatek liczy je natywnie (SHA-256, ulamek sekundy na 68k) i od razu wpuszcza na strone.	Seiten mit Anubis-Schutz (z. B. das EAB-Forum) verlangen vom Browser eine Proof-of-Work-Berechnung in JavaScript mit Web Workern. Das Add-on rechnet sie nativ (SHA-256, Sekundenbruchteil auf einem 68k) und leitet direkt auf die Seite weiter.
+Wklejka (logi jako link)	Paste (Protokolle als Link)
+Kolo zebate: strona about:paste - wklej tekst albo zaznacz dzienniki AmiFire (startu, JavaScript, diagnostyczny), dostaniesz krotki link do wyslania autorowi albo na forum. Tekst trafia do publicznego serwisu (dpaste.org, bpa.st albo p.ip.fi).	Zahnrad: Seite about:paste - Text einfügen oder AmiFire-Protokolle auswählen (Start, JavaScript, Diagnose), du erhältst einen kurzen Link, den du dem Autor senden oder in einem Forum posten kannst. Der Text geht an einen öffentlichen Dienst (dpaste.org, bpa.st oder p.ip.fi).
+Szybkie obrazki	Schnelle Bilder
+Obrazki przez serwer proxy: zmniejszone i mocno skompresowane (np. 1 MB -> 64 KB). Dziala, gdy serwer bedzie gotowy.	Bilder über einen Proxy-Server: verkleinert und stark komprimiert (z.B. 1 MB -> 64 KB). Funktioniert, sobald der Server bereit ist.
+Zezwalaj tylko na strony z bialej listy	Nur Seiten aus der Whitelist erlauben
+nie - wszystkie strony (bez czarnej listy)|tak - tylko biala lista	nein - alle Seiten (ausser Blacklist)|ja - nur Whitelist
+Pobieraj skrypty z osobnych plikow (script src)	Skripte aus separaten Dateien laden (script src)
+Limit wielkosci skryptow	Maximale Skriptgröße
+auto|512 KB|2 MB|bez limitu	auto|512 KB|2 MB|ohne Limit
+Limit czasu skryptow	Zeitlimit für Skripte
+15 s|30 s|1 minuta	15 s|30 s|1 Minute
+Pamiec skompilowanych skryptow (szybsze ponowne wejscia)	Speicher für kompilierte Skripte (schnellere erneute Besuche)
+Canvas 2D (gry, wykresy) - rysowanie skryptow na stronie	Canvas 2D (Spiele, Diagramme) - Zeichnen von Skripten auf der Seite
+Koprocesor FPU (szybsze skrypty na 68030+FPU, 68040, 68060)	FPU-Koprozessor (schnellere Skripte auf 68030+FPU, 68040, 68060)
+automatycznie|wylaczony	automatisch|aus
+Dziennik JS do zglaszania bledow (Log/AmiFire-js.log, wolniej)	JS-Protokoll fuer Fehlermeldungen (Log/AmiFire-js.log, langsamer)
+Od razu DuckDuckGo Lite (bez proby z Google - szybciej)	Direkt DuckDuckGo Lite (ohne Google-Versuch - schneller)
+Blokuj tez liczniki i statystyki (Analytics, Gemius...)	Auch Zähler und Statistiken blockieren (Analytics, Gemius...)
+Lista: EasyList Polish (ok. 200 KB)	Liste: EasyList Polish (ca. 200 KB)
+Lista: Polskie Filtry Reklamowe (ok. 350 KB)	Liste: Polnische Werbefilter (ca. 350 KB)
+Lista: EasyList swiatowa (2 MB, ok. 1,5 MB RAM)	Liste: EasyList weltweit (2 MB, ca. 1,5 MB RAM)
+Lista: EasyList Germany - niemiecka (ok. 280 KB)	Liste: EasyList Germany - deutsch (ca. 280 KB)
+Lista: Peter Lowe - angielska, serwery reklam i licznikow (ok. 70 KB)	Liste: Peter Lowe - englisch, Werbe- und Zählserver (ca. 70 KB)
+Aktualizacja list	Listen-Aktualisierung
+recznie|co tydzien|co miesiac	manuell|wöchentlich|monatlich
+Proponuj zapisanie hasla po zalogowaniu	Nach dem Anmelden anbieten, das Passwort zu speichern
+Reddit: posty i komentarze z kanalu RSS (bez logowania)	Reddit: Beiträge und Kommentare aus dem RSS-Feed (ohne Anmeldung)
+CNN: lite.cnn.com (sam tekst)	CNN: lite.cnn.com (nur Text)
+NPR: text.npr.org (sam tekst)	NPR: text.npr.org (nur Text)
+DuckDuckGo: wersja Lite	DuckDuckGo: Lite-Version
+GitHub: pliki z repozytoriow jako tekst (raw)	GitHub: Dateien aus Repositories als Text (raw)
+Miniatury filmow	Vorschaubilder
+Podobne filmy pod opisem	Ähnliche Videos unter der Beschreibung
+Wyjscie dzwieku	Tonausgabe
+AHI (bez AHI: Paula)|Paula (audio.device, 8 bit)	AHI (ohne AHI: Paula)|Paula (audio.device, 8 Bit)
+Jednostka AHI (tryb karty i czestotliwosc miksowania: Prefs/AHI)	AHI-Einheit (Kartenmodus und Mischfrequenz: Prefs/AHI)
+Czestotliwosc dekodowania	Dekodierfrequenz
+pelna (44,1 kHz)|polowa (22 kHz)|cwierc (11 kHz)	voll (44,1 kHz)|halb (22 kHz)|viertel (11 kHz)
+Mono (mniej pracy dla procesora - 68030)	Mono (weniger CPU-Last - 68030)
+Jakosc dekodowania	Dekodierqualität
+niska (najszybciej)|srednia|wysoka	niedrig (am schnellsten)|mittel|hoch
+Bufor przed startem	Puffern vor dem Start
+Jakosc filmu	Videoqualität
+240p (najszybciej)|480p	240p (am schnellsten)|480p
+Obraz	Bild
+pelny, powiekszony|bez klatek B (szybciej)|rozmiar pliku, bez klatek B (najszybciej)	voll, vergrößert|ohne B-Bilder (schneller)|Dateigröße, ohne B-Bilder (am schnellsten)
+Dzwiek	Ton
+wylaczony|11 kHz (szybciej)|22 kHz	aus|11 kHz (schneller)|22 kHz
+Najwieksza trudnosc wyzwania (wieksza - dluzej liczy)	Höchste Schwierigkeit (höher - längere Berechnung)
+2 (68020, 68030)|4 (68040, 68060)|6 (szybkie 68060, Vampire)|bez limitu (PiStorm, Emu68)	2 (68020, 68030)|4 (68040, 68060)|6 (schnelle 68060, Vampire)|ohne Grenze (PiStorm, Emu68)
+Pokaz zrzut w nowej karcie	Bildschirmfoto in neuem Tab zeigen
+Tlumacz na	Übersetzen nach
+jezyk programu|polski|angielski|niemiecki|francuski|wloski|czeski	Programmsprache|Polnisch|Englisch|Deutsch|Französisch|Italienisch|Tschechisch
+Wideo: lista plikow niedostepna (%s)	Video: Dateiliste nicht verfügbar (%s)
+Wideo: brak plikow MP4 na liscie	Video: keine MP4-Dateien in der Liste
+YouTube: zly identyfikator filmu	YouTube: falsche Video-ID
+YouTube: brak odpowiedzi (%s)	YouTube: keine Antwort (%s)
+YouTube: film niedostepny %s	YouTube: Video nicht verfügbar %s
+YouTube: brak strumienia H.264 dla tego filmu	YouTube: kein H.264-Stream fuer dieses Video
+Wideo: nie moge utworzyc pliku tymczasowego	Video: kann die temporäre Datei nicht anlegen
+Wideo: serwer odpowiada HTTP %d	Video: Server antwortet HTTP %d
+Wideo: brak polaczenia	Video: keine Verbindung
+Wideo: brak miejsca na dysku?	Video: kein Platz auf der Festplatte?
+Wideo: naglowek na koncu pliku - pobieranie konca...	Video: Index am Dateiende - Ende wird geladen...
+Wideo: nieznany format pliku	Video: unbekanntes Dateiformat
+Wideo: kodek %s nieobslugiwany (tylko H.264)	Video: Codec %s nicht unterstuetzt (nur H.264)
+Wideo: bledna konfiguracja H.264	Video: fehlerhafte H.264-Konfiguration
+Wideo: %s / %s (za wolno: pominieto %d klatek)	Video: %s / %s (zu langsam: %d Bilder uebersprungen)
+Wideo: %s / %s	Video: %s / %s
+ - pobrano %ld%%	 - geladen %ld%%
+Wideo: plik bez naglowka MP4	Video: Datei ohne MP4-Kopf
+Wideo: pobieranie calego pliku (%ld%%) - naglowek na koncu	Video: lade die ganze Datei (%ld%%) - Kopf am Ende
+Wideo: buforowanie %ld KB...	Video: puffere %ld KB...
+Wideo: buforowanie...	Video: Puffern...
+Wideo: buforowanie... (pobrano %ld%%)	Video: puffere... (geladen %ld%%)
+Wideo: koniec (%d klatek, komputer za wolny na pelne tempo)	Video: Ende (%d Bilder, Rechner zu langsam fuer volles Tempo)
+Wideo: koniec (%d klatek)	Video: Ende (%d Bilder)
+Wideo: pauza %s / %s	Video: Pause %s / %s
+Wideo: przewijanie...	Video: spule...
+open.fm: lista stacji niedostepna (%s)	open.fm: Senderliste nicht verfuegbar (%s)
+open.fm: nie znam stacji %s	open.fm: unbekannter Sender %s
+open.fm: stacja %s bez strumienia	open.fm: Sender %s ohne Stream
+open.fm: lista stacji pusta	open.fm: die Senderliste ist leer
+to nie jest plik motywu (.xpi)	das ist keine Themendatei (.xpi)
+brak manifest.json	manifest.json fehlt
+to nie jest motyw (dodatek bez "theme")	das ist kein Thema (Add-on ohne "theme")
+pominieto obrazki: %d (JPEG jeszcze nie)	Bilder übersprungen: %d (noch kein JPEG)
+Zly adres strumienia	Ungültige Stream-Adresse
+Pusta playlista HLS	Leere HLS-Playlist
+Brak pamieci na bufor	Nicht genug Speicher für den Puffer
+HLS: brak dzwieku w kawalkach strumienia	HLS: kein Ton in den Stream-Segmenten
+Pusta playlista	Leere Playlist
+Ta stacja nadaje w Ogg/Opus - AmiRadio gra na razie tylko MP3.	Dieser Sender sendet in Ogg/Opus - AmiRadio spielt vorerst nur MP3.
+To nie jest strumien audio (strona WWW)	Das ist kein Audio-Stream (Webseite)
+Ta stacja nadaje w AAC - do dekodowania AAC potrzebny jest koprocesor FPU (68881/2, 68040/060, PiStorm)	Dieser Sender sendet AAC - zum Dekodieren von AAC ist eine FPU nötig (68881/2, 68040/060, PiStorm)
+Brak pamieci na dekoder AAC	Zu wenig Speicher für den AAC-Decoder
+To nie jest strumien AAC (brak ramek ADTS)	Das ist kein AAC-Stream (keine ADTS-Frames)
+Uszkodzony strumien (bledy dekodowania)	Beschädigter Stream (Dekodierfehler)
+Brak pamieci na bufory dzwieku	Nicht genug Speicher für Tonpuffer
+Nie moge otworzyc dzwieku (ahi.device / audio.device zajete?)	Kann Ton nicht öffnen (ahi.device / audio.device belegt?)
+AHI nie gra (sprawdz tryb jednostki w Prefs/AHI) - gram przez Paule	AHI spielt nicht (Modus der Einheit in Prefs/AHI prüfen) - spiele über Paula
+Brak mpega.library w LIBS: (Aminet: util/libs/mpega_library - wystarczy skopiowac mpega020/040/060.library)	mpega.library fehlt in LIBS: (Aminet: util/libs/mpega_library - einfach mpega020/040/060.library kopieren)
+To nie jest strumien MP3 (mpega.library nie rozpoznaje danych)	Das ist kein MP3-Stream (mpega.library erkennt die Daten nicht)
+Za wysoka czestotliwosc dla Pauli - ustaw polowe albo cwierc	Frequenz zu hoch für Paula - halb oder viertel wählen
