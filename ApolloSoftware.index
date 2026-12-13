@@ -51,5 +51,5 @@ Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTI
 Tools/RiVA	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
 Tools/UAEMap	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=MUI MP3 Player
-Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.20.1.7190=AmigaOS,OtherOS	OS.19.2.6915=ApolloOS-R9.6,ApolloOS-R10	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
+Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.20.1.7190=ApolloOS-R10,AmigaOS,OtherOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
 Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date
