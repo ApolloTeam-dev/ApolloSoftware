@@ -1,22 +1,20 @@
-;ApolloBoot Shared WHDLoad Cleanup R93-P0-RC02
-;Willem Drijver
-;10-11-2026
+;ApolloOS R10 WHDLoad Cleanup
+;S:WHDLoad.Prefs => ExecuteCleanup=Execute S:WHDLoad-Cleanup
+;
+;Runs after WHDLoad gave the machine back: starts the network stack
+;again if S:WHDLoad-Startup stopped it, as S:Startup-Sequence does.
 
 FailAt 21
 
-SYS:WBStartup/ApolloWheel RESTART >NIL:
-
-If NOT $ABHOST EQ "UAE"
-  BOOT:C/ApolloControl >NIL: TU=0 SS=1
-
-  If NOT $CURRENTROM EQ "ApolloROM"
-    SetEnv Picasso96/AmigaVideo 31kHz
-    Execute BOOT:S/AOS-Network-Resume >NIL:
+If EXISTS ENV:WHDLoad.NetStopped
+  UnSetEnv WHDLoad.NetStopped
+  If EXISTS ENV:SYS/Packages/AROSTCP
+    CD ${SYS/Packages/AROSTCP}
+    Execute S/Package-Startup
+    CD SYS:
   Else
-    If $ONLINE EQ "YES"
-      Run <>NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
-    Endif  
-  Endif
-Endif
+    Run >NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
+  EndIf
+EndIf
 
-Echo >NIL: ""
+SYS:WBStartup/ApolloWheel RESTART >NIL:
