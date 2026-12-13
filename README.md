@@ -288,6 +288,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | DOpusUltimate | **1.1** | - |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
 | Tools | GiggleDisk | **1.23** | - | ✓ | ✓ | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
+| Tools | iGame | **2.6.0** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
 | Tools | RiVA | **0.63R4** | - | ✓ | ✓ | ✓ |  |  | SAGA Videoplayer |
 | Tools | UAEMap | **1.5** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
@@ -295,5 +296,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-53 items: 41 for ApolloOS-R9.6, 42 for ApolloOS-R10, 51 for AmigaOS, 34 for OtherOS.
+54 items: 41 for ApolloOS-R9.6, 43 for ApolloOS-R10, 51 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
