@@ -1,14 +1,30 @@
-;ApolloBoot Shared WHDLoad Postdisk R93-P0-RC02
-;Willem Drijver
-;10-11-2026
-
-; S:WHDLoad.prefs => ExecutePostDisk=S:WHDLoad-PostDisk
-; 
-; This script is executed __AFTER__ the WHDLoad Splash-Window, 
-; and just after the slave is loaded in memory and ready to start.
+;ApolloOS R10 WHDLoad PostDisk
+;S:WHDLoad.Prefs => ExecutePostDisk=Execute S:WHDLoad-PostDisk
+;
+;Runs after the splash window, when the slave is loaded and about to
+;start. The network stack must be stopped now: the V4 Ethernet raises
+;interrupt vector $48 (vector 18), which WHDLoad reports as Exception
+;"18". S:WHDLoad-Cleanup starts it again when ENV:WHDLoad.NetStopped
+;exists. (S:WHDLoad.Prefs sets NoNetwork, so WHDLoad itself holds no
+;socket that would keep the stack running.)
 
 FailAt 21
 
-If NOT $ABHOST EQ "UAE"
-  BOOT:C/ApolloControl >NIL: TU=1 SS=0
-Endif
+SYS:Rexxc/RX >NIL: "exit show('P','AROSTCP') * 5"
+If WARN
+  SetEnv WHDLoad.NetStopped 1
+  Break >NIL: PORT AROSTCP C
+  ;AROSTCP asks its socket users to close and quits; wait up to 5 s
+  Set WHDNet 0
+  Lab netwait
+  SYS:Rexxc/RX >NIL: "exit show('P','AROSTCP') * 5"
+  If WARN
+    If NOT VAL $WHDNet GE 5
+      Wait 1
+      Set WHDNet `Eval $WHDNet + 1`
+      Skip netwait BACK
+    EndIf
+  EndIf
+  UnSet WHDNet
+EndIf
+

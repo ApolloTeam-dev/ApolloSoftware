@@ -24,7 +24,7 @@ NoAutoVec        ;ignore unwanted autovector interrupts
 ;NoFilter         ;disable audio filter
 ;NoFlushMem       ;do not flush memory
 ;NoMemReverse        ;do not allocate memory reverse
-;NoNetwork        ;do not connect to the internet
+NoNetwork        ;do not connect to the internet
 ;NoWriteCache        ;disable the disk write cache (as Coffin)
 ;NTSC          ;force NTSC viedo mode
 ;PAL           ;force PAL viedo mode
