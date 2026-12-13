@@ -29,7 +29,7 @@ NoNetwork        ;do not connect to the internet
 ;NTSC          ;force NTSC viedo mode
 ;PAL           ;force PAL viedo mode
 ;Proxy=proxyhost:3128      ;use this HTTP-proxy, [user:password@]hostname[:port]
-;QuitKey=$5F         ;rawkey code to quit (HELP)
+QuitKey=$5F         ;rawkey code to quit (HELP)
 ;ReadDelay=150       ;wait after reading from disk (1/50 seconds)
 ;RestartKey=$5c         ;rawkey code to restart
 SavePath=PERSONAL:Games/_WHDSave     ;base directory for all saves
