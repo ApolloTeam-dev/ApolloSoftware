@@ -285,6 +285,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | - | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
+| Tools | DOpusUltimate | **1.1** | - |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
 | Tools | GiggleDisk | **1.23** | - | ✓ | ✓ | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | RiVA | **0.63R4** | - | ✓ | ✓ | ✓ |  |  | SAGA Videoplayer |
@@ -294,5 +295,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-52 items: 41 for ApolloOS-R9.6, 41 for ApolloOS-R10, 51 for AmigaOS, 34 for OtherOS.
+53 items: 41 for ApolloOS-R9.6, 42 for ApolloOS-R10, 51 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->

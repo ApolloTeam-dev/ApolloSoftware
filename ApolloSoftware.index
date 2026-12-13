@@ -45,6 +45,7 @@ Tools/ApolloUpdate	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DES
 Tools/ApolloVNC	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Fast & Easy Remote VNC Application
 Tools/ApolloWHDSet	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Set SAGA Display ToolTypes
 Tools/ApolloWheel	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Apollo MouseWheel Driver
+Tools/DOpusUltimate	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=DOpus Ultimate by tommysammy: two-lister file\nmanager in 68080 assembly, ApolloOS edition
 Tools/GiggleDisk	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mountlist Creator
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
 Tools/RiVA	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
