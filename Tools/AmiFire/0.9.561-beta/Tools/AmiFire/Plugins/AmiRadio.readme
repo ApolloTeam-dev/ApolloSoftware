@@ -1,0 +1,35 @@
+AmiRadio - internet radio add-on for AmiFire
+============================================
+
+Plays MP3 and AAC internet radio (Icecast / Shoutcast streams, .pls and .m3u playlists,
+HLS .m3u8 live streams)
+from links and web players. AmiFire starts this program by itself when you click
+"[ Listen to radio ]" on a page or open a stream address. Status, song title,
+volume and Stop: about:radio. Settings: Add-ons -> Radio.
+
+Requirements
+------------
+ - mpega.library in LIBS:. Aminet: util/libs/mpega_library (original, fastest on
+   68020/68030) or util/libs/mpega_libmad (libmad based, better quality, 68040/68060).
+   AmiKit and many distributions already have it. about:radio links to both.
+ - Sound: AHI (any driver, 16 bit, unit 0..3 chosen in the add-on settings),
+   or without AHI the plain audio.device (Paula, 8 bit, max. ~28 kHz) - works
+   on a stock OS 3.1 / 3.2 system. If AHI refuses to play (wrong mode for the
+   unit in Prefs/AHI), AmiRadio switches to Paula by itself.
+ - TCP/IP stack; AmiSSL 4/5 for https:// streams.
+ - AAC stations: an FPU (68881/68882, 68040, 68060, PiStorm/Emu68). AmiRadio has its own
+   AAC decoder (no extra library). AAC+ (HE-AAC) stations play their AAC core at half
+   the sample rate (e.g. 24 kHz) - the very high tones are missing, everything else is
+   there; Paula plays at most ~28 kHz anyway.
+
+CPU guide (MP3 128 kb/s)
+------------------------
+ - 68060 / 68040: full quality, 44.1 kHz stereo.
+ - 68030/50: set "Decoding frequency: half" or "quarter", "Mono" and
+   "Decoding quality: low"; choose low bitrate streams (32-64 kb/s) if possible.
+ - 68020 (A1200 stock): only very low bitrate streams, quarter frequency, mono.
+
+Not supported yet: Ogg/Opus, AAC in MP4 pieces (fMP4 HLS). AmiRadio says so on
+about:radio - many stations offer an MP3 or AAC stream as well.
+
+Rafal "Terror" Fajfrowski

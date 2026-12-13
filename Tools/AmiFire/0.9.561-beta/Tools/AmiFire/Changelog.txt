@@ -1,0 +1,1898 @@
+AmiFire - changelog (newest first, current version 0.9.561)
+
+- CSS: a string with a missing closing quote now ends at the end of the line (CSS syntax "bad string") -
+  before, one stray quote could swallow hundreds of following rules (e.g. morph.zone: the page had almost
+  no styles; now the menu, side column and the Latest Discussions table look like in Chrome)
+- Lists: the bullet of a list item is not shown when the list has no left padding and overflow other than
+  visible - in other browsers the bullet sits outside the list box and is cut off (morph.zone discussions)
+- about:benchmark switches JavaScript on by itself for this page, even when the JavaScript add-on is turned
+  off in the add-ons settings (the add-on must be installed)
+- JavaScript add-on settings: new section "Script cache" with the "Clear JS cache" link - removes the
+  compiled scripts kept in Cache/JS (until now they were only trimmed automatically by the size limit)
+- Start page: it now appears at once - the message from the author, the weather and the news (RSS) are fetched
+  after the page is shown, one by one (the window reacts between them), then the page refreshes itself
+- New page about:benchmark: the canvas demo (rotating 3D vector cube with an FPS counter) built into AmiFire -
+  needs the JavaScript add-on; a simple way to compare the speed of JS and drawing on different machines
+- HTML: <video poster="..."> shows its poster image (like other browsers before you press play), sized like an
+  image from the width/height attributes and CSS (e.g. ispyconnect.com: the big intro picture in the header)
+- CSS grid: repeat(auto-fit/auto-fill, minmax(max(15rem, calc((100% - gaps) / N)), 1fr)) now gives at most
+  N columns, like in Chrome (e.g. android.com.pl: 2 article cards per row instead of 3)
+- CSS: the content width of a box with width: calc(100% - Npx) (or min(..., 100% - Npx)) now includes the px
+  part - grids and container queries inside such boxes get the right width (card titles in the right size)
+- CSS: a box with a fixed height in px keeps that height when it contains a float that fits inside it - the
+  ppa.pl page header is 81 px like in Chrome (was 85 px, everything below moved down)
+- Fonts: line height of small text (9-11 px) is 1 px lower, exactly like in Chrome (11 px text: 12 px lines
+  instead of 13) - side columns with small print are no longer taller than in other browsers
+- CSS flexbox: a flex container without a width inside a column with align-items:center is now sized to its
+  content and centred, like in Chrome (e.g. getbootstrap.com hero buttons and install box)
+- CSS: border-image with a linear gradient gives the border its colour; a horizontal gradient with transparent
+  ends hides the left/right sides (e.g. mozilla.org product list: thin grey separators instead of black frames)
+- Layout: a border with a transparent side drawn before the box content (behind children) could give the
+  other sides the wrong colour - fixed
+- CSS: font sizes 21-23 px and 25-27 px (common for headlines and teaser titles, e.g. 22 px or 26 px) are now
+  drawn at their exact size instead of being rounded to 20/24/28 px - titles no longer wrap earlier than in
+  other browsers (e.g. niebezpiecznik.pl, n-tv.de, smashingmagazine.com)
+- Forms: pressing Enter in a text field now submits the form like clicking its first submit button
+  (the button's name is sent) - logins that check for the button work again (e.g. 24ogloszenia.pl)
+- CSS grid: items spanning several columns size min-content/auto columns like Chrome, and spare space
+  goes only to auto columns, not min-content ones (e.g. allegrolokalnie.pl header: search box position)
+- CSS: an empty inline-block with a fixed width keeps that width as its minimum size
+- CSS: an inline-block with box-sizing:border-box, a width and right padding keeps the padding inside the box -
+  text wraps before it like in Chrome (e.g. olx.pl ad titles no longer run under the heart icon)
+- CSS: an inline-block that fills the whole line wraps its text before its right padding
+- CSS: an absolute/fixed element inside a grid no longer takes a free grid cell; it goes below the grid
+  (e.g. allegrolokalnie.pl: the "Wystaw" bar no longer pushes the page layout around)
+- JS: window.getComputedStyle now behaves like in other browsers (real function name, result is a
+  CSSStyleDeclaration with a length) - pages with integrity checks no longer go blank after the cookie
+  dialog (e.g. wykop.pl with JS on)
+- CSS: an SVG icon with width in % inside a button with a fixed width takes the % of the button, not of the
+  whole line - no more giant icons pushing the page down (e.g. nasa.gov mobile header search icon)
+- CSS: negative margin-top on an inline-block pulls it up into the line above (e.g. gimp.org banner)
+- CSS: in a wrapping flex row an item with flex-basis 0 no longer squeezes into an already full line - it
+  starts a new line and grows to its full width (e.g. nasa.gov latest news)
+- CSS: an inline-block aligned to the text baseline next to a tall image no longer makes the line too tall -
+  the space below the baseline is counted from the inline-block's own baseline (e.g. gimp.org banner)
+- CSS: absolutely positioned flex column with justify-content: flex-end puts its content at the bottom; an
+  overlay with inset: 0 inside a box with only min-height waits for the final height of the box - titles on
+  big photos (e.g. techcrunch.com, gry-online.pl) are now at the bottom of the photo like in Chrome
+- Start page: new welcome message from the AmiFire author
+- CSS: a flex item with width in % (in a wrapping row) no longer grows to the width of its content - the
+  right-hand column (e.g. "Latest news" on nbcnews.com) now stays next to the main column instead of below it
+- Pages wider than the window (e.g. the aminet.net advanced search at 800x600) can now be scrolled sideways:
+  left/right arrow keys (Shift = by most of the window) or Shift + mouse wheel. Clicks and links work in the
+  scrolled view too
+- CSS: :nth-last-child() is supported (also together with :first-child) - grids that change the number of
+  columns by the number of items (e.g. dw.com: 2 + 3 teasers) and cards hidden from the end now look like in Chrome
+- CSS: width: 100% together with a smaller max-width in % (e.g. 33.33%) now gives the smaller width - three
+  columns of news instead of two on dw.com
+- Start page: news from the AmiFire author. A short message (new versions, tips) is fetched from the AmiFire
+  server (motd.txt, at most every 3 hours) and shown above the shortcuts. "Hide" hides it until the message
+  changes; it can be switched off in Edit shortcuts ("News from the AmiFire author")
+- Cookie/consent windows drawn over the page (e.g. wykop.pl): the dimmed background now covers the whole window
+  and the dialog is centred like in other browsers; clicking anywhere on a button in such a window works
+  (a click on the button edge used to open the page link under the window)
+- Pages with JavaScript: the status bar no longer counts "Images: 0 of N" again after every script step, and
+  images that failed are not fetched again on each step
+- JavaScript is faster on pages with large documents (Vue/React sites, e.g. wykop.pl): querySelector looks only
+  at elements with the matching tag (kept up to date while scripts add and remove nodes) instead of the whole
+  page, computed styles are remembered until the page changes, and compareDocumentPosition no longer walks
+  the whole document. On wykop.pl about 40% less script work
+- Start page weather: Refresh and saving the city now return to the start page (they opened Preferences)
+- Start page: weather. Click "Add weather to the start page" (or Edit shortcuts) and type your city. The start
+  page then shows the temperature, sky, wind and a forecast for the next two days. The weather is fetched from
+  open-meteo.com (no account) and is refreshed at most every 30 minutes, or with Refresh
+- MorphOS: the close mark on tabs and the STOP mark are no longer drawn with missing pixels
+- Tab previews on MorphOS: the preview picture is no longer a grey box. The small picture is now made in the
+  same colour format as the page (the window reported 8-bit colour while the page buffer is 32-bit). The
+  diagnostic log T:amifire_thumb.log from 0.9.539 is gone
+- Tab previews: diagnostic build for MorphOS, where the preview shows a grey box. After hovering a tab with a
+  preview, the file T:amifire_thumb.log says how the picture was taken (will be removed once fixed)
+- Background gradients option: a semi-transparent gradient layered over a photo (e.g. the dark fade on news
+  pictures at rawstory.com) is no longer drawn as a solid block that hides the picture
+- Preferences: new option "Background gradients" (off by default). When on, CSS linear and radial gradients in
+  backgrounds (cards, panels, buttons) are drawn as real gradients instead of one average colour; each uses a
+  little more memory and drawing time. The PiStorm / Emu68 set turns it on
+- Preferences, ready-made sets: the PiStorm / Emu68 set also turns on grid backgrounds from CSS gradients
+- Start page: the news (RSS) editor has a new switch "Reload on startup" (off by default) - when on, the news
+  feeds are refreshed the first time the start page is shown after AmiFire starts
+- Preferences: new option "Grid backgrounds from CSS gradients" (off by default, like :hover). Pages that draw a
+  grid or lined background with thin CSS gradients (e.g. eterror.pl) get it as a small tiled image instead of one
+  flat colour; drawing is a bit slower, so it is optional
+- Network: Esc or STOP now also stops a page that is still connecting or waiting for the server's answer
+  (dead or blocking sites) - before, it worked only once data was coming. A connection attempt and the TLS
+  handshake give up after 10 s of silence (was 20 s)
+- JavaScript: while scripts run, the status bar shows a spinning mark and the seconds that passed
+  (e.g. "JavaScript: running scripts... [/] 3 s"), so it is visible that AmiFire is working and not hung
+- Pages: lines of a smaller paragraph (for example <p> with 13px text inside a 16px block) are no longer as tall as
+  the lines of the outer block - the line height comes from the paragraph itself, as in Chrome (less empty space
+  on many pages, e.g. under buttons and in footers)
+- Pages: text in inline-block buttons with text-align center or right sits in the middle of the button, inside the
+  right padding and border - before, it was shifted to the right edge
+- Pages: text with background-clip:text and a gradient (big titles filled with a gradient) is drawn in the
+  gradient's average colour - before, the contrast fix turned it black on dark pages
+- Pages: elements with opacity:0 and a transition on opacity (fade-in on scroll, shown by a script) are visible
+  when they are in the normal page flow - before, whole sections of such pages stayed empty
+- MorphOS: the 68020 version (AmiFire) runs again by itself - the crashes came from 64-bit multiply instructions
+  (fixed in 0.9.530), so AmiFire no longer switches to AmiFire.000 there
+- Preferences, ready-made sets: a click opens a window with the list of options the set changes (changes marked
+  with * and the current value) and the buttons "Yes - Restart" and "No"; after Yes AmiFire saves and restarts
+- Preferences: disk cache size can also be 256 MB and 512 MB; the PiStorm / Emu68 set uses 256 MB
+- JavaScript (MorphOS and 68060): Date.now() and performance.now() did not move on MorphOS - canvas animations
+  (demos) moved only after a click. The JavaScript plugin now has its own clock without the 64-bit multiply
+  instruction that the 68060 lacks
+- Program: AmiFire and its plugins are built for the whole 68020-68060 range (gcc -m68020-60) - no 64-bit multiply
+  and divide instructions that the 68060 (and the MorphOS 68k emulation) have to emulate; a bit faster on 68060
+- Pages: body with display:flex, flex-direction:column and height:100vh (content in the middle of the window) is
+  centered vertically - before, the content stuck to the top
+- Pages: an absolutely placed block (display:block) right after an inline-block (canvas) starts from the left edge
+  of its box (like in Chrome) - before, a centered caption landed next to the canvas
+- JavaScript: a click on a page with a running animation (requestAnimationFrame, canvas demos) no longer stops
+  the animation for about 3 seconds
+- New page about:update: your version, the newest version on the server (with an "Update now" link) and the
+  changelog - also linked from Preferences (System, Version: Changelog)
+- JavaScript log: when a page with scripts makes no live steps for 3 seconds, the log tells why (diagnostics for
+  canvas animations on MorphOS that move only after a click)
+- JavaScript: on MorphOS AmiFire always uses the JavaScript plugin without FPU - with the FPU setting on
+  "automatic" the FPU version hung forever while loading scripts there
+- Pages: canvas animations (requestAnimationFrame, demos) run by themselves on MorphOS - before, the animation
+  moved only when clicking or moving the mouse (AmiFire now waits with the microsecond timer; if the system timer
+  does not answer, it falls back to short pauses)
+- Update: updating while the 68000 version (AmiFire.000) runs no longer deletes AmiFire.000 - both AmiFire and
+  AmiFire.000 are updated (if AmiFire.000 is missing after the 0.9.524 update, run AmiFire once or unpack the package)
+- MorphOS: AmiFire now starts the 68000 version (AmiFire.000) by itself - the 68020 version crashed now and then with
+  "Illegal Instruction" under the MorphOS 68k emulation, the 68000 version runs stable there
+- About window: shows which version runs (68020+ AmiFire or 68000 AmiFire.000) and MorphOS
+- Pages: a damaged or cut-off PNG or WebP picture could write over memory and crash AmiFire a moment later on a
+  random page (found with a new memory checker that works like a 32-bit Amiga) - fixed, also for H.264 video
+- Pages: pages without a <body> tag no longer read random memory when a stylesheet uses :has() or :last-child on
+  the body
+- JavaScript: picture pop-ups (lightbox) on vBulletin forums such as EAB open in view also after scrolling down and
+  opening a second picture - before, the box and the dark background jumped further down the page with every picture
+- Program: larger stack for secure connections (AmiSSL) - possible fix for a rare "Illegal Instruction" crash on
+  MorphOS while loading stylesheets over https
+- JavaScript: scripts start faster - compiling script code with many nested brackets and object literals (React and
+  ad bundles) takes about a quarter less time, number literals are read without the slow general converter
+- JavaScript: the page is turned into the script document faster (attribute values are read in one step instead of
+  letter by letter), and search patterns that start with a fixed letter jump straight to it - a page of 1 MB is
+  searched in a fraction of the time
+- JavaScript: getComputedStyle and getElementsByTagName are faster on big pages
+- Pages: animated and still GIFs with transparency are drawn over the page background on RTG screens (before, a
+  banner GIF covered the menu under it with a solid box), and animated GIFs no longer flicker while they play
+- Pages: image sliders inside a box with "overflow: hidden" are cut at the box edge like in modern browsers - before,
+  slides and their text ran past the frame and off the page
+- Pages: slider arrows in full-height side bars are centred vertically
+- Images: picture requests send an image Accept header, so hosts like imgur send the picture instead of a web page;
+  broken entries saved in the cache that are not images are dropped. Big pictures (over the "largest image" setting,
+  512 KB by default) still need a higher limit in Settings
+- Pages: styled buttons containing a block (e.g. tab buttons "Quick dinners | Budget meals") stay side by side in one
+  row like in modern browsers - before, each button took a whole line
+- Pages: flex items with "margin: auto" and no width are centred in the row (before, stuck to the left)
+- Pages: scrollable lists with a fixed height (height + overflow-y: auto on the list itself, e.g. "Latest news" boxes)
+  are cut at their height and scroll with the wheel, like in modern browsers - before, the whole list was shown
+- Pages: flex items with negative margins (width: 100vw; margin: 0 -50vw) no longer push their neighbours aside -
+  text next to such an image gets the full width like in Chrome
+- Pages: line spacing matches modern browsers - "normal" line height computed exactly like Chrome for every font size
+  (before, lines of small text were 1 px too tall, so long pages drifted down), fractional line heights (1.2 x 12 px =
+  14.4 px) add up like in Chrome, and the line height of a heading or paragraph applies to the links inside it
+- Pages: stylesheets loaded with <link rel="preload" as="style" onload="this.rel='stylesheet'"> (loadCSS pattern,
+  common on news sites) are now applied - before, such pages lost part of their styling
+- Pages: wrapped flex cards grow from flex-basis up to min-width and share free space like in modern browsers
+- Pages: inline-block cards keep their aspect ratio (padding-top in %) and fixed-size cards get their box drawn
+- Pages: horizontally scrolling rows (carousels, ticker bars, menus with overflow-x: auto) stay in one row and are
+  cut at the edge like in modern browsers (before, they wrapped into several rows); card widths in % in such rows
+  include margins and are not squeezed
+- Pages: wrapped flex rows of fixed-width cards fit exactly (four 300 px cards with 20 px gaps in a 1260 px row -
+  before, the last card dropped to the next line)
+- Pages (flex and grid): items in a row stretch to the height of the row by default (cards of equal height with
+  backgrounds and borders down to the bottom); align-items: flex-end puts items at the bottom of the row;
+  grid rows with minmax() heights; fr columns rounded without a gap at the right end; fractional fr weights
+  (1.01fr 0.99fr) sized exactly
+- Pages: in flex columns, margin-top: auto and justify-content: space-between / flex-end work also in stretched
+  cards (buttons at the bottom of cards, captions at the bottom of hero tiles)
+- Pages: buttons and labels in centered flex columns are as wide as their text (not the whole column)
+- Pages: images that are flex or grid items have no extra gap under them; gap works between inline-flex items
+- Pages: margins in % are taken from the width of the parent box (not the window)
+- Style sheets: @layer - later layers win over earlier ones regardless of selector strength, in the order given by
+  "@layer a, b, c;" (Tailwind 4 and many news sites - before, rules from the wrong layer won)
+- Pages: grid items placed on top of each other in the same cell (overlays on pictures) are drawn over each other
+- Less flicker: when a page script reacts to scrolling or mouse movement only the page is redrawn (before, the tab bar,
+  toolbar and bookmarks bar flickered); after all images are loaded the toolbar is no longer redrawn at every step
+- MorphOS: tab previews are now taken from AmiFire's own off-screen copy of the page (the window read gave a grey box)
+- The loading progress bar is no longer drawn over an open tab preview
+- The [+] and tab close [x] buttons light up under the mouse pointer
+- Pages: inline elements (span, a, mark) draw their own background, borders and padding behind the text (highlighted
+  words, labels, links with a line under them); <mark> is yellow like in other browsers
+- Style sheets: attr() in property values (content and others), with a type, unit and fallback value
+- Pages without a <body> tag get the normal 8 px page margin and the body styles from the style sheet
+- Margins: the top margin of the first child at the start of a box now moves out of the box (as in other
+  browsers - text was 8 px too high); margins inside grid items, "display: flow-root" and boxes with align-content
+  no longer collapse with the outside; margins after empty boxes with a height or border are kept
+- Pages: the right margin of <body> with a background was counted twice (page content narrower on the right);
+  html { margin-right } is respected; body { display: contents } handled
+- MorphOS: tab previews (hovering a tab) showed grey noise instead of the page - the picture is now read through the
+  window, not from the screen
+- Pages: SVG icons and logos taken from a sprite of <svg id="..."> elements (not only <symbol>) are drawn
+  (spiegel.de logo); a symbol with its own viewBox is scaled to the size of the icon
+- Pages: min-height works on inline boxes and inline flex boxes (buttons like "Anmelden" on spiegel.de have their
+  full height); "min-height: min-content" is understood
+- Pages: border-color: inherit (no more lines under menu links on spiegel.de)
+- Pages: an item in a flex row with margin-top/bottom: auto is placed in the middle (or at the bottom) of the row
+- Page drop-down menus opened by the page script (kleinanzeigen "Ganzer Ort"): AmiFire no longer opens its own second
+  menu on top of the page's list - the page's list is used and its items can be clicked
+- Forms: letters like German "ss" (sharp s) and accented letters were sent unencoded in search addresses on the
+  Amiga (its C library counts them as letters), so servers answered "Bad Request" (e.g. a city
+  name with "ss" + search radius) - now always sent as %XX. Addresses set by page scripts (location.href) with
+  spaces or non-ASCII letters are encoded the same way (before, the address was cut at the first space)
+- Style sheets: when the connection breaks in the middle of a big style sheet (on the Amiga a TLS read error looked
+  like the end of the file), AmiFire fetches the rest (or the whole file again) instead of showing the page with half
+  of its styles - e.g. kleinanzeigen buttons with icons in the corner, gallery without arrows. Incomplete downloads are
+  never stored in the disk cache
+- kleinanzeigen.de: "Ganzer Ort" (search radius) can be chosen and is sent with the search; menu items handled by the
+  page script (categories and others) can be clicked
+- JavaScript: pages built with React that set on... event handlers (onclick and others) on the document no longer
+  stop with an error; text typed into fields with German/Polish letters reaches the page script correctly
+- Forms: hidden inputs that are also hidden with CSS (display:none) are sent with the form, like in other browsers
+- Pages: an icon drawn as the background of a button with padding (gallery arrows) is placed in the middle of the
+  button, not shifted right
+- JavaScript: a full-window gallery or dialog opened by a page script appears where you are on the page, not at the
+  top of the document (no more scrolling up to see it)
+- The address suggestion list no longer stays on the bookmark bar after opening a page with Enter
+- Pages (kleinanzeigen.de and others): style sheets starting with a byte order mark (BOM) lost their first rule (often
+  the colors and sizes of the whole page); a negative margin inside a flex/grid cell is kept (the ad page sidebar no
+  longer falls under the content); a stray </button> no longer cuts the rest of the page; text fields and selects
+  with a CSS height are that tall, with the text in the middle (search box, city); small icon buttons (gallery
+  arrows) are drawn as icons; images with object-fit: contain are centered; slides hidden with opacity:0 stay hidden
+- JavaScript: items of a page's own drop-down menus (role=menu, e.g. kleinanzeigen categories and "Ganzer Ort") can
+  be chosen - a click on an item that opens a sub-menu went to an empty AmiFire menu instead of the page script
+- Tabs: the close (X) and new tab (+) buttons show a pressed look and act when released, like the toolbar
+- Context menu closes after "JavaScript on/off for this page"
+- MorphOS / RTG: tab previews showed garbage - the preview is now scaled by AmiFire (averaged pixels) on RTG screens
+- JavaScript faster on big pages: compiling scripts takes about half the time (YouTube's 1 MB module: name lookup
+  in big functions no longer scans every variable, strings and JSON are read in blocks). Big compiled scripts are kept
+  in the script cache again (the 0.9.502 size limit is gone - saving no longer counts against a script step), so a
+  second visit to YouTube starts much faster. Style sheets without nested rules are checked faster
+- Pages: a strip of cards (grid with fixed column width, like IGN "Top Stories") shows its cards at their real width
+  and no longer brings the 7th card back in a new row; a box with fixed height and overflow hidden inside a flex row
+  now cuts what does not fit (NBC News menu: one row, like in other browsers, logo on the left); a flex item with a
+  negative top margin can overlap the row above it
+- Pages: SVG icons and logos drawn from a sprite elsewhere in the page (<use href="#icon"> pointing to a <symbol> in
+  another <svg>, very common) are now shown - e.g. The Independent logo, arrows and small icons on many sites
+- Fix (0.9.501/0.9.502): kurnik.pl and other pages with Google scripts broke (hundreds of script errors), and on
+  YouTube the video page could stay without title, comments and recommendations. The script cache from 0.9.501 kept
+  Google's anti-bot code compiled and it then failed its own checks. Such code is never cached now, and cache files
+  from 0.9.501/0.9.502 are ignored (you can delete AmiFire/Cache/JS to free the space)
+- JavaScript: files a page script downloads (YouTube icons as SVG, script modules, data) are now kept in the disk cache
+  when the server allows it, like images and style sheets - before, every icon was a new HTTPS connection on every
+  visit (seconds each on an Amiga)
+- Fix (0.9.501): YouTube and other big script pages could break on slower Amigas - after a search or a click on a
+  video only an empty black player was shown and nothing could be clicked. Very big compiled scripts (YouTube
+  modules, 4-10 MB) are no longer written to the script cache: writing them took longer than compiling and used up
+  the time a script step may take. A click moves focus like in other browsers (at mouse down, and not when the page
+  blocks it - lists of suggestions keep the text field focused)
+- Toolbar and Add-ons panel: buttons show a pressed look while held, and act when released over them (moving away
+  cancels) - the gear and the on/off switch in Add-ons now work like the navigation buttons
+- JavaScript much faster (all JS pages, most noticeable on slow CPUs and PPC): a live page step on YouTube takes about
+  120 ms instead of 330 ms, and the page parse after a script step is 40% shorter - style sheets are kept between steps
+  when they did not change (YouTube: 1.7 MB of CSS was parsed again after every step). Big scripts added by a page
+  (YouTube loads ~1 MB this way) are now kept compiled in the script cache like the page's own scripts - a second visit
+  starts about twice as fast. Timers no longer sort the whole list on every tick; debug switches are no longer read
+  from ENV: during layout and while scripts run (each read was a DOS call on the Amiga)
+- YouTube: the search suggestions list closes after you search. Scripts now get focus and blur events (focus, blur,
+  focusin, focusout) when you click or type in a field, and Enter in a text field sends keydown/keypress/keyup like in
+  other browsers before the form is sent. Web Animations (element.animate, Animation) exist for scripts
+- YouTube (JavaScript, PiStorm/fast Amigas): much faster - a script step takes about 50 ms instead of 600 ms on
+  YouTube, and background work finishes: icons (like, dislike, share, Sign in, "verified" badges) appear, and comments
+  load under the video when you scroll down (20 at a time, like in other browsers) instead of being loaded into a hidden
+  side panel. Reply buttons ("13 replies") are no longer shown two or three times
+- JavaScript: pages without a canvas get more animation frames and script time per step (background job schedulers
+  run like in other browsers); no more full memory clean-up after every step (it took up to 300 ms on big pages);
+  memory clean-up starts before the memory limit is reached ("out of memory" on big pages); scrolling the page also
+  tells live pages where you are (lazy content loads while you scroll); elements hidden by CSS count as not visible for
+  IntersectionObserver; Custom Elements get exactly one "connected" call when added; matchMedia("(display-mode:
+  standalone)") is false like in a normal browser window; the JS log option no longer slows scripts down by a third
+- CSS: small icons (SVG with width: 100% in a 12-16 px box) have the box size, also in wrapping flex rows - not 24 px
+- Forms: image buttons (<input type="image">) show their picture also without width/height in the tag, like in
+  other browsers - amiga-news.de comments: "Netiquette violation?" button instead of a grey "Notify staff about..."
+- YouTube (JavaScript, PiStorm/fast Amigas): clicking a video opens the watch page (no more "Connect to the internet"):
+  player in 16:9 with its control bar, title, channel with avatar, Subscribe, likes, description and the list of
+  related videos with thumbnails. Search results show views, dates, avatars and descriptions
+- JavaScript: IntersectionObserver and ResizeObserver use the real page layout (only what is in the window counts -
+  endless "load more" on scroll pages stops), MutationObserver, Custom Elements inside templates, <link> style sheets
+  added by scripts fire "load", window "resize" only when the width really changes. Element measurements for scripts
+  were mixed up for the 10th and later measured element on every JS page (fixed)
+- CSS: height: 100% inside a box with top and bottom set (absolute) works; a flex box with position: absolute and
+  align-items: center centers its content vertically (video player messages)
+- CSS: semi-transparent backgrounds over a full-size overlay take the overlay colour underneath (dark player buttons,
+  not light grey); overflow: hidden also cuts absolute boxes inside it; heavily blurred decorative layers are skipped
+- CSS: spaces between the items of a flex or grid box are not drawn (also with white-space: pre) - no stray indent
+- YouTube (JavaScript, PiStorm/fast Amigas): the home page and search results look much closer to other browsers -
+  the top bar (menu, logo, search box, Sign in) is one row again and drawn once, hidden buttons stay hidden, font sizes
+  are right, video thumbnails and durations show up. Scripts added by a page now run after the current script ends
+  (like in other browsers), IntersectionObserver reports real entries (lazy images load), big style sheets up to 6 MB
+  are read on fast CPUs and the "font-size" set in <html style="..."> is used for rem units
+- CSS: white-space: pre-wrap / break-spaces keeps spaces and line breaks but wraps lines at spaces, not in the middle
+  of a word (YouTube titles, chat and code boxes)
+- CSS: a background image on the <html> element (without a colour) gives the page its background colour
+- CSS: flex items with a width in px, min-width: 0 and flex-shrink shrink like in other browsers (buttons at the right
+  end of a top bar are no longer pushed out of the window); rules for custom tags (my-element) are no longer dropped
+  when such a tag is on the page
+- JavaScript (PiStorm/fast Amigas): Custom Elements (customElements.define) work - modern web apps built from
+  their own elements (YouTube, Polymer, Lit, GitHub components) now start; YouTube search results show videos
+  (titles, channels). Bigger stack for the JS engine (AmigaJS 1 MB), document.all, CacheStorage, element types
+  (HTMLElement / Element / tag-specific properties) like in other browsers. With JS option "script size: no limit"
+  scripts up to 16 MB (YouTube: 10 MB app) and 24 MB downloads from scripts. Pages without JS are not affected
+- CSS: :has() with a class or id found nothing on pages with <!doctype> and no comment before the content (the
+  index skipped to the first "-->"); :has(> a > b) and a second :has() in one selector are understood (approximately) -
+  cnet.com at 800 px: news list column on the right like in other browsers
+- CSS: a collapsed side panel in a flex row (width: 0 with overflow: hidden) no longer takes the width of its
+  hidden content - vercel.com page is centered over the full window again
+- CSS: grid positions written as "3 span" (number before "span", as CSS minifiers write it) in grid-area,
+  grid-column, grid-row and grid-*-end are understood - gazeta.pl offer boxes: header over all 4 columns, articles in one row
+- CSS: SVG icons with "width: auto" and a height in CSS take their width from the picture proportions, and
+  max-width limits them - an SVG with width="209" in its tag is no longer 209 px wide in a 16 px icon button
+- CSS: flex items with "flex: 1 0 0%" share the row like in other browsers (before they took their full content width);
+  an item with "flex: 1 1 0%; min-width: 0" is no longer widened by long content inside (code boxes) - two equal
+  columns on nodejs.org, vercel.com
+- CSS: :has(.class) / :has(#id) finds the element anywhere inside, not only in the first 16 KB of the page source - a
+  two-column layout switched on with ":has(.sidebar)" works (euronews.com: sidebar next to the news, not under it).
+  The check uses an index of the page built once, so it is fast also on 68k
+- CSS: columns of a wrapping flex row with box-sizing: border-box and only a right border (transparent gutters) keep
+  their full width and their content ends before the border - the next column is no longer pushed left
+- CSS: flex items with a width (or flex-basis) in px plus padding and borders are as wide as in other browsers - the
+  padding no longer squeezes their content (box-sizing: content-box)
+- CSS: floats with position: relative and left/right/top are moved like in other browsers (px and %) - the left column
+  of Blogger blogs and similar "holy grail" layouts is on the left again, not after the main column
+- CSS: a float with a negative right margin fits next to the previous float (right column of three-column layouts no
+  longer drops below the content)
+- Downloads panel: the progress bar of big files (over ~100 MB) is right - it jumped around because of a number
+  overflow; a failed download remembers why it failed after AmiFire is restarted
+- CSS Grid: no extra space under the last row of a grid with gap (everything below such grids was pushed down by
+  the column gap); the grid background covers the whole container width, not only its columns
+- CSS: flex rows with gap and centred items have a full-width background (was narrower by the gaps)
+- CSS: padding and margin written as "percent plus/minus pixels" in the short form (padding: 0 max(16px,
+  calc((100% - 800px) / 2))) keep the pixel part - centred content bands on wide pages
+- CSS: left/right padding may be up to half of the window (was max 400 px) - centred page content at 1920 px
+- Downloads can be resumed: an interrupted download keeps the part already on disk and continues from that point
+  (HTTP Range, like Firefox). When the connection breaks, AmiFire retries by itself a few times; "Resume download"
+  in the downloads panel (round arrow button), its right-click menu and on the Downloads page. "Pause" stops a
+  download and keeps the part. Downloads running when you quit AmiFire can be resumed after the next start.
+  If the server cannot send a part of the file, the download starts again from the beginning
+- UI: the tab preview picture shows only that tab's page - before, clicking a tab while another tab's preview was
+  open put that small preview into the picture
+- UI: the tab page preview stays on top (images loading and GIF animations no longer paint over it); the PiStorm / Emu68
+  preset turns the tab preview on
+- UI: address bar suggestions no longer flicker when the mouse moves over them (only the two changed rows are redrawn)
+- CSS: position: relative with left: 50% and translateX(-50%) is measured from the parent content box (not the whole
+  window), and such a centred band may be wider than its container like in Chrome (full-width grey bands with lead
+  articles); also for flex and grid items
+- CSS: a page whose <body> has max-width and margin: auto (centred page, e.g. 1024 px) has its full width on wide
+  screens - the right margin was counted twice, so the page got much narrower than in Chrome at 1280/1920 px
+- CSS: container queries inside flex rows with flex-basis (WordPress columns 25% / 75%) measure the real column
+  width - the list column no longer switches to the wide layout and overlaps the main photo
+- Buttons work like in Firefox: tab close X, + (new tab), back, forward, reload, bookmark star, QR, downloads, add-ons
+  and menu act when the mouse button is released over them - press, move away and release = nothing happens
+- New option (Settings, off by default): page preview under a tab when the mouse is over it - title, site and a small
+  picture of the page as it was when you left the tab
+- CSS: :where() has zero specificity like in browsers - WordPress block themes (".is-layout-constrained > .alignwide")
+  use the wide content width again instead of the narrow one (ms.now and other WordPress sites on wide screens)
+- CSS Grid: column sizes are now computed like the CSS Grid specification (track sizing: content-based minimums,
+  equal sharing of free space up to track maximums, fr tracks with frozen inflexible tracks, stretch of auto tracks,
+  justify-content) - minmax(0, 1fr) no longer grows with content, fixed / minmax / fit-content tracks are exact
+- JavaScript: <script type="module"> added by a script runs as a real module - its variables no longer leak into window
+  (html5test: "Non-exported variables are not scoped to the ES6 module"), errors in it are reported like script errors
+- Amiga: text and boxes lying over a picture (titles on photos) stay visible when the picture arrives later - before the
+  picture was drawn on top of them
+- HTML: <picture> with <source media srcset width height> works - the variant for the current window width is used
+  (best size from the srcset widths) with its own proportions, like in Chrome; before the <source> tags were skipped
+- CSS Grid: an element placed inside the area of a bigger one (photo over rows 2 to -2, title in row 3) is drawn on it,
+  at its bottom edge, like text on the photo in Chrome - before it went below the photo; grid-row: 2 / -2 is understood
+- CSS: a menu sliding out of a fixed header (top: 0; translateY(-100%)) is hidden like in Chrome - before it covered
+  the top of the page
+- CSS: colours in oklch(), oklab(), lab() and lch() (modern themes, Tailwind 4) - such text and backgrounds used to keep
+  the default colour (blue links instead of dark text)
+- CSS: vh units use the real height of the page area (on the Amiga the window, before always 560 px) - full-screen
+  sections and scrolled lists (max-height: 100vh) have the right size
+- CSS Grid: tracks auto + minmax(a, b): free space is shared evenly, so the side column reaches its maximum like in
+  Chrome (main column with a sidebar no longer too wide); grid-area: unset resets a named area
+- CSS: container queries inside grid columns use a better estimate of the column width (titles in cards had too
+  big fonts)
+- CSS: viewport units vi/vb (and dvi/svi/lvi/dvb/svb/lvb), vmin/vmax in calculations - headings sized with them
+  were far too small
+- CSS: font sizes given in container units (cqw/cqi) are computed from the width of the element's container, not the
+  whole window
+- CSS: :has(+ x) - style depending on the next element (e.g. no gap under a title followed by a subtitle), and :has()
+  together with :not() in one selector
+- Update: when the connection drops during the download of a new version, AmiFire no longer hangs - Cancel works at any
+  time, and after 30 s without data the window says the connection was lost and offers Download again
+- CSS: font sizes are rounded like in Chrome instead of cut down (.9375rem = 15 px, 1.125rem = 18 px, .8125rem = 13 px -
+  text was often 1 px too small); big gains on archlinux, w3, rmfon, alistapart, eurogamer, pudelek
+- CSS: images with display:block and margin: 0 auto are centred (blog headers, logos)
+- Toolbar and bookmarks bar: no flicker when moving the mouse over buttons and bookmarks - only the changed button is
+  redrawn (the address field is not redrawn any more)
+- CSS Grid: grid-template shorthand with named areas ("content poster" 1fr / 1fr 54%) - euronews headline next to the photo
+- Downloads panel: no flicker when moving the mouse - only the two changed rows are redrawn (like the menu)
+- Downloads panel: the row under the mouse pointer is highlighted like in the menu (files, "Open downloads folder",
+  "Show all downloads")
+- CSS: new tools find the differences in styles between AmiFire and Chrome, element by element, on the whole test set
+  of pages - this release fixes the most common ones:
+- CSS: :empty pseudo-class (Tailwind "empty:hidden" - empty panels no longer shown on wp.pl, money, pudelek, benchmark)
+- CSS: light-dark() colours (MDN: links in the site colours instead of default blue)
+- CSS: "font: normal normal 600 14px/17px Arial" - weight 600 in the font shorthand is bold (interia, tvn24)
+- CSS: text-wrap: nowrap / text-wrap-mode: nowrap (new form of white-space: nowrap)
+- CSS: background shorthand without a colour (e.g. "background: 0 0") resets the background colour (euronews tags)
+- CSS: <sup> and <sub> use a smaller font like other browsers (Wikipedia footnotes)
+- CSS: tables inherit text-align and font from their parent; only in quirks mode (old pages) they reset them like Chrome
+  (Wikipedia navigation boxes centred, Hacker News font size)
+- CSS: color: unset and font: unset = inherit (bbc: links in black instead of blue)
+- CSS: display: inherit (tabletowo: category labels were missing)
+- CSS: all: unset / all: initial (CSS resets used by nbcnews, stripe, vercel, filmweb...)
+- CSS: off-canvas menus moved off screen with translateX(100% and more) are not drawn (nbcnews: full site menu at the top)
+- CSS: @media features of other browsers (-ms-high-contrast...) and special modes (forced-colors, prefers-contrast, reduced
+  motion, display-mode: standalone) are false like in a normal browser (nbcnews: "IE 11 is not supported" banner)
+- CSS Grid: grid-column-end with a line number (also negative: start 2, end -2) - stripe.com headline was squeezed into
+  one of 12 columns
+- CSS Grid: two items in exactly the same grid area lie on top of each other instead of one under the other (text on a
+  picture, a second copy of a heading), text on such a layer keeps its colours
+- CSS: a positioned panel with height:0 and overflow hidden/auto (closed drop-down menu) shows nothing (euronews)
+- CSS: :not(:has(... :checked)) is true when the page opens (nothing is checked) - burger-menu pages hide their menus
+- CSS: position (fixed/absolute) on an element with display:contents does nothing - euronews no longer shows its page twice
+- CSS: a flex/grid item with position:relative is the containing block for absolute content inside it
+- Amiga build without the 68020 bit-field instructions (bfextu/bfset/bftst...). On some machines with CPU emulation
+  (JIT, e.g. PiStorm) they gave wrong results: the page class scan found nothing and CSS rules with classes did not
+  work (ppa.pl, eab.abime.net without layout). Normal shifts and masks are used instead (same speed on 040/060)
+- about:selftest: direct test of the bfextu/bfset/bftst instructions (shows whether the CPU or its emulation gets them
+  right - useful to report to the emulator author)
+- about:selftest: new checks - memory limits and addresses, stylesheet memory (50 rules), memchr/isspace and the page
+  class scan (the list of classes and ids on a page that lets AmiFire skip CSS rules for absent classes)
+- If the page class scan does not work on a machine (start-up check), AmiFire switches the class filter off and keeps all
+  CSS rules - pages get their layout back (uses a bit more memory). The start log says "css: przeglad klas strony ..."
+- JavaScript: regular expressions that start with ^ (without the m flag) are only tried at the start of the text instead
+  of at every position - much faster on big texts (Cloudflare's 2 MB answers were scanned this way on every request)
+- JavaScript: XMLHttpRequest and the page/frame start-up check only the beginning of the text for <?xml / <!doctype
+- JavaScript tip: on a 68040/68060 with FPU, set the FPU option of the JavaScript add-on to "automatic" - the FPU version
+  is much faster for scripts that compute a lot (Cloudflare verification)
+- New page about:selftest - checks the CPU (multiply, divide, shifts, bit operations), the C library, the CSS engine
+  (classes, descendants, :not, nesting, @media, var(), 1500 rules, stylesheets from the network) and the network (http and
+  https twice, keep-alive, checksums). If a page looks wrong only on one machine, open about:selftest and send the result
+  with "Report a problem with this page"
+- CSS Grid: grid-template-columns written over several lines (with [line names]) is read correctly
+- CSS: a child with a width or max-width in a column flexbox with align-items:center is centered also when the
+  container has text-align:center (gnome.org banners stuck to the left)
+- CSS: the "ch" unit is the width of the digit 0 (0.556 em) instead of half an em - text with max-width in ch wraps
+  like in other browsers
+- CSS: an invalid flex-direction value (e.g. "columns") is ignored instead of making a column (inline boxes such as
+  keyboard keys in the text broke the line)
+- CSS Nesting: a comment before a nested rule no longer breaks the rule (button backgrounds on gnome.org)
+- CSS: a button whose background is drawn by an ::after layer keeps its white text (no contrast correction)
+- SVG: attributes are found regardless of letter case (viewbox in HTML) - logos keep their proportions
+- JavaScript: atob()/btoa() are built in (written in C) - about 25 times faster on big data; Cloudflare's verification
+  decodes megabytes with them and took so long on a 68040 that the widget gave up ("overrun"). TextDecoder is faster too
+- JavaScript: mouse movement over frames: an element drawn as several pieces is measured as one rectangle (the
+  Cloudflare widget frame was only a small part of itself, so the pointer mostly missed it)
+- JavaScript: error stack traces (Error.stack) name every script by its real address, like other browsers - before,
+  scripts added by other scripts showed up as "<input>" and AmiFire's own built-in page code (its DOM, written in
+  JavaScript) was visible in every trace. Built-in code is now hidden like native browser code. Cloudflare's
+  verification (slashdot.org, mistrzowie.org) collects such traces
+- JavaScript: mouse movement reaches page scripts - when a page (or a frame inside it) listens for mousemove/
+  pointermove/mouseover, AmiFire sends the pointer path about 4 times a second (pointerover/out/enter/leave,
+  pointermove, mousemove with client/page/screen coordinates, movementX/Y and timestamps), also into frames from
+  other sites (verification widgets such as Cloudflare Turnstile). Pages without such listeners cost nothing extra
+- JavaScript: events inside a frame also reach the frame's window; event.timeStamp is high resolution like in other
+  browsers
+- Network: a reused (keep-alive) connection that returns leftovers of the previous answer instead of a new HTTP reply
+  is retried on a fresh connection - stylesheets and pictures no longer fail on some TCP/AmiSSL setups
+- JavaScript: frames from other sites also load when a script changes their address, and up to 12 per page (the
+  Cloudflare widget opens new frames on every try and for "Troubleshoot")
+- JavaScript: scripts and fetch() from blob: and data: addresses work (widgets that load the next part of their code
+  from a Blob)
+- JavaScript: real frames - an iframe added by a script from another site (verification widgets such as Cloudflare
+  Turnstile) is loaded with its own window and its own JavaScript context, talks to the page with postMessage
+  (correct origin and source) and is drawn in the page with its own styles; clicks inside it reach its scripts.
+  On mistrzowie.org the Cloudflare widget now appears ("Verifying...") - whether Cloudflare lets AmiFire through is
+  decided by Cloudflare
+- JavaScript: Shadow DOM (attachShadow, open and closed, slots), DocumentFragment/ShadowRoot have querySelector,
+  append, children etc.; events from the user and postMessage are trusted (isTrusted) like in other browsers
+- JavaScript: querySelector('#id') on another document or inside a shadow root finds the right element
+- JavaScript: inline-block elements with click handlers can be clicked
+- JavaScript: Web Workers (new Worker(), also from a Blob), MessageChannel and BroadcastChannel work - the worker runs in
+  its own scope and messages are delivered asynchronously like in other browsers
+- JavaScript: Streams API - ReadableStream (readers, pipeTo/pipeThrough, tee, for await), WritableStream,
+  TransformStream, TextEncoderStream/TextDecoderStream and fetch Response.body
+- JavaScript: about 250 standard browser interfaces are now visible to scripts (Navigator, Screen, Performance,
+  Crypto, DOMRect, HTML and SVG element classes, CSS rules...), and frames (iframe.contentWindow) see the same
+  classes as the main window. Cloudflare's "Just a moment..." page no longer says the browser is unsupported and
+  runs its verification (the Turnstile frame is not loaded yet - next step)
+- JavaScript errors name the missing property ("cannot read property 'x' of undefined") in the JS log
+- CSS: @scope (selector) { ... } rules are applied (sites that wrap their stylesheets in @scope)
+- Opening the menu or a panel (the three lines in the top right corner) no longer shows horizontal stripes: the page and
+  the menu are drawn off-screen and copied in one go (RTG screens)
+- JavaScript: floating elements with click handlers can be clicked - vBulletin profile tabs (Statistics, Friends,
+  Contact Info) switch again
+- JavaScript: new elements measured by a script before the page is laid out (offsetWidth) get the width of their text
+  instead of the whole window - vBulletin profile tabs (About Me, Statistics, Friends...) are shown again instead of
+  everything hidden under the "»" button
+- CSS: icons made with mask-image in empty blocks (also through nested var()) and ::before icons sized by height and
+  aspect-ratio are drawn (allegrolokalnie.pl header icons, android.com.pl category badges)
+- CSS: a submit button that contains only an icon (and a screen-reader label) is drawn as the page styles it, with the
+  icon, instead of a grey "Send" button (search field on allegrolokalnie.pl)
+- CSS: border-radius in pixels on boxes sized by their content: pill buttons are rounded like in Firefox (SPRAWDZ)
+- CSS: gap between the ::before icon and the text in inline-flex badges
+- CSS: vertical margins inside flex and grid items and inside table cells (standards mode) are kept like in Firefox -
+  paragraphs in flex boxes no longer stick to the box edges
+- CSS: grid columns "auto minmax(a, b)": free space is shared like in Firefox and the rest goes to the auto column
+  (side panels get their full width - android.com.pl)
+- Pages now get the language set in AmiFire (Accept-Language header): with German selected, YouTube, Google and
+  other sites show German instead of Polish. Google search from the address bar also uses the program language
+- CSS: line-height written as calc() without units (Tailwind 4 pages: calc(1.75 / 1.125)) - text lines no longer
+  overlap (nodejs.org)
+- CSS: grid columns minmax(0, calc(...)) with %, rem and nested calc(); free space goes to columns that have not
+  reached their maximum (timeanddate.com: the page no longer starts in the middle of the screen)
+- CSS: flex items stopped by max-width leave the rest of the row to justify-content (centred page content - nodejs.org
+  on wide screens)
+- CSS: :not() with a list of selectors (:not(.a, .b))
+- CSS: absolutely positioned elements inside flex and grid containers are drawn again (card titles over pictures,
+  badges, labels - e.g. android.com.pl)
+- CSS: "@media {" without a condition applies to all screens - pages styled with Stitches (natemat.pl) are no longer
+  shown without any style
+- CSS: grid-template-areas with up to 16 columns (12-column page layouts: side column next to the main story -
+  independent.co.uk)
+- CSS: horizontal card strips (grid-auto-flow: column, grid-auto-columns) are shown as one row like in other browsers
+  instead of huge stacked pictures (ign.com "Top Stories")
+- CSS: color-mix() colours (gnome.org cards), content-visibility: hidden (hidden mega menus - euronews.com),
+  collapsed accordions with grid-template-rows: 0fr, skip links moved above the screen with calc()
+- CSS: icons from mask-image and url() in CSS variables are loaded relative to the style sheet (arrows on
+  allegrolokalnie.pl were empty boxes)
+- CSS: inline SVG logo with height: 100% follows the CSS size, not its width/height attributes (android.com.pl: the
+  logo pushed the menu off the screen); images with max-height in % are limited by the box height
+- No more flickering stripes in the middle of the screen while typing in a text field (forum posts) or when part of
+  the page is redrawn: on graphics cards (RTG) every redraw is now prepared off-screen and shown at once
+- German translation: 51 texts improved (thanks to our German tester)
+- Scrolling on graphics cards (RTG): the newly drawn strip waits until the card has finished moving the picture,
+  so it can no longer be overwritten (stripes of old content when scrolling fast)
+- Fast scrolling with the mouse wheel: all wheel steps waiting in the queue are joined into one smooth scroll
+  (no more stripes of old content when scrolling quickly while pictures load)
+- While you scroll, pictures wait a moment (150 ms) before decoding, and the view after a layout change is drawn
+  off-screen and shown at once instead of band by band
+- Smoother scrolling while a page is still loading: no more horizontal stripes of old content when a picture
+  arrives during scrolling (the view is redrawn in one go after the page layout changed)
+- Problem reports: the page layout log is no longer overwritten by the report page itself
+- The checkerboard for semi-transparent backgrounds now also works for floating and absolutely positioned boxes
+  (the dark layer behind picture popups was still solid black in 0.9.444)
+- Semi-transparent backgrounds (opacity 0.5 - 0.94, e.g. the dark layer behind picture popups) are drawn as a fine
+  checkerboard, so the page shows through
+- JavaScript: scrolling after a script changed the page sends a scroll event - picture popups (vBulletin lightbox on
+  eab.abime.net) close when you scroll, like in other browsers
+- JavaScript: scripts now know how far the page is scrolled (scrollY, scrollTop, getBoundingClientRect relative to
+  the view) - picture popups (vBulletin lightbox on eab.abime.net) open centred where you are, not at the page top
+- JavaScript: the 0.9.441 change for picture popups is reverted (the picture did not open at all) - back to 0.9.440
+- JavaScript: elements placed by a script with position absolute + left/top are measured at that position - picture
+  popups (vBulletin lightbox) open in the middle of the screen and no longer drift away on the next open
+- Forms: drop-down lists keep up to 512 options (was 64) - a preselected option further down the list (vBulletin
+  "Forum Jump") is no longer reset to the first one. With JavaScript this made a click on a forum picture open the
+  User Control Panel (the script saw a "changed" list and jumped to it)
+- JavaScript: several form fields with the same name are matched in page order, and a list only takes a value it has
+- JavaScript: XMLHttpRequest now has responseXML (and DOMParser reads text/xml) - vBulletin forums (eab.abime.net)
+  open attachment thumbnails in their picture popup instead of jumping to the user control panel
+- JavaScript add-on: the option is now called "Allow only whitelisted sites" (yes/no) - "yes" runs scripts only on
+  sites added to the list with +, "no" runs them everywhere except sites marked with - (settings are kept)
+- "Report a problem with this page" now attaches the page itself automatically: page source (HTML), its style
+  sheets (CSS) and the layout AmiFire calculated, together with the logs - just describe the problem and click
+  "Send and show link". If the debug log is off, the report page offers "Turn on the debug log and reload the page"
+- CSS: "max-width: 100%" in a later rule replaces an earlier "max-width" in px - pictures in news cards get the full
+  card width instead of a small thumbnail (android.com.pl), code boxes are as wide as in Chrome (nodejs.org)
+- CSS: "height: 0" together with "min-height: 100%" (side panels in a grid) is no longer zero high - the dark "Latest
+  news" panel on android.com.pl shows its background and text
+- Tables: a cell with a fixed width (<td width="175">) keeps that width and long text wraps inside it, like in other
+  browsers - on forums (vBulletin, eab.abime.net) the user info column no longer gets wide and squeezes the posts
+- Forms sent with POST include the Origin and Referer headers (only the site address, like other browsers) - some
+  sites reject forms without them; DuckDuckGo's "select all ducks" check said "That wasn't quite right" every time
+- DuckDuckGo search from the address bar asks the same way as the search box on the start page - no more duck
+  "are you a human" challenge for every search
+- Animated GIFs (e.g. the Boing Ball on eab.abime.net) no longer draw over the address suggestions, the menu or
+  the right-click menu
+- Tabs: the tab under the mouse pointer gets a thin outline instead of a dark filled box
+- Right-click menu: "Report a problem with this page" is translated (English, German) - it was always in Polish
+- Text boxes (forum posts, comments): select text with the mouse (drag) or with Shift + arrow keys, Amiga+A
+  selects everything, Amiga+C copies and Amiga+X cuts the selection, typing or Backspace replaces it
+- Text boxes: Tab inserts a gap (4 spaces) instead of jumping to the next field
+- Text boxes: the scroll bar on the right can be dragged with the mouse
+- "Scrolling synced with the screen refresh" now also works on AGA/ECS screens (waits until the beam is below the
+  picture). On RTG graphics cards the card refreshes on its own, so the option usually changes nothing there
+- Menu "Minimize" now iconifies AmiFire like other Amiga programs (e.g. WhatsAmi): the window closes and an AmiFire
+  icon appears on the Workbench - double-click it to get the window back at the same place and size. On its own
+  screen AmiFire moves the screen to the back and puts the icon on the Workbench as well
+- Soft hyphens (&shy;) are no longer shown as "-" in the middle of words (de.wikipedia.org: "Wies-lauf-tal-bahn")
+- Text with white-space: pre inside a paragraph (eab.abime.net [CODE2]) keeps the space in front of it - before,
+  "foo bar foo" was shown as "foobar  foo"
+- Address bar: double click selects the word under the pointer (between / . - and so on), triple click selects the
+  whole address, like in other browsers
+- Password manager: fills in the login on forums whose user name box already contains a text like "User Name"
+  (vBulletin, e.g. eab.abime.net) - before only the master password was asked and nothing was filled in
+- Scrolling on RTG screens: the newly shown strip of the page is drawn off-screen first and copied in one go - no
+  more flickering horizontal bands while scrolling fast. New option in Settings: "Scrolling synced with the screen
+  refresh" (waits for the vertical blank - fewer tearing lines, a bit slower)
+- Menu (three lines): separator above Quit and a new "Minimize" item (own screen goes behind Workbench, a window on
+  Workbench goes behind the other windows)
+- Very big style sheets (over 1 MB, e.g. ubuntu.com) are read to the end - the rules at the end of the file were
+  lost (ubuntu.com showed six "Your submission was sent" notices at the top)
+- CSS variables set by a class on <body> or <html> (body.is-dark { --bg: ... }) are used by the body's own colours -
+  dark themes chosen with a class on body show dark again (ubuntu.com was white)
+- Progressive JPEGs (about a third of photos on the web) are now decoded by the built-in decoder too - small
+  thumbnails of big progressive photos are built from the first (coarse) scans only, several times faster than the datatype
+- Tables: the caption (e.g. the title of Wikipedia infoboxes) is shown again when the table has <tbody>, and it is
+  centred over the whole table instead of sitting in the first column
+- Tables: a long cell spanning several columns (colspan) widens the columns in proportion to their content, like in
+  Chrome - the label column of Wikipedia infoboxes is narrow again and the values get more room
+- Pictures cropped to their box (object-fit: cover, e.g. rawstory.com, ppa.pl): no more stripe of random pixels on the
+  right edge - the crop was centred on the bitmap width, which is rounded up and its extra columns are never drawn
+- Flex rows: a growing item with overflow: hidden (one-line title with "...") shrinks to the free space - long
+  titles end with "...", the date next to them stays inside the box and the green "NEW" label no longer covers it
+  (ppa.pl/gry lists)
+- CSS grid with equal columns (1fr 1fr): a panel with overflow: hidden no longer gets wider because of a long
+  one-line title - the columns stay equal and the title is cut (ppa.pl/gry: the right table went off the page)
+- Own JPEG decoder (baseline JPEGs - most photos on the web): decodes directly at 1/2, 1/4 or 1/8 size for
+  smaller pictures, so thumbnails of big photos are several times faster and use less memory; no system datatype
+  and no temporary file in T:. Progressive JPEGs still use the datatype. Settings: "Built-in PNG and JPEG decoders"
+- Settings: presets at the top (PiStorm / Emu68, 68060, 68040, 68030, A1200 / 68020) - one click sets animated GIFs,
+  largest image, image prefetch, disk cache, TrueType fonts and smoothing for that kind of Amiga
+- Settings: choosing Deutsch works again (the language link was broken by a too small buffer)
+- "Report a problem with this page" opens about:paste already filled in (address, version, all logs ticked) -
+  just click "Send and show link"
+- Menu: "Donate" under About (about:donate)
+- Tabs: a tab under the mouse pointer is gently highlighted
+- Add-ons: "Fast images" hidden until its server is ready
+- Forms: a submit button with an empty value (value="") is empty like in Chrome instead of showing "Send" -
+  forum.amiga.org: the search button no longer sticks out of the search box
+- HTTPS with AmiSSL 6.x (OpenSSL 4.1, amissl_v41x.library): AmiFire tries AmiSSL 5 first and then AmiSSL 6 - after
+  updating to AmiSSL 6 pages no longer fail with "HTTPS needs AmiSSL 4.x/5.x". The radio plugin too.
+- JavaScript: document.documentElement.clientWidth (jQuery $(window).width()) is always the window width - Roundcube
+  (Elastic skin) switched after a moment to the phone layout (only the message list, no menu and folders)
+- Faint decorative pictures behind text (position: absolute, opacity below 0.5, negative z-index) are not drawn -
+  ppa.pl articles: the big Zorro screenshot covered the list and pushed the left menu off the screen
+- Forms: a text field that grows in a wrapping flex row (Bootstrap "input-group", Roundcube login) takes the rest of
+  the line instead of 40 px
+- "position: fixed" boxes inside a "position: relative" block are no longer moved with that block (Roundcube demo box)
+- "position: sticky; bottom: 0" with "align-self: flex-end": the side panel starts at the top of its column, as you
+  see it in Firefox right after the page opens (css3test.com: the menu on the right was at the very bottom)
+- JavaScript: ES modules (<script type="module">, import ... from "./file.js") are loaded and run - css3test.com works
+  (it showed 0% before), score 80%
+- JavaScript: feature detection ("transform" in el.style, CSS.supports(), style.length) asks the real AmiFire CSS
+  parser, so pages see what AmiFire really understands
+- "max-width: none" in a later rule (wider screens) removes an earlier "max-width: 720px" - whole page columns
+  were stuck at the narrow width (bankier.pl: side column under the articles instead of next to them)
+- "font: inherit" (page resets like "h1, h2, h3 { font: inherit }"): headings take the size, weight and slant of the
+  surrounding text instead of the big bold default (wp.pl, o2.pl, wprost.pl, interia.pl)
+- CSS grid: "repeat(auto-fit, minmax(max(15.5rem, ...), 1fr))" uses the real minimum column width, and columns
+  inside a "1fr 300px" grid know their width - lists are no longer squeezed into too many columns (android.com.pl)
+- Start from Shell: AmiFire opens local files (AmiFire RAM:page.html, Work:docs/index.html), addresses without
+  http(s):// (AmiFire www.amiga.org) and several of them at once - each in its own tab
+- Start from Workbench: HTML files whose icon has AmiFire as default tool, or files Shift-clicked together with
+  the AmiFire icon, are opened
+- An address like "127.0.0.1:8080/page" at start no longer brings up the "Please insert volume" requester
+- Help page: keyboard shortcuts written with the Amiga key (Amiga+T, Amiga+L ...); Ctrl+key works as well
+- QR code button left of the downloads icon: shows the address of the current page as a QR code - scan it with a
+  phone to open the same page there. On by default, can be switched off in Settings
+- Star at the end of the address bar (like in Firefox): one click adds the page to bookmarks, another removes it;
+  filled star = page is in bookmarks; lights up under the mouse like the other buttons
+- Backgrounds "linear-gradient(white, rgba(255,255,255,.75)), url(photo)": the almost solid gradient lies over the
+  photo, so the box gets the gradient colour, not the photo (gimp.org: the intro text was unreadable on the brushes)
+- SVG logo with width="100%" height="100%" inside a link takes the size of the box around the link
+  (theverge.com: small "The Verge" logo in the top menu was missing)
+- SVG pictures turned by "transform: rotate(-90deg)" / "rotate(90deg)" are drawn rotated, also with
+  "transform-origin: 0 100%" (theverge.com: the big "The Verge" logo stands vertically at the left edge instead
+  of lying across the top story)
+- JavaScript: FileList, DataTransfer and ImageData objects - html5test.com runs to the end (269 of 555 points)
+  instead of "Test has failed: FileList is not defined"
+- CSS variables: page themes with thousands of variables in one rule (theverge.com: ~3000 on <body>) are read
+  completely - variables near the end used to be lost (thumbnail sizes, picture proportions, colours);
+  theverge.com front page is now almost exactly like in Chrome
+- CSS grid: column sizes written as "clamp(120px, 16%, 160px)" (percent of the grid, kept between the limits)
+- Pictures with "width: 100%; height: auto; aspect-ratio: 186 / 161" get their height from the aspect ratio even before
+  (or without) the picture itself (rawstory.com: card thumbnails were flat)
+- Flexbox: a fixed-width item keeps its left/right margins (thumbnail with "margin-right: 16px" before the text)
+- Flexbox: "max-width" stops a growing item (cbc.ca/news: card photo 220 px, the text gets the rest);
+  in wrapping rows "flex: 220px" wins over "width: 120px" like in Chrome
+- CSS container queries ("@container (min-width: 700px)", also named containers): the condition is checked
+  against the width of the element's container ("container-type: inline-size" / "container: name / inline-size"),
+  not the whole window; rules for a container name that is not on the page are ignored like in Chrome
+  (zdnet.com, cnet.com, theverge.com cards: small cards no longer get the wide-card layout)
+- Flexbox: "flex: 270px" (only a size) means "grow and shrink from 270px" like in Chrome - such items used to
+  stay at 270px and squeeze the text (cbc.ca/news: the top story was a narrow strip with one word per line)
+- Flexbox: an "inline-block" child of a flex row that grows fills its place like a normal block
+  (cbc.ca/news: the top story package is full width again)
+- "height" + "aspect-ratio" without a width gives the box its width (square / 3:2 thumbnails next to the text
+  were 0 px wide; radio and telepolis pages much closer to Chrome)
+- Inline blocks with only pictures inside are exactly as wide as the picture (were 2 px wider - rows of
+  300 px pictures could drop the last one to the next line)
+- Flexbox "flex-wrap: wrap" with "justify-content: center": every line is centred, not only a single child
+  (golem.de cookie window, alistapart.com)
+- Forms: hidden fields inside a hidden part of the form (display: none) are sent like in other browsers - the
+  DuckDuckGo picture challenge ("Select all squares containing a duck") kept saying the answer was wrong
+- Mouse pointer turns into a hand over buttons, check boxes, radio buttons and drop-down lists (not only links)
+- Text written straight into an element with "display: table" (p, div) is shown - it used to disappear completely
+  (golem.de cookie window: the explanation text under the buttons)
+- CSS grid: column sizes come from "grid-template-columns" when items span several columns ("grid-column: 1 / -1",
+  "5 / -1", named lines like "main" / "full"): fixed tracks, minmax() limits (also with calc() inside) and fr shares
+  like in Chrome - centred page columns on gnome.org, full-width rows no longer squeezed to the content
+- "grid-column: 5 / -1" (end line counted from the end) spans to the last column instead of one column
+- CSS "translate", "scale" and "rotate" properties work like the same functions in "transform" (centred pop-ups
+  with "translate: -50% -50%", elements hidden with "scale: 0", arrows turned with "rotate: 180deg")
+- RTG screens: transparent PNG/WebP pictures are mixed with the background really painted under them (gradients,
+  background pictures) - forum.amiga.org logo sits on the header without a blue box around it
+- Wikipedia navboxes: long lists ("Amiga chipsets", "Amiga custom chips") wrap inside the frame - a no-wrap item
+  moves to the next line as a whole instead of sticking out to the right
+- rawstory.com: footer columns side by side ("flex: 1 1 auto" now clears an earlier flex-basis), white headline on the
+  "Top Story" photo readable (text over a full-size picture keeps the page colours)
+- forum.amiga.org: menu bar dark blue like in Firefox ("background: url(...)" without a colour clears the earlier colour)
+- CSS nesting (rules inside rules, "&.class"): pages built with it get their styles - rawstory.com now has its header,
+  menu, two columns of stories and cards instead of a blank top and one long column
+- Background gradients that fade to transparent ("blue 0 60%, transparent 40%"): the colour is painted on the top
+  part of the box (ms.now: blue band under the headline), text below keeps its own colours
+- CSS :not(:has(x)) works (ms.now: no empty 90 px advert band above the header)
+- Add-ons and Downloads panels: the page scroll bar no longer paints over their right edge (light/dark stripe
+  next to the switches and file names while images loaded or a download was running)
+- New: AmiFire.000 - a version for the 68000/68010 (A500, A600, A2000 without a turbo card) in the package next
+  to AmiFire (68020+). JavaScript and radio need a 68020+, so on a 68000 they are not started
+- JavaScript per site (like jssites.txt in Amelinium, but in the settings): the JS add-on page has a list of sites
+  with "always JS" / "never JS" / remove and a field to add a site; new option "Where to run scripts: all sites /
+  only sites from the list". Right click on a page: "JavaScript on this site: turn on / turn off" (saved, page reloads).
+  A domain covers its subdomains (ms.now = www.ms.now)
+- Settings: a longer settings file (many add-on options) is read completely (was cut at 2 KB, so the last add-ons
+  could forget their state)
+- JavaScript: the cache of compiled scripts works with big pages too (was deleted completely above 6 MB, so pages like
+  Wykop compiled all their scripts again on every visit); new option of the JS add-on: cache size 8/16/32/64 MB
+  (default 32 MB), the oldest scripts are removed first
+- JavaScript: when scripts hit the time limit, the page built so far is kept (was "HTML 0 B" - the page fell back to
+  its version without scripts, so it looked broken from time to time)
+- Gray screen: all mouse pointers are white with a black outline (were black on dark gray, hard to see)
+- Faster pictures: from srcset the smallest variant that is not narrower than the picture on the screen is loaded
+  instead of the big src (less data from the network and less decoding); only when the width on the screen is known
+  and the variant is on the same server, so pages look the same
+- CSS grid: percentage columns (30%, minmax(220px, 29.65%)) keep their width; a grid with fewer items than columns
+  keeps the empty columns (a 300 px sidebar column); flex-grow is ignored inside a grid (PCWorld article list)
+- Start log shows how many gray levels the gray screen palette has (for reports about grayscale quality)
+- min-width in percent wins over a smaller max-width (CSS 10.4): phpBB pages with min-width: 90% use the whole
+  wide screen (Amiga-Future at 1920 px)
+- Selectors with three or more :not() in a row work (WordPress block themes: content width of the page was not
+  limited and the columns stretched over the whole screen)
+- JavaScript: pages with more than 24 <script> tags now run their last scripts too (sliders, menus and carousels
+  at the end of WordPress pages were never started - GenerationAmiga news slider)
+- Carousels built by scripts (Owl, Slick): only the slides in the visible window are shown, as wide as the box
+  (were stacked one under another); unmeasured elements no longer look "scrolled past" to sticky-sidebar scripts
+- Slides hidden with transform: translateX(-100000px) until a script shows them are hidden (were all drawn at the
+  left edge of the page)
+- Positioned boxes: a relative box is painted above an earlier absolute one (gray half-bar over "Top Stories"),
+  also inside z-index boxes (title of a slide under its shadow)
+- <svg viewBox> with width:100% and no size: as wide as its box, height from the ratio; visibility:hidden SVG keeps
+  its place (sidebar slider frames)
+- A float with negative side margins is not squeezed ("Top Stories" label broke into two lines)
+- display:table with height: absolute boxes inside use its height (top: 50% - icon in the middle)
+- A page with only background pictures (no text) loads them
+- Acid3 final page: no "FAIL" and no "YOU SHOULD NOT SEE THIS" any more, the green box is complete
+  - <object data="picture.png"> shows the picture (long attribute values lost their last 6 characters)
+  - :visited works for addresses loaded in frames of the page (no browsing history is used)
+  - smooth (anti-aliased) big text no longer paints its empty font area over boxes next to it
+- Absolutely positioned blocks after text in a line start below that line (static position like in other
+  browsers); body { position: relative } is the containing block of absolute boxes
+- Later positioned boxes are painted above earlier ones (document order)
+- SVG: <svg:svg> in XHTML pages, default size 300x150 when the drawing has no size or ratio, absolutely positioned
+  SVG lies outside the text flow
+- A block with a fixed width and too wide margins keeps its width (the right margin is dropped, CSS 10.3.3)
+- A block with a fixed height and only boxes inside (no text) keeps its height, the content sticks out
+- Hidden elements end where browsers end them: an unclosed <div> inside a list item ends at </li> (Radio Nowy Swiat
+  at 1280 px showed only its header), "<div" inside scripts and comments is not counted, long custom element names
+- CSS grid: reversed lines (grid-column: 3 / 2) placed like in other browsers (Filmweb sidebar at 1280 px)
+- z-index below zero: a picture lies under the title box of its card
+- A fixed-height column with a scrolling list (overflow-y: auto) is cut to its height and can be scrolled with the
+  mouse wheel (news list next to the main picture)
+- Acid3: the page is now aligned pixel for pixel with the reference (negative top margin of body)
+- Tables: a table border wraps the table (was drawn over the whole width and stayed open for the rest of the page),
+  cell borders lie outside the padding (cells as big as in other browsers), empty cells with border or padding are
+  shown, border-style: hidden in collapsed tables hides cell borders
+- Floats and absolute boxes keep the top margin of their first child and the bottom margin of the last one; a box
+  sized by its content counts the right margin of a fixed-width child
+- A left float that does not fit next to another float moves below it (was squeezed)
+- z-index 1..9 painted in the right order (picture under a title box with z-index 2), inline-blocks painted above
+  backgrounds of later blocks
+- ::before/::after with display:none are not shown; an invisible ::before (opacity:0) no longer paints its background
+  on the element (AmigaPortal forum list was dark)
+- justify-self: end in a grid without columns (title box over a picture)
+- Big text: built font sizes are kept for other pages (no redrawing of the whole font on every page on the Amiga)
+- Acid3 final page looks like the reference: <html> box (width, margin, border) on the page background, coloured
+  boxes in one row, big "Acid3" and "100/100", text shadow
+- Big text: headings of 48-100 px drawn in their real size (three large sizes chosen per page; before max. 40 px)
+- text-shadow (one shadow without blur), color: transparent, vertical-align: <length> for inline-blocks,
+  box-sizing: inherit (*{box-sizing:inherit} - columns of exact width), background-clip: text (gradient headings
+  drawn in the gradient colour)
+- inline-block: right padding inside the box (was outside, wider gaps), exact width of empty boxes, negative side
+  margins, baseline of empty boxes at their bottom edge (like other browsers)
+- float:right after text in a line stays in that line when it fits (was always on the next line), negative right
+  margin of floats and blocks
+- Selectors: :first-child + * on <body> (elements of <head> are not its siblings), id=" "
+- Links with target="_blank" open in a new tab (option in Settings - Speed)
+- Own screen: overscan setting (Text / Standard / Maximum / Extreme - e.g. 736x566 PAL), also chosen in the screen
+  mode requester; option to show pages in greyscale on a 16 (or 256) colour screen - faster scrolling on AGA
+- Acid3: 100/100 - JavaScript DOM:
+  - frames (<iframe>/<object>) added by a script load their page from the same server into contentDocument (HTML, XML,
+    SVG, XHTML with its scripts) and fire onload; changing src loads again; frames from other servers (ads) are not
+    loaded (speed)
+  - document.open/write/close in a frame document, the doctype is the first node of the document
+  - document.styleSheets / style.sheet: cssRules (live), insertRule, deleteRule; <img>.height from CSS
+  - getSVGDocument(), SVG getNumberOfChars()
+- JavaScript pages driven by chains of short timers (Acid3: one test every 10 ms) run much faster on the Amiga: one live
+  step runs the chain up to 1 s ahead (at most 100 ms of work) before the page is laid out and drawn again - before
+  every single timer cost a full redraw, Acid3 needed many minutes (score slowly growing from 68 to 92)
+- Live pages stay live while a short timer is waiting, independent of the Amiga clock
+- Faster page layout: text widths measured once per layout and reused - tables, flex boxes and floats measure the same
+  text several times (smallest and widest size, nested boxes); on the Amiga measuring text is the most expensive part
+  of the layout. The layout result is exactly the same
+- JavaScript pages kept live by fast timers (Acid3 waiting loop) are counted in steps, not by the clock - a clock
+  change during the page (network time) can no longer stop the page. 
+- JavaScript log: a line when a live page stops, with the reason
+- JavaScript on slower Amigas: timers run during loading only for 2/3 of the script time limit - the rest continues
+  step by step afterwards instead of the whole run being cut off ("interrupted") without a result; a page waiting
+  in a fast timer loop (Acid3 "retry") stays live while the loop runs
+- Pages with big scripts inside the HTML are read faster by the JavaScript add-on (end of <script> found without
+  a slow case-insensitive search)
+- Acid3: 93/100 (was 26; 92 on a 68040 in the emulator) - JavaScript DOM much closer to other browsers:
+  - getComputedStyle reads the page's <style> sheets (cascade, specificity, !important, inheritance, @media
+    queries incl. not/only), invalid values are ignored
+  - <iframe>/<object> have their own document (contentDocument / contentWindow)
+  - Range (setStart/End, extract/clone/deleteContents, insertNode, surroundContents, toString, live updates),
+    NodeIterator and TreeWalker as in the DOM standard, DOMException codes, createDocument / DocumentType,
+    createElementNS name checks, table insertRow in thead/tfoot, implicit <tbody>, select.add, initUIEvent
+  - selectors: CSS escapes (\2003), :lang(), :first-child on the root, :checked only on radio/checkbox
+  - scripts with data: addresses (data:text/javascript,...) run
+  - pages whose timers keep changing the page (fast setTimeout chains) keep running while they do (up to 5 minutes);
+    before they stopped about 3 s after loading
+- Acid2 face is now drawn correctly (eyes, no red block): text and pictures in a line are painted above floats
+  of the same level (CSS painting order: block backgrounds, floats, inline content) - also on normal pages where
+  a float with a background overlapped text or images
+- Acid1: floats that do not fit beside earlier floats keep their top margin when they move down; a float with
+  a fixed height is no longer stretched by floats inside it (they stick out, as in CSS)
+- A dead server no longer freezes AmiFire for minutes: connecting gives up after 20 s (page icons: 5 s). An icon
+  that could not be fetched (e.g. amiga.org down) is not tried again at every start - "fetch missing icons"
+  on the start page still retries
+- Fix: 0.9.374 crashed (Software Failure #80000008) or hung at the first https:// connection, e.g. when fetching
+  a tile icon. It was built with a newer AmiSSL SDK (6.1) that does not match AmiSSL 5.x - AmiFire is now built
+  with the AmiSSL 5.27 SDK again
+- CSS background images are drawn: background-image with background-repeat (repeat, repeat-x, repeat-y,
+  no-repeat), background-position (px, %, left/center/right) and background-size (px, contain, cover), clipped to
+  the box and under its content - page headers, banners, gradient bars and patterns look like in other browsers.
+  Before only the average colour of the picture was used; it is still used while the picture loads, when pictures
+  are off and for very large backgrounds (memory). Small tiles (1-4 px gradients) are widened once when decoded,
+  so drawing needs few blits. background-attachment: fixed is not drawn (colour only)
+- "background: <colour>" now removes a background picture set by an earlier rule (CSS shorthand)
+- A background picture on <body> covers the whole page from its top-left corner (CSS: it belongs to the canvas)
+- background-position "bottom" / "top right" (vertical word first) and positions written before url() in the
+  "background" shorthand were read wrong
+- <img width="100%" height="15"> keeps the height from the attribute (was square)
+- position: absolute with top/bottom in % inside a box with padding: % of the padding box height (was content height)
+- Text selection with TrueType fonts: the highlight follows the mouse again (widths were measured with the bitmap font)
+  and the selected text is drawn anti-aliased
+- Password manager: [show] / [hide] next to [delete] reveals the password of one entry
+- YouTube player: stream requests use the same app identity as the address request; when YouTube answers 403
+  (iOS streams may need an extra token on some networks) AmiFire retries with the Android VR client
+- YouTube "Watch in AmiFire" link opened www.youtube.com/about:video-yt... (resolved as a page path) - fixed
+- Add-ons panel: the highlighted row draws the settings gear and description in the text colour - with some themes
+  (Nyan Cat) the highlight had the same colour and they disappeared
+- YouTube: "Watch in AmiFire" (and the thumbnail) opens the player in a new tab - the video page stays, like the
+  Video add-on on other sites
+- YouTube videos play in AmiFire: on a video page (YouTube add-on) click the thumbnail or "Watch in AmiFire" - the
+  Video add-on player opens. Picture H.264 240p (360p with quality 480p in the Video add-on options) and AAC sound
+  come as two separate streams (YouTube DASH), downloaded in 1 MB pieces at full speed (one big request is held by
+  YouTube to ~40 KB/s). The player now understands fragmented MP4 (moof/trun) and sound from a second file
+- The YouTube add-on is now on by default (also for existing settings - turn it off in Add-ons if you do not want it)
+- Addresses up to 1536 characters (YouTube stream addresses are ~1100)
+- YouTube hung at "Downloading... 283 KB": one header line (security policy) alone is over 8 KB - such a line is now
+  skipped to its end; a header like "connection-allowlist-..." is no longer mistaken for "Connection"
+- YouTube plugin: search results and video pages work again - the page is now requested without gzip, so it is read
+  in 8 KB pieces (a gzipped 1.2 MB page had to be unpacked in memory at once and the list came out empty)
+- Wikipedia articles hung on "Connecting...": Wikipedia now sends over 8 KB of response headers (security policy),
+  more than AmiFire's header buffer - the rest of the headers was taken as the page and the browser waited for the
+  timeout. Now long unused header lines are dropped while reading (cookies, redirects and content headers are kept)
+- CSS grid: when tracks have a maximum (minmax(0, 96rem)) and there is no 1fr track, the free space follows
+  justify-content (center, end, space-*) - tailwindcss.com centred on Full HD
+- CSS keywords initial / unset / revert now reset common non-inherited properties to their initial value (order,
+  flex, position, float, width, min/max sizes, offsets, padding, transform, overflow ...). Before the declaration
+  was ignored and an earlier value stayed - e.g. order: 2 from a narrow-screen rule kept the sidebar on the wrong
+  side at 1280/1920 px (nationalgeographic), filmweb.pl layout fixed
+- Wide screens (Full HD 1920 px, e.g. PiStorm): CSS grid tracks with a maximum (minmax(0, 48rem),
+  fit-content(300px)) are not wider than it, the free space goes to the 1fr tracks (MDN: text column 768 px with
+  sidebars around it); empty auto tracks (auto 160px 860px 300px auto) share the free space evenly, so the page
+  is centred (fakt.pl, businessinsider.com.pl); a flex item with margin: 0 auto and max-width is centred (amibay)
+- Media queries level 4: and / or / not with nested parentheses - e.g. (min-width: 600px) and (not (min-width: 1000px)),
+  (min-width: 1000px) or (max-width: 100px), (not (max-width: 900px)). Before, any query with "not (" was
+  always false and "or" did not work - wide pages (1280 px) got the tablet layout (computerbase.de: sidebar
+  across the whole page)
+- The same picture used twice with different padding/margins (img + img { padding-left: 4px }) no longer moves
+  every copy - each keeps its own spacing
+- CSS grid: grid cells have no table cell spacing or padding any more - columns as wide as in other browsers
+  (224 px columns are 224 px)
+- Negative width/height/padding values are ignored as invalid (height: 0; height: -1px stays 0)
+- A block with a fixed height in px holding only pictures keeps its height, the picture may stick out (like in
+  other browsers)
+- <img width="50%"> and width: N% on an absolutely positioned picture: % of the containing block
+- Absolutely positioned or floating elements with display: table-row / table-cell become blocks; absolutely
+  positioned elements directly inside a CSS table are drawn
+- Tables: position: relative on cells, rows and row groups (tbody, thead, tfoot) moves them like in other browsers,
+  drawn above earlier absolutely positioned content; a background on tbody/thead/tfoot shows under its cells
+- Standards (Web Platform Tests): checked now also against CSS grid, values, sizing, positioning, display, align
+  and box tests (5281 tests). Fixed: height: calc(% + px) also with negative %, % offsets with 1/100 % precision,
+  a positioned float is the reference box for absolutely positioned elements inside it, position: relative with %
+  (left: -50%, top: calc(25px + 50%)) and with translateX(-50%) centring; the "full width" trick
+  (left: 50% + margin-left: -50vw) keeps working
+- Esc stops JavaScript again: the key comes as a character (VANILLAKEY 27), the script wait loop only looked for the
+  raw Esc key - now both (STOP button worked). On "live" pages (timers, animations) Esc also stops further script
+  steps until the page is reloaded
+- Inline <svg> with width: 100% (often an empty spacer that keeps the picture proportions) is as wide as its box,
+  not as its width="1032" attribute - github.blog: the news grid has two equal columns instead of one wide and one
+  1 character wide
+- Grids and tables with a fixed width and CSS "gap" are not narrowed by the gap at both edges (columns as wide as in
+  other browsers)
+- CSS container queries (@container, Tailwind v4 "@lg:grid"): evaluated against the window width - vercel.com and
+  other new sites get their desktop layout
+- HTTPS with older AmiSSL 5.x: AmiFire asked for the newest AmiSSL interface (5.27) and without it worked without
+  HTTPS (https:// addresses turned into http://). Now it uses any AmiSSL 5.1 or newer. The start log
+  (Log/AmiFire-start.log) has a line "siec:" with the AmiSSL state; the error page says why HTTPS is not available
+- TCP/IP stack or AmiSSL started after AmiFire: they are picked up at the next page load
+- Flexbox: widths in % of items in a row with "gap" are counted from the whole row (calc((100% - 60px) / 4) with
+  gap 20px gives 4 items that fill the row exactly) - national-geographic.pl carousel
+- Long style="" attributes (up to 2 KB) are read completely - CSS variables at the end were lost before
+- "Skip to content" links placed above the page with top: 0 and translateY(-100%) stay hidden (theverge.com)
+- CSS calc(): multiplication, division, brackets and min()/max()/clamp() with % and px mixed are computed exactly
+  (calc(.5 * (100% - min(100vw, 120rem)) + 24px)); left/top/right/bottom in % keep their px part (svelte.dev)
+- Style sheets linked with the "disabled" attribute are ignored (web.dev and developer.chrome.com were shown in their
+  dark theme)
+- CSS grid: "grid: auto-flow / repeat(3, 1fr)" and minified track lists without spaces ("minmax(0,.82fr)minmax(0,1fr)")
+  give the right columns (web.dev, bun.sh)
+- width: fit-content / max-content (Tailwind w-fit, size-fit): the box is as wide as its content (astro.build icons)
+- "Skip to content" links moved above the page with translateY(-200%) stay hidden
+- Fix (0.9.349): player buttons with their own background and an icon-font symbol show their "Play" label again and can
+  be clicked - radiofm-online.com (AntyRadio) plays again
+- CSS variables that the page sets later from a script (style="--volume: 0.25") are used also when the style sheet
+  only has a fallback value - deepmix.net volume knob now moves with the slider
+- Sliders (input type="range"): the whole area set by the page reacts to clicks and the value follows the click
+  point like in other browsers (deepmix.net volume was imprecise)
+- Form fields: <input type="range"> is a real slider - click sets the value and the page script gets it
+  (deepmix.net volume); also a page's own slider built over an invisible native one works
+- Drop-down lists whose options are script buttons (<button role="option">) open as a menu and the chosen option
+  goes to the page script (deepmix.net QUALITY 128 kbps, SERVER); several such buttons before their lists work
+- Fix (0.9.349): buttons drawn from CSS graphics are clickable again - deepmix.net "play" starts the stream; any
+  transparent element with a script click handler can now be clicked anywhere on its area
+- CSS drawing: triangles made from borders (width: 0; height: 0; border-left: 24px solid; top/bottom transparent -
+  "play" symbols, arrows), round outlines (border-radius: 50% + border) also on absolutely positioned elements
+- Buttons with a fixed size that contain only CSS graphics (circle, triangle, icon) are drawn as designed instead of
+  showing their accessibility label ("Play stream") - deepmix.net player
+- Monospace text uses the font size set by the page (TrueType fonts): big headings in monospace are big
+  (deepmix.net "DEEP MIX RADIO"); default monospace text stays 13 px like in other browsers
+- With the JavaScript add-on: pages that hide their content until a short CSS "reveal" animation runs
+  (opacity: 0 + animation ... forwards) now show it - polsatnews.pl was empty below the header
+- CSS grid written with the "grid: rows / columns" shorthand gets its columns (tvn24.pl: three teasers in a row)
+- CSS: :checked and :disabled selectors (state from the page HTML) - tabs built only with CSS radio buttons now show
+  their first tab (polsatnews.pl "Najnowsze", dobreprogramy.pl program lists were empty)
+- CSS: "~" sibling selectors look further back (8 instead of 4 elements) - Tailwind "peer" tabs work
+- CSS grid: several items placed in the same cell (grid-area: 1/1) lie on top of each other like in other browsers,
+  not one below the other (gazeta.pl, sport.pl: headline over the photo)
+- Blocks with margin-left: auto and a width are aligned to the right edge
+- CSS grid: rows stay aligned across columns when an item spans several rows (a news list two rows high next to
+  tiles - the tile from the third row no longer jumps up under the list; interia.pl), negative line numbers
+  (grid-column: -2 = last column) are understood, and an empty placeholder inside a grid keeps its cells
+- Pages whose style sheet changes a CSS variable deeper in the page (e.g. dark sections with
+  --background: #000) now look the same on every load - before, the result depended on how the sheet arrived
+  from the network (filmweb.pl: dark tiles sometimes grey)
+- Flexbox: an item in a wrapping row is never narrower than its widest unbreakable content (min-width: auto, as in
+  other browsers) - when it does not fit, the next item goes to a new line instead of being squeezed beside it
+  (fakt.pl: news list under the main column, not in a narrow strip next to it)
+- JavaScript: if the FPU version of the JS add-on hangs (seen on a PiStorm-like 68040+FPU setup: it stopped already
+  while starting the engine, before any page script), AmiFire switches the add-on option "FPU" to "off" by itself -
+  from the next AmiFire start the version without FPU is used
+- Pages with body { max-width; margin: auto } are centred in the window (lobste.rs)
+- CSS grid: minmax(220px, 30%) tracks keep their minimum width (pcworld.com: cover pictures 220 px wide, text beside)
+- Text clamped to a few lines (-webkit-line-clamp: "teaser" texts on portals) is clamped also inside centred flex
+  columns - lubimyczytac.pl: review cards show 5 lines like in other browsers instead of the whole review
+- Pages with a fixed-width column wider than the window (float: right; width: 649px in a narrow window) no longer
+  lose their left part - the column starts at the left edge and is narrowed to the window (leon.exec.pl)
+- New setting "Page font": choose any Amiga font for page text in "One font" mode (Settings > Page fonts >
+  Choose...), as with the interface font. Takes effect after restarting AmiFire
+- List bullets and numbers sit outside the text like in other browsers: the text of every list item starts at the
+  content edge and wrapped lines line up with it (before the bullet pushed the text about 10 px to the right)
+- CSS grid: items with min-width: 0 no longer stretch their column with wide content (a big picture in a 2fr
+  column) - dev.to: left menu, articles and right sidebar in their columns
+- JavaScript: when a page script used up all its memory, the page now still comes back (scripts stopped, page
+  shown) instead of giving no result
+- JavaScript add-on runs at priority -1: long page scripts no longer take CPU away from the AmiFire window and the
+  system. If the add-on stops answering (seen on ppa.pl on a PiStorm-like 68040+FPU setup), AmiFire sends it
+  Ctrl+C and drops it to the lowest priority - before, it kept the CPU at 100% even after AmiFire was closed and the
+  whole system was very slow. If this happens to you: Add-ons > JavaScript > FPU: "off", and send the logs
+- CSS: block ends are found once for the variable pre-pass and the rule pass (slightly faster big stylesheets)
+- Faster styling on big pages: rules like ".menu a" are skipped at once when no ancestor has the needed class
+  (ancestor filter, as in other browsers), :has() results are remembered, attribute selectors read each element's
+  attributes once, [class*="col-"] checks are much cheaper (theregister.com: CSS work ~35% less)
+- Fixed: "Not enough memory for this page" although background tabs could have been put to sleep - when an
+  allocation fails, AmiFire now measures free memory again and frees background tabs before giving up
+- Faster page loading with big stylesheets: rules whose selector can never apply are skipped before their
+  declarations are parsed, attribute selectors ([data-theme=...]) are only tried on elements that have the
+  attribute, and the CSS variable pre-pass is skipped for sheets without variables (GitHub: CSS work ~40% less)
+- Fixed: a page could look slightly different on each load (shared CSS variable lists depended on memory layout -
+  Guardian, dev.to)
+- Fixed: a stylesheet with @import could have its rules added twice (slower, more memory)
+- Wrapped flex rows are laid out like in other browsers: AmiFire works out which items fit in a line first, then
+  shares the free space by flex-grow, respecting max-width (londynek.net: news column and sidebar side by side,
+  cards 3 in a row)
+- place-items / place-content / place-self are understood; a one-column grid with place-items: center centres its
+  content (hero boxes, cards)
+- Pages with many classes on <html> (Wikipedia: ~600 characters) keep all of them - before the end was cut off and
+  rules like the article line height were lost (Wikipedia lines were too tight)
+- Pages with body { margin: 0 } use the full window width - before 8 px on the right were always lost, so columns
+  that fit exactly (londynek.net: news + sidebar) dropped below each other
+- calc() with a nested bracket (max-width: calc(50% - (407px - 50%))) and max-width: calc(100% - 407px) are
+  computed correctly
+- Flex items and inline-blocks keep their top and bottom margins (cards with margin: 16px 8px); row-gap works
+  between wrapped lines of a flex container
+- Video player: MP4 files with the index (moov) at the end (not "faststart") play while downloading - AmiFire
+  fetches the end of the file first with a Range request, like other browsers. Before such files buffered until
+  the whole film was downloaded
+- Video add-on settings: [ Choose program... ] next to the player command - pick MPlayer etc. with the file
+  requester instead of typing the path
+- Logos drawn as a CSS background (a link with background-image, background-size and hidden text) are shown -
+  londynek.net: the logo in the header
+- More HTML entities: &bullet;, &lsaquo; &rsaquo;, Polish letters as entities (&zdot; &lstrok; ...), punctuation
+  entities (&comma; &colon; ...); symbols without a glyph get a readable stand-in (&dagger; +, &check; v)
+- Font sizes with container units (font-size: clamp(2.75rem, 12cqw, 4rem)) are understood - wired.com: the main
+  headline is large instead of falling back to the body size
+- CSS selectors with two :not() on one element (>:not(.media):not(.label)) work - before the whole rule was dropped;
+  npr.org: card text (section, title, teaser) is stacked next to the photo like in other browsers, not spread over
+  narrow columns
+- CSS grid: grid-row: 1 / -1 spans down to the last row (the photo beside all text rows of a card)
+- Cookies set by page scripts (document.cookie) with an expiry date are stored with their remaining time measured by
+  the script's own clock - when the Amiga clock runs in local time, a cookie valid for 1 hour (redtube: the age and
+  cookie consent) no longer expires at once, so the question stops coming back
+- "No cookie banners" add-on: also hides the XenForo cookie notice (AmiBay, EAB). Without the add-on its Accept button
+  only works with the forum's own script (otherwise it leads to "You must be logged-in")
+- style="opacity:0" written in the page is treated as the start of an entrance animation (a script would fade it in)
+  and the content is shown - github.com: the front page headline, sign-up field and buttons were invisible. Elements
+  hidden on purpose (opacity:0 with pointer-events:none - ad slots) stay hidden
+- Table cells draw their CSS borders (border, border-top...) - before cell borders were ignored completely; GitHub:
+  the file list and its lines, forum tables with framed cells
+- A border thinner than 1 px (0.0625rem, 0.5px) is drawn as 1 px like in other browsers - before it disappeared
+  (GitHub: frames of lists, fields and boxes)
+- Deeply nested pages: tables and flex rows up to 12 levels deep are laid out (before 6 - deeper ones were silently
+  dropped with their text); a stack guard still protects the Amiga. GitHub: button labels (Branches, Tags) are shown
+- Flex with wrapping: an item with flex: 1 1 0 before a side panel leaves room for it - GitHub: the "About" column
+  stands to the right of the file list, not at the bottom of the page
+- Flex with overflow: auto: an item with width: 100% that may shrink (no flex-shrink: 0) shrinks to the rest of the
+  row - GitHub: code files are shown next to the line numbers, not below them
+- Report a page: with "Debug log" on (Settings), the right-click menu on a page has "Report a problem with this page".
+  It saves one file, PROGDIR:Log/AmiFire-report.txt, with the page HTML, all its style sheets and the layout from the
+  same moment - send this one file to the author instead of three
+- An image with an empty src but width and height (the address is set by a script - wp.pl) keeps its place like in
+  other browsers: the main article card on wp.pl no longer collapses and its title no longer covers the tabs
+- JavaScript: document.write from a script loaded by another document.write (<script src> written by a script)
+  is collected and parsed in one piece - a table written in 30 calls stays a table. EAB: the IRC box in the header
+  (20 users + nick list) instead of two big empty grey boxes with the nicks beside them
+- CSS @layer: rules inside a layer now lose to rules outside layers, whatever their order (CSS Cascade 5) - GitHub
+  (Primer): the empty file-tree panel is hidden like in other browsers
+- Flex with wrapping: an item with flex: 1 1 0 next to a panel takes the rest of the row, even with width: 100% -
+  GitHub: the file content (README, code) is shown right under the menu at full width, not far below an empty area
+- Tags and badges: a short inline link or span with a page background and a border or rounded corners (lobste.rs
+  tags, the python.org Donate button) is drawn as a box with its background and frame - before only the text was
+  shown
+- <input type="image" src=... width height> is shown as the picture and clicking it submits the form (before: a grey
+  button with the alt text) - EAB: the Hall of Light search button
+- "Light versions of sites" add-on: GitHub file pages (github.com/.../blob/...) open as plain text from
+  raw.githubusercontent.com - the file page is a JavaScript app and was empty (option, on by default)
+- Anubis: fixed "Oh no!" on eab.abime.net - the verification cookie (valid 30 min) was dropped at once when the
+  Amiga clock runs in local time (UTC+1/+2). Cookie expiry dates are now taken relative to the server's Date header,
+  so a clock in local time or set wrong no longer breaks cookies
+- Anubis add-on settings (gear): highest challenge difficulty - 2 (68020/030), 4 (040/060), 6 (fast 060, Vampire)
+  or no limit (PiStorm, Emu68); the status bar shows "Anubis: verification N ms (M tries)"
+- New add-on "Anubis (site verification)", on by default: sites protected by Anubis (e.g. eab.abime.net) said
+  "your browser does not support web workers". AmiFire now solves the proof-of-work challenge natively (SHA-256 in C,
+  a fraction of a second on a 68k) and goes straight to the site; the cookie keeps you in
+- Find in page (Ctrl+F or Amiga+F), like in Firefox: a bar at the bottom of the window with the search field,
+  "n of m", up/down arrows and X. Typing finds as you type, Enter = next, Shift+Enter = previous, F3 / Shift+F3,
+  Esc closes. The match is highlighted and scrolled into view
+- about:paste: [ Choose files... ] opens the ASL file requester (Shift-click: several files); the chosen paths go
+  into the files field
+- about:paste: text files can be attached - type their paths separated by spaces (S:Startup-Sequence
+  S:User-Startup, a path with spaces in quotes), up to 8 files, 64 KB each; binary files are skipped with a note
+- about:paste: paste.c-net.org is back as the last fallback (it refuses only some VPN addresses)
+- about:paste: the log checkboxes are unticked by default
+- CSS: var() in a style="" attribute with a variable set on an ancestor (Guardian: navy header) took the value of
+  the previous element's style (cache keyed by the address of a reused buffer) - on the Amiga the Guardian header
+  was white
+- CSS grid: an element whose area is taken stays in its column and goes one row lower (Guardian at 1140+ px: menu
+  and sub-menu were moved to the left edge)
+- CSS grid: up to 24 columns and 12 line names (before 12 and 8) - grids like [content-start] repeat(12, 60px)
+  [content-end] with margins on both sides (The Guardian) place the header, menu and sub-menu in the right columns
+- CSS grid: repeat() of fixed columns (repeat(12, 60px)) keeps them fixed - before the whole grid was treated as
+  equal 1fr columns; minmax(0, 1fr) next to fixed columns grows like 1fr
+- CSS grid: elements placed in the same area with a different row span (logo and menu in row 1, button in rows
+  1-3) go one under another in that area - the next rows (sub-menu) keep their place
+- ::after with content:'', position:absolute, inset 0 and a background works as the element's background (it was
+  only checked for ::before) - golem.de: white consent window instead of a gray layer over it
+- display:table with margin: 0 auto is centered and respects max-width (golem.de)
+- Paste moved from the menu to the add-ons (puzzle): "Paste (logs as a link)", the gear opens about:paste
+- about:paste sends to dpaste.org, and when it refuses - to bpa.st or p.ip.fi (paste.c-net.org dropped: it
+  blacklists). If all fail, the page shows the reason for each service (HTTP code and the server's answer)
+- Text in a multi-line field (textarea) is smoothed like the page text when TrueType smoothing is on
+- A text field without the cursor shows the beginning of its text (before: the end)
+- Video add-on description updated (plays films in a tab, with sound)
+- New page about:paste (menu: Paste logs (link)): paste text and/or tick AmiFire logs (start log, also of the
+  previous run after a crash; JavaScript log; debug log), press Send - AmiFire uploads it to dpaste.org (public
+  for 30 days, fallback paste.c-net.org) and shows a short link with a [ Copy link to clipboard ] button. Easy way
+  to send logs to the author or to a forum
+- Long text in a form field (textarea up to 16 KB more than the page gave) is sent whole
+- Video player: automatic volume. Films on the web are mixed quietly (peaks 30-40 dB below full scale); in the
+  8 bits of Paula only silence was left. Now quiet sound is boosted (up to 32x, smoothly, without clipping) -
+  the sound of redtube films is clearly audible
+- The menu button (three lines) closes an open bookmark list (>> on the bookmarks bar) - before, the list stayed
+  drawn on top of the menu
+- A one-line bar (white-space: nowrap + overflow: hidden) with inline-block "pills" shows the whole pills with
+  their frames - before, it was cut at the height of the text (tags under a film on redtube)
+- A float with a fixed width (a 650 px column next to a 300 px one) that misses a few pixels because AmiFire
+  fits the page to the window is narrowed a little instead of dropping below its neighbour - no 500 px hole
+  above the film on redtube
+- Video player: SOUND. AAC sound of the film is decoded on the fly (own decoder, from WhatsAmi) and played
+  through Paula (audio.device, 8 bit), always about 1 s ahead of the picture; pause, seeking and buffering
+  start it again from the right place. Settings in Add-ons - Video:
+  - Sound: off / 11 kHz (faster, default) / 22 kHz
+  - Picture: full, enlarged to 640x360 / no B frames (faster) / file size, no B frames (fastest, default)
+- Video player: the sound is converted to the real Paula rate (clock / period), so it does not drift away from
+  the picture in a long film
+- VIDEO PLAYER IN AMIFIRE: on film pages (redtube, pornhub, youporn...) the bar "[ Video 240p ] Play in a new
+  tab" opens the film in a new tab and plays it in AmiFire itself - no external player. Own H.264 decoder (from
+  WhatsAmi, no FPU needed); the film plays while it is still downloading (temporary file in PROGDIR:Cache, deleted
+  when the tab is closed or you leave the page). Buttons under the picture: << 1 min, < 10 s, Pause / play,
+  10 s >, 1 min >>. Time, length and download progress in the status bar. When the CPU is too slow, frames are
+  skipped and the time keeps running. RTG: picture straight to the screen; 8-bit screens: dithered colour cube.
+  Any MP4 address can be opened by hand: video://http://.../film.mp4
+- The picture is 640x360 (240p film enlarged); first version: picture only, sound will follow
+- Ad blocking: two new small lists to choose in Add-ons - Ad blocking: EasyList Germany (German pages, about
+  280 KB) and Peter Lowe's list (English, ad and tracker servers, about 70 KB). Off by default - switching a
+  list on downloads it at once ("Download now" next to each list); they are updated with the other lists
+- Pictures with width: 100% and height: 100% in CSS no longer take their size from the width/height attributes
+  (426x240) - they fill their box. Before, a grid of article cards was pushed off the right edge of the screen
+  (engadget.com)
+- A wrapping menu with a huge row-gap (row-gap: 10000px - items that do not fit are thrown off the screen) shows
+  only its first line, like in other browsers - the header of engadget.com is one row again, not three rows over
+  the main article
+- Video add-on: the bars also appear when the JavaScript add-on runs on the page (redtube on a fast CPU). The
+  list of MP4 files is taken from the page source before the scripts run - the page made by the scripts no
+  longer has it. The bars are put above the film title even when the page made by the scripts has no <body>
+- Video add-on: looking for the MP4 list in the page source is faster (important on 68k with 1-2 MB pages)
+- New add-on "Video": on film pages with MP4 files (pornhub, redtube, youporn and similar) two blue bars above
+  the film title: "[ Video 240p ] Download the MP4 file" - the file goes to the download folder, and
+  "[ Video 240p ] Download and open in the player" - after the download AmiFire starts the player with the
+  file. Quality 240p (fastest) or 480p and the player command (default: MPlayer, e.g.
+  Work:MPlayer/MPlayer -vo cgx_wpa) are in the add-on settings (Add-ons - Video). AmiFire does not play H.264
+  itself - it is far too slow on a 68k
+- Downloads send the Referer of the page they were started from, like every browser (some video servers refuse
+  the file without it)
+- A server error page (403, 404, 410...) is no longer saved as a "finished" download - the download shows the
+  error (HTTP 403...)
+- The blue add-on bars (radio, video) keep white text on every page - before, on a page with font-size: 0 on
+  the body the text was invisible
+- Cookies: the expiry time of cookies is counted in UTC, the same as in JavaScript. Before, on an Amiga set to
+  Polish time a cookie that a page set for one hour (redtube "I am 18 or older") was already expired when
+  saved, so the question came back on every page; all other cookies also ended 1-2 hours too early
+- Cookies set by a click on a page (consent, age check) are written to disk right away (at most every 20 s),
+  not only when AmiFire quits - after a crash or switching off they are still there
+- The cookie store keeps 600 cookies (was 400) and when it is full it removes the one that expires first, not
+  the oldest one (that was often the consent saved weeks ago)
+- CSS :has() for simple cases - :has(tag), :has(.class), :has(#id), :has(> x). Empty ad boxes hidden this way
+  no longer leave a 700 px hole (pornhub.com)
+- Pages whose CSS depends on a feature-test class on <html> added by their script (html.supportsGridLayout -
+  over 1000 rules on pornhub.com) get that class even when the script does not run: grid layout, closed menus,
+  header in one row - without running 1.2 MB of JavaScript
+- Pictures with a CSS height and no width use the real proportions of the picture, not of the width/height
+  attributes (pornhub.com logo was too wide and covered the search field)
+- An icon button with a long label like "Desktop Navigation" or "Open menu" shows "Menu"
+- Open FM add-on: the blue "Listen to radio" bar is now on every open.fm page, not only on a station page. On the
+  main page and the category pages it opens about:openfm - the list of all Open FM stations (radio and music,
+  taken from the Open FM server). Click a station and it plays in AmiRadio. Before, the open.fm main page
+  (without JavaScript) showed no stations at all and there was nothing to click
+- Station names from Open FM keep Polish letters
+- <video>, <audio> and <canvas> without a closing tag end where their parent ends, like in other browsers -
+  before, everything after such a video disappeared (spiegel.de showed only the first screen)
+- Icons with vertical-align: middle sit in the middle of the text line (half of the x-height above the
+  baseline, like other browsers) and a negative margin-top on an image is taken into account - the line does not
+  grow and the text is centered in its box (date and views count on 24ogloszenia.pl)
+- A block with a bigger font and line-height places smaller text on the same baseline as other browsers do
+  (text in the middle of grey bars, not at their top)
+- The same picture used at two sizes on one page (20 and 40 px) is shown at the right size in both places
+- Grid: when grid-template-areas names more columns than grid-template-columns lists, the extra columns are
+  added automatically (header of tomshardware.com in one row: logo, edition, social icons, sign in, search)
+- Grid: a minmax(25%, 1fr) column next to "auto" columns takes the free space, the auto ones fit their content
+- grid-template-areas: none clears the areas set by an earlier rule
+- Wrapping flex rows: a percentage min-width (also calc(50% - 15px)) larger than flex-basis wins, like in other
+  browsers - two article cards side by side under the main story on tomshardware.com
+- Pictures in <picture> use the first <source> the browser can show (jpeg/png/gif/webp/svg, matching media
+  query) - pages that keep only a placeholder in <img src> show the real photo (tagesschau.de)
+- Boxes with display: table and a fixed height grow with their content - before, the page under such a header
+  was cut off (idnes.cz)
+- Empty aspect-ratio boxes of a "loading skeleton" (no background) keep their place, so the text below a
+  big video or photo is not drawn over it (tagesschau.de)
+- Area screenshot: the picture opens in a new tab right after saving (option of the add-on, on by default)
+- Area screenshot: while selecting, the page is slightly dimmed, a bar on top says what to do (Esc or the right
+  button cancels) and the mouse pointer is a cross. The saved picture is taken from the normal page
+- Files from disk (file:///PROGDIR:Downloads/...) can be opened from the address bar. Web pages and scripts
+  still cannot read files from disk (pictures, fetch and XMLHttpRequest with file:// are blocked)
+- Pages wrapped in a box with height: 100vh (BBC) are shown completely - everything below the first screen was
+  cut off as if it were a carousel
+- The same picture used twice with different size limits (a logo in a hidden mobile header with max-height:
+  25px and in the normal header) keeps its own size in each place (national-geographic.pl logo was tiny)
+- Blocks with border-radius: 50% and a background are drawn as circles / ellipses, like inline boxes already
+  were (category icons on chip.de)
+- Grid: items placed by area names in a one-row template ("burger logo search user") keep their columns even when
+  the HTML order is different - menu button, logo and search in one row (wnp.pl), list tiles with the photo next
+  to the title (allegrolokalnie.pl, filmweb.pl "Najpopularniejsze")
+- Grid: justify-self: center / end - items without a width shrink to their content and are centred (logos in
+  page headers); with a width in px they are centred too
+- Fonts: more serif families recognised (Roboto Slab, Arvo, Bitter, Spectral, Vollkorn, ... and names with
+  "slab" / "serif"), so headings written in them use the serif font like in other browsers (osnews.com)
+- NEW: add-on "Area screenshot" (on by default): right button on a page -> "Capture area..." - drag a rectangle
+  with the mouse (a single click takes the whole visible page, Esc or the right button cancels). The picture is
+  saved as PNG in the download folder (zrzut-date-time.png) and appears in the downloads list. Works on RTG and
+  on AGA/ECS screens (colours from the palette). PNG is written by AmiFire itself - no extra libraries
+- Translations: missing English/German texts of the radio (AAC, HLS) and Open FM added
+- CSS numbers in exponent notation (3.40282e38px - Tailwind 4 "rounded-full", 1.5e2px) are read correctly:
+  round pill labels and dots on focus.pl and other Tailwind sites were square or flat
+- background-color: currentColor (Tailwind "bg-current"): coloured dots and separators are shown (focus.pl
+  categories, o2.pl news ticker, onet.pl); not for invisible hover layers (opacity: 0) and icon masks
+- Inline SVG logos with height="100%" in a box of fixed height are shown (focus.pl, onet.pl, BBC "NEWS")
+- Flex: in column-reverse / row-reverse boxes items with "order" are placed like in other browsers (photo
+  above the text in National Geographic tiles) - also a web-platform test
+- Flex: a column aligned to the end (justify-content: flex-end) inside a clipped tile keeps the end visible
+  when the content is taller (titles over photos on nationalgeographic.com were cut off)
+- Hidden ::before/::after (display: none) no longer take space in flex rows (section titles that should be on
+  the left were centred - lubimyczytac.pl)
+- Layout: a block with max-width in px no longer widens its column with long unbroken text (book tiles in
+  carousels were 250 px instead of 170 px - lubimyczytac.pl)
+- Layout: flex columns with flex: 0 0 66.7% and max-width: 66.7% keep the full width (the limit was applied a
+  second time to the already narrowed column - lubimyczytac.pl news column was a third narrower)
+- Images: a photo filling a box with aspect-ratio (width/height 100%, object-fit: cover) gets the box proportions
+  instead of its own - news tiles on telepolis.pl, money.pl and benchmark.pl now have the same height as in other
+  browsers (before: tall or uneven tiles)
+- NEW: add-on "Open FM" (on by default): on an open.fm station page a blue "[ Listen to radio ] Open FM: <station>"
+  bar plays the station in AmiRadio - the stream comes straight from the Open FM server (station list and access
+  token from open.fm), without the page's heavy player, ads before the start and Media Source. open.fm pages open
+  without JavaScript (the page app needed 130-200 MB). Stations are HLS AAC - an FPU is needed
+- AmiRadio 1.3: stream addresses up to 1 KB (addresses with access tokens)
+- NEW: HLS radio - AmiRadio 1.2 plays .m3u8 streams (live playlists of .ts or .aac pieces, AAC or MP3 inside),
+  used by more and more Polish stations; the lightest audio-only variant is chosen automatically
+- JavaScript: pages built with Next.js / core-js no longer run out of memory at start (queueMicrotask looped
+  through the page's own Promise replacement - open.fm: 256 MB, now about 10 MB)
+- JavaScript: Intl (dates, numbers, plural forms, sorting) - basic version for pl/en/de; scripts that format
+  dates no longer stop with "Intl is not defined"
+- JavaScript: addEventListener() called without "window." in strict code works like in other browsers
+  (web-vitals, React apps stopped at load)
+- JavaScript: HTMLIFrameElement, HTMLInputElement etc. tell elements apart with instanceof (React hung in a loop
+  looking for the active iframe)
+- JavaScript: audio players ask for native HLS (audio/mpegurl) like Safari, without Media Source Extensions
+- Line breaking: a word glued to the following text without a space (link + "(inne jezyki)" + reference [1] on
+  Wikipedia) moves to the next line as a whole instead of sticking out of narrow boxes (infobox commanders list)
+- Pages with html, body { height: 100% } (open.fm) are shown completely - the content below the first screen was
+  cut off like a carousel
+- JavaScript: "FPU coprocessor: automatic" uses the FPU add-on only on 68030 and newer; a 68020 reporting an FPU
+  (PiStorm with the Musashi core) gets the normal add-on - scripts hung while compiling
+- NEW: AAC radio - AmiRadio 1.1 has its own AAC decoder (no extra library): Radio ZET, Eska Rock and other AAC
+  stations play from links, about:radio and web players. Needs an FPU (68881/2, 68040, 68060, PiStorm/Emu68).
+  AAC+ (HE-AAC) stations play their AAC core at half the sample rate (e.g. 24 kHz); Paula plays up to ~28 kHz anyway
+- Radio from web pages: stations that send AAC/OGG (Radio ZET, Eska Rock) are no longer "playing" in silence -
+  the player stays on "Play" and the status bar says the format is not supported (AmiRadio plays MP3)
+- Radio from web pages: a page that tries to start the music by itself (without a click) is refused like in other
+  browsers - the player now shows "Play" instead of a silent "Stop". After you clicked Play once, other stations
+  of the same site start by themselves (choosing another station in the list plays it right away)
+- Radio from web pages: closing the tab that started the music, or opening another page in that tab, stops it
+  (like other browsers); switching to another tab keeps it playing. Radio started from about:radio is not affected
+- Web radio players: round buttons (border-radius in px on a square button) drawn as circles at their real size;
+  short words like the play time "00:00" no longer break in the middle when the box is slightly too narrow;
+  the "[ Listen to radio ]" bar is shown only with JavaScript off (with JavaScript the page's own player plays)
+- CSS: a no-repeat background picture that fills a box with text (menu bars, date badges - niebezpiecznik.pl) is
+  shown as its average colour when the picture is opaque; small icons and logos are left out
+- CSS: list-style-type: decimal on <ul> - numbered lists ("Hity miesiaca" on niebezpiecznik.pl)
+- CSS: justify-content: space-between and margin-left: auto in flex rows now leave the free space between the
+  items instead of widening them - centred content inside an item stays in place (tvn24.pl logo at the left edge)
+- CSS: height: 0 on a column flex box with justify-content: center - content sticks out evenly up and down
+  (tvn24.pl "Przejdz do tvn24+" button in line with the others)
+- FIX (0.9.282): images with width/height 100% in a sized link (tvn24.pl logo) were squashed to a thin strip
+- CSS: flex-wrap with justify-content: center centres a single item (section titles on tvn24.pl); rows of cards
+  stay left-aligned as before
+- CSS: height in % (height: 100%) is now computed from a parent with a fixed height - cards and banners that fill
+  their box keep the right size (pcworld.com main story, header bars)
+- CSS: justify-content: flex-end in a column flex box puts the content at the bottom - titles on photos sit at the
+  bottom of the card like in other browsers (pcworld.com)
+- CSS: flex-grow in a column flex box with a fixed height shares the free space (cards one above the other fill the
+  column); flex-grow with width in px stretches the element, not only its slot
+- CSS: tiles in flex/grid made of links (<a position:relative>) are now a reference block for their absolute titles
+  and labels - titles no longer pile up in one spot (eska.pl and similar news grids)
+- CSS: transform: rotate(45deg) on small boxes drawn as a diamond (speech-bubble arrows under titles, antyradio.pl)
+  instead of a black square
+- CSS: margin calc(50% - 50vw) (full-width bars) works - the bar no longer jumps half a page to the right (tokfm.pl)
+- Side menus hidden off screen (position: fixed; right: -320px) are no longer pulled onto the page; "loading"
+  placeholders that already contain text (now on air + Play on tokfm.pl) are shown
+- Internet radio on web pages: the page's own player (Play button, new Audio(), <audio>) now plays MP3 streams through
+  AmiRadio - also when the Radio add-on is switched off (Nowy Swiat and other MP3 radio players work); short sounds
+  and jingles are skipped, video ads before the stream (Google IMA) are blocked
+- JavaScript: fixes for pages with Cookiebot, Cloudflare Rocket Loader and pointer-event polyfills (document.readyState,
+  Window, EventTarget, focus/activeElement) - DOMContentLoaded and click handlers no longer break on them
+- CSS: transform: translate()/translateX/translateY (px and %) for positioned boxes - centred titles on photos,
+  centred windows (top/left 50% + translate -50%)
+- CSS: painting order of positioned boxes closer to browsers - later positioned boxes no longer hide under earlier
+  deeper ones, z-index on position: relative and inside z-index groups (titles and labels on photos, antyradio.pl,
+  antyweb.pl, gry-online.pl)
+- JavaScript: error "'__tend' is not defined" on animated pages (wp.pl) from 0.9.274 fixed; live page steps no longer
+  show "Loading styles" and no longer leave the loading bar running
+- FIX crash (error #80000008 in AmiFire/AmigaJS, e.g. scrolling wp.pl, closing the window): since 0.9.275 frames of
+  live pages were drawn into an off-screen buffer without clipping - parts outside the view were written past
+  its memory. The buffer now has a clipping layer and is used only for animations (canvas)
+- JavaScript: a hung add-on no longer freezes AmiFire - 15 s after the time limit AmiFire stops waiting (page without
+  scripts, JavaScript off until restart); closing the window while scripts run works
+- JavaScript: changing the FPU option works from the next page, no restart needed
+- Donate page (about:donate): buycoffee.to/terror next to PayPal, both with QR codes
+- Bookmarks: import from another browser - Bookmarks panel (menu -> Bookmarks) -> "Import from file...": HTML export
+  from Chrome, Chromium, Brave, Edge, Opera, Firefox or the Bookmarks file from a Chrome/Brave profile; duplicates skipped
+- Amiga without FPU: number comparisons fixed (the compiler library mixed up negative and positive numbers) -
+  JavaScript on 68020/030 gave wrong results (cube demo lost edges, Math.min/max wrong)
+- Canvas animations drawn off-screen and shown in one go (no stripes, no flicker); Polish letters in bookmark and
+  history titles on about: pages
+- JavaScript canvas animations much faster (cube demo: 2 -> 10 fps in the emulator): an opaque fillRect over the whole
+  canvas now removes the hidden older drawing (each frame used to pile up to 6000 boxes), animation steps no longer wait
+  a fixed 250 ms (at most half the CPU time), one frame per step, performance.now() no longer counts time twice,
+  lines are clipped to the canvas (no leftovers under it)
+- Interface: tab titles, address bar and bookmarks always in the interface font (sometimes they took the page font
+  and were huge until clicked)
+- Update: FIXED the real cause of JavaScript not working after updates - the updater took only the first 16 files of
+  the package (it has 19 now) and silently skipped Plugins/AmigaJS*. Limit raised to 64 and the program and Plugins/
+  are now first in the package, so even the old updater installs the new JavaScript add-on
+- Update: add-on files (Plugins/AmigaJS...) are replaced like the program (rename, protection bits cleared) and the
+  JavaScript add-on is closed before installing - before, an old JS add-on could stay with the new one as .new next to it.
+  AmiFire now finishes such a half-done update by itself when starting JavaScript (no more "old add-on version" message)
+- JavaScript: after an update the old add-on still running in memory was taken for an old file on disk - false
+  "copy Plugins/AmigaJS*" message and no scripts. Now it is closed and the new add-on starts from disk
+- JavaScript: FPU version of the add-on off by default (option "FPU coprocessor" in the JavaScript add-on settings)
+  - some Amigas report an FPU without full support and scripts stopped working
+- JavaScript: old add-on file next to a new AmiFire - a window says to copy Plugins/AmigaJS* (not only the status bar)
+- CSS grid: grid-area "span 2 / span 2" spans columns too; grid-row-end (line or span); columns covered only by a
+  spanning tile get their share; pictures with width:100% no longer widen grid columns. interia.pl at 1280 px:
+  news tiles and lists in place (26% -> 45%), bbc 45% -> 73%, mozilla 70% -> 83%, WPT 38.4% -> 39.1%
+- position:absolute with top and bottom in a lower box (empty grid cell): from the top - lists no longer climb up
+- Images: under memory pressure a picture is downloaded again at most twice (big pages downloaded the same pictures endlessly)
+- JavaScript: an old AmigaJS add-on file next to a new AmiFire (only the program copied) is detected and closed - message
+  "copy Plugins/AmigaJS*" instead of scripts interrupted at once ("InternalError: interrupted")
+- Italic TrueType text: slant with sub-pixel precision - smooth, no 'staircase' (Wikipedia references, notes under titles)
+- Page fonts: TrueType with anti-aliasing on by default for new installations (interface font stays the system one).
+- JavaScript log for bug reports: option "JS log" in the JavaScript add-on settings. Every step goes straight to disk
+  (Log/AmiFire-js.log, previous run in AmiFire-js.old.log): CPU/FPU, which add-on started, script downloads,
+  every script with time and memory, errors with stack, console.log/error, network, timers, time limits.
+  After a freeze the last line shows where it stopped.
+- CSS: flex items with flex: 1 in wrapping rows share the row equally (margins come out of the free space); inline links with flex: 1 or a width are flex boxes. nasa.gov news section in columns (35% -> 53%)
+- CSS: background-color: transparent after a coloured background - text keeps its colour (outline buttons on w3.org were white on white)
+- CSS: wrapping flex rows with justify-content: space-between (text next to picture on w3.org); grid auto-fill
+  with minmax() in rem/em (W3C members: 4 columns, not 9). w3.org 42% -> 79%
+- GitHub pages: dvh/svh/lvh units inside calc()/clamp() (header no longer covered, 404 picture in place; GitHub repo page 10% -> 71%)
+- Absolute background pictures 100% x 100% fill their box; icon-only buttons (GitHub menu) show the icon, not the aria-label text
+- CSS grids: tracks 1fr for items with their own size (filmweb news tiles 29% -> 45%); cells spanning many grid columns
+  keep their share and real gaps (bbc.com right column back in the window, mozilla.org, interia)
+- Inline SVG icons sized in em/rem (width="1rem") take their place (filmweb menu)
+- Settings: DuckDuckGo version Lite or HTML (html.duckduckgo.com - nicer results page, also without JavaScript)
+- CSS (web-platform-tests 36% -> 38.4%): img{display:block} on its own line without the gap for letters
+  (Tailwind pages: avatars, logos); a line with a top/bottom-aligned image is exactly the image's height
+- CSS engine checked against web-platform-tests (W3C reftests): 31.7% -> 36% pixel-exact
+- height limited by max-height / min-height; pt units in width/height; width:0 (border-only boxes); invalid border widths ignored
+- vertical-align: top/middle/bottom on inline images (icons next to text); small empty coloured boxes keep their size
+- Flexbox: justify-content space-around / space-evenly
+- CSS: media queries with calc() - (max-width: calc(1120px - 1px)) - work (Wikipedia: table of contents no longer fills the screen)
+- CSS: max-height on a plain block limits it (overflowing part cut off, as in browsers)
+- Safe mode: Polish letters simplified instead of garbage in the topaz font
+- Radio: https:// streams work (AmiSSL was not switched on in AmiRadio)
+- Radio: mpega020/040/060.library from the Aminet archive load without renaming (library loaded under its own name)
+- Radio: finds mpega020/040/060.library from the Aminet archive without renaming; about:radio links straight to Aminet
+- Buttons and text fields: text smoothed like the page (TrueType + AA) - DuckDuckGo, start page, amigadex.com
+- Icon-only search buttons (magnifier as CSS background) shown as the icon and submit the form; fields with border:0 have no frame (niebezpiecznik.pl)
+- about:memory redesigned like Settings (bars per tab); Shift+Backspace clears the address bar or a text field
+- New add-on Radio (AmiRadio): internet radio in MP3 - Icecast/Shoutcast streams, .pls/.m3u playlists, song titles;
+  plays through AHI or (without AHI) Paula; needs mpega.library. Status, volume and Stop: about:radio
+- Pages with a web radio player get a "[ Listen to radio ]" link; <audio> elements and stream links play in AmiRadio
+- Radio settings: AHI unit, decoding frequency (full/half/quarter), mono, quality, buffer - tips for 68030 in Plugins/AmiRadio.readme
+- Start page news: each feed card shows the site's icon next to its name (fetched when adding or refreshing)
+- wp.pl in HD: sections are centred like in Firefox (flex column inside a flex column keeps its centring)
+- niebezpiecznik.pl: dark background also on the live site (same stylesheet linked with and without https:)
+- About: Tester: NaczelnyFA
+- Page source (view-source) with syntax colours: HTML tags, attributes, values, comments, CSS and JavaScript
+  (keywords, strings, numbers) - option in Settings, on by default
+- Pictures taller than a box with overflow:hidden are shown cropped, without a scroll bar (24ogloszenia.pl listings)
+- A stylesheet linked twice counts at its last place, like in browsers (niebezpiecznik.pl is dark again)
+- Blurred decorative glows (filter: blur) are not drawn as solid boxes (wp.pl sport/business boxes)
+- Toolbar: Firefox-style back/forward arrows, hover highlight on all buttons; downloads panel redraws after removing
+- CSS: in a flex column with align-items:center, a child without width is as wide as its content and centred
+  (wp.pl in HD: the lower article grid is centred under the top section, no big gap on the left)
+- Pop-ups and overlays (cookie consent, menus, positioned boxes) are drawn above the page pictures, in CSS layer order
+- New option: Settings > Load images ahead > "Whole page at once" (all images in memory, scrolling without waiting)
+- Faster anti-aliased text: the background is not read back from the graphics card when its colour is known (less flicker)
+- wykop.pl logo (CSS mask-size) has the right size; no flash of the downloads panel at start-up
+- Interface font can be AmiFire Sans 12/14/16 (TrueType, anti-aliased on RTG) - Settings > Interface font
+- Settings: all new options translated (English, German)
+- Fix: canvas animations keep running without clicks also on systems where waiting with no sockets ignored the timeout
+- TrueType page fonts are now anti-aliased on RTG screens (15/16/24 bit) - smooth and readable like in Firefox
+- Canvas animations (demo.html) run by themselves again - before, they moved only when you clicked
+- Collapsed panels (max-height:0) take no space; links in flex rows keep their gaps (ppa.pl footer)
+- Footer bars with align-items:baseline keep items on both sides (ppa.pl "Do gory" on the right)
+- NEW: page fonts - Settings > Page fonts: "One font" (as before) or "Many TrueType fonts": sans, serif and mono
+  with real bold, letter widths like Arial/Times/Courier and 16 sizes from CSS - text breaks like in Firefox
+- TrueType is drawn by AmiFire itself (no FPU, no libraries): each size is prepared once, then as fast as a normal font
+- Fonts: AmiFire Sans/Serif/Mono in PROGDIR:Fonts (subsets of Liberation Fonts, SIL OFL)
+- Card grids: boxes with a fixed width no longer get widened by long titles (komputerswiat.pl: 3 columns, not 1)
+- Quotes << and >> are shown as << >> with Polish (ISO-8859-2) fonts, which have no such characters
+- CSS: opaque linear/radial gradients are shown as their average colour (24ogloszenia.pl header, buttons)
+- White captions over photos (wp.pl, o2.pl) stay white - no more black text on dark pictures
+- Flex column with align-items:center centres fixed-width boxes; icons stand above their labels
+- Search fields with flex:1 stretch to fill the row (24ogloszenia.pl search bar)
+- After an update the JavaScript add-on still running from the previous session (old version) is restarted, so new
+  script features (canvas animations, diagonal lines) work without a reboot
+- Canvas animations (requestAnimationFrame) run live: each live step draws the next frame, the frame rate adapts to
+  the machine (fast on PiStorm, slower on 68060). Idle animation loops that change nothing stop by themselves
+- Canvas: diagonal lines are drawn (vector demos, charts) - one element per line, not thousands of boxes
+- Large photos (e.g. a 1.8 MB PNG on 24ogloszenia.pl) are shown again when the image size limit is off: the memory
+  estimate for the built-in PNG/WebP/GIF decoders no longer assumes two full 32-bit bitmaps, and PNG thumbnails are
+  scaled down row by row while decoding (about 3 MB less memory for such a photo)
+- Full-window pages (html, body { height: 100% } chains, min-height: 100%, absolute top:0;bottom:0 inside them) get the
+  window height like in Chrome - kurnik.pl card games (makao) show the game table after start instead of an empty strip
+- CSS variables overridden on parts of the page (dark header with [data-color-mode=dark] on a light page) are used
+  where the override applies - GitHub header menu is white on dark like in Chrome
+- External style sheets: variables defined in :root later in the sheet are known before they are used
+  (allegrolokalnie.pl much closer to Chrome)
+- amigaportal.de: footer columns side by side (flex: 1 1 10px in a wrapping flex no longer makes 10 px wide columns);
+  the green "Registrieren" button (background drawn by an empty ::before layer) is shown
+- CSS rules with hundreds of declarations (theme colour sets) are read fully - GitHub header is dark like in Chrome
+- Less memory for style sheets: rules for themes or attribute values the page does not use are skipped early, and
+  CSS variable texts are stored only for rules that are kept (GitHub style sheets 735 KB -> 398 KB)
+- CSS variables set on elements (not only in :root): a rule like .card{--size:2} or a theme on [data-theme] now works
+  for var() in other rules of that element and its children - many modern pages look much closer to Chrome
+  (antyweb, spidersweb, tvn24, rmf24, filmweb). Compiled results are cached, so pages stay fast
+- Bootstrap-style columns with box-sizing:border-box and side padding fit in one row again
+- CSS grid with up to 24 columns (repeat(24, 1fr) - bbc.com news layout in columns instead of one long list)
+- CSS grid: columns like minmax(320px, 1fr) are flexible columns when all columns are flexible (pcworld.com front page),
+  other grids keep the old sizing - developer.mozilla.org layout is much closer to Chrome
+- CSS max-height on blocks: content that is much taller is cut at the limit and the page continues below it, like in
+  Chrome (Wikipedia: the table of contents no longer pushes the article far down at 1024 px)
+- Fixed: Wikipedia on wide windows (1120 px and more) showed only the menu and table of contents - the article was
+  missing. A floating table (infobox) inside the page grid was not closed, so the rest of the page was lost
+- Settings - Appearance: toolbar icon sets (Default, Triangles - filled arrows, Bold - thick lines) and cursor sets
+  (Default, Classic - outlined hand and hourglass, Contrast - solid hand and clock). Default is unchanged and fast
+- New page about:donate with a big PayPal QR code to support AmiFire; DONATE link on the start page
+- Help page (about:help): support AmiFire - PayPal QR code
+- Drop-down buttons styled by the page show the arrow inside the button (no stray "v")
+- Buttons styled by the page (background, text colour, border) are drawn in the page colours instead of the grey
+  system look, also inside forms (kleinanzeigen.de green "Finden"); pill shapes (border-radius 9999px) for buttons and
+  boxes; buttons with a transparent background show only their text; button height from CSS
+- Text fields with a border/background set by the page use them (Tailwind pages: no frame like in Chrome)
+- Transparent borders (#0000, rgba(...,0)) are no longer drawn; links with text-decoration:inherit are not underlined
+- Children of a flex column are blocks: icon above its label ("Inserieren", "Meins" on kleinanzeigen.de)
+- kurnik.pl server choice: the transparent list is invisible but clickable (no doubled server name)
+- A transparent drop-down list placed over its own label (kurnik.pl server choice "#100... bogota") is shown and can
+  be used - before it was skipped and nothing could be chosen
+- Flexbox/grid (Tailwind pages, e.g. kleinanzeigen.de): an element with flex-grow and flex-basis in px now fills its
+  space (its background no longer stops at the basis width); header bars with flex-wrap + justify-content:space-between
+  + align-items:center are laid out in one line like in Chrome (logo left, buttons right); no extra gap under a flex row
+- Grid: fr weights are used (2fr 1.3fr 1fr - columns of different width, not equal); hidden form fields no longer
+  take a grid/flex cell (search bar of kleinanzeigen.de is one row again)
+- Live pages (kurnik.pl games): script memory no longer grows during a game. Elements the page removed and the
+  clickable points of drawn boards (canvas) were kept by AmiFire forever - now they are freed regularly. Test: a page
+  that rebuilds its board on every server message went from +13 MB to a steady 2-3 MB
+- Colours on the Amiga: the page pen pool (64 colours) was never emptied, so after some browsing every new colour got
+  the "nearest" old one - Acid2 face orange instead of yellow, Acid1 boxes yellow instead of orange. The pool now
+  drops the least recently used colour instead
+- CSS variables: a variable set in the same rule now wins over the global one (Tailwind: .scale-0 hides the element,
+  colours with opacity variables) - the "skip to content" link on kleinanzeigen.de is hidden again
+- Elements with very many classes (Tailwind buttons, 35 classes): colours, borders and padding from the last classes
+  are no longer lost (kleinanzeigen.de Register / Log in buttons)
+- Fixed: pictures in Wikipedia articles (figure thumbnails, e.g. the Boing Ball on en.wikipedia.org/wiki/Amiga) were
+  sometimes laid out as a full-width box instead of floating at the right - the width of a float with display:table
+  was measured from an unset value (the result changed between runs, since 0.9.213)
+- CSS: searching inside a declaration value (url(), rotate(), minmax()) no longer reads past the declaration
+- Safe mode no longer starts by itself after a reset or power-off: new option in Settings - Appearance "Safe mode after an unclean shutdown" (off by default). The SAFEMODE start option works as before
+- Games on live pages: clicks no longer push the script clock ahead - the opponent clock on kurnik.pl kept stopping after your move
+- Fixed: some pages that open their real-time connection from a timer stayed white (kurnik.pl games after logging in) - script timers stop running ahead only once a WebSocket is open
+- Live pages (kurnik.pl lobby and games) react faster to clicks: after a click or key the window waits 0.7 s before
+  the next page update, updates from the server are collected and the page is rebuilt at most once a second, and on
+  a slow machine updates take at most a third of the time (the pause grows with the cost of an update)
+- kurnik.pl games (checkers and others): moves work. Two fixes: (1) on real-time pages script timers run in real
+  time also while the page loads - before, the game's WebSocket timeout "passed" at once, the game dropped WebSocket
+  and fell back to slow polling (clock stopped, moves did not arrive); (2) empty clickable areas in layers (squares of
+  a board drawn by a script) can be clicked - before only the pieces could. Tested: a move made in AmiFire arrives at
+  the opponent playing in another browser
+- Game boards measured while still hidden (table opened from another view) get their real size later - kurnik.pl board no longer stays tiny
+- Fixed: buttons drawn as boxes (0.9.215) did not run their script on click - kurnik.pl "START - CHECKERS" works again
+- Scrolling panels on pages (kurnik.pl lobby: tables and players): content is clipped to the panel, a thin scroll bar
+  shows the position and the mouse wheel over a panel scrolls it (the page scrolls elsewhere)
+- Pages that switch views with #address (location.hash) get the hashchange event; history.back() goes back -
+  kurnik.pl menu (contacts, tournaments, more) works
+- Buttons styled by the page with display:inline-block or only a border are drawn as boxes; inline-blocks in a
+  white-space:nowrap line stay in one line (kurnik.pl top bar)
+- Invisible form fields (opacity:0) laid over a button can be clicked
+- kurnik.pl checkers and other games: you can move your pieces - clicks on the page pass the mouse position to the
+  script (clientX/clientY/offsetX), pictures inside clickable areas are their own click targets (the piece), and
+  pointer capture is available
+- Clickable areas with a background that only have a script handler react to clicks on the background
+- Buttons use box-sizing:border-box like other browsers - kurnik.pl seat buttons no longer stick out of the panel
+- Scrolling boxes in layers (chats): the text is clipped to the box and the part scrolled by the script is shown
+  (kurnik.pl table chat shows the latest lines instead of running over the input field); scripts get the real
+  scrollHeight and their scrollTop
+- Live pages (kurnik.pl checkers): pictures that stay the same (pieces) are no longer decoded again on every page
+  update; large data: pictures from scripts are sent to AmiFire once - page updates are much smaller and faster,
+  all pieces appear at once
+- Scripts: page parts hidden with style="display:none" are not sent to the page renderer on every update
+- CSS: visibility:inherit/unset shows the element again when the parent is visible (kurnik.pl countdown box)
+- CSS: tables and display:table honour height (also height:100% in a positioned layer); vertical-align:middle
+  cells are centred - boxes centred with the table-cell trick appear in the middle
+- CSS: a positioned box with display:table keeps its table (kurnik.pl "choose a seat" box on the board)
+- CSS: min-width in % for inline-block boxes
+- Canvas drawn by a script keeps position:absolute from the page
+- Downloads like in Firefox: the list is kept on disk (User/Downloads.txt, up to 64 entries) and removed only by
+  hand; the panel shows the last 5 and "Show all downloads" opens about:downloads (open, folder, delete file,
+  remove from list, clear list)
+- about:memory shows JavaScript memory of each tab and the total
+- JavaScript add-on: version for the FPU (Plugins/AmigaJS.fpu) - used automatically on 68030+FPU, 68040 and 68060;
+  option "FPU coprocessor" in the JavaScript add-on settings (automatic/off)
+- Acid2 smiley is correct again: the eyes were 12 px too far left (right padding of a picture in a line was counted
+  twice, since 0.9.123) and one block of the chin was missing (an empty table with a width took no space in a table
+  cell, since 0.9.155). Acid2 is now part of the automatic tests
+- kurnik.pl: taking a seat (#1-#4) works - clicking anywhere on a button or block link drawn by the page counts,
+  not only on its text (the seat button covers the whole white box)
+- Live pages: text typed into a field is kept while the page updates (kurnik.pl table chat lost the text and focus
+  every second, so Enter sent nothing)
+- JavaScript: scripts get real sizes of elements from the page layout (offsetWidth/Height, getBoundingClientRect)
+  and a "resize" event when they change - kurnik.pl game board fills its area instead of a thin strip
+- JavaScript: window.onresize = function... is called
+- CSS: overflow-y other than visible contains floats (kurnik.pl heading no longer runs into the logo)
+- CSS: text fields with width in % and max-width (kurnik.pl login form)
+- CSS: borders of inline-block elements are drawn (button-like links, page numbers, language switches)
+- CSS: text-transform on form buttons; button padding is no longer added in front of the button
+- Address bar suggestions show up again after a pause in typing (0.9.209 did not show them)
+- Address bar suggestions are searched after a short pause in typing, not after every letter (typing was slow)
+- Typing in the address bar is smooth again: deleting the old cache in the background waits until you stop typing
+  and clicking for 2 seconds and works in small steps
+- Live pages (kurnik.pl lobby and tables): the window reacts to clicks and typing again - script steps are limited
+  (server data every 100 ms, timers every 250 ms, while typing every second)
+- CSS: absolutely positioned boxes with height in % (layers inside panels) take the height of their container -
+  kurnik.pl table chat sits under the tabs instead of over the seats
+- CSS: visibility:hidden keeps its space (was removed like display:none); visibility:inherit works
+- CSS: floats do not overlap floats on the other side (kurnik.pl seats #1-#4 in two rows)
+- Live pages: no busy pointer flicker; joining a table on kurnik.pl no longer reverts to the previous page
+- Tab dragging: no white line under the tab strip
+- Dragging tabs (fancy mode) no longer leaves a coloured line under the tab strip
+- Live pages (games, chats) keep receiving data also while the page shows an animated picture (kurnik.pl stayed
+  on its "connecting" bar)
+- JavaScript: real-time pages that cannot use WebSocket fall back to long polling - those requests now run in the
+  background, so the page opens at once and keeps receiving data (kurnik.pl makao: lobby with tables and players)
+- Status bar shows why a WebSocket connection failed ("WebSocket: blad ...")
+- Buttons styled by the page that run a script (kurnik.pl "START - MAKAO") can be clicked again - they were drawn
+  as plain text and the click did nothing
+- JavaScript: WebSocket (ws:// and wss://) - pages stay "live" after loading: messages from the server and timers
+  run in real time and the page is redrawn when it changes (games like kurnik.pl, chats). Only pages that open a
+  WebSocket work this way - all other pages behave as before. Connections end when the tab or page is closed
+- JavaScript: document.createElement accepts all valid names (kurnik.pl game did not start)
+- Address bar: suggestions are removed also from the bookmarks toolbar after Enter
+- JavaScript: canvas 2D (games, charts) - rectangles, text, pictures and sprite sheets, circles, lines,
+  translate/scale, save/restore are drawn on the page; clicks on drawn things go to the script with the position.
+  Can be switched off in the JavaScript add-on options ("Canvas 2D"). First step towards games like kurnik.pl
+- JavaScript: pictures created by scripts fire "load" and report their real size (naturalWidth/naturalHeight,
+  read from the first 8 KB of the file only when a script asks)
+- Address bar: suggestions disappear at once after Enter; text can be selected with Shift+arrows, Shift+Home/End,
+  Shift+click or by dragging the mouse; Del/Backspace delete the selection, typing or pasting replaces it,
+  Amiga+C copies and Amiga+X cuts the selected part
+- CSS flexbox on the Amiga: very big flex-shrink values (wykop.pl main column: flex-shrink 11111) overflowed a 32-bit
+  number, so the column did not shrink - content was shifted right with a big empty gap, the right column was cut off
+  and in smaller windows text ran under the pictures. Now computed without overflow (on PC it was already right)
+- CSS: pages with very big style sheets get enough room for all their rules also with a small tab memory limit
+  (wykop.pl: card styles at the end of the sheet were dropped - text ran under the pictures)
+- Themes on very wide windows: the part beside the theme picture now really takes the colour of the picture edge
+  (the 0.9.195 fix went to the wrong place)
+- CSS flexbox: an item with a width can shrink to that width even when its content is wider (min-width:auto as in
+  the CSS spec) - wykop.pl cards keep the picture inside the card in a smaller window
+- JavaScript: Vue apps (wykop.pl) need much less memory and time - page elements were treated by Vue as data and
+  turned "reactive" one by one (wykop.pl: 670 MB -> 125 MB, 1:50 -> 17 s on PC); with a narrow window (1024x768)
+  wykop.pl shows its mobile layout properly, text beside the pictures
+- CSS: pages with very big style sheets (apps with component styles) get up to 1.5 MB of rules when there is memory
+- Cache "Clear" is instant: the Cache drawer is renamed and a new empty one is made at once; old files are deleted
+  in the background while AmiFire is idle
+- Themes: on wide screens (1920 px) the part left of the theme picture takes the colour of the picture edge when the
+  theme gives no background colour (was light grey)
+- wykop.pl: link cards no longer spill over - the picture stays inside the card and the text takes the left part
+  (boxes with overflow:hidden and nowrap text, like the "added ... ago" line, no longer make a column wider - they are cut like in Chrome)
+- Status bar shows the memory used by the page scripts: "Tab: .. KB  JS: .. KB  Free: .. KB"
+- JavaScript: big scripts and answers loaded by scripts are no longer cut in half (were loaded into the small interface
+  memory) - wykop.pl app starts properly
+- JavaScript: up to half of the free memory (max 256 MB) for scripts - wykop.pl needs 130-270 MB as a full app
+- After a click or login, when the script leaves an (almost) empty page, the previous page stays instead of a white one
+- Errors in promises are reported (and the rest of the queue still runs)
+- Much faster pages that send statistics from scripts (wp.pl: 47 s -> 6 s on PC): answers "204 No Content" were
+  waited for as if they had a body, 20 s each
+- wp.pl opens again (0.9.190 hung on "JavaScript: https://www.wp.pl/..."): requests with a very long address and many
+  cookies no longer lose the end of the header (the server waited for it forever)
+- wykop.pl main page shows its content again: when scripts leave much less content than the page sent by the server
+  (an app that does not load its data here), the server version is shown
+- JavaScript: logging in on sites built with Vue/React (e.g. wykop.pl) - typed text reaches the page scripts
+  also for fields without id/name, and the page gets the input/change events like in a real browser
+- JavaScript: localStorage is kept on disk per site (User/LocalStorage.txt), so logins stored by scripts survive;
+  localStorage.key = value works too
+- JavaScript: XMLHttpRequest/fetch can use PUT, PATCH, DELETE and HEAD; promises run between timers, so requests
+  sent from .then() (axios) are done
+- JavaScript: bigger scripts are allowed (up to 4 MB on fast CPUs, 8 MB at the highest setting) and more memory
+  (half of the free memory, up to 64 MB) - large page scripts no longer fail with false syntax errors
+- JavaScript: scripts added by other scripts are loaded; navigator no longer pretends to have service workers
+- Google: the search field is shown and accepts text again; Enter in a one-line text field sends the form
+- Dragging tabs like in Firefox: the tab follows the mouse pointer and the other tabs make room for it (drawn
+  without flicker). Settings - Appearance: Fancy (default) / Simple / Off.
+- Drag and drop: tabs and bookmark bar items can be moved to another place with the mouse (hold the button and
+  move). A bookmark opens when clicked without moving. Can be switched off in Settings - Appearance (on by default).
+- Settings: download drawer can be chosen - type a path (e.g. Work:Downloads), pick it with a drawer requester
+  ("Choose...") or go back to the default PROGDIR:Downloads. The drawer is created if it does not exist.
+- Start page: news from RSS/Atom feeds below the shortcuts - up to 6 feeds, 5 newest entries each, two cards per row
+  (one in a narrow window). Add them in "Edit shortcuts": feed address or just the site address (the feed is found),
+  quick add for PPA.pl, amiga-news.de, OS4Depot, Aminet, AmigaWorld, Amigans. Entries are kept on disk, so the start
+  page opens at once; "Reload" fetches new ones.
+- Amiga sites: forum.amiga.org (SMF), morphos-team.net, amiga.lychesis.net, amigaos.net, os4depot render closer to Chrome
+- Tables: columns with a width in % or px keep it when space is short - only columns without a width shrink
+- Menus made with display:table on a plain div (morphos-team.net) are shown again
+- Inline links with padding take their space (menus no longer squeezed)
+- CSS columns (column-count) start the second column at the right place
+- Grid repeat(auto-fill/auto-fit, minmax(...)) counts columns from the container width, not the window
+- Boxes with a fixed height and much taller content (carousels without JavaScript) are cut to their height,
+  so the rest of the page is where it belongs
+- Forum header bars drawn from image sprites (SMF) get their colour
+- Translate add-on: "Translate selection" in the page menu - only the selected text is translated
+- About window: link to the AmiFire homepage (https://eterror.pl/amifire), click opens it in a new tab
+- phpBB forums (os4welt.de): topic icons shown (background icon of a row), "Foren-Uebersicht" no longer cut to "F..."
+- Flex rows that must not wrap (WordPress post lists, amitopia.com) keep image column and text side by side
+  instead of the text falling below and labels covering it; padding of inline boxes is kept
+- New add-on "Translate page": right-click on a page -> Translate page. Text is translated by the free Google
+  translator and put back in place - layout, images and links stay. Target language in the add-on options
+  (program language, Polish, English, German, French, Italian, Czech). Original: Reload. STOP/Esc cancels.
+- CSS @import works (phpBB forums like os4welt.de now get their full style instead of plain text)
+- Tables: cellspacing, cellpadding, border-spacing and border-collapse are honoured; cell padding per side from CSS
+- Tables: <td nowrap>, <td height>, <tr height> (empty spacer rows) and <tr align> for header cells
+- Table columns with a % width no longer take the free space from columns without a width
+- Page top: the first block's top margin is kept when body has no margin (os4depot: menu was under the header)
+- Pages in "almost standards" mode: images alone in table cells get no extra gap below (like Chrome)
+- Floats with the "equal columns" trick (huge padding-bottom + negative margin-bottom) sit side by side again
+- All Latin-1 HTML entities (&curren; &uml; &Agrave; ...) and Windows-1252 codes (&#150; = dash)
+- Mouse wheel works again on AmigaOS 3.x and now also on AmigaOS 4.1 (system is detected; OS4 extended mouse events were read with a wrong code)
+- Links and spans with a background or border inside flex rows are drawn as boxes (buttons like "Download" on many
+  sites, eterror.pl/amifire) - before only their text was shown
+- Wrapping flex rows with align-items:center put their boxes in the middle of the line
+- History page: "Clear history older than" 1 day / week / 30 days / never also right on the History page (Ctrl+H)
+- Settings -> Privacy: "Clear history older than" 1 day / week / 30 days (default) / never - old entries are removed at start
+- Site icons on tabs are switched on again once for everybody (safe mode in 0.9.171-0.9.173 could switch them off for good)
+- Safe mode no longer changes your settings for good: site icons, JavaScript, theme and own screen switched off in safe
+  mode used to be saved when AmiFire was closed (since 0.9.171). If tab icons are gone, switch "Site icons" on again
+  in Settings (and check JavaScript, theme and own screen)
+- Restart after an update no longer starts the new version in safe mode on slow Amigas (closing took more than 3 s)
+- Start page: a tile whose icon file is missing from the Icons drawer shows its coloured letter again (instead of an
+  empty square); "Edit shortcuts" -> "Download missing icons" gets it back
+- On AmiFire's own screen the screen title bar stays visible above the window (like on the Workbench)
+- AmiFire on the Workbench remembers its window position and size (like "Snapshot" in MUI programs): the window opens
+  where and as big as it was when you closed AmiFire. Settings -> Appearance -> "Remember window position and size";
+  switching it off brings back the default full-width window
+- Disk cache: pictures (JPG, PNG, GIF, SVG, WebP) are kept also when the server sends Cache-Control no-cache,
+  private or max-age=0 (many image servers and forums) - at least for a week; only no-store is respected.
+  Background pictures in JPG/SVG are cached too (were downloaded again on every visit)
+- Tidier AmiFire drawer: your data (Passwords.vault, Cookies.txt, Bookmarks.txt, History.txt, Tiles.txt) is kept in
+  the User drawer, logs (AmiFire.log, AmiFire-start.log, AmiFire.last.html/.css, AmiFire.layout.tsv) in the Log
+  drawer. Existing files are moved there at the first start
+- Mouse-over effects (:hover) on menu icons are on by default (fast enough on a 68030); can be switched off in Settings
+- Ad blocker: "Block element..." also works with a right click on an empty background (wykop.pl blue "register" banner) -
+  the element holding all content of the box under the mouse is picked; "Up" picks a bigger one
+- CSS variables defined later in the page than the rules that use them work (wykop.pl: blue "Zaloguj sie" button,
+  grey page background, white cards)
+- Links with color:inherit take the colour of their parent instead of default blue (wykop.pl tags); :visited rules no
+  longer apply to every link (wykop.pl titles were grey instead of blue)
+- Bars stuck to the bottom of the window with top:calc(100% - N) are shown in place (wykop.pl "Tryb dzienny" no longer
+  covers the tag list)
+- Menu items in flex bars and buttons with justify-content:center are centred vertically (wykop.pl top menu, buttons)
+- JavaScript add-on: jQuery 1.10 starts (window.onsubmit and friends exist, attributes["name"] works) - ppa.pl banner loaded with $.get is shown
+- New option in Settings (off by default): mouse-over effects (:hover) on menu icons made of sprite pictures - ppa.pl top menu lights up under the mouse like on PC
+- ppa.pl top menu: no light boxes behind the menu pictures (picture sprites no longer get the average colour of the
+  whole sprite sheet as background); transparent parts take the colour of the bar
+- Headers with a fixed height (ppa.pl) contain their floating user panel - with bigger Amiga fonts it no longer
+  covers the menu bar below
+- The open downloads / menu panel stays on top when the mouse moves over the bookmarks toolbar
+- Help page: link to the AmiFire thread on the PPA.pl forum for bug reports and opinions
+- Downloads that stop sending data no longer hang AmiFire: after 20 s without data the page or picture is shown
+  with what arrived (reported: stuck at "Downloading... 326 KB" on YouTube and a 1.2 MB imgur picture)
+- ppa.pl top menu icons are cut to the 18 px bar like on PC (sprite pictures in overflow:hidden boxes)
+- Buttons with a CSS class outside forms are drawn as the page styles them, not as grey form buttons
+  (wykop.pl "Odpowiedz")
+- Pictures and icons from external stylesheets are found again: url(../img/x.png) is taken relative to the stylesheet,
+  not to the page (ppa.pl forum icons were empty boxes, Bootstrap icons on many sites)
+- Menus made of sprite pictures with the text hidden by text-indent are shown as pictures (ppa.pl top menu:
+  Aktualnosci, Forum, Gielda...)
+- Rows of links with small icons no longer wrap too early (ppa.pl "Spis tematow / Wyszukiwarka / Ostatnie watki")
+- Settings: biggest picture 128 KB / 256 KB / 512 KB (default) / 1 MB / 2 MB / no limit; with 1-2 MB pictures up to
+  4 megapixels are decoded; "no limit" may use 3/4 of the tab memory. Disk cache: also 128 MB
+- wp.pl header: icons and captions centred in the red bar like on PC (flex rows with a height and
+  align-items:center), "Zaloguj" icon in its white 36 px box, icon buttons outside forms keep their flex layout
+- Pictures bigger than the image limit (Settings) no longer vanish: a frame "Picture too big - limit in Settings" shows
+  where they are (ppa.pl forum screenshots, default limit 300 KB)
+- wp.pl: the "next" arrow of the weather link points the right way (CSS transform: rotate(180deg) on inline SVG icons)
+- Buttons styled by the page (background, rounded corners) outside forms are drawn like the page wants - wp.pl tabs
+  "Dla Ciebie / Wideo / Sport" are rounded pills, not grey form buttons; inline boxes include their left padding
+- Empty places reserved for content loaded by scripts (wp.pl: 1600 px of blank space above the footer, empty ad
+  boxes) are removed, unless they have a background or border
+- data: addresses open: a link to data:image/... shows the picture (AccuWeather radar), data:text/html and
+  data:text/plain show the page or text
+- Pages with custom elements with long names (<a-color-scheme>, heise.de) are shown completely - a hidden one used to
+  hide the rest of the page; </a-menu> no longer closes a link
+- CSS :is() with descendant selectors (X:is(.a pre)) applies to the right element (MDN: interactive example sources
+  hidden like on PC); .k:is(div, p) matches
+- CSS grid: order is used for placing items (National Geographic, Ars Technica); width:100% of a grid item is taken
+  from its grid area, not from the whole grid (chip.de, sport.pl)
+- Very wide carousels (rows of cards scrolled sideways) no longer make the whole page wider than the window
+- Big stylesheets: attribute selectors take less memory, rules for attributes not used on the page are skipped
+  (more rules of lemonde.fr fit in memory)
+- Side menus and banners pushed off screen with transform: translate(-100%) or more are hidden until a script slides
+  them in (rp.pl section menu no longer shown as a list on the left)
+- CSS box-sizing: border-box also applies to max-width (rp.pl content column no longer too wide)
+- Boxes with padding-top/bottom in percent (16:9 thumbnails, also on ::after) take their height from the width of
+  their parent instead of the window (The Guardian, filmweb, nasa.gov)
+- Grids inside wrapping flex rows stay side by side (filmweb, onet); grids in absolute/fixed boxes are laid out as
+  grids (dw.com header); several items in the same grid area share one cell; named grid lines
+  ([content-start] ... grid-column: content) understood
+- CSS variables defined in the same rule as their use (.x{--w:70px; width:var(--w)}) are substituted
+- -webkit-line-clamp: only the first N lines of teasers are shown (pclab, rp.pl, wykop)
+- Old table layouts: a column with width="17%" is no longer widened by long text (amiga-news.de side column);
+  image buttons with a long alt text no longer stretch a column
+- Header pictures with text on top (nasa.gov) are no longer removed as empty ad slots
+- Old table pages: stray </td></tr> after a nested table no longer close the outer table (obligement.free.fr:
+  menu, news and right column side by side again); a table with width="85%" no longer narrows the rest of the page
+  (Hacker News centred like in other browsers)
+- Table columns: space from wide colspan cells and free space go to columns without a fixed width (width="10" spacer
+  columns stay narrow)
+- CSS: a percentage width of a flex item is applied once (calendar on amigafuture.de, wp.pl at 640 px);
+  white-space:nowrap + overflow:hidden cuts only single-line boxes (blocks inside stay visible);
+  @media (max-device-width) understood; writing-mode: vertical (letters stacked)
+- AmiBay menu: one arrow per menu item (icons of :after pseudo-elements were added twice)
+- Update window: after the download the progress bar starts again from 0 and shows the installation
+- Wikipedia table of contents looks like on Wikipedia: small arrows next to chapters instead of grey "..." buttons,
+  subsections shown (CSS :enabled selector supported - quiet buttons without frames)
+- Wikipedia (MediaWiki Vector) with JavaScript in a window narrower than 1120 px: the table of contents is folded under
+  a "Show contents" button (like Wikipedia's own scripts do), subsections open with "+" buttons
+- Buttons outside forms that are styled as icons with captions (wp.pl header, tabs) are drawn like the page wants
+  (icon above caption), not as grey form buttons; SVG icons directly inside flex boxes are shown
+- Up to 64 @media breakpoints are remembered for re-styling after a window resize
+- Wikipedia: navigation boxes at the end of articles no longer make the page wider than the window - with a wide
+  window the table of contents stays in the side column instead of jumping above the article
+  (lists with white-space:nowrap items now wrap between the items, like in other browsers)
+- Wikipedia with JavaScript: "Toggle ... subsection" labels of the contents buttons are hidden
+  (text only for screen readers, selector span + span inside buttons)
+- Typing in the address bar closes the open menu / add-ons / downloads panel
+- CSS: flex-wrap: nowrap was read as "wrap" - rows of boxes that should stay in one line no longer break up
+  (ars technica, gry-online, techcrunch)
+- Absolutely positioned boxes inside flex/grid items (titles on pictures, interia.pl) no longer break the page
+  structure - whole sections were drawn far above the page
+- CSS grid: tiles keep their column width when there are fewer items than columns (repeat(4, 1fr))
+- CSS flexbox: flex-basis: 100% in wrapping rows (one item per line - w3.org menu), justify-content: flex-end
+  in wrapping rows; selectors :nth-child(n of S) are skipped instead of matching every first child
+- CSS: rem units follow the font size of the page root (html{font-size:62.5%}) - text and spacing on many
+  modern sites were 1.6x too big
+- CSS multi-column layout (columns, column-count, column-width, column-gap) - language lists on wikipedia.org,
+  link lists in footers
+- CSS grid: equal 1fr columns get equal widths (amigadex.com), columns with fixed sizes keep them exactly
+- CSS flexbox: flex-direction row-reverse / column-reverse; inline items with margin-left:auto in wrapping rows
+  ("all news ->" pushed to the right edge)
+- Old pages (quirks mode): rows with icons are as tall as in other browsers (Aminet package lists),
+  tables in cells with align=right are aligned right (Aminet search box)
+- New add-ons (Add-ons panel, off until you switch them on):
+  "Light versions of sites" - Reddit (posts and comments from its RSS feed, works without login), CNN Lite,
+  NPR Text, DuckDuckGo Lite;
+  "YouTube without JavaScript" - search, channels, playlists and video pages as a light page (title, channel,
+  views, date, length, description with links, related videos, thumbnails); youtu.be, m.youtube.com and Shorts links
+  work; videos embedded in other pages show a thumbnail with a link. Playing videos is not possible;
+  "No cookie pop-ups" - hides cookie consent windows and bars, does not download their scripts,
+  YouTube and Google open without the consent page
+- RSS and Atom feeds open as a readable page (title, date, author, text of each entry)
+- Text selection on pages: drag with the mouse (the page scrolls at the window edge), double click selects a word,
+  Shift+click extends the selection. Copy with Amiga+C / Ctrl+C or the right-click menu (Copy, Select all, Amiga+A);
+  lines and paragraphs are kept in the copied text. Esc clears the selection
+- FTP: type ftp://server/ (or ftp.server.net) in the address bar - folders are shown as a list of links,
+  files open (texts, pictures) or download. Login: ftp://user:password@server/ or ftp://user@server/ -
+  if the server wants a password (or refuses an anonymous login) a window asks for user and password
+  (remembered until AmiFire is closed, never written to disk)
+- CSS flexbox: item widths computed as in the CSS specification (flex-grow, flex-shrink, flex-basis, min-width) -
+  lwn.net, gryonline.pl and allegrolokalnie.pl laid out like on PC
+- CSS grid: columns with a fixed size (150px auto) keep exactly that width
+- AmigaDex (amigadex.com) added to the default start page tiles; an existing tile list gets it once at the end
+  (nothing else changes, and it does not come back after you remove it)
+- Bookmarks toolbar under the address bar: site icon and name (long names cut), as many as fit, the rest under >>.
+  Click opens the page (Shift+click: new tab), right click: open in new tab / remove. Switch on or off with a right click
+  on the tab strip or the toolbar ("Show bookmarks toolbar"), in Settings -> Appearance or with Ctrl+Shift+B
+- CSS: letter-spacing (menus and headings in capitals are as wide as on PC)
+- CSS: grid-column-end: span N; selectors with attributes of <html> (html[data-...])
+- Alt text of a picture without size is not shown in a box narrower than 48 px (no more letter-by-letter columns)
+- CSS grid: columns by fr weights (2fr 1fr 1fr), not narrower than their content
+- CSS: gap: inherit; pages split into many small stylesheets (up to 96) get all their styles (theverge.com)
+- CSS: :is() and :where() selectors (hundreds of rules on modern pages were skipped)
+- CSS: media queries with ranges (width < 64rem, 400px <= width <= 700px) - mobile rules no longer used on a wide window
+- Stylesheets with media="not print, ..." are used (python.org layout); up to 32 stylesheets per page (was 8)
+- CSS grid: named areas over several rows, column widths from grid-template-columns (px, rem, minmax), display: contents inside flex and grid (MDN, Wikipedia)
+- Longer CSS variables (grid templates); a long id attribute could overwrite memory (crash)
+- Ad blocker: "Block element..." works again - only the first hiding rule of a page was applied (also EasyList rules for hiding elements)
+- Narrow window: a flex row that would squeeze text to a few words per line (fixed-width picture + text, wp.pl) shows the picture above the text
+- wykop.pl: side panel shows all tags and links (boxes with overflow-y: auto are not cut at their height - AmiFire cannot scroll inside them)
+- wykop.pl: "Hity" cards in one even row (flex items are not aligned by the text baseline)
+- CSS: font-size: 0 hides the text (icon buttons, logos) until a child sets its own size; empty buttons outside forms show "..." instead of "Send"
+- position:fixed with top in percent is counted from the window height (wykop.pl "Day mode" switch at the bottom of the panel)
+- CSS: z-index - windows and banners with position:fixed or a big z-index cover the text under them instead of mixing with it
+- position:fixed bars at the bottom of the window go under the page content again (cookie banners no longer cover pictures)
+- CSS: background-position and background-size - icons cut from sprite sheets (also on empty inline-block icons)
+- Hidden checkboxes outside forms (CSS menu / dark mode switches) stay hidden
+- CSS grid: row-gap (and gap with two values), row heights from grid-template-rows / grid-auto-rows in px
+- CSS grid: grid-auto-flow: column - items side by side in one row, or down the columns of grid-template-rows
+- CSS: gap between items of a flex column
+- CSS: order in flex rows, columns and wrapping rows (boxes shown in CSS order)
+- CSS: justify-self / justify-items in grids (start, center, end); align-content:center in wrapping flex boxes
+- Wikipedia: menu toggle checkboxes (role=button) stay hidden - no stray tick boxes in the header
+- <button> labels skip parts hidden by CSS (display:none, :nth-child) - wykop.pl login buttons no longer spill over the cards
+- CSS: align-self (center / flex-end) - single flex items centred or at the bottom of their row
+- Checkboxes hidden by CSS and marked aria-hidden/tabindex=-1 (menu toggles) stay hidden - no stray tick box next to logos (amigadex.com)
+- HTML: closed <details> shows only its <summary> (amigadex.com language panel no longer covers the page)
+- Ad blocker: switched off - filter lists are freed from RAM; only lists switched on in the options are loaded (old list files are ignored)
+- CSS: width and max-width in percent on normal blocks (columns, containers, with margin:auto and calc(100% - 2rem))
+- CSS: vw/vh relative to the window, min(), max(), clamp(), em/rem/vw inside calc()
+- CSS: inset, margin-inline/-block, padding-inline/-block and other logical properties
+- HTML: <center> and align=center also center tables and fixed-width blocks (Hacker News, old pages)
+- CSS: text-indent:-9999px hides the text under logo pictures; align-items:center no longer centers text deep inside the column
+- JavaScript: no more hang after the time limit on big pages (allegrolokalnie.pl) - the script engine memory is released at once instead of object by object
+- Rules hidden from the menu are kept in Filters/custom.txt (old moje.txt is renamed automatically)
+- Ad blocker downloads filter lists itself: EasyList Polish (on by default), Polish Ad Filters, worldwide EasyList; streamed and slimmed to the rules AmiFire understands, updated weekly/monthly or with "Download now"
+- JavaScript: after the time limit or STOP the remaining scripts are skipped and compiling a big script can be interrupted too - the page opens without scripts instead of hanging (allegrolokalnie.pl)
+- wykop.pl: "Hity" cards three in a row (flex-basis wins over width, calc(33% - 10px) with a px part, percent widths with hundredths), card pictures cut to the card (height:100% + object-fit:cover)
+- Percent widths of inline blocks are counted from the content width (without padding), like in CSS
+- JavaScript: when the page comes out empty after scripts (apps that do not start here, wykop.pl white page), it is shown without the script changes
+- ppa.pl: no grey square left of the news icon (tiny box with a corner picture takes the picture colour); more background pictures per page (48)
+- Ad blocker settings page lists the elements hidden from the menu, each with "Restore"
+- Clearer safe mode message after a crash: everything is off only until the next start
+- Ad blocker add-on: filter lists in EasyList / uBlock Origin format in PROGDIR:Filters (||host^, ||host/path, @@ exceptions, ##selector and site##selector element hiding)
+- Ad blocker: right click on a page element - "Block element..." hides it on that site ("Up" picks the bigger element around it); rules saved in Filters/moje.txt
+- Empty ad places (tall box with only a centered "advertisement" logo, filled by scripts) are removed - wp.pl no longer starts with half a screen of blank space
+- Bar backgrounds with a light line on top (ppa.pl news titles) show that line; no grey square next to the title icon
+- wp.pl: CSS grid with explicit placement (grid-row/column-start, row spans) - the main news block, the side list and the lower sections are laid out like on PC
+- Up to 20 CSS classes per element (Tailwind pages: widths and centering from the later classes now apply)
+- CSS variables defined on body work (wp.pl red header)
+- flex-basis (flex: 1 0 132px) sets the width of flex items; line-clamp boxes (display:-webkit-box) are plain blocks, not columns
+- Column with align-items:center no longer centers all text of the page inside it
+- ppa.pl: a picture floated in a news no longer sticks out of its box over the next news
+- wp.pl: big pictures in flex-shrink:0 boxes no longer take the whole row and squeeze the text into one letter per line (regression from 0.9.93)
+- Inline pictures keep their CSS side and top margins (ppa.pl news title icons sit like on PC)
+- CSS classes written over several lines (class="a\n b", XenForo) are recognized - linux.org dates no longer cover the text
+- linux.org: article titles sit on the bottom of their picture (absolute top:0/bottom:0 overlay), date badges with box-sizing:border-box no longer cover the author line
+- Wikipedia: picture boxes as wide as the picture, captions wrap under it (display:table-caption), text beside gets more room
+- Help key and menu Help open only one Help tab (switch to it when already open)
+- JavaScript links to "#anchor" keep the anchor (ppa.pl "Do gory" shows and goes to #top)
+- ppa.pl: small "report a bug" tab fixed to the window corner no longer shows up next to the menu; scripts in ISO-8859-2 (ppa.pl frontend.js) run, so the footer "report a bug" button works; "#top" links handled by JavaScript scroll to the top
+- Inline boxes in one line share the text baseline (AmiBay sub-forum lists, "Sold" labels in latest posts)
+- Round animated avatars no longer flash as white squares (AmiBay)
+- No leftover outline on the address bar after leaving it
+- Rounded active tab also with themes that draw a tab outline
+- Rounded corners on tabs and the address bar (Settings -> Appearance, on by default)
+- Pictures with hspace/vspace keep their spacing, table cells use CSS padding (td class) and grow around floating pictures, float margins push the text (ppa.pl Amiga Friendship)
+- Address suggestion under the mouse is highlighted
+- JavaScript time limit (add-on settings: 15 s, 30 s, 1 minute): scripts are stopped and the page shows without them
+- Address suggestions list closes as soon as a page starts loading
+- Address bar shows the typed address right after Enter (not the previous page) while the new page loads
+- Toolbar buttons get a light circle under the mouse (like Firefox); Add-ons and Themes panels highlight the row under the mouse
+- Wikipedia: text flows beside the pictures (floats with clear no longer push the text down), wide window no longer stretches the article (nowrap footnote markers), "[ edit ]" on the heading line, :last-of-type
+- Mouse wheel scrolls a multi-line text field (cursor stays where it is)
+- flex gap between boxes in inline-flex and wrapped rows
+- Multi-line text fields: whole long text loaded (editing long posts on ppa.pl), scrolls with the cursor, mouse wheel and arrow keys, click puts the cursor there, scroll bar, no boxes at line ends
+- Emoji and symbols the Amiga font lacks are skipped instead of drawn as "?" (DuckDuckGo check page)
+- JavaScript add-on settings: "Script size limit" (auto by CPU speed, 512 KB, 2 MB, no limit); shorter add-on description
+- STOP / Esc stops running scripts
+- Page load progress bar under the address bar
+- New Bookmarks and History pages: search bar, day bands, address under the title
+- AmigaJS: real DOM, jQuery, XHR/fetch, alert requester, compiled script cache (faster revisits)
+- CSS: transparency, grid areas, flex fixes, SVG icons (mask, currentColor, sprites), round avatars, long titles cut with "..."
+- Fixed pages: Google, AmiBay, ppa.pl, Allegro Lokalnie, Roundcube, DuckDuckGo

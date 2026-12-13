@@ -1,0 +1,5 @@
+; Tools/AmiFire - read by ApolloUpdate, see README.md
+OS.0.9.561-beta=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+MANAGED=No
+MINCORE=
+DESCRIPTION=AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on
