@@ -1,0 +1,475 @@
+@database Anleitung.guide
+@$VER: Anleitung.guide 1.1 (13.12.2026)
+@author "tommysammy"
+@wordwrap
+
+@node Main "DOpus Ultimate 1.1 - Anleitung"
+
+@{b}DOpus Ultimate 1.1@{ub}
+Zweifenster-Dateimanager für die Vampire V4 (68080, ApolloOS)
+
+  @{" Was ist DOpus Ultimate?    " link Intro}
+  @{" Voraussetzungen            " link Req}
+  @{" Abhängigkeiten & Versionen " link Deps}
+  @{" Installation               " link Install}
+  @{" Sprache                    " link Lang}
+
+  @{" Die Oberfläche             " link Ui}
+  @{" Maus                       " link Mouse}
+  @{" Tastatur                   " link Keys}
+  @{" Die Knöpfe                 " link Buttons}
+  @{" Spalten & Sortieren        " link Columns}
+  @{" Anzeigen: Text, Hex, Bild  " link View}
+  @{" Archive                    " link Archives}
+  @{" Eigene Knöpfe              " link User}
+  @{" ARexx                      " link ARexx}
+  @{" Lesezeichen & Verlauf      " link Bookmarks}
+  @{" Einstellungsdateien        " link Files}
+
+  @{" Versionsgeschichte         " link History}
+  @{" Autor                      " link Author}
+
+@endnode
+
+@node Intro "Was ist DOpus Ultimate?"
+@{b}Was ist DOpus Ultimate?@{ub}
+
+DOpus Ultimate ist ein Dateimanager im Stil des klassischen Directory Opus 4,
+komplett neu in Assembler für den 68080 der Vampire V4 geschrieben.
+
+ - Zwei Lister nebeneinander, große Schrift, dunkle Farben, 24 Bit.
+ - Kopieren, Verschieben, Abgleich (nur Neueres kopieren), Löschen,
+   Umbenennen, Duplizieren, Schutzbits, Kommentar, Datum, Größe.
+ - Kopieren mit Fortschritt und KB/s-Anzeige, auch auf Netzlaufwerke (SMB).
+ - Eingebauter Text-, Hex- und Bildbetrachter mit Hex-Editor.
+ - Archive (lha, lzx, zip, tar, gz, dms ...) wie Verzeichnisse öffnen,
+   entpacken, packen, ändern. Ausgabe der Packer in der Statuszeile.
+ - Spalten Typ, Größe, Datum, Schutzbits, Kommentar - ein-/ausblendbar
+   und nach jeder Spalte sortierbar.
+ - Acht eigene Knöpfe für beliebige Befehle.
+ - ARexx-Port "DOPUSULT".
+ - Ziehen & Ablegen, Kontextmenüs, Lesezeichen, Verlauf.
+
+@endnode
+
+@node Req "Voraussetzungen"
+@{b}Voraussetzungen@{ub}
+
+ - @{b}Vampire mit 68080@{ub} (getestet auf V4 Standalone). Das Programm nutzt
+   68080-Befehle und läuft nicht auf 68000-68060.
+ - @{b}ApolloOS R10@{ub} (getestet auf der V4 mit einer R10-Entwicklungs-
+   version). Version 1.0 war für AmigaOS 3.2 geschrieben; 1.1 braucht
+   keine ReAction-Klassen.
+ - @{b}RTG-Bildschirm@{ub} mit 15, 16 oder 24 Bit (Picasso96 bzw.
+   cybergraphics.library V41+). Getestet auf 1920x1080 mit 24 Bit.
+   Das Fenster passt sich der Bildschirmgröße an; empfohlen sind
+   mindestens 1280x720.
+ - ca. 1 MB freier Speicher (mehr bei großen Verzeichnissen und Bildern).
+
+Alles Weitere ist optional, siehe @{"Abhängigkeiten" link Deps}.
+
+@endnode
+
+@node Deps "Abhängigkeiten & Versionen"
+@{b}Abhängigkeiten & empfohlene Versionen@{ub}
+
+Die angegebenen Versionen sind die, mit denen DOpus Ultimate getestet
+wurde. Ältere Versionen ab der Mindestversion sollten auch gehen.
+
+@{u}Zwingend (Teil von ApolloOS)@{uu}
+
+  Datei                         Mindestens   Getestet
+  dos.library                   39           47.30
+  intuition.library             40           47.53
+  graphics.library              39           47.10
+  utility.library               39           47.3
+  datatypes.library             39           47.3
+  diskfont.library              36           47.1
+  keymap.library                37           47.1
+  Fonts: helvetica 13 + 15, courier 15 (fehlt ein Font, wird der
+  Systemfont genommen)
+
+@{u}Zwingend (RTG)@{uu}
+
+  cybergraphics.library         41           42.7
+  (bei Picasso96 2.471 dabei, auf der V4 vorinstalliert)
+
+@{u}Optional - Archive@{uu}
+
+  xadmaster.library   12.1   Archive öffnen und entpacken (alle
+                             Formate, die xad kennt: lha, lzx, zip, tar,
+                             gz, bzip2, 7z, rar, dms ...). Ohne xad lassen sich
+                             Archive nicht öffnen (Packen geht trotzdem).
+  C:xadUnFile         (xad)  aus dem xadmaster-Paket; entpackt
+                             Disk-Archive (dms) und Spezialfälle.
+  C:lha               LhA 2.15 (Freeware, S. Ottemann)
+                             Packen als .lha, Hinzufügen/Löschen in .lha.
+  C:lzx               LZX 1.21 (EC, registrierte Gratisversion)
+                             Packen als .lzx, Hinzufügen/Löschen in .lzx.
+  C:zip               Zip 2.32 (Info-ZIP)
+                             Packen als .zip, Hinzufügen/Löschen in .zip.
+                             Zip 3.0 sollte ebenso gehen (ungetestet).
+
+  Nicht nötig: UnZip (zip-Archive entpackt xad).
+  Bezugsquelle: Aminet, Bereich util/arc.
+
+@{u}Optional - Bilder@{uu}
+
+  picture.datatype 47.19 und die Bild-Datatypes von OS 3.2:
+  png 47.5, jpeg 47.8, gif 47.4, ilbm 47.6, bmp 47.3.
+  Für tga, tif, webp, pcx, ppm braucht es zusätzliche Datatypes; ohne
+  sie öffnet DOpus Ultimate solche Dateien mit MultiView.
+
+  SYS:Utilities/MultiView 47.17 - Ausweichbetrachter.
+
+@{u}Optional - ARexx@{uu}
+
+  rexxsyslib.library 47.2 und RexxMast 47.2 (OS 3.2).
+  Fehlen sie, läuft DOpus Ultimate ohne ARexx-Port.
+
+@endnode
+
+@node Install "Installation"
+@{b}Installation@{ub}
+
+ 1. Die Schublade DOpusUltimate an einen beliebigen Ort kopieren,
+    z. B. nach Programs:.
+ 2. Für Archive: lha, lzx und zip nach C: kopieren, xadmaster
+    installieren (siehe @{"Abhängigkeiten" link Deps}).
+ 3. Programm per Doppelklick starten.
+
+Das Programm braucht keine eigene Installation und schreibt nur seine
+@{"Einstellungsdateien" link Files} nach ENV: und ENVARC:.
+
+@endnode
+
+@node Lang "Sprache"
+@{b}Sprache@{ub}
+
+DOpus Ultimate spricht Deutsch und Englisch. Beim Start richtet es
+sich nach der Systemsprache (Voreinstellung Locale): Deutsch, wenn die
+erste bevorzugte Sprache "deutsch" ist, sonst Englisch.
+
+Selbst festlegen geht mit einer Umgebungsvariablen:
+
+  SetEnv SAVE DOpusUltimate.language deutsch
+  SetEnv SAVE DOpusUltimate.language english
+
+(SAVE braucht AmigaOS 3.2 und speichert die Variable auch in ENVARC:,
+damit sie einen Neustart übersteht.)
+
+@endnode
+
+@node Ui "Die Oberfläche"
+@{b}Die Oberfläche@{ub}
+
+Oben links und rechts je ein @{b}Lister@{ub}. Der aktive Lister hat einen
+blauen Kopf; er ist die Quelle, der andere das Ziel.
+
+ - @{b}Pfadkopf@{ub}: zeigt den Pfad und die Anzahl der Einträge.
+   Klick = Pfad eintippen, Rechtsklick = Verlauf.
+ - @{b}Spaltenkopf@{ub}: Klick sortiert, Rechtsklick wählt die Spalten.
+ - @{b}Liste@{ub}: Verzeichnisse gelb, Dateien weiß, Auswahl blau.
+ - @{b}Statuszeile@{ub}: Meldungen, Fortschritt, Eingaben; rechts die
+   Anzahl und Größe der Auswahl und der freie Platz.
+ - @{b}Knopfbank@{ub}: drei Reihen Befehle und eine Reihe
+   @{"eigene Knöpfe" link User}.
+
+Ohne Pfad zeigt ein Lister die Geräteliste (Datenträger und
+Zuweisungen).
+
+@endnode
+
+@node Mouse "Maus"
+@{b}Maus@{ub}
+
+  Klick               Eintrag wählen (nur diesen)
+  Shift-Klick         Bereich wählen
+  Doppelklick         Verzeichnis öffnen, Datei anzeigen,
+                      Archiv öffnen
+  Auswahl ziehen      in den anderen Lister = kopieren,
+                      mit Shift = verschieben,
+                      auf ein Verzeichnis = in dieses hinein
+  Rechtsklick Liste   Kontextmenü (Öffnen, Kopieren, Löschen ...)
+  Rechtsklick Kopf    Verlauf dieser Seite
+  Rechtsklick Spalten Spaltenmenü
+  Rechtsklick eigener Knopf   bearbeiten
+  Mausrad             rollt den Lister unter dem Zeiger
+
+@endnode
+
+@node Keys "Tastatur"
+@{b}Tastatur im Lister@{ub}
+
+  Hoch / Runter       Cursor bewegen (mit Shift seitenweise)
+  Return, Enter,
+  Rechts              öffnen
+  Backspace, Links    Elternverzeichnis
+  Leertaste           Eintrag wählen / abwählen
+  Tab                 Seite wechseln
+  Del                 löschen
+  Amiga-A / Ctrl-A    alles wählen
+
+  F2  Umbenennen      F3  Anzeigen       F4  Hex
+  F5  Kopieren        F6  Abgleich       F7  Neues Verzeichnis
+  F8  Löschen         F9  Archiv         F10 Neu lesen
+
+Eingaben in der Statuszeile: Return = OK, Esc = Abbruch.
+
+@endnode
+
+@node Buttons "Die Knöpfe"
+@{b}Die Knöpfe@{ub}
+
+@{u}Reihe 1@{uu}
+  Eltern         ein Verzeichnis höher
+  Geräte         Geräteliste
+  Alle / Keine   alles wählen / nichts wählen
+  Muster         Einträge nach Muster wählen (z. B. #?.lha)
+  Filter         nur passende Einträge zeigen (leer = alle)
+  Neu lesen      beide Lister neu einlesen
+  Stopp          laufendes Kopieren/Löschen abbrechen
+
+@{u}Reihe 2@{uu}
+  Kopieren       Auswahl ins Ziel kopieren (ohne Auswahl: Rückfrage,
+                 dann alles). Mit Fortschritt und KB/s.
+  Verschieben    ins Ziel verschieben (gleiches Laufwerk: umbenennen)
+  Abgleich       wie Kopieren, aber nur, was im Ziel fehlt oder älter
+                 ist (2 s Toleranz) - ideal für Backups
+  Vergleichen    beide Lister vergleichen und Unterschiede markieren
+  Duplizieren    Kopie mit neuem Namen im selben Verzeichnis
+  Löschen        Auswahl löschen (mit Inhalt, nach Rückfrage)
+  Umbenennen     Auswahl umbenennen
+  Neues Verz.    neues Verzeichnis anlegen
+
+@{u}Reihe 3@{uu}
+  Anzeigen       Text oder Bild im @{"Betrachter" link View}
+  Hex            Datei im Hex-Editor
+  Archiv         @{"packen oder entpacken" link Archives}
+  Größe          Größe gewählter Verzeichnisse berechnen
+  Schutzbits     Schutzbits setzen (hsparwed)
+  Kommentar      Dateikommentar setzen
+  Datum          Datum setzen (TT-MM-JJ HH:MM:SS)
+  Lesezeichen    @{"Lesezeichen" link Bookmarks}-Menü
+
+@{u}Reihe 4@{uu}
+  acht @{"eigene Knöpfe" link User}
+
+@endnode
+
+@node Columns "Spalten & Sortieren"
+@{b}Spalten & Sortieren@{ub}
+
+@{b}Rechtsklick auf den Spaltenkopf@{ub} öffnet ein Menü:
+
+  [X] Typ (Endung)   z. B. lha, info, library
+  [X] Größe
+  [X] Datum
+  [X] Schutzbits     im Format hsparwed (----rwed)
+  [X] Kommentar      Dateikommentar
+  Sortierung zurücksetzen (Name)
+
+@{b}Klick auf einen Spaltenkopf@{ub} sortiert nach dieser Spalte, ein
+zweiter Klick dreht die Richtung um (Pfeil im Kopf).
+Verzeichnisse stehen immer oben.
+
+Der Kommentar bekommt den Platz, der übrig bleibt. Ist das Fenster zu
+schmal, wird er ausgeblendet.
+
+Spalten und Sortierung beider Seiten bleiben gespeichert
+(siehe @{"Einstellungsdateien" link Files}).
+
+@endnode
+
+@node View "Anzeigen: Text, Hex, Bild"
+@{b}Der Betrachter@{ub}
+
+Doppelklick auf eine Datei oder "Anzeigen" öffnet sie im Fenster.
+
+@{u}Text und Hex@{uu}
+  Hoch/Runter, Mausrad     rollen
+  Ziffernblock 9 / 3       Seite hoch / runter
+  Ziffernblock 7 / 1       Anfang / Ende
+  F2                       zwischen Text und Hex wechseln
+  Esc                      schließen
+
+@{u}Hex-Editor@{uu} ("Hex" oder F4)
+  Tab                      zwischen Hex- und ASCII-Spalte
+  Tippen                   ändert Bytes
+  Amiga-S                  speichern
+  Amiga-Z                  alle Änderungen zurück
+  Beim Schließen mit Änderungen kommt eine Rückfrage (J/N).
+
+@{u}Bilder@{uu} (png jpg gif iff/ilbm bmp tga tif webp pcx ppm pic)
+  Rechts, Leertaste, Rad   nächstes Bild im Verzeichnis
+  Links, Backspace         vorheriges Bild
+  Z                        1:1 / einpassen
+  Pfeile, Shift+Pfeile     im 1:1-Modus verschieben
+  S                        Diashow an/aus
+  Esc, Return              schließen
+
+Kann ein Bild nicht angezeigt werden, öffnet DOpus Ultimate es mit
+MultiView.
+
+@endnode
+
+@node Archives "Archive"
+@{b}Archive@{ub}
+
+@{b}Öffnen@{ub}: Doppelklick auf ein Archiv zeigt seinen Inhalt wie ein
+Verzeichnis (braucht xadmaster.library). Unterverzeichnisse im Archiv
+lassen sich öffnen, Dateien direkt anzeigen.
+
+@{b}Entpacken@{ub}: im Archiv Einträge wählen (oder nichts für alles),
+dann "Archiv". Ziel ist der andere Lister.
+
+@{b}Packen@{ub}: im Verzeichnis Einträge wählen, "Archiv", Namen mit
+.lha, .lzx oder .zip eingeben. Das Archiv entsteht im anderen Lister.
+
+@{b}Ändern@{ub}: Bei lha, lzx und zip kann man Dateien in ein geöffnetes
+Archiv ziehen (hinzufügen, nur oberste Ebene) oder im Archiv löschen.
+
+Die Ausgabe von lha, lzx und zip erscheint live in der Statuszeile.
+Bei Fehlern steht die letzte Meldung des Packers in der Fehlerzeile.
+Die komplette Ausgabe liegt in RAM:DOpusUltimate.log.
+
+Benötigte Programme: siehe @{"Abhängigkeiten" link Deps}.
+
+@endnode
+
+@node User "Eigene Knöpfe"
+@{b}Eigene Knöpfe@{ub}
+
+Die unterste Reihe hat acht freie Knöpfe ("+").
+
+ - @{b}Klick auf einen freien Knopf@{ub}: Beschriftung und Befehl
+   eingeben.
+ - @{b}Klick@{ub}: Befehl ausführen.
+ - @{b}Rechtsklick@{ub}: bearbeiten. Leere Beschriftung löscht den Knopf.
+
+@{u}Platzhalter im Befehl@{uu}
+
+  {f}   alle gewählten Einträge, voller Pfad, in "..."
+  {o}   nur der erste gewählte Eintrag
+  {s}   Quellverzeichnis (aktiver Lister)
+  {d}   Zielverzeichnis (anderer Lister)
+
+Der Befehl läuft im Quellverzeichnis. Seine Ausgabe erscheint in der
+Statuszeile; danach werden beide Lister neu gelesen, die Auswahl bleibt
+erhalten.
+
+Steht ein @{b}&@{ub} am Anfang, startet der Befehl im Hintergrund
+(z. B. für Programme mit eigenem Fenster).
+
+@{u}Beispiele@{uu}
+
+  Testen       lha t {o}
+  Liste        lha l {o}
+  Ansehen      &SYS:Utilities/MultiView {o}
+  Info         List {f}
+  Nach T:      Copy {f} T:
+
+@endnode
+
+@node ARexx "ARexx"
+@{b}ARexx-Port "DOPUSULT"@{ub}
+
+Ein zweites DOpus Ultimate bekommt den Port "DOPUSULT.2".
+Ergebnisse kommen in RESULT (OPTIONS RESULTS nicht vergessen).
+
+  GETPATH [LEFT|RIGHT|OTHER]  Pfad der aktiven (oder genannten) Seite
+  SETPATH <Pfad>              aktive Seite wechselt dorthin
+  GETSEL                      gewählte Namen, je in "..."
+  SELECT <Muster>             nach Muster wählen, RESULT = Anzahl
+  ACTIVE [LEFT|RIGHT]         aktive Seite abfragen / setzen
+  RESCAN                      beide Seiten neu lesen
+  STATUS <Text>               Text in der Statuszeile
+  COMMAND <Name>              Knopf auslösen: COPY MOVE SYNC DELETE
+                              RENAME MAKEDIR PARENT DEVICES ALL NONE
+                              VIEW HEX ARCHIVE COMPARE DUPLICATE SIZE
+                              RESCAN
+  BUTTON <1-8>                eigenen Knopf auslösen
+  VERSION                     Versionstext
+  QUIT                        DOpus Ultimate beenden
+
+Unbekannte Befehle liefern RC 10.
+
+@{u}Beispiel@{uu}
+
+  /* alle .info-Dateien nach RAM: kopieren */
+  OPTIONS RESULTS
+  ADDRESS DOPUSULT
+  ACTIVE LEFT
+  SETPATH "Work:Bilder"
+  ACTIVE RIGHT
+  SETPATH "RAM:"
+  ACTIVE LEFT
+  COMMAND NONE
+  SELECT "#?.info"
+  SAY RESULT "Dateien gewählt"
+  COMMAND COPY
+
+@endnode
+
+@node Bookmarks "Lesezeichen & Verlauf"
+@{b}Lesezeichen & Verlauf@{ub}
+
+@{b}Lesezeichen@{ub}: Knopf "Lesezeichen" oder Rechtsklick im Lister,
+"Als Lesezeichen merken". Bis zu 20 Pfade.
+
+@{b}Verlauf@{ub}: Rechtsklick auf den Pfadkopf zeigt die zuletzt
+besuchten Verzeichnisse dieser Seite (bis zu 16).
+
+@endnode
+
+@node Files "Einstellungsdateien"
+@{b}Einstellungsdateien@{ub}
+
+Alle liegen in ENV: und ENVARC: (bleiben also nach einem Neustart):
+
+  DOpusUltimate.prefs      Spalten und Sortierung
+  DOpusUltimate.buttons    eigene Knöpfe, je Zeile "Name|Befehl"
+  DOpusUltimate.bookmarks  Lesezeichen, je Zeile ein Pfad
+  DOpusUltimate.language   optional: deutsch oder english
+
+Spalten und Sortierung schreibt DOpus Ultimate bei jeder Änderung nach
+ENV: und erst beim Beenden nach ENVARC:.
+
+Dazu kommt RAM:DOpusUltimate.log mit der Ausgabe des letzten Packers
+oder eigenen Knopfs.
+
+@endnode
+
+@node History "Versionsgeschichte"
+@{b}Versionsgeschichte@{ub}
+
+  1.1   ApolloOS-Ausgabe: läuft ohne ReAction-Klassen, wird mit
+        ApolloOS R10 ausgeliefert (mit tommysammys Erlaubnis)
+  1.0   englische Oberfläche, Anleitung, Icons
+  0.91  eigene Knöpfe behalten Auswahl und Position
+  0.9   eigene Knöpfe, ARexx-Port
+  0.83  Spalten Typ/Schutzbits/Kommentar, ein-/ausblendbar,
+        Sortierung gespeichert
+  0.82  Packer-Ausgabe in der Statuszeile statt Konsolenfenster
+  0.81  Bildbetrachter: Blättern, Zoom 1:1, Diashow
+  0.6   Ziehen & Ablegen, Kontextmenüs, Lesezeichen, Verlauf,
+        eingebauter Text-/Hex-/Bildbetrachter
+  0.5   Archive wie Verzeichnisse (xad), Packen mit lha/lzx/zip
+  0.4   Verschieben, Duplizieren, Schutzbits, Kommentar, Datum,
+        Größe, Filter, Muster, Vergleichen
+  0.3   eigene Oberfläche, dunkles Design, 24 Bit
+  0.1   zwei Lister, Kopieren, Abgleich, Löschen, Umbenennen
+
+@endnode
+
+@node Author "Autor"
+@{b}Autor@{ub}
+
+DOpus Ultimate - Idee, Tests und Design: @{b}tommysammy@{ub}
+Programmiert in 68080-Assembler mit Claude (Anthropic).
+
+Inspiriert von Directory Opus 4 von Jonathan Potter.
+DOpus Ultimate ist ein eigenständiges Programm und enthält keinen
+Code von Directory Opus.
+
+@endnode
