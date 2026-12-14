@@ -14,7 +14,11 @@
 ;network again when ENV:WHDLoad.NetStopped exists.
 
 FailAt 21
-SYS:WBStartup/ApolloWheel STOP >NIL:
+;ApolloWheel is not stopped and restarted around a game: ApolloWheel 0.1i
+;resets the V4 when it is started again after a STOP in the same boot
+;(measured on ApolloOS R10, 2026-12-14: STOP then RESTART, or STOP then a
+;plain start, resets at once; STOP alone does not). WHDLoad shuts the OS
+;down during the game, so ApolloWheel can keep running.
 Avail >NIL: FLUSH
 
 SYS:Rexxc/RX >NIL: "exit show('P','AROSTCP') * 5"
