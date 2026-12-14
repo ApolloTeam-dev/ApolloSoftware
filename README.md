@@ -289,7 +289,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | DOpusUltimate | **1.1** | - |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
 | Tools | GiggleDisk | **1.23** | - | ✓ | ✓ | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
-| Tools | iGame | **2.6.0R1** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
+| Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
 | Tools | RiVA | **0.63R4** | - | ✓ | ✓ | ✓ |  |  | SAGA Videoplayer |
 | Tools | UAEMap | **1.5** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
