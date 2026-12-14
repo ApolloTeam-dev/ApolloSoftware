@@ -1,0 +1,5 @@
+; Libraries/IX-Libraries - read by ApolloUpdate, see README.md
+OS.80.2=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+MANAGED=No
+MINCORE=
+DESCRIPTION=ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build)
