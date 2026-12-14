@@ -1,0 +1,5 @@
+; Tools/Amelinium - read by ApolloUpdate, see README.md
+OS.2.0.1=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+MANAGED=No
+MINCORE=
+DESCRIPTION=Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68060 FPU build)
