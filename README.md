@@ -245,16 +245,16 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Cores | IceDrake-Core | **11385** | 12856-beta | ✓ | ✓ | ✓ | ✓ |  | IceDrake Core |
 | Cores | MantiCore-Core | **11350** | 12001-beta | ✓ | ✓ | ✓ | ✓ |  | MantiCore Core |
 | Cores | StandAlone-Core | **11350** | 12870-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
-| Cores | UniCorn-Core | **12001** | 12870-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
+| Cores | UniCorn-Core | **12001** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
 | ROM | EXP | **48.02** | 48.14-beta | ✓ | ✓ | ✓ | ✓ | 12500 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
-| ROM | ROM | **R9.6-RC06** | R9.9-RC04-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
+| ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.4-beta |  |  | ✓ | ✓ |  | vampire.resource |
 | Drivers | AmiTCP | **4.1.8** | - |  |  | ✓ |  |  | TCP/IP Stack |
 | Drivers | arne.audio | **4.23** | 4.50-beta | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ | ✓ | ✓ |  |  | Keyboard Configurations |
-| Drivers | sagagfx.hidd | **1.0** | - | ✓ | ✓ |  |  | 12000 | CyberGraphics RTG Driver |
+| Drivers | sagagfx.hidd | **1.0** (ApolloOS-R10: 0.9) | - | ✓ | ✓ |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.46-beta; ApolloOS-R10: -, beta 2.46-beta) | 2.46-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.16-beta; ApolloOS-R10: -, beta 48.16-beta) | 48.16-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
 | Drivers | v4net.device | **3.2** | - | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
