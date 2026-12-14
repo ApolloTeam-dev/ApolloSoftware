@@ -17,4 +17,4 @@ If EXISTS ENV:WHDLoad.NetStopped
   EndIf
 EndIf
 
-SYS:WBStartup/ApolloWheel RESTART >NIL:
+;ApolloWheel keeps running during the game: see S:WHDLoad-Startup.
