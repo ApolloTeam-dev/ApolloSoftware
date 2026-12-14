@@ -264,6 +264,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Libraries | AmiSSL | **5.27** | - | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
 | Libraries | i2c.library | **40.0** | - | ✓ | ✓ | ✓ | ✓ |  | I2C Chip Library |
 | Libraries | icon.library | **46.4.605** | - | ✓ | ✓ | ✓ |  |  |  |
+| Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
 | Libraries | maggie.library | **4.0** | - | ✓ | ✓ | ✓ | ✓ |  | Maggie 3DFX API library |
 | Libraries | MUI | **5.0** | - | ✓ | ✓ | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
 | Libraries | ptable.library | **2.0** | - | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
@@ -297,5 +298,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-55 items: 42 for ApolloOS-R9.6, 44 for ApolloOS-R10, 52 for AmigaOS, 34 for OtherOS.
+56 items: 43 for ApolloOS-R9.6, 45 for ApolloOS-R10, 53 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
