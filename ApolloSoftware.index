@@ -34,6 +34,7 @@ ROM/EXP	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	MINCORE=12500	M
 ROM/ROM	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=ApolloOS Kickstart ROM, 1MB: main ($F8) and\nextended ($E0) ROM
 Tools/Amelinium	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=Amelinium web browser: tabs, JavaScript, HTTPS\nvia AmiSSL, PDF, MP4 video, ARexx (68060 FPU\nbuild)
 Tools/AmiFire	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=AmiFire web browser (beta): tabs, bookmarks,\nhttps through AmiSSL 5, JavaScript add-on
+Tools/AmiFXP	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=AmiFXP: two-panel FTP, FTPS, SFTP and FXP client\n(MUI), needs AmiSSL 5 for FTPS/SFTP
 Tools/AmiPlexAMP	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Plex Audio Client
 Tools/ApolloAMP	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Audioplayer
 Tools/ApolloControl	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Apollo V4 Settings

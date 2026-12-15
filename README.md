@@ -274,6 +274,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | Tools | Amelinium | **2.0.1** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68060 FPU build) |
 | Tools | AmiFire | **-** | 0.9.561-beta | ✓ | ✓ | ✓ |  |  | AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on |
+| Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R1** | - | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.23-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
@@ -298,5 +299,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-56 items: 43 for ApolloOS-R9.6, 42 for ApolloOS-R10, 53 for AmigaOS, 34 for OtherOS.
+57 items: 43 for ApolloOS-R9.6, 43 for ApolloOS-R10, 53 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
