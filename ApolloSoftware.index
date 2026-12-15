@@ -56,4 +56,4 @@ Tools/RiVA	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Vi
 Tools/UAEMap	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.20.1.7190=ApolloOS-R10,AmigaOS,OtherOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
-Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date
+Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date

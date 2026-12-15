@@ -296,8 +296,8 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | UAEMap | **1.5** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **20.1.7190** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ | ✓ |  | Amiga game retro-installation software launcher. |
-| Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
+| Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-57 items: 43 for ApolloOS-R9.6, 43 for ApolloOS-R10, 53 for AmigaOS, 34 for OtherOS.
+57 items: 43 for ApolloOS-R9.6, 43 for ApolloOS-R10, 53 for AmigaOS, 33 for OtherOS.
 <!-- releases:end -->
