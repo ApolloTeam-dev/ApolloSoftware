@@ -8,7 +8,7 @@ Cores/UniCorn-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESC
 Drivers/AmiTCP	OS=AmigaOS	MANAGED=No	DESCRIPTION=TCP/IP Stack
 Drivers/arne.audio	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=AHI Audio Driver
 Drivers/cd.device	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=CD32-Driver
-Drivers/Keymaps	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=Keyboard Configurations
+Drivers/Keymaps	OS=ApolloOS-R9.6,AmigaOS	MANAGED=No	DESCRIPTION=Keyboard Configurations
 Drivers/sagagfx.hidd	OS=ApolloOS-R9.6	MANAGED=Yes	MINCORE.1.0=12000	DESCRIPTION=CyberGraphics RTG Driver
 Drivers/sagasd.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.2.44-beta=AmigaOS,OtherOS	OS.2.43-beta=AmigaOS,OtherOS	OS.2.42-beta=AmigaOS,OtherOS	OS.2.41=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12000	DESCRIPTION=SD-Card Driver
 Drivers/scsi.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.48.13=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12500	DESCRIPTION=IDE Driver for AmigaOS (ALL) and ApolloOS (R10+)

@@ -253,7 +253,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Drivers | AmiTCP | **4.1.8** | - |  |  | ✓ |  |  | TCP/IP Stack |
 | Drivers | arne.audio | **4.23** | 4.50-beta | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
-| Drivers | Keymaps | **1.0** | - | ✓ | ✓ | ✓ |  |  | Keyboard Configurations |
+| Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.46-beta; ApolloOS-R10: -, beta 2.46-beta) | 2.46-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.16-beta; ApolloOS-R10: -, beta 48.16-beta) | 48.16-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
@@ -298,5 +298,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ | ✓ |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-56 items: 43 for ApolloOS-R9.6, 43 for ApolloOS-R10, 53 for AmigaOS, 34 for OtherOS.
+56 items: 43 for ApolloOS-R9.6, 42 for ApolloOS-R10, 53 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
