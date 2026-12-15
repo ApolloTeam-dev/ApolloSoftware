@@ -1,0 +1,5 @@
+; Tools/AmiFXP - read by ApolloUpdate, see README.md
+OS.0.1=ApolloOS-R10
+MANAGED=No
+MINCORE=
+DESCRIPTION=AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP

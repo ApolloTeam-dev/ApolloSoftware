@@ -1,0 +1,108 @@
+Short:        FTP, FTPS, SFTP and FXP client (MUI)
+Author:       Renaud Schweingruber <renaud.schweingruber@protonmail.com>
+Uploader:     Renaud Schweingruber <renaud.schweingruber@protonmail.com>
+Type:         comm/tcp
+Version:      0.1
+Architecture: m68k-amigaos >= 3.0.0
+Requires:     68020+, util/libs/mui38usr.lha, AmiSSL 5, a TCP/IP stack
+Distribution: Aminet
+
+AmiFXP is a two-panel file transfer client for AmigaOS 3 with a MUI
+interface. Each panel shows a local drawer or a server; files and folders
+go from one panel to the other, and from one server straight to another
+(FXP: the data does not pass through the Amiga).
+
+    +------------------------------+------------------------------+
+    | [Connect][Disc.][Abort]...   | [Connect][Disc.][Abort]...   |
+    | * ^ /pub/amiga               | * ^ Work:Downloads           |
+    | Name          Size  Date     | Name          Size  Date     |
+    | readme.txt    1234  12-Dec   | AmiFXP.lha   190000 13-Dec   |
+    | 1 File, 3 Folders            | 1 File, 0 Folders            |
+    | ftp.example.org              | Local Browser                |
+    +------------------------------+------------------------------+
+    | Queue: Name  Target  Size    | Log: 226 Transfer complete   |
+    +------------------------------+------------------------------+
+
+
+What it does
+------------
+
+* FTP, FTP over TLS (explicit AUTH TLS and implicit, data protected or
+  not) and SFTP (SSH, password or private key).
+
+* Download, upload and server-to-server transfer (FXP, also between two
+  TLS servers: SSCN or CPSV), for files and whole folders. Resume of
+  interrupted transfers, active or passive mode, file dates kept.
+
+* Transfer queue: queue the selected files, run it, stop it after the
+  current file, save it and load it again. "Schedule At" starts the queue
+  at a given time and can disconnect or quit when it is over.
+
+* Site Manager: sites in groups, each with its own login, start folders,
+  transfer mode, proxy and speed limits; bookmarks of remote folders.
+  A Windows Sites.dat file can be imported (passwords are not imported).
+
+* Proxies: HTTP CONNECT, SOCKS4, SOCKS4A, SOCKS5 (with or without login)
+  and the usual FTP firewall login types (USER user@host, SITE, OPEN...).
+
+* Server certificates and SSH host keys: the first time, a window shows
+  the fingerprint; "Accept always" stores it and AmiFXP asks nothing the
+  next time; a changed key or certificate brings the window back.
+
+* Server commands: delete, make folder, attributes (CHMOD, also
+  for a whole folder), folder size, find by name, set the file date, view
+  a file, raw commands. Skip list (files never transferred) and ASCII
+  list (files sent as text, line ends converted).
+
+* Global speed limits for downloads and uploads, in the Preferences.
+
+
+Installation
+------------
+
+Copy the AmiFXP drawer anywhere. AmiFXP keeps its settings next to the
+program: AmiFXP.prefs, AmiFXP.sites, AmiFXP.certs and AmiFXP.queue.
+
+The toolbar images need a screen of more than 256 colours (RTG); on other
+screens the buttons show their names. The icon gives AmiFXP a stack of
+200000 bytes; from a Shell, type "Stack 200000" first.
+
+
+Requirements
+------------
+
+- AmigaOS 3.0 or later, a 68020 or better
+- MUI 3.8 or later
+- AmiSSL 5 (for FTPS and SFTP; plain FTP works without it)
+- a TCP/IP stack (bsdsocket.library)
+
+Tested on a Vampire V4 (68080, AmigaOS 3.9, MUI 3.8, AmiSSL 5.27, lwIP
+bsdsocket.library 4.109), against pyftpdlib FTP/FTPS servers, OpenSSH 9.6
+and paramiko SFTP servers.
+
+
+Known limits
+------------
+
+- Site passwords are stored in clear text in AmiFXP.sites when "Save
+  password" is ticked.
+- The dates of server files are shown in the Amiga's fixed time zone
+  (locale.library has no daylight saving time).
+- SFTP: an aborted transfer closes the connection; AmiFXP connects again
+  for the next one. FXP and raw commands are not available on SFTP sites.
+
+
+History
+-------
+
+0.1 (13.12.2026)  first release
+
+
+Credits
+-------
+
+SFTP uses libssh2 (BSD licence, see Licenses/libssh2.txt), FTPS and SFTP
+use AmiSSL. MUI by Stefan Stuntz and Thore Boeckelmann.
+
+AmiFXP is freeware. Comments and bug reports are welcome at the address
+above.
