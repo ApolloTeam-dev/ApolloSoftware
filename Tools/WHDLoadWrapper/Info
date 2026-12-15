@@ -1,4 +1,5 @@
 ; Tools/WHDLoadWrapper - read by ApolloUpdate, see README.md
+OS.0.20=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date
