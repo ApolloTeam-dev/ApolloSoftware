@@ -17,6 +17,7 @@ Drivers/vampiregfx.card	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Picasso 96 RT
 FileSystems/exfat-handler	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Ex-FAT Filesystem
 FileSystems/fat95	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=FAT Filesystem
 FileSystems/ODFileSystem	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=CD (ISO9660) Filesystem
+FileSystems/pfs3aio	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=PFS3 All-In-One Filesystem (L:pfs3aio) with\nC:pfsdoctor
 Icons/def_SDROM	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=Default SD-Card Icon
 Libraries/68040.library	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=68040.library for the AC68080
 Libraries/680x0.library	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=680x0.library, Apollo AC68080 support

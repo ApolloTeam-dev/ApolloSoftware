@@ -272,6 +272,7 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | FileSystems | exfat-handler | **1.11** | - |  |  | ✓ | ✓ |  | Ex-FAT Filesystem |
 | FileSystems | fat95 | **4.0** | - |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
+| FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
 | Tools | Amelinium | **2.0.1** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68060 FPU build) |
 | Tools | AmiFire | **-** | 0.9.561-beta | ✓ | ✓ | ✓ |  |  | AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on |
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
@@ -299,5 +300,5 @@ it starts the flash tool (for now, a requester shows what would be flashed).
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-57 items: 43 for ApolloOS-R9.6, 43 for ApolloOS-R10, 53 for AmigaOS, 32 for OtherOS.
+58 items: 44 for ApolloOS-R9.6, 44 for ApolloOS-R10, 54 for AmigaOS, 33 for OtherOS.
 <!-- releases:end -->
