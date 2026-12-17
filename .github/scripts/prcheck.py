@@ -24,6 +24,10 @@ shows:
              lower than the newest; an existing release changed (normally a
              new version is added instead); a whole Name or its newest
              release removed; a file over 50 MB; changes in .github
+  ApolloOS   (errors) a released version (ApolloOS and ApolloROM) changed
+             or removed; a beta changed in place (withdraw it and make the
+             next number); a new version not newer than all before. A
+             promotion drops -beta and changes only the ROM's release name
 
 The result is the job summary: the errors and warnings, what the Pull
 Request adds, changes and removes, and the README rows as they will be.
@@ -176,6 +180,60 @@ def compare(base, head, errors, warnings, changes):
                                         f"{newest_before} had it in SYS:{os.path.dirname(was) or ''}")
 
 
+def os_content(root, versions, t):
+    """{tree:file: sha256} of one ApolloOS version in both trees; the ROM
+    without its release name and checksum (R.os_rom_body)."""
+    import hashlib
+    v = versions[t]
+    out = {}
+    for key in ("os", "rom"):
+        if not v[key]:
+            continue
+        for sub, size in R.os_files(root, v[key]):
+            data = open(os.path.join(root, v[key], sub), "rb").read()
+            if key == "rom" and sub == "ROM" and len(data) == R.OS_ROM_SIZE:
+                data = R.os_rom_body(data)
+            out[f"{key}:{sub}"] = hashlib.sha256(data).hexdigest()
+    return out
+
+
+def compare_os(base, head, errors, warnings, changes):
+    """ApolloOS/ApolloROM: a release never changes or goes; a beta is kept
+    as it is, removed (withdrawn) or promoted (only -beta dropped, the ROM
+    changed only in its release name); a new version is newer than all
+    before."""
+    bv, be = R.os_scan(base)
+    hv, he = R.os_scan(head)
+    newest = max(bv) if bv else None
+    for t in sorted(set(bv) | set(hv)):
+        name = R.os_ver(t)
+        b, h = bv.get(t), hv.get(t)
+        if b and not b["beta"]:
+            if not h:
+                errors.append(f"ApolloOS {name}: a released version is never removed")
+            elif h["beta"] or os_content(base, bv, t) != os_content(head, hv, t):
+                errors.append(f"ApolloOS {name}: a released version never changes - "
+                              "make the next patch instead")
+            elif b["rom"] and open(os.path.join(base, b["rom"], "ROM"), "rb").read() != \
+                    open(os.path.join(head, h["rom"], "ROM"), "rb").read():
+                errors.append(f"ApolloOS {name}: a released ROM never changes")
+        elif b:                                     # a beta
+            if not h:
+                changes.append(f"withdrawn: ApolloOS **{name}-beta**")
+            elif os_content(base, bv, t) != os_content(head, hv, t):
+                errors.append(f"ApolloOS {name}-beta: a beta never changes in place - withdraw it "
+                              "(remove it) and make the next number")
+            elif not h["beta"]:
+                changes.append(f"promoted: ApolloOS **{name}-beta** to release {name}")
+        else:                                       # new
+            label = name + ("-beta" if h["beta"] else "")
+            changes.append(f"new version: ApolloOS **{label}**"
+                           + (" with a ROM" if h["rom"] else ""))
+            if newest and t <= newest:
+                errors.append(f"ApolloOS {label}: a new version must be newer than "
+                              f"{R.os_ver(newest)}, the newest before")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--base", required=True, help="checkout of the Pull Request's base")
@@ -194,6 +252,9 @@ def main():
         else:
             warnings.append(f"{f}: a workflow or script changes - review it with care")
     compare(base, head, errors, warnings, changes)
+    if not args.avl:
+        R.check_os(args.root, False, errors, warnings)
+        compare_os(args.base, args.root, errors, warnings, changes)
 
     rows = [head[k]["row"] for k in sorted(head) if k not in base or base[k]["info"] != head[k]["info"]
             or base[k]["releases"] != head[k]["releases"]]
