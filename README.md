@@ -176,7 +176,7 @@ Two kinds of image are flashed, not copied to SYS:
 |---|---|---|---|---|
 | `Cores/<core>` | all | the core (FPGA logic), one file | `SYS:ApolloUpdate/Cores/` | ApolloFlash |
 | `ROM/ROM` | all | `ROM` (the 1MB Kickstart ROM: main ROM at $F80000, extended at $E00000; flash $750000-$7FFFFF, NOVA packed) and `ROM-Modules` | `SYS:ApolloUpdate/ROM/` | ApolloFlash |
-| `ROM/EXP` | all | `EXP` (the 192KB Expansion ROM at $F00000; flash $710000-$72FFFF, NOVA packed) and `ROM-Modules` | `SYS:ApolloUpdate/EXP/` | ApolloExpROM |
+| `ROM/EXP` | all | `EXP` (the 256KB Expansion ROM at $F00000; flash $710000-$74FFFF, NOVA packed) and `ROM-Modules` | `SYS:ApolloUpdate/EXP/` | ApolloExpROM |
 
 The names say which ROM space of the V4 an image fills, not which OS
 uses it: the **ROM** (the regular Commodore main and extended ROM ranges)
@@ -226,7 +226,7 @@ ApolloOS-Port project) next to its `ROM-Modules`.
 
 The workflow checks that every `ROM-Modules` line names an existing release
 with its file in the ROM's drawer, each module once (its OSes do not
-matter: a module is only built into the ROM); the image sizes (ROM 1MB, EXP at most 192KB); and that an EXP
+matter: a module is only built into the ROM); the image sizes (ROM 1MB, EXP at most 256KB, and at most 256KB packed); and that an EXP
 image is exactly what its `ROM-Modules` builds. A ROM module is one file in
 its release's `EXP/` (`ROM/`) drawer.
 
