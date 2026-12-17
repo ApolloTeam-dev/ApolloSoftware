@@ -1,0 +1,48 @@
+@DATABASE Identify.guide
+
+@$VER: Identify.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Identify"
+
+@{B}Naam@{UB}
+
+    Identify
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/M/A, VERBOSE/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Bepaalt het type van een bestand of directory
+
+
+@{B}Invoer@{UB}
+
+    FILE     --  het te herkennen bestand
+    VERBOSE  --  schakelt uitgebreide uitvoer in
+
+
+@{B}Voorbeeld@{UB}
+
+    > Identify S:Startup-Sequence
+    S:Startup-Sequence:     Text/ascii
+
+    (Dit herkent de startup-sequence als tekstbestand.)
+
+
+@{B}Zie ook@{UB}
+
+    AddDatatypes
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

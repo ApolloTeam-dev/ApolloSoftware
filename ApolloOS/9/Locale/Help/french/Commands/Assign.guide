@@ -1,0 +1,70 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Nom@{UB}
+
+    Assign [(name):] [{(target)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Synopsis@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    ASSIGN crée une référence vers un fichier ou un répertoire. Cette
+    référence est un nom de périphérique logique, ce qui permet de
+    désigner très facilement les objets assignés par la référence plutôt
+    que par leur chemin.
+
+    Si les paramètres NAME et TARGET sont indiqués, ASSIGN attribue le
+    nom logique donné à la cible indiquée. Si le nom NAME est déjà
+    assigné à un fichier ou un répertoire, la nouvelle cible remplace
+    l'ancienne. Le paramètre NAME doit être suivi de deux-points.
+
+    Si seul le paramètre NAME est indiqué, toutes les assignations de ce
+    NAME sont supprimées. Si aucun paramètre n'est indiqué, toutes les
+    assignations logiques sont listées.
+
+
+@{B}Paramètres@{UB}
+
+    NAME      --  le nom à assigner à un fichier ou un répertoire
+    TARGET    --  un ou plusieurs fichiers ou répertoires auxquels
+                  assigner NAME
+    LIST      --  liste toutes les assignations effectuées
+    EXISTS    --  affiche la cible de l'assignation indiquée. Si NAME
+                  n'est pas assigné, le code de condition est mis à WARN
+    DISMOUNT  --  retire le volume ou le périphérique NAME de la liste DOS
+    DEFER     --  crée une assignation vers un chemin ou un répertoire
+                  qui n'a pas besoin d'exister au moment de l'assignation.
+                  NAME est lié à l'objet la première fois qu'il est
+                  utilisé
+    PATH      --  le chemin est assigné par une assignation non liée.
+                  L'assignation est donc réévaluée à chaque utilisation
+                  de NAME. Comme avec DEFER, le chemin n'a pas besoin
+                  d'exister quand la commande ASSIGN est exécutée
+    ADD       --  ne remplace pas une assignation, mais ajoute un autre
+                  objet à NAME (assignations multiples)
+    PREPEND   --  comme ADD, mais place l'assignation en tête de liste
+    REMOVE    --  supprime une assignation
+    VOLS      --  affiche les volumes assignés en mode LIST
+    DIRS      --  affiche les répertoires assignés en mode LIST
+    DEVICES   --  affiche les périphériques assignés en mode LIST
+
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

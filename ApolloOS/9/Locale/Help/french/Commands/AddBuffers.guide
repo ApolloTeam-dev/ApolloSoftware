@@ -1,0 +1,41 @@
+@DATABASE AddBuffers.guide
+
+@$VER: AddBuffers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AddBuffers"
+
+@{B}Nom@{UB}
+
+    AddBuffers (drive) [(N)]
+
+
+@{B}Synopsis@{UB}
+
+    DRIVE/A, BUFFERS/N
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Ajoute des tampons à la liste des tampons disponibles pour un
+    lecteur donné. Ajouter des tampons accélère l'accès au disque, mais
+    consomme de la mémoire système (en général 512 octets par tampon).
+    Un nombre négatif retire des tampons du lecteur.
+        Si seul le paramètre DRIVE est indiqué, le nombre de tampons
+    de ce lecteur est affiché sans modifier leur allocation.
+
+
+@{B}Paramètres@{UB}
+
+    DRIVE    --  le lecteur dont l'allocation de tampons doit changer
+    BUFFERS  --  le nombre de tampons à ajouter au lecteur (ou à
+                 retirer s'il s'agit d'un nombre négatif).
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

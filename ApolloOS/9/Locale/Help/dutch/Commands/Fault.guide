@@ -1,0 +1,40 @@
+@DATABASE Fault.guide
+
+@$VER: Fault.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Fault"
+
+@{B}Naam@{UB}
+    Fault
+
+
+@{B}Formaat@{UB}
+    Fault <error number>
+
+
+@{B}Syntaxis@{UB}
+    NUMBERS/N/M
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    Fault toont de melding die bij het opgegeven foutnummer hoort. U kunt
+    een willekeurig aantal foutnummers tegelijk opgeven, maar ze moeten
+    door spaties gescheiden zijn.
+
+
+@{B}Voorbeeld@{UB}
+
+    1.SYS:> Fault 205
+    Fault 205: object not found
+
+        Dit vertelt u dat foutcode 205 betekent dat een object op de
+        schijf niet kon worden gevonden.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

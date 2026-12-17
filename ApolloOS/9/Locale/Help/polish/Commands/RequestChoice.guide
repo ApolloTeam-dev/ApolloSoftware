@@ -1,0 +1,78 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Nazwa@{UB}
+
+    RequestChoice
+
+
+@{B}Skîadnia@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Udostëpnia skryptom AmigaDOS funkcjë EasyRequest() do pobierania
+    danych od uûytkownika.
+
+
+@{B}Argumenty@{UB}
+
+    TITLE       - Tekst wyôwietlany na pasku tytuîowym okna zapytania.
+
+    BODY        - Tekst wyôwietlany w treôci okna zapytania.
+
+    GADGETS     - Teksty poszczególnych przycisków.
+
+    PUBSCREEN   - Nazwa ekranu publicznego, na którym ma zostaê
+                  otwarte okno zapytania.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+@{B}Przykîad@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        Wszystko jest tu oczywiste poza "*N". Jest to odpowiednik
+        '\n' w C i wstawia nowy wiersz w treôci okna zapytania. To
+        okno zapytania zostanie otwarte na ekranie Workbench.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Dziaîa dokîadnie tak samo jak poprzednio, z tâ róûnicâ, ûe
+        okno zostanie otwarte na ekranie publicznym Directory Opus.
+
+
+@{B}Uwagi@{UB}
+
+    Aby wstawiê nowy wiersz w treôci okna zapytania, uûyj *n lub *N.
+
+    Aby wstawiê cudzysîów w treôci okna zapytania, uûyj *".
+
+    Szablon CLI traktuje opcjë GADGETS jako ZAWSZE wymaganâ; róûni sië
+    to od oryginalnego programu. Dziëki temu nie trzeba sprawdzaê, czy
+    przyciski zostaîy podane.
+
+
+@{B}Zobacz takûe@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

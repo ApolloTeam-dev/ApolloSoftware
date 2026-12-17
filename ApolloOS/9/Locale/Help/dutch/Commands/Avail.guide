@@ -1,0 +1,49 @@
+@DATABASE Avail.guide
+
+@$VER: Avail.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Avail"
+
+@{B}Naam@{UB}
+
+    Avail [CHIP | FAST | TOTAL | FLUSH] [H | HUMAN]
+
+
+@{B}Syntaxis@{UB}
+
+    CHIP/S, FAST/S, TOTAL/S, FLUSH/S, H=HUMAN/S        
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Geeft een overzicht van het gebruik en de beschikbaarheid van geheugen
+    in het systeem. Gebruik de optie FLUSH om ongebruikt geheugen vrij te
+    maken dat mogelijk nog gereserveerd is (libraries, devices, fonts en
+    dergelijke die in het geheugen staan maar op dit moment niet in
+    gebruik zijn).
+
+
+@{B}Invoer@{UB}
+
+    CHIP   --  toont alleen "chip"-geheugen
+    FAST   --  toont alleen "fast"-geheugen
+    TOTAL  --  toont informatie over het geheugen ongeacht het type
+    FLUSH  --  verwijdert overbodige zaken uit het geheugen
+    HUMAN  --  toont beter leesbare waarden (gigabytes als "G",
+               megabytes als "M", kilobytes als "K")
+
+
+@{B}Opmerkingen@{UB}
+
+    "Chip"- en "fast"-geheugen horen bij de Amiga-computer en zijn
+    mogelijk niet van toepassing op uw hardwareplatform.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

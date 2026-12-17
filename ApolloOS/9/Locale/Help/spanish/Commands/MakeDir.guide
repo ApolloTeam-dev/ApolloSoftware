@@ -1,0 +1,40 @@
+@DATABASE MakeDir.guide
+
+@$VER: MakeDir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "MakeDir"
+
+@{B}Nombre@{UB}
+
+    MakeDir
+
+
+@{B}Sinopsis@{UB}
+
+    NAME/M/A,ALL/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Crea directorios nuevos y vacíos con los nombres indicados.
+
+
+@{B}Entradas@{UB}
+
+    NAME  --  nombres de los directorios que se crean
+    ALL   --  crea también los directorios intermedios
+
+
+@{B}Notas@{UB}
+
+    MakeDir no crea ningún icono para el directorio nuevo.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

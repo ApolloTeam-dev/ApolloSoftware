@@ -1,0 +1,57 @@
+@DATABASE Resident.guide
+
+@$VER: Resident.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Resident"
+
+@{B}Nazwa@{UB}
+
+    Resident
+
+
+@{B}Skîadnia@{UB}
+
+    NAME,FILE,REMOVE/S,ADD/S,REPLACE/S,PURE=FORCE/S,SYSTEM/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Zarzâdza listâ poleceï rezydentnych. Takie polecenia sâ wczytywane
+    jeden raz, a nastëpnie wykonywane z pamiëci.
+
+    Rezydentne mogâ byê tylko polecenia czyste (pure), tzn. wielowejôciowe
+    (re-entrant) i nadajâce sië do wielokrotnego wykonywania. Takie
+    polecenia majâ ustawiony bit ochrony "P".
+
+    Wywoîane bez argumentów wypisuje listë poleceï rezydentnych.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    -- Nazwa, pod którâ polecenie rezydentne jest dostëpne.
+               Jeôli nie podano nazwy, uûywana jest czëôê nazwy pliku
+               z argumentu FILE.
+    FILE    -- Nazwa pliku polecenia. Musi to byê ôcieûka
+               bezwzglëdna.
+    REMOVE  -- Dezaktywuje polecenie rezydentne.
+    ADD     -- Dodaje kilka wersji tego samego polecenia.
+    REPLACE -- Jeôli polecenie rezydentne juû istnieje, zostanie
+               zastâpione. Jest to opcja domyôlna.
+    FORCE   -- Dodaje polecenia, które nie majâ ustawionego bitu "P".
+    SYSTEM  -- Dodaje polecenie do systemowej listy poleceï
+               rezydentnych. Takich poleceï nie moûna usunâê.
+
+
+@{B}Przykîad@{UB}
+
+    RESIDENT C:COPY
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

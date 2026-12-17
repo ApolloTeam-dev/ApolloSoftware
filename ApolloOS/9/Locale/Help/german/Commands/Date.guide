@@ -1,0 +1,46 @@
+@DATABASE Date.guide
+
+@$VER: Date.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Date"
+
+@{B}Name@{UB}
+
+    Date [<day>] [<date>] [<time>] [TO | VER <filename>]
+
+
+@{B}Übersicht@{UB}
+
+    DAY,DATE,TIME,TO=VER/K
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Zeigt Systemdatum und/oder -uhrzeit an oder stellt sie ein.
+
+
+@{B}Eingaben@{UB}
+
+    DAY  -- setzt das Datum über einen Namen (monday, tuesday, ... ,
+            tomorrow, yesterday)
+    DATE -- setzt das Datum im Format DD-MMM-YY.
+            Für MMM entweder die Zahl oder die ersten 3 Buchstaben des
+            englischen Monatsnamens
+    TIME -- setzt die Uhrzeit im Format HH:MM:SS
+    TO   -- die Ausgabe wird in eine Datei geschrieben
+
+
+@{B}Beispiel@{UB}
+
+    date 2-feb-06
+    date 21:10
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

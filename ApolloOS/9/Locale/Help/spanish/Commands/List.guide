@@ -1,0 +1,138 @@
+@DATABASE List.guide
+
+@$VER: List.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "List"
+
+@{B}Nombre@{UB}
+
+    List
+
+
+@{B}Formato@{UB}
+
+    List [(dir | patrón | archivo)] [ PAT (patrón)] [KEYS] [DATES]
+         [NODATES] [TO (nombre)] [SUB (cadena)] [SINCE (fecha)]
+         [UPTO (fecha)] [QUICK] [BLOCK] [NOHEAD] [FILES] [DIRS]
+         [LFORMAT (cadena)] [ALL]
+
+
+@{B}Plantilla@{UB}
+
+    DIR/M,P=PAT/K,KEYS/S,DATES/S,NODATES/S,TO/K,SUB/K,SINCE/K,UPTO/K,QUICK/S,BLOCK/S,NOHEAD/S,FILES/S,DIRS/S,LFORMAT/K,ALL/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Muestra información detallada sobre los archivos y directorios del
+    directorio actual o del directorio indicado con DIR.
+
+    La información de cada archivo o directorio aparece en una línea
+    aparte, con los datos siguientes:
+
+    nombre
+    tamaño (en bytes)
+    bits de protección
+    fecha y hora
+
+
+@{B}Entradas@{UB}
+
+    DIR           --  El directorio que se lista. Si se omite, se lista
+                      el directorio actual.
+    PAT           --  Muestra solo los archivos que cumplen 'cadena'
+    KEYS          --  Muestra el número de bloque de cada archivo o
+                      directorio
+    DATES         --  Muestra siempre la fecha de modificación completa
+                      de archivos y directorios, en lugar del nombre del
+                      día.
+    NODATES       --  No muestra las fechas
+    TO (nombre)   --  Escribe el listado en un archivo en lugar de en la
+                      salida estándar
+    SUB (cadena)  --  Muestra solo los archivos que contienen la
+                      subcadena 'cadena'
+    SINCE (fecha) --  Muestra solo los archivos más nuevos que 'fecha'
+    UPTO (fecha)  --  Muestra solo los archivos más antiguos que 'fecha'
+    QUICK         --  Muestra solo los nombres de los archivos
+    BLOCK         --  Los tamaños de archivo se dan en bloques de 512
+                      bytes
+    NOHEAD        --  No muestra ninguna información de cabecera
+    FILES         --  Muestra solo los archivos
+    DIRS          --  Muestra solo los directorios
+    LFORMAT       --  Define la salida del listado al estilo de printf
+    ALL           --  Lista el contenido de los directorios de forma
+                      recursiva
+
+
+    Las cadenas LFORMAT admiten los atributos siguientes
+
+    %A  --  atributos del archivo
+    %B  --  tamaño del archivo en bloques en lugar de bytes
+    %C  --  comentario del archivo
+    %D  --  fecha de modificación
+    %E  --  extensión del archivo
+    %F  --  ruta absoluta del archivo, con el nombre del volumen
+    %K  --  número del bloque clave del archivo
+    %L  --  tamaño del archivo en bytes
+    %M  --  nombre del archivo sin extensión
+    %N  --  nombre del archivo
+    %P  --  ruta del archivo
+    %S  --  sustituido por %N y %P; obsoleto
+    %T  --  hora de modificación
+
+
+    Además, detrás del carácter % se pueden usar, en este orden, los
+    modificadores siguientes, todos opcionales:
+
+    justificar a la izquierda  --  signo menos
+    ancho mínimo del campo     --  valor
+    ancho máximo del valor     --  punto y valor
+
+    El ancho máximo del valor no está disponible en todos los campos
+    numéricos.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno estándar de DOS.
+
+
+@{B}Ejemplo@{UB}
+
+    1> List C:
+    Directory "c:" on Wednesday 12/18/14:
+    Assign                      6548 ---rwed Saturday    01:12:16
+    Copy                       17772 ---rwed Saturday    01:12:24
+    AddBuffers                  5268 ---rwed Saturday    01:14:46
+    Avail                       8980 ---rwed Saturday    01:14:51
+    Delete                      8756 ---rwed Saturday    01:14:59
+    Install                    13024 ---rwed Saturday    01:15:09
+    List                       20228 ---rwed Today       12:06:38
+    Which                       7840 ---rwed Saturday    01:16:09
+    8 file - 167 blocks used
+    1>
+    1> List C: lformat "[%10.5M] -- >%-4b<"
+    [     Assig] -- >13  <
+    [      Copy] -- >35  <
+    [     AddBu] -- >11  <
+    [     Avail] -- >18  <
+    [     Delet] -- >18  <
+    [     Insta] -- >26  <
+    [      List] -- >40  <
+    [     Which] -- >16  <
+    1> 
+
+
+@{B}Véase también@{UB}
+
+    Dir
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

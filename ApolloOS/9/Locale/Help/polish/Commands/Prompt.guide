@@ -1,0 +1,59 @@
+@DATABASE Prompt.guide
+
+@$VER: Prompt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Prompt"
+
+@{B}Nazwa@{UB}
+
+    Prompt
+
+
+@{B}Skîadnia@{UB}
+
+    PROMPT
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustala znak zachëty bieûâcego Shella.
+
+
+@{B}Argumenty@{UB}
+
+    PROMPT  --  Znak zachëty jako ciâg znaków. Moûna w nim uûywaê
+                nastëpujâcych poleceï w stylu printf.
+
+                N  --  numer CLI
+                S  --  nazwa bieûâcego katalogu
+                R  --  kod powrotu ostatniej operacji
+
+                Jeôli nie podano znaku zachëty, domyôlnie uûywany jest
+                "%N.%S> ".
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Prompt "Oepir Risti.%N> " daje:
+
+    Oepir Risti.10>      (jeôli numer CLI wynosiî 10)
+
+
+@{B}Zobacz takûe@{UB}
+
+    dos.library/SetPrompt()
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

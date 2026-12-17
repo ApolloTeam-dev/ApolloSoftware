@@ -1,0 +1,55 @@
+@DATABASE Search.guide
+
+@$VER: Search.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Search"
+
+@{B}Name@{UB}
+
+Search
+
+
+@{B}‹bersicht@{UB}
+
+Search [FROM] {(name | pattern} [SEARCH] (string | pattern) [ALL]
+       [NONUM] [QUIET] [QUICK] [FILE] [PATTERN] [LINES=Number]
+
+
+@{B}Speicherort@{UB}
+
+C:
+
+
+@{B}Funktion@{UB}
+
+Search durchsucht die Dateien im Verzeichnis FROM nach einer
+angegebenen Zeichenkette (SEARCH); ist der Schalter ALL angegeben,
+werden auch die Unterverzeichnisse von FROM durchsucht. Der Name jeder
+Datei, die die Zeichenkette SEARCH enth‰lt, wird zusammen mit den
+Nummern der Zeilen angezeigt, in denen die Zeichenkette vorkommt.
+    Mit CTRL-C wird die Suche abgebrochen. CTRL-D bricht die Suche in
+der aktuellen Datei ab.
+
+
+@{B}Eingaben@{UB}
+
+NONUM    --  keine Zeilennummern ausgeben
+QUIET    --  den Namen der durchsuchten Datei nicht anzeigen
+QUICK    --  kompaktere Ausgabe
+FILE     --  nach einer Datei mit einem bestimmten Namen suchen statt
+             nach einer Zeichenkette in einer Datei
+PATTERN  --  bei der Suche Mustervergleich verwenden
+CASE     --  bei der Suche Groﬂ-/Kleinschreibung beachten
+LINES    --  Anzahl zus‰tzlicher Zeilen, die nach einer Fundstelle
+             angezeigt werden sollen
+
+
+@{B}Ergebnis@{UB}
+
+Wird das Objekt gefunden, wird das Bedingungsflag auf 0 gesetzt, sonst
+auf WARN.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,65 @@
+@DATABASE FailAt.guide
+
+@$VER: FailAt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "FailAt"
+
+@{B}Naam@{UB}
+    FailAt
+
+
+@{B}Formaat@{UB}
+    FailAt <limit>
+
+
+@{B}Syntaxis@{UB}
+    RCLIM/N
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    FailAt stelt de grens voor de returncode van het huidige Shell-script
+    in. Als een commando terugkeert met een foutcode van deze waarde of
+    hoger, wordt het script afgebroken.
+
+    Gangbare foutcodes zijn:
+        0   - Geen fout
+        5   - Waarschuwing
+        10  - Fout
+        20  - Ernstige fout
+
+    De normale waarde voor de grens van de returncode is 10.
+
+
+@{B}Voorbeeld@{UB}
+    Stel dat we een script hebben met de commando's
+
+        Copy RAM:SomeFile DF0:
+        Echo "Done!"
+
+    en dat het bestand RAM:SomeFile niet bestaat. Dan keert het commando
+    Copy terug met:
+
+        Copy: object not found
+        Copy: returned with error code 20
+
+    en wordt het script afgebroken. Neemt u echter het commando
+
+        FailAt 21
+
+    op, dan wordt het script afgemaakt, omdat de returncode van Copy
+    lager is dan de grens.
+
+
+@{B}Opmerkingen@{UB}
+    Als dit commando wordt aangeroepen in een script dat vanuit een ander
+    script wordt uitgevoerd, neemt het bovenliggende script het nieuwe
+    foutniveau over.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

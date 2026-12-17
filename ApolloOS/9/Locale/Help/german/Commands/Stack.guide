@@ -1,0 +1,31 @@
+@DATABASE Stack.guide
+
+@$VER: Stack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Stack"
+
+@{B}Name@{UB}
+    Stack
+
+
+@{B}Format@{UB}
+    Stack [[SIZE] (stack size)]
+
+
+@{B}Übersicht@{UB}
+    SIZE/N
+
+
+@{B}Speicherort@{UB}
+    C:
+
+
+@{B}Funktion@{UB}
+    Stack legt die Standard-Stackgröße der aktuellen Shell fest. Das ist
+    die Stackgröße der Befehle, die von der Shell aus gestartet werden.
+    Ohne Argumente gibt Stack die aktuelle Stackgröße aus.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,35 @@
+@DATABASE Execute.guide
+
+@$VER: Execute.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER rom/shellcommands/Execute.c
+
+@NODE MAIN "Execute"
+
+@{B}Name@{UB}
+
+    Execute <script> [{<arguments>}]
+
+
+@{B}Synopsis@{UB}
+
+    FILE/A
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Executes a script with DOS commands.
+
+
+@{B}Inputs@{UB}
+
+    FILE -- file to execute
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,64 @@
+@DATABASE Lock.guide
+
+@$VER: Lock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lock"
+
+@{B}Name@{UB}
+    Lock
+
+
+@{B}Format@{UB}
+    Lock <drive> [ON|OFF] [<passkey>]
+
+
+@{B}Übersicht@{UB}
+    DRIVE/A,ON/S,OFF/S,PASSKEY
+
+
+@{B}Speicherort@{UB}
+    C:
+
+
+@{B}Funktion@{UB}
+    Lock schützt das angegebene Gerät bzw. die angegebene Partition gegen
+    Schreiben oder gibt es bzw. sie zum Schreiben frei. Dieser
+    Schreibschutz ist ein Software-Schreibschutz, den das Dateisystem des
+    Datenträgers verwaltet. Beim nächsten Neustart des Systems wird der
+    Schutz daher zurückgesetzt (auf beschreibbar).
+
+    Optional kann ein Kennwort angegeben werden, mit dem die Sperre
+    geschützt wird. Zum Entsperren des Datenträgers muss dasselbe
+    Kennwort verwendet werden wie zum Sperren. Das Kennwort darf beliebig
+    viele Zeichen lang sein.
+
+    Der angegebene Datenträger MUSS der Geräte- oder Datenträgername
+    sein, keine Zuweisung.
+
+
+@{B}Beispiel@{UB}
+
+    1.SYS:> Lock Work:
+
+        Sperrt den Datenträger Work: ohne Kennwort.
+
+    1.SYS:> Lock Work:
+    1.SYS:> MakeDir Work:SomeDir
+    Can't create directory Work:Test
+    MakeDir: Disk is write-protected
+
+        Der Datenträger Work: ist gesperrt, daher kann kein Verzeichnis
+        angelegt werden.
+
+    1.SYS:> Lock Work: OFF
+
+        Entsperrt den Datenträger Work.
+
+    1.SYS:> Lock Work: MyPassword
+
+        Sperrt Work: mit dem Kennwort "MyPassword"
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

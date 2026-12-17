@@ -1,0 +1,29 @@
+@DATABASE DevList.guide
+
+@$VER: DevList.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "DevList"
+
+@{B}Nome@{UB}
+
+    DevList
+
+
+@{B}Sinopse@{UB}
+
+    (N/A)
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Mostra uma lista de todos os dispositivos.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

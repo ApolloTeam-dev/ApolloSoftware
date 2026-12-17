@@ -1,0 +1,150 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Schaltflächen " link HELP_BUTTONS}
+   2) @{" Menüs " link HELP_MENUS}
+   3) @{" Tasten " link HELP_KEYSTROKES}
+   4) @{" Maus " link HELP_MOUSE}
+   5) @{" Cursortasten " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Schaltflächen"
+@{b}Contents@{ub}
+Zeigt das Inhaltsdokument der aktuellen Datenbank an.
+
+@{b}Index@{ub}
+Zeigt das Indexdokument der aktuellen Datenbank an.
+
+@{b}Help@{ub}
+Zeigt das Hilfedokument der aktuellen Datenbank an. Hat die Datenbank
+kein eigenes Hilfedokument, wird eine globale Hilfedatenbank angezeigt.
+
+@{b}Retrace@{ub}
+Springt zum zuvor angezeigten Dokument zurück.
+
+@{b}Browse@{ub}
+Blättert durch die Dokumente in der Reihenfolge, in der sie in der
+Datenbank stehen.
+@endnode
+
+
+@node HELP_MENUS "Menüs"
+@{b}Projekt@{ub}
+
+ Öffnen
+ Öffnet einen Dateirequester.
+
+ Speichern als
+ Speichert das aktuelle Objekt in einer Datei.
+
+ Drucken
+ Druckt das aktuelle Dokument.
+
+ Über
+ Zeigt Informationen über das aktuelle Dokument an.
+
+ Beenden
+ Beendet das Programm.
+
+@{b}Bearbeiten@{ub}
+
+ Markieren
+ Markiert einen Textblock, der in die Zwischenablage übernommen werden
+ soll.
+
+ Kopieren
+ Kopiert das aktuelle Dokument in die Zwischenablage.
+
+ Alles auswählen
+ Wählt alle Zeilen des aktuellen Dokuments aus.
+
+ Auswahl löschen
+ Hebt die aktuelle Auswahl auf.
+
+@{b}Fenster@{ub}
+
+ Minimal
+ Macht das Fenster so klein wie möglich.
+
+ Normal
+ Passt die Fenstergröße an den aktuellen Inhalt an.
+
+ Maximal
+ Macht das Fenster so groß wie möglich.
+
+@{b}Einstellungen@{ub}
+
+ Als Vorgabe speichern
+ Speichert die aktuelle Fensterposition.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Tasten"
+@{b}HELP@{ub}
+Zeigt dieses Dokument an.
+
+@{b}ESC@{ub}
+Schließt das aktuelle Fenster.
+
+@{b}Backspace@{ub}
+Blättert eine Seite zurück.
+
+@{b}Leertaste@{ub}
+Blättert eine Seite vor.
+
+@{b}>@{ub}
+Springt an das Ende des aktuellen Dokuments.
+
+@{b}<@{ub}
+Springt an den Anfang des aktuellen Dokuments.
+@endnode
+
+
+@node HELP_ARROWS "Cursortasten"
+@{b}Cursor hoch@{ub}
+Blättert im Dokument nach oben.
+
+@{b}Cursor runter@{ub}
+Blättert im Dokument nach unten.
+
+@{b}Shift-Cursor hoch@{ub}
+Blättert im Dokument eine Seite nach oben.
+
+@{b}Shift-Cursor runter@{ub}
+Blättert im Dokument eine Seite nach unten.
+
+@{b}Alt-Cursor hoch@{ub}
+Springt an den Anfang des Dokuments.
+
+@{b}Alt-Cursor runter@{ub}
+Springt an das Ende des Dokuments.
+
+@{b}Cursor links@{ub}
+Blättert im Dokument nach links.
+
+@{b}Cursor rechts@{ub}
+Blättert im Dokument nach rechts.
+
+@{b}Shift-Cursor links@{ub}
+Blättert im Dokument um eine Fensterbreite nach links.
+
+@{b}Shift-Cursor rechts@{ub}
+Blättert im Dokument um eine Fensterbreite nach rechts.
+
+@{b}Alt-Cursor links@{ub}
+Springt an den linken Rand des Dokuments.
+
+@{b}Alt-Cursor rechts@{ub}
+Springt an den rechten Rand des Dokuments.
+@endnode
+
+
+@node HELP_MOUSE "Maus"
+@{b}Auswahltaste@{ub}
+Aktiviert das Element unter dem Mauszeiger.
+@endnode
+

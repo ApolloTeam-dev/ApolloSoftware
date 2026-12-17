@@ -1,0 +1,39 @@
+@DATABASE Play.guide
+
+@$VER: Play.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Play"
+
+@{B}Name@{UB}
+
+    Play
+
+
+@{B}Übersicht@{UB}
+
+    FILE/A
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Spielt eine Klangdatei mit Hilfe der datatypes.library ab
+
+
+@{B}Eingaben@{UB}
+
+    FILE f   --  Name der abzuspielenden Datei
+
+
+@{B}Ergebnis@{UB}
+
+    Der Klang sollte über das Standard-Audiogerät wiedergegeben werden
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

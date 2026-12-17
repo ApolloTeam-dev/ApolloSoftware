@@ -1,0 +1,59 @@
+@DATABASE Prompt.guide
+
+@$VER: Prompt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Prompt"
+
+@{B}Name@{UB}
+
+    Prompt
+
+
+@{B}Übersicht@{UB}
+
+    PROMPT
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Legt den Prompt der aktuellen Shell fest.
+
+
+@{B}Eingaben@{UB}
+
+    PROMPT  --  Der zu setzende Prompt als Zeichenkette. Folgende Befehle
+                können ähnlich wie bei printf verwendet werden.
+
+                N  --  CLI-Nummer
+                S  --  Name des aktuellen Verzeichnisses
+                R  --  Rückgabewert der letzten Operation
+
+                Ist kein Prompt angegeben, wird standardmäßig "%N.%S> "
+                verwendet.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+@{B}Beispiel@{UB}
+
+    Prompt "Oepir Risti.%N> " ergibt:
+
+    Oepir Risti.10>      (wenn die CLI-Nummer 10 war)
+
+
+@{B}Siehe auch@{UB}
+
+    dos.library/SetPrompt()
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

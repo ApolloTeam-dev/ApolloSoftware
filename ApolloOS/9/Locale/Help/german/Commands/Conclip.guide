@@ -1,0 +1,51 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Name@{UB}
+
+    Conclip
+
+
+@{B}Format@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <unitnumber>] [OFF]
+
+
+@{B}Übersicht@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+      Aktiviert Ausschneiden/Kopieren/Einfügen über die Zwischenablage
+  in Konsolenfenstern und Texteingabefeldern. Damit steht eine
+  systemweite Zwischenablage zur Verfügung.
+
+
+@{B}Eingaben@{UB}
+
+    CLIPUNIT=UNIT -- die Nummer der Einheit der Zwischenablage
+    ON/S    --  Aktiviert Conclip (als Standardeinheit wird 1 gesetzt)
+    OFF/S   --  Deaktiviert Conclip
+
+
+@{B}Beispiel@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Setzt die globale Einheit der Zwischenablage auf 1. Die verfügbaren
+    Zwischenablagen können Sie in CLIPS: prüfen: Dir CLIPS:
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

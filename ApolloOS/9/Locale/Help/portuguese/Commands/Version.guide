@@ -1,0 +1,51 @@
+@DATABASE Version.guide
+
+@$VER: Version.guide 1.0 (14.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Version"
+
+@{B}Nome@{UB}
+
+    Version [<biblioteca|dispositivo|ficheiro>] [<n.º de versão>] [<n.º de revisão>] [FILE] [FULL] [RES]
+
+
+@{B}Sinopse@{UB}
+
+    NAME/M,MD5SUM/S,VERSION/N,REVISION/N,FILE/S,FULL/S,RES/S,ARCH/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+Mostra ou verifica a informação de versão e revisão de um ficheiro,
+biblioteca ou dispositivo.
+
+
+@{B}Entradas@{UB}
+
+NAME      -- nome do ficheiro, biblioteca ou dispositivo a verificar. Se
+             não for indicado, mostra a versão e a revisão do Kickstart.
+MD5SUM    -- cálculo do resumo da mensagem (MD5)
+VERSION   -- verifica a versão e devolve o código de erro 5 (aviso) se a
+             versão do ficheiro for inferior.
+REVISION  -- verifica a revisão e devolve o código de erro 5 (aviso) se a
+             revisão do ficheiro for inferior.
+FILE      -- lê do ficheiro e ignora as bibliotecas e os dispositivos
+             actualmente carregados
+FULL      -- mostra informação adicional
+RES       -- obtém a versão de comandos residentes
+ARCH      -- mostra informação sobre a arquitectura de um ficheiro
+
+
+@{B}Notas@{UB}
+Se a etiqueta terminar com um espaço e um cifrão, pode usar o comando Unix
+ident.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

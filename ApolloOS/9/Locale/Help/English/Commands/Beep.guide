@@ -1,0 +1,26 @@
+@DATABASE Beep.guide
+
+@$VER: Beep.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/Beep/Beep.c
+
+@NODE MAIN "Beep"
+
+@{B}Name@{UB}
+    Beep
+
+
+@{B}Format@{UB}
+    Beep
+
+
+@{B}Location@{UB}
+    C:
+
+
+@{B}Function@{UB}
+    BEEP produces a beep via Intuition DisplayBeep(NULL).
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

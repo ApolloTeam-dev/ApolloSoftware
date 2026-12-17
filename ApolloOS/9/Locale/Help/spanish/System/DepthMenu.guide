@@ -1,0 +1,35 @@
+@DATABASE DepthMenu.guide
+
+@$VER: DepthMenu.guide 1.0 (24.11.2026)
+
+@NODE MAIN "DepthMenu"
+
+@{B}Nombre@{UB}
+
+    DepthMenu
+
+
+@{B}Sinopsis@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Ubicación@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Función@{UB}
+
+    Muestra un menú emergente con la lista de pantallas y ventanas cuando
+    el usuario hace clic en el gadget de profundidad de una pantalla o
+    ventana.
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  La prioridad del Commodity
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

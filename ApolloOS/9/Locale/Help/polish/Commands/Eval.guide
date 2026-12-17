@@ -1,0 +1,73 @@
+@DATABASE Eval.guide
+
+@$VER: Eval.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eval"
+
+@{B}Nazwa@{UB}
+
+    Eval
+
+
+@{B}Skîadnia@{UB}
+
+    VALUE1/A,OP,VALUE2/M,TO/K,LFORMAT/K
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Oblicza wartoôê wyraûenia caîkowitoliczbowego i wyôwietla wynik.
+    Wynik trafia na standardowe wyjôcie, chyba ûe uûyto sîowa kluczowego
+    TO, które zapisuje wynik do pliku. Za pomocâ sîowa kluczowego LFORMAT
+    moûna okreôliê sposób zapisu wyniku. Liczby poprzedzone przez 0x
+    lub #x sâ traktowane jako szesnastkowe, a poprzedzone przez # lub 0
+    jako ósemkowe. Znaki alfabetu oznacza sië poprzedzajâcym je
+    pojedynczym apostrofem (') i sâ one obliczane jako odpowiadajâce im
+    wartoôci ASCII.
+
+
+@{B}Argumenty@{UB}
+
+    VALUE1,
+    OP,
+    VALUE2      --  Wyraûenie do obliczenia. Obsîugiwane sâ nastëpujâce
+                    operatory
+
+                    Operator              Symbole
+                    ----------------------------------
+                    dodawanie             +
+                    odejmowanie           -
+                    mnoûenie              *
+                    dzielenie             /
+                    modulo                mod, M, m, %
+                    bitowe and            &
+                    bitowe or             |
+                    bitowe not            ~
+                    przesuniëcie w lewo   lsh, L, l
+                    przesuniëcie w prawo  rsh, R, r
+                    negacja               -
+                    alternatywa wykl.     xor, X, x
+                    bitowa równowaûnoôê   eqv, E, e
+
+    TO          --  Plik, do którego zostanie zapisany wynik
+    LFORMAT     --  Specyfikacja w stylu printf okreôlajâca, co ma
+                    zostaê zapisane. Moûliwe przeîâczniki:
+
+                    %xd --  wynik szesnastkowy, szerokoôê d cyfr
+                    %od --  wynik ósemkowy, szerokoôê d cyfr
+                    %n  --  wynik dziesiëtny
+                    %c  --  wynik jako znak (znak ANSI odpowiadajâcy
+                            wartoôci wyniku)
+
+                    Podanie *n w ciâgu LFORMAT powoduje wypisanie znaku
+                    nowego wiersza.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

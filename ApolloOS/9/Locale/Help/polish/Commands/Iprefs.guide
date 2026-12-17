@@ -1,0 +1,39 @@
+@DATABASE Iprefs.guide
+
+@$VER: Iprefs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Iprefs"
+
+@{B}Nazwa@{UB}
+
+    Iprefs
+
+
+@{B}Skîadnia@{UB}
+
+    (N/A)
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+Inicjuje pliki ustawieï podczas uruchamiania systemu.
+
+
+@{B}Uwagi@{UB}
+Polecenie to jest wykonywane podczas uruchamiania systemu przez skrypt
+s:startup-sequence. Póúniej nie ma wiëc potrzeby go uûywaê.
+
+
+@{B}Zobacz takûe@{UB}
+
+Decoration
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

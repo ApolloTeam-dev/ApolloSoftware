@@ -1,0 +1,38 @@
+@DATABASE AROSMonDrvs.guide
+
+@$VER: AROSMonDrvs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AROSMonDrvs"
+
+@{B}Nome@{UB}
+
+    AROSMonDrvs
+
+
+@{B}Sinossi@{UB}
+
+    NOCOMPOSITION/S,ONLYCOMPOSITION/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Questo comando fa quasi la stessa cosa che C:LoadMonDrvs fa su
+    altri sistemi. In più supporta però l'ordinamento dei driver video
+    in base alla priorità. Ciò è necessario per rendere più prevedibile
+    l'assegnazione degli ID dei monitor.
+
+
+@{B}Parametri@{UB}
+
+    NOCOMPOSITION   -- Carica solo i monitor
+    ONLYCOMPOSITION -- Carica solo il compositor
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

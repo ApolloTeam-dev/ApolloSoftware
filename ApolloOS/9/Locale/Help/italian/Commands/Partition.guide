@@ -1,0 +1,117 @@
+@DATABASE Partition.guide
+
+@$VER: Partition.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Partition"
+
+@{B}Nome@{UB}
+
+    Partition
+
+
+@{B}Sinossi@{UB}
+
+    DEVICE, UNIT/N, SYSSIZE/K/N, SYSTYPE/K, SYSNAME/K, WORKSIZE/K/N,
+    MAXWORK/S, WORKTYPE/K, WORKNAME/K, WIPE/S, FORCE/S, QUIET/S, RDB/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Partition crea una o due partizioni AROS sull'unità indicata. Le
+    partizioni esistenti vengono mantenute, a meno che non venga indicata
+    l'opzione WIPE (o non si verifichi un bug grave, per il quale non ci
+    assumiamo alcuna responsabilità). Le partizioni create con questo
+    comando devono essere formattate prima di poter essere usate.
+
+    Per impostazione predefinita viene creata un'unica partizione System
+    SFS, usando la maggiore quantità di spazio libero possibile. Con
+    l'argomento SYSSIZE si può scegliere una dimensione più piccola. Per
+    creare anche una partizione Work occorre indicare in aggiunta WORKSIZE
+    oppure MAXWORK. L'argomento WORKSIZE permette di specificare la
+    dimensione della partizione Work, mentre l'opzione MAXWORK rende la
+    partizione Work il più grande possibile.
+
+    I file system usati dalle partizioni System e Work possono essere
+    specificati rispettivamente con gli argomenti SYSTYPE e WORKTYPE.
+    Le opzioni disponibili sono "SFS" (Smart Filesystem, predefinito) e
+    "FFSIntl" (il tradizionale cosiddetto Fast Filesystem).
+
+    I nomi dei dispositivi DOS usati per le partizioni System e Work
+    possono essere specificati rispettivamente con gli argomenti SYSNAME
+    e WORKNAME. Per impostazione predefinita sono DH0 e DH1.
+
+    Se si desidera usare solo AROS sull'unità su cui si esegue questo
+    comando, si può indicare l'opzione WIPE, che distrugge tutte le
+    partizioni esistenti sull'unità. Usare questa opzione con molta
+    cautela: elimina tutti gli altri sistemi operativi e tutti i dati
+    presenti sull'unità, e potrebbe essere disastrosa se per errore si
+    partiziona l'unità sbagliata.
+
+    Se l'unità non contiene già una partizione estesa, ne viene creata
+    una usando la più grande area di spazio libero disponibile. Le
+    partizioni AROS vengono poi create al suo interno come partizioni
+    logiche. Ciò serve a rendere più semplice l'aggiunta di altre
+    partizioni.
+
+
+@{B}Parametri@{UB}
+
+    DEVICE -- Nome del driver del dispositivo (scsi.device per
+        impostazione predefinita)
+    UNIT -- Il numero di unità del disco (0 per impostazione predefinita,
+        che corrisponde al primary master quando si usa scsi.device)
+    SYSSIZE -- La dimensione in megabyte della partizione System (di
+        avvio).
+    SYSTYPE -- Il file system da usare per la partizione di sistema,
+        "SFS" (predefinito) oppure "FFSIntl".
+    SYSNAME -- Il nome da usare per la partizione di sistema (predefinito
+        DH0).
+    WORKSIZE -- La dimensione in megabyte della partizione Work
+        (secondaria). Per usare questa opzione occorre indicare anche
+        SYSSIZE.
+    MAXWORK -- Rende la partizione Work il più grande possibile. Per usare
+        questa opzione occorre indicare anche SYSSIZE.
+    WORKTYPE -- Il file system da usare per la partizione Work, "SFS"
+        (predefinito) oppure "FFSIntl".
+    WORKNAME -- Il nome da usare per la partizione Work (predefinito
+        DH1).
+    WIPE -- Distrugge tutte le altre partizioni sull'unità, comprese
+        quelle usate da altri sistemi operativi (ATTENZIONE!).
+    FORCE -- Non chiede conferma prima di partizionare l'unità.
+    QUIET -- Non visualizza alcun output. Questa opzione si può usare
+        solo se è indicato anche FORCE.
+    RDB -- Crea solo partizioni RDB; non vengono create partizioni MBR o
+        EBR.
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Partition scsi.device 1 SYSSIZE 200 MAXWORK
+
+
+@{B}Note@{UB}
+
+    Usare HDToolBox al posto di questo comando a volte può essere più
+    sicuro, perché mostra dove verranno create le partizioni sull'unità
+    prima che le modifiche vengano scritte sul disco. HDToolBox può però
+    essere poco affidabile.
+
+
+@{B}Vedere anche@{UB}
+    
+    Sys:System/Format, SFSFormat
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

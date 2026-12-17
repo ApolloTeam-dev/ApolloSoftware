@@ -1,0 +1,58 @@
+@DATABASE SetClock.guide
+
+@$VER: SetClock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetClock"
+
+@{B}Name@{UB}
+    SetClock
+
+
+@{B}Format@{UB}
+    SetClock {LOAD|SAVE|RESET}
+
+
+@{B}Übersicht@{UB}
+    LOAD/S,SAVE/S,RESET/S
+
+
+@{B}Speicherort@{UB}
+    C:
+
+
+@{B}Funktion@{UB}
+    Mit SetClock können Sie:
+        o die Uhrzeit aus der batteriegepufferten Uhr laden,
+        o die Uhrzeit in der batteriegepufferten Uhr speichern,
+        o die batteriegepufferte Uhr zurücksetzen.
+
+
+@{B}Beispiel@{UB}
+
+    SetClock LOAD
+
+        stellt die Systemzeit nach der batteriegepufferten Uhr ein.
+        Auf den meisten Systemen geschieht das automatisch beim
+        Systemstart.
+
+    SetClock SAVE
+
+        stellt die batteriegepufferte Uhr nach der aktuellen
+        Systemzeit ein.
+
+    SetClock RESET
+
+        setzt die batteriegepufferte Uhr auf den Wert
+        1. Januar 1978 00:00:00 zurück. Das wird hauptsächlich
+        verwendet, wenn die batteriegepufferte Uhr einen Fehler hat
+        und auf die normalen Befehle zum Laden und Speichern nicht
+        reagiert.
+
+
+@{B}Siehe auch@{UB}
+    Date, Sys:Prefs/Time
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

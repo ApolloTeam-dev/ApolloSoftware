@@ -1,0 +1,72 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Name@{UB}
+
+    Assign [(name):] [{(target)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Übersicht@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    ASSIGN erzeugt einen Verweis auf eine Datei oder ein Verzeichnis. Der
+    Verweis ist ein logischer Gerätename, mit dem sich zugewiesene Objekte
+    sehr bequem über den Verweis statt über ihren Pfad angeben lassen.
+
+    Werden die Argumente NAME und TARGET angegeben, weist ASSIGN den
+    angegebenen logischen Namen dem angegebenen Ziel zu. Ist der
+    angegebene NAME bereits einer Datei oder einem Verzeichnis
+    zugewiesen, ersetzt das neue Ziel das bisherige. Nach dem Argument
+    NAME muss ein Doppelpunkt stehen.
+
+    Wird nur das Argument NAME angegeben, werden alle Zuweisungen dieses
+    NAMENS entfernt. Werden überhaupt keine Argumente angegeben, werden
+    alle logischen Zuweisungen aufgelistet.
+
+
+@{B}Eingaben@{UB}
+
+    NAME      --  der Name, der einer Datei oder einem Verzeichnis
+                  zugewiesen werden soll
+    TARGET    --  eine oder mehrere Dateien oder Verzeichnisse, denen NAME
+                  zugewiesen werden soll
+    LIST      --  alle bestehenden Zuweisungen auflisten
+    EXISTS    --  das Ziel der angegebenen Zuweisung anzeigen. Ist NAME
+                  nicht zugewiesen, wird das Bedingungsflag auf WARN gesetzt
+    DISMOUNT  --  den Datenträger oder das Gerät NAME aus der DOS-Liste
+                  entfernen
+    DEFER     --  eine Zuweisung an einen Pfad oder ein Verzeichnis
+                  anlegen, das zum Zeitpunkt der Zuweisung noch nicht
+                  existieren muss. Beim ersten Zugriff auf NAME wird
+                  NAME an das Objekt gebunden
+    PATH      --  der Pfad wird ohne feste Bindung zugewiesen. Die
+                  Zuweisung wird also bei jedem Zugriff auf NAME neu
+                  ausgewertet. Wie bei DEFER muss der Pfad beim Ausführen
+                  des Befehls ASSIGN noch nicht existieren
+    ADD       --  eine Zuweisung nicht ersetzen, sondern NAME ein weiteres
+                  Objekt hinzufügen (Mehrfachzuweisung)
+    PREPEND   --  wie ADD, setzt die Zuweisung aber an den Anfang der Liste
+    REMOVE    --  eine Zuweisung entfernen
+    VOLS      --  im LIST-Modus zugewiesene Datenträger anzeigen
+    DIRS      --  im LIST-Modus zugewiesene Verzeichnisse anzeigen
+    DEVICES   --  im LIST-Modus zugewiesene Geräte anzeigen
+
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,54 @@
+@DATABASE Unpack.guide
+
+@$VER: Unpack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unpack"
+
+@{B}Nome@{UB}
+
+    Unpack
+
+
+@{B}Sinopse@{UB}
+
+    FILE/A, TO/A
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Comando para desempacotar/extrair ficheiros .pkg do AROS.
+
+
+@{B}Entradas@{UB}
+
+    NAME    - O nome do ficheiro a desempacotar.
+    TO - A unidade ou o caminho onde desempacotar.
+
+
+
+@{B}Resultado@{UB}
+
+    Códigos de erro DOS padrão.
+
+
+@{B}Exemplo@{UB}
+
+    Unpack AROS.pkg TO Ram:
+
+
+@{B}Notas@{UB}
+
+    Este comando não é uma ferramenta como o lha, o lzx ou o unzip.
+    Os ficheiros .pkg podem ser criados com o programa em python em
+    tools/package/pkg e comprimidos depois com o bzip2.
+
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

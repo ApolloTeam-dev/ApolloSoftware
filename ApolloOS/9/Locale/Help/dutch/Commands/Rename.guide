@@ -1,0 +1,64 @@
+@DATABASE Rename.guide
+
+@$VER: Rename.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Rename"
+
+@{B}Naam@{UB}
+
+    Rename
+
+
+@{B}Syntaxis@{UB}
+
+    Rename [{FROM}] <name> [TO|AS] <name> [QUIET]
+
+    FROM/A/M,TO=AS/A,QUIET/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Hernoemt een directory of bestand. Rename kan ook werken als het
+    UNIX-commando mv, dat een of meer bestanden naar een andere plaats
+    op de schijf verplaatst.
+
+
+@{B}Invoer@{UB}
+
+    FROM   --  De naam of namen van de te hernoemen of te verplaatsen
+               bestanden. Er mogen veel bestanden worden opgegeven; dit
+               wordt gebruikt om bestanden naar een nieuwe directory te
+               verplaatsen.
+
+    TO|AS  --  De naam die het bestand moet krijgen.
+
+    QUIET  --  Onderdrukt alle uitvoer van het commando.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Rename letter1.doc letter2.doc letters
+
+        Verplaatst letter1.doc en letter2.doc naar de directory letters.
+
+    Rename ram:a ram:b quiet
+    Rename from ram:a to ram:b quiet
+    Rename from=ram:a to=ram:b quiet
+
+        Alle varianten hernoemen het bestand "a" naar "b" en geven geen
+        diagnostische informatie uit.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

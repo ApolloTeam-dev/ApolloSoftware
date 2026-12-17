@@ -1,0 +1,58 @@
+@DATABASE Resident.guide
+
+@$VER: Resident.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Resident"
+
+@{B}Naam@{UB}
+
+    Resident
+
+
+@{B}Syntaxis@{UB}
+
+    NAME,FILE,REMOVE/S,ADD/S,REPLACE/S,PURE=FORCE/S,SYSTEM/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Beheert de lijst van residente commando's. Deze commando's worden
+    eenmaal geladen en daarna vanuit het geheugen uitgevoerd.
+
+    Alleen pure commando's kunnen resident worden gemaakt, d.w.z. ze
+    moeten re-entrant en herhaald uitvoerbaar zijn. Bij zulke commando's
+    is de beveiligingsvlag "P" gezet.
+
+    Zonder argumenten toont het de residente commando's.
+
+
+@{B}Invoer@{UB}
+
+    NAME    -- De naam waarmee naar het residente commando wordt
+               verwezen. Als geen naam is opgegeven, wordt het
+               bestandsdeel van het argument FILE gebruikt.
+    FILE    -- De bestandsnaam van het commando. Dit moet een absoluut
+               pad zijn.
+    REMOVE  -- Deactiveert een resident commando.
+    ADD     -- Voegt meerdere versies van hetzelfde commando toe.
+    REPLACE -- Als er al een resident commando bestaat, wordt het
+               vervangen. Dit is de standaardoptie.
+    FORCE   -- Voegt ook commando's toe waarbij de bit "P" niet is
+               gezet.
+    SYSTEM  -- Voegt een commando toe aan de residente lijst van het
+               systeem. Zulke commando's kunnen niet worden verwijderd.
+
+
+@{B}Voorbeeld@{UB}
+
+    RESIDENT C:COPY
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

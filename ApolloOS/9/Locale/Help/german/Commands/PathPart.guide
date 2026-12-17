@@ -1,0 +1,41 @@
+@DATABASE PathPart.guide
+
+@$VER: PathPart.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "PathPart"
+
+@{B}Name@{UB}
+
+    PathPart
+
+
+@{B}Format@{UB}
+
+    PATHPART [DIR <path name>] [FILE <path name>] [ADD {<device name | directory name | file name>}]
+
+
+@{B}Schablone@{UB}
+
+    DIR/K,FILE/K,ADD/K/M
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Ermittelt den Verzeichnis- oder Dateinamen aus einem Pfad oder setzt
+    einen Pfad zusammen
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

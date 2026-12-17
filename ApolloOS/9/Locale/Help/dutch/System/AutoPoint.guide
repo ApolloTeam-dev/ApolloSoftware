@@ -1,0 +1,40 @@
+@DATABASE AutoPoint.guide
+
+@$VER: AutoPoint.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AutoPoint"
+
+@{B}Naam@{UB}
+
+    AutoPoint
+
+
+@{B}Syntaxis@{UB}
+
+    CX_PRIORITY/N/K, LAG/S
+
+
+@{B}Locatie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Functie@{UB}
+
+    Activeert automatisch het venster onder de muisaanwijzer.
+
+
+@{B}Invoer@{UB}
+
+    CX_PRIORITY  --  De prioriteit van de Commodity
+
+    LAG  --  Wacht op de volgende timergebeurtenis om het venster te
+             activeren
+
+    MIDMOUSEPREVENTSACTIVATION  --  Activeert het venster onder de muis
+                                    niet als de middelste muisknop is
+                                    ingedrukt
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,73 @@
+@DATABASE SetDate.guide
+
+@$VER: SetDate.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDate"
+
+@{B}Nome@{UB}
+
+    SetDate
+
+
+@{B}Formato@{UB}
+
+    SetDate (ficheiro | padrão) [(dia da semana)] [(data)] [(hora)] [ALL]
+
+
+@{B}Sinopse@{UB}
+
+    FILE/A,WEEKDAY,DATE,TIME,ALL/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Altera a data e a hora de criação ou da última alteração de um
+    ficheiro ou directório. Com a opção ALL, altera também a data e a
+    hora de todos os ficheiros e subdirectórios dentro dos directórios
+    que correspondem ao padrão indicado. Se a data ou a hora não forem
+    indicadas, é usada a data ou a hora actual.
+
+
+@{B}Entradas@{UB}
+
+    FILE     --  Ficheiro (ou padrão) cuja data deve ser alterada.
+
+WEEKDAY  --  Indicação do dia da data. Depende das definições de
+             localização, e pode usar palavras-chave padrão como
+         'Tomorrow' e 'Yesterday' (no idioma usado, naturalmente).
+
+DATE     --  Uma data no formato DD-MMM-YY.
+             MMM é o número ou as 3 primeiras letras do nome do
+             mês em inglês.
+
+TIME     --  Hora no formato HH:MM:SS ou HH:MM.
+
+ALL      --  Percorrer recursivamente os subdirectórios.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno DOS padrão
+
+
+@{B}Exemplo@{UB}
+
+    SetDate #? ALL
+
+Define a data de todos os ficheiros e directórios do directório actual e
+dos seus subdirectórios como a data actual.
+
+
+@{B}Ver também@{UB}
+
+    Date
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

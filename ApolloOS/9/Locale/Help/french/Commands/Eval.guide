@@ -1,0 +1,72 @@
+@DATABASE Eval.guide
+
+@$VER: Eval.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eval"
+
+@{B}Nom@{UB}
+
+    Eval
+
+
+@{B}Synopsis@{UB}
+
+    VALUE1/A,OP,VALUE2/M,TO/K,LFORMAT/K
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Évalue une expression entière et affiche le résultat. Le résultat est
+    écrit sur la sortie standard, sauf si l'option TO est utilisée : il
+    est alors écrit dans un fichier. L'option LFORMAT permet de définir
+    la manière dont le résultat est écrit. Les nombres précédés de 0x ou
+    #x sont interprétés en hexadécimal, et ceux précédés de # ou de 0 en
+    octal. Les caractères alphabétiques sont indiqués par une apostrophe
+    initiale (') et sont évalués selon leur code ASCII.
+
+
+@{B}Paramètres@{UB}
+
+    VALUE1,
+    OP,
+    VALUE2      --  L'expression à évaluer. Les opérateurs suivants sont
+                    pris en charge
+
+                    Opérateur             Symboles
+                    ----------------------------------
+                    addition              +
+                    soustraction          -
+                    multiplication        *
+                    division              /
+                    modulo                mod, M, m, %
+                    et bit à bit          &
+                    ou bit à bit          |
+                    non bit à bit         ~
+                    décalage à gauche     lsh, L, l
+                    décalage à droite     rsh, R, r
+                    négation              -
+                    ou exclusif           xor, X, x
+                    équivalence bit à bit eqv, E, e
+
+    TO          --  Fichier dans lequel écrire le résultat
+    LFORMAT     --  Spécification de type printf de ce qu'il faut écrire.
+                    Les options possibles sont :
+                     
+                    %xd --  sortie hexadécimale, largeur d chiffres
+                    %od --  sortie octale, largeur d chiffres
+                    %n  --  sortie décimale
+                    %c  --  sortie caractère (le caractère ANSI
+                            correspondant à la valeur du résultat)
+                            
+                    *n dans la chaîne LFORMAT produit un saut de
+                    ligne.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

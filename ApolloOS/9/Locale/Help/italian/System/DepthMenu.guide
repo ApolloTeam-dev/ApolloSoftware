@@ -1,0 +1,35 @@
+@DATABASE DepthMenu.guide
+
+@$VER: DepthMenu.guide 1.0 (24.11.2026)
+
+@NODE MAIN "DepthMenu"
+
+@{B}Nome@{UB}
+
+    DepthMenu
+
+
+@{B}Sinossi@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Posizione@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funzione@{UB}
+
+    Mostra un menu a comparsa con l'elenco degli schermi e delle finestre
+    quando l'utente fa clic sul gadget di profondità di uno schermo o di
+    una finestra.
+
+
+@{B}Parametri@{UB}
+
+    CX_PRIORITY  --  La priorità della Commodity
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

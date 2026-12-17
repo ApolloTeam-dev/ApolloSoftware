@@ -1,0 +1,35 @@
+@DATABASE CD.guide
+
+@$VER: CD.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CD"
+
+@{B}Nazwa@{UB}
+
+    CD
+
+
+@{B}Skîadnia@{UB}
+
+    DIR
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+       
+
+@{B}Dziaîanie@{UB}
+
+    Bez argumentu wyôwietla nazwë bieûâcego katalogu.
+    Z argumentem zmienia bieûâcy katalog.
+    
+
+@{B}Argumenty@{UB}
+
+    DIR -- ôcieûka, która ma sië staê bieûâcym katalogiem
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

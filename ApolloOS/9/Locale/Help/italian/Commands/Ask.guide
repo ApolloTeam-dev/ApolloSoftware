@@ -1,0 +1,41 @@
+@DATABASE Ask.guide
+
+@$VER: Ask.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Ask"
+
+@{B}Nome@{UB}
+
+    Ask <richiesta>
+
+
+@{B}Sinossi@{UB}
+
+    PROMPT/A
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Chiede un input all'utente. Gli input possibili sono y per sì
+    e n o Invio per no. Scegliendo y il codice di ritorno viene
+    impostato a 5.
+
+
+@{B}Parametri@{UB}
+
+    PROMPT -- la stringa visualizzata nella finestra
+
+
+@{B}Vedere anche@{UB}
+    
+    RequestChoice
+    
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,35 @@
+@DATABASE Touch.guide
+
+@$VER: Touch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Touch"
+
+@{B}Nombre@{UB}
+
+    Touch
+
+
+@{B}Sinopsis@{UB}
+
+    NAME/A
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Pone la hora actual como marca de tiempo del archivo. Si el archivo
+    no existe, se crea.
+
+
+@{B}Entradas@{UB}
+
+    NAME -- El nombre del archivo cuya marca de tiempo se actualiza.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

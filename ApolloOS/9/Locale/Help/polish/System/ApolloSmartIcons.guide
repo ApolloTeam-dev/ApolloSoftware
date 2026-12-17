@@ -1,0 +1,75 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Nazwa@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Skîadnia@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:Tools
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyszukuje ikony TrueColor (ikony PNG i OS4) w katalogu i jego
+    podkatalogach i konwertuje je na SmartIcons. SmartIcons to ikony z
+    paletâ i dwoma poziomami przezroczystoôci (format PeterKa): Workbench
+    wczytuje i rysuje je okoîo trzy razy szybciej niû ikony TrueColor, a
+    zajmujâ mniej niû poîowë miejsca. Wszystkie ikony ApolloOS sâ
+    SmartIcons.
+
+    Wybierz katalog (lub caîy wolumin) i naciônij Skanuj. Lista pokazuje
+    wszystkie znalezione ikony TrueColor, wszystkie zaznaczone. Konwertuj
+    konwertuje zaznaczone. Przed zapisaniem pierwszej ikony icon.library
+    pyta raz, czy ikony TrueColor mogâ zostaê skonwertowane: odpowiedz
+    ALWAYS.
+
+    Przy wîâczonej opcji "Zachowaj oryginaîy" (domyôlnie) kaûda
+    oryginalna ikona trafia do SYS:Backup/ApolloSmartIcons
+    pod swoim woluminem i ôcieûkâ. Przywróê pokazuje je i odkîada
+    zaznaczone z powrotem na miejsce.
+
+
+@{B}Argumenty@{UB}
+
+    DRAWER    - katalog do przeszukania (domyôlnie SYS:).
+                Takûe jako typ narzëdzia (tool type).
+    PUBSCREEN - otwiera okno na tym ekranie publicznym.
+                Takûe jako typ narzëdzia (tool type).
+
+
+@{B}Wynik@{UB}
+
+    Ikony zachowujâ pozycjë, typ, domyôlne narzëdzie, typy narzëdzia i
+    okno katalogu; zmienia sië tylko format obrazu.
+
+
+@{B}Uwagi@{UB}
+
+    Konwersja obniûa nieco jakoôê: miëkkie poôwiaty i cienie dostajâ
+    nieco ostrzejszâ krawëdú. W razie wâtpliwoôci zachowaj oryginaîy.
+
+    Wymaga icon.library PeterKa (tej, którâ instaluje ApolloOS). Inne
+    icon.library pokazujâ SmartIcons jako zwykîe kolorowe ikony.
+
+    Katalogi otwarte podczas konwersji pokazujâ nowe ikony po
+    Okno > Odôwieû.
+
+
+@{B}Zobacz takûe@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

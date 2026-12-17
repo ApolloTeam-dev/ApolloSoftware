@@ -1,0 +1,43 @@
+@DATABASE AddBuffers.guide
+
+@$VER: AddBuffers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AddBuffers"
+
+@{B}Naam@{UB}
+
+    AddBuffers (drive) [(N)]
+
+
+@{B}Syntaxis@{UB}
+
+    DRIVE/A, BUFFERS/N
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Voegt buffers toe aan de lijst van beschikbare buffers voor een
+    bepaald station. Extra buffers versnellen de schijftoegang, maar
+    hebben als nadeel dat ze systeemgeheugen verbruiken (doorgaans 512
+    bytes per buffer). Een negatief getal haalt buffers van het station
+    af.
+        Als alleen het argument DRIVE is opgegeven, wordt het aantal
+    buffers voor dat station getoond zonder de buffertoewijzing te
+    wijzigen.
+
+
+@{B}Invoer@{UB}
+
+    DRIVE    --  het station waarvan de buffertoewijzing wordt gewijzigd
+    BUFFERS  --  het aantal buffers dat aan een station wordt toegevoegd
+                 (of bij een negatief getal ervan wordt afgetrokken).
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

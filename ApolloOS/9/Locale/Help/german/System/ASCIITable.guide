@@ -1,0 +1,35 @@
+@DATABASE ASCIITable.guide
+
+@$VER: ASCIITable.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ASCIITable"
+
+@{B}Name@{UB}
+
+    ASCIITable
+
+
+@{B}Übersicht@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Speicherort@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funktion@{UB}
+
+    Fügt über eine grafische Oberfläche Zeichen in die Zwischenablage ein
+
+
+@{B}Eingaben@{UB}
+
+    CX_PRIORITY  --  Priorität des ASCIITable-Brokers
+    CX_POPKEY    --  Tastenkombination für ASCIITable
+    CX_POPUP     --  Beim Start erscheinen
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

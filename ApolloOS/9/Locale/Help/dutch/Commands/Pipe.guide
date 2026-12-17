@@ -1,0 +1,64 @@
+@DATABASE Pipe.guide
+
+@$VER: Pipe.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Pipe"
+
+@{B}Naam@{UB}
+
+    Pipe <command>
+
+
+@{B}Syntaxis@{UB}
+
+    COMMAND/F
+
+
+@{B}Locatie@{UB}
+
+   C:
+
+
+@{B}Functie@{UB}
+
+    Gebruikt de omgevingsvariabelen _pchar en _mchar om COMMAND in
+    stukken te splitsen.
+
+    Waar _pchar staat, worden de commando's aan weerszijden met een PIPE:
+    verbonden: van Output() van de linkerkant naar Input() van de
+    rechterkant.
+
+    Waar _mchar staat, worden de commando's na elkaar uitgevoerd, zonder
+    PIPE: ertussen, en komen Input() en Output() van de terminal.
+
+
+@{B}Invoer@{UB}
+
+    COMMAND -- het uit te voeren commando
+
+
+@{B}Voorbeeld@{UB}
+
+    > set _pchar "|"
+    > set _mchar ";"
+    > echo Hello ; echo World
+    Hello
+    World
+    > Type S:Startup-Sequence | Sort
+    
+
+@{B}Opmerkingen@{UB}
+
+    Met de omgevingsvariabelen "_pchar" en "_mchar" wordt bepaald waar het
+    commando wordt gesplitst en welke actie wordt uitgevoerd.
+
+
+@{B}Bekende fouten@{UB}
+
+    _pchar en _mchar zijn beperkt tot 2 tekens - extra tekens worden
+    zonder melding genegeerd.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

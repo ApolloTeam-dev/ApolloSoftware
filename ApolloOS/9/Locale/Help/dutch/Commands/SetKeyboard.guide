@@ -1,0 +1,48 @@
+@DATABASE SetKeyboard.guide
+
+@$VER: SetKeyboard.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetKeyboard"
+
+@{B}Naam@{UB}
+
+    SetKeyboard
+
+
+@{B}Syntaxis@{UB}
+
+    KEYMAP/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Stelt de toetsenbordindeling voor de huidige Shell in.
+
+
+@{B}Invoer@{UB}
+
+    KEYMAP  --  de toetsenbordindeling voor de huidige Shell
+
+
+@{B}Voorbeeld@{UB}
+
+    SetKeyboard s
+
+    Laat de huidige Shell de Zweedse toetsenbordindeling gebruiken.
+
+
+@{B}Opmerkingen@{UB}
+
+    Wilt u een bepaalde toetsenbordindeling de standaard maken voor alle
+    Shells, geef uw standaardkeuze dan op in het voorkeurenprogramma
+    Input.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

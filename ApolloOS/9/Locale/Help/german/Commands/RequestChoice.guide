@@ -1,0 +1,80 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Name@{UB}
+
+    RequestChoice
+
+
+@{B}Übersicht@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Ermöglicht AmigaDOS-Skripten, die Funktion EasyRequest() für
+    Eingaben zu nutzen.
+
+
+@{B}Eingaben@{UB}
+
+    TITLE       - Der Text in der Titelleiste des Requesters.
+
+    BODY        - Der Text im Hauptteil des Requesters.
+
+    GADGETS     - Der Text für jede der Schaltflächen.
+
+    PUBSCREEN   - Der Name des öffentlichen Bildschirms, auf dem der
+                  Requester geöffnet werden soll.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+@{B}Beispiel@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        Das erklärt sich von selbst, bis auf das "*N". Es entspricht
+        einem '\n' in C und erzeugt einen Zeilenumbruch im Text des
+        Requesters. Dieser Requester öffnet sich auf dem
+        Workbench-Bildschirm.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Bewirkt genau dasselbe wie oben, nur dass sich der Requester auf
+        dem öffentlichen Bildschirm von Directory Opus öffnet.
+
+
+@{B}Hinweise@{UB}
+
+    Einen Zeilenumbruch im Text des Requesters erzeugen Sie mit *n oder
+    *N.
+
+    Ein Anführungszeichen im Text des Requesters erzeugen Sie mit *".
+
+    Die CLI-Schablone führt die Option GADGETS als immer angegeben; das
+    weicht vom Originalprogramm ab. So muss nicht geprüft werden, ob die
+    Gadgets angegeben wurden.
+
+
+@{B}Siehe auch@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,35 @@
+@DATABASE Touch.guide
+
+@$VER: Touch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Touch"
+
+@{B}Name@{UB}
+
+    Touch
+
+
+@{B}Übersicht@{UB}
+
+    NAME/A
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Setzt den Zeitstempel der Datei auf die aktuelle Uhrzeit. Existiert
+    die Datei nicht, wird sie angelegt.
+
+
+@{B}Eingaben@{UB}
+
+    NAME -- Der Name der Datei, deren Zeitstempel gesetzt werden soll.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

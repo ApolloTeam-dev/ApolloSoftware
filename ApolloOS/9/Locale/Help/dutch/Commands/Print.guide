@@ -1,0 +1,41 @@
+@DATABASE Print.guide
+
+@$VER: Print.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Print"
+
+@{B}Naam@{UB}
+
+    Print
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/M
+    PRTUNIT/N
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Drukt een bestand af via datatypes.library
+
+
+@{B}Invoer@{UB}
+
+    FILE f      --  Naam van het af te drukken bestand
+    PRTUNIT n   --  Printerunit
+
+
+@{B}Resultaat@{UB}
+
+    De bestanden worden op de opgegeven printerunit afgedrukt
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

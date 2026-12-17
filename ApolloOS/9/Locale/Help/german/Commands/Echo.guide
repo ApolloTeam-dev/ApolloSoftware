@@ -1,0 +1,38 @@
+@DATABASE Echo.guide
+
+@$VER: Echo.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Echo"
+
+@{B}Name@{UB}
+
+    Echo [<string>] [NOLINE] [FIRST <n>] [LEN <n>] [TO <filename>]
+
+
+@{B}Übersicht@{UB}
+
+    STRING/M,NOLINE/S,FIRST/K/N,LEN/K/N,TO/K
+
+
+@{B}Speicherort@{UB}
+
+   C:
+
+
+@{B}Funktion@{UB}
+
+    Gibt eine Zeichenkette aus.
+
+
+@{B}Eingaben@{UB}
+
+    STRING -- die auszugebenden Zeichenketten
+    NOLINE -- kein Zeilenumbruch am Ende der Zeichenkette
+    FIRST  -- erstes ausgegebenes Zeichen
+    LEN    -- Anzahl der auszugebenden Zeichen
+    TO     -- Datei oder Gerät für die Ausgabe
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

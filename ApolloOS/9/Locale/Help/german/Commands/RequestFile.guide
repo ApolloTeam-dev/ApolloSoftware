@@ -1,0 +1,56 @@
+@DATABASE RequestFile.guide
+
+@$VER: RequestFile.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestFile"
+
+@{B}Name@{UB}
+
+    RequestFile
+
+
+@{B}Übersicht@{UB}
+
+    DRAWER,FILE/K,PATTERN/K,TITLE/K,POSITIVE/K,NEGATIVE/K,
+    ACCEPTPATTERN/K,REJECTPATTERN/K,SAVEMODE/S,MULTISELECT/S,
+    DRAWERSONLY/S,NOICONS/S,PUBSCREEN/K,INITIALVOLUMES/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Öffnet einen Dateirequester. Die ausgewählten Dateien werden durch
+    Leerzeichen getrennt ausgegeben. Wird keine Datei ausgewählt, ist der
+    Rückgabewert 5 (WARN).
+
+
+@{B}Eingaben@{UB}
+    DRAWER          -- anfänglicher Inhalt des Schubladenfelds
+    FILE            -- anfänglicher Inhalt des Dateifelds
+    PATTERN         -- Inhalt des Musterfelds (z. B. #?.c)
+    TITLE           -- Titel des Dialogfensters
+    POSITIVE        -- Text für die linke Schaltfläche
+    NEGATIVE        -- Text für die rechte Schaltfläche
+    ACCEPTPATTERN   -- nur Dateien anzeigen, die zum Muster passen
+    REJECTPATTERN   -- Dateien, die zum Muster passen, nicht anzeigen
+    SAVEMODE        -- der Requester wird als Speicher-Requester angezeigt
+    MULTISELECT     -- mehrere Dateien können ausgewählt werden
+    DRAWERSONLY     -- nur Schubladen anzeigen
+    NOICONS         -- keine Piktogrammdateien (#?.info) anzeigen
+    PUBSCREEN       -- der Requester wird auf dem angegebenen öffentlichen
+                       Bildschirm geöffnet
+    INITIALVOLUMES  -- zeigt die Datenträger an
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Fehlercodes.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

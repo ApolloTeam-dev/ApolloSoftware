@@ -1,0 +1,47 @@
+@DATABASE Diskchange.guide
+
+@$VER: Diskchange.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Diskchange"
+
+@{B}Nom@{UB}
+
+    Diskchange
+
+
+@{B}Format@{UB}
+
+    Diskchange DEVICE
+
+
+@{B}Synopsis@{UB}
+
+    DEVICE/A
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+      Diskchange est destiné uniquement aux supports amovibles. Par
+  exemple, si un lecteur de disquette interne est réglé sur noclick,
+  AROS ne vérifie pas la présence d'un disque. Vous devez alors signaler
+  vous-même chaque changement de disque.
+
+
+@{B}Paramètres@{UB}
+
+    DEVICE    --  L'unité de périphérique du disque.
+
+
+@{B}Exemple@{UB}
+
+    Diskchange df0:
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

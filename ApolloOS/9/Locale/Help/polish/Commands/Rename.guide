@@ -1,0 +1,64 @@
+@DATABASE Rename.guide
+
+@$VER: Rename.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Rename"
+
+@{B}Nazwa@{UB}
+
+    Rename
+
+
+@{B}Skîadnia@{UB}
+
+    Rename [{FROM}] <name> [TO|AS] <name> [QUIET]
+
+    FROM/A/M,TO=AS/A,QUIET/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Zmienia nazwë katalogu lub pliku. Rename moûe teû dziaîaê jak
+    polecenie UNIX mv, które przenosi plik lub pliki w inne miejsce
+    na dysku.
+
+
+@{B}Argumenty@{UB}
+
+    FROM   --  Nazwa (nazwy) pliku (plików), których nazwa ma zostaê
+               zmieniona lub które majâ zostaê przeniesione. Moûna
+               podaê wiele plików; sîuûy to do przenoszenia plików
+               do nowego katalogu.
+
+    TO|AS  --  Nowa nazwa pliku.
+
+    QUIET  --  Pomija wszelkie komunikaty polecenia.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Rename letter1.doc letter2.doc letters
+
+        Przenosi letter1.doc i letter2.doc do katalogu letters.
+
+    Rename ram:a ram:b quiet
+    Rename from ram:a to ram:b quiet
+    Rename from=ram:a to=ram:b quiet
+
+        Kaûdy z wariantów zmienia nazwë pliku "a" na "b" i nie
+        wypisuje ûadnych informacji diagnostycznych.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

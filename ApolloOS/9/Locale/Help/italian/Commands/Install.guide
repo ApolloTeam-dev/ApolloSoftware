@@ -1,0 +1,55 @@
+@DATABASE Install.guide
+
+@$VER: Install.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Install"
+
+@{B}Nome@{UB}
+
+    Install
+
+
+@{B}Sinossi@{UB}
+
+    DRIVE/A, NOBOOT/S, CHECK/S, FFS/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Scrive un bootblock su un dischetto. Se è indicato NOBOOT, il
+    dischetto non sarà avviabile all'accensione del computer (solo Amiga)
+
+
+@{B}Parametri@{UB}
+
+    DRIVE     --  L'unità su cui scrivere il bootblock
+    NOBOOT    --  Da impostare sulle unità floppy PC
+    CHECK     --  Verifica il bootblock esistente
+    FFS       --  Per dischetti formattati FFS
+
+
+@{B}Esempio@{UB}
+
+    Install df0: NOBOOT FFS
+
+
+@{B}Note@{UB}
+
+    Questo comando è piuttosto inutile per le unità PC, poiché la maggior
+    parte dei sistemi richiede che grub sia presente sul disco per
+    avviare AROS.
+
+
+@{B}Vedere anche@{UB}
+
+    Install-i386-pc, Sys:System/Format
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

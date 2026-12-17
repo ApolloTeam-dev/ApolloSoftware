@@ -1,0 +1,72 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Nombre@{UB}
+
+    Assign [(nombre):] [{(destino)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Sinopsis@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    ASSIGN crea una referencia a un archivo o directorio. La referencia
+    es un nombre de dispositivo lógico, con lo que resulta muy cómodo
+    indicar los objetos asignados mediante la referencia en lugar de
+    sus rutas.
+
+    Si se indican los argumentos NAME y TARGET, ASSIGN asigna el nombre
+    lógico dado al destino indicado. Si el NAME dado ya está asignado a
+    un archivo o directorio, el nuevo destino sustituye al anterior.
+    Detrás del argumento NAME hay que poner dos puntos.
+
+    Si solo se indica el argumento NAME, se eliminan todas las
+    asignaciones de ese NAME. Si no se indica ningún argumento, se
+    listan todas las asignaciones lógicas.
+
+
+@{B}Entradas@{UB}
+
+    NAME      --  el nombre que se asigna a un archivo o directorio
+    TARGET    --  uno o varios archivos o directorios a los que se
+                  asigna el NAME
+    LIST      --  lista todas las asignaciones hechas
+    EXISTS    --  muestra el destino de la asignación indicada. Si NAME
+                  no está asignado, pone el indicador de condición a WARN
+    DISMOUNT  --  quita el volumen o dispositivo NAME de la lista DOS
+    DEFER     --  crea una asignación a una ruta o directorio que no
+                  tiene por qué existir en el momento de la asignación.
+                  La primera vez que se hace referencia a NAME, este se
+                  vincula al objeto
+    PATH      --  la ruta se asigna con una asignación no vinculante.
+                  Esto significa que la asignación se vuelve a evaluar
+                  cada vez que se hace referencia a NAME. Igual que con
+                  DEFER, la ruta no tiene por qué existir cuando se
+                  ejecuta el comando ASSIGN
+    ADD       --  no sustituye una asignación, sino que añade otro
+                  objeto a un NAME (asignaciones múltiples)
+    PREPEND   --  como ADD, pero pone la asignación al principio de la
+                  lista
+    REMOVE    --  elimina una asignación
+    VOLS      --  muestra los volúmenes asignados en modo LIST
+    DIRS      --  muestra los directorios asignados en modo LIST
+    DEVICES   --  muestra los dispositivos asignados en modo LIST
+
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

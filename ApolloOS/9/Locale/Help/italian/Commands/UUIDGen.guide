@@ -1,0 +1,38 @@
+@DATABASE UUIDGen.guide
+
+@$VER: UUIDGen.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "UUIDGen"
+
+@{B}Nome@{UB}
+
+    UUIDGen
+
+
+@{B}Sinossi@{UB}
+
+    RANDOM/S, AMOUNT/N
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Genera uno o più identificatori univoci universali (UUID). Possono
+    essere basati sul tempo o casuali. Si noti che la qualità degli UUID
+    generati casualmente potrebbe essere scarsa, data la mancanza di
+    generatori di rumore di alta qualità su AROS.
+
+
+@{B}Parametri@{UB}
+
+    RANDOM --  Genera UUID casuali invece che basati sul tempo
+    AMOUNT --  Numero di UUID da generare. Il valore predefinito è 1.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

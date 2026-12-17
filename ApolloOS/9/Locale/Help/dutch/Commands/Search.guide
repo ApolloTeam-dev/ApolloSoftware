@@ -1,0 +1,56 @@
+@DATABASE Search.guide
+
+@$VER: Search.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Search"
+
+@{B}Naam@{UB}
+
+Search
+
+
+@{B}Syntaxis@{UB}
+
+Search [FROM] {(name | pattern} [SEARCH] (string | pattern) [ALL] 
+       [NONUM] [QUIET] [QUICK] [FILE] [PATTERN] [LINES=Number]
+
+
+@{B}Locatie@{UB}
+
+C:
+
+
+@{B}Functie@{UB}
+
+Search doorzoekt de bestanden in de directory FROM op een opgegeven string
+(SEARCH); als de schakelaar ALL is opgegeven, worden ook de
+subdirectory's van de directory FROM doorzocht. De naam van elk bestand
+dat de SEARCH-string bevat, wordt getoond samen met de nummers van de
+regels waarin de string voorkomt.
+    Met CTRL-C wordt het zoeken afgebroken. Met CTRL-D wordt het doorzoeken
+van het huidige bestand afgebroken.
+
+
+@{B}Invoer@{UB}
+
+NONUM    --  er worden geen regelnummers getoond
+QUIET    --  toont niet de naam van het bestand dat wordt doorzocht
+QUICK    --  compactere uitvoer
+FILE     --  zoekt naar een bestand met een bepaalde naam in plaats van
+             naar een string in een bestand
+PATTERN  --  gebruikt patronen bij het zoeken
+CASE     --  maakt bij het zoeken met patronen onderscheid tussen
+             hoofdletters en kleine letters
+LINES    --  extra regels na een gevonden regel die moeten worden
+             getoond
+
+
+@{B}Resultaat@{UB}
+
+Als het object wordt gevonden, wordt de conditievlag op 0 gezet. Anders
+wordt hij op WARN gezet.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

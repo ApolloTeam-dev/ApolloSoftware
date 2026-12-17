@@ -1,0 +1,50 @@
+@DATABASE AddDataTypes.guide
+
+@$VER: AddDataTypes.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AddDataTypes"
+
+@{B}Name@{UB}
+
+    AddDataTypes (files) [QUIET] [REFRESH] [LIST]
+
+
+@{B}Übersicht@{UB}
+
+    FILES/M, QUIET/S, REFRESH/S, LIST/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Mit AddDataTypes können Sie bestimmte DataTypes aktivieren. Das kann
+    nötig sein, wenn neue DataTypes auf Ihrem System installiert wurden
+    oder beim Systemstart nicht aktiviert wurden.
+
+
+@{B}Eingaben@{UB}
+
+    FILES  --  Der Name der Datei(en) des betreffenden DataTypes.
+    QUIET  --  Gibt keine Meldungen aus
+  REFRESH  --  Aktualisiert die Liste der DataTypes
+     LIST  --  Zeigt eine Liste der zurzeit im Speicher geladenen
+               DataTypes an
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Fehlercodes.
+
+
+@{B}Beispiel@{UB}
+
+    AddDataTypes gif.datatype REFRESH
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

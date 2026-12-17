@@ -1,0 +1,30 @@
+@DATABASE SymbolDump.guide
+
+@$VER: SymbolDump.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SymbolDump"
+
+@{B}Nombre@{UB}
+
+    SymbolDump
+
+
+@{B}Sinopsis@{UB}
+
+    (N/A)
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+     Vuelca los símbolos de depuración al archivo "SYS:symbols.out" para
+     usarlos con Callgrind. Vea el "Debugging manual" en www.aros.org.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

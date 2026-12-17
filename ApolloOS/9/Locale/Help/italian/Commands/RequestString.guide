@@ -1,0 +1,56 @@
+@DATABASE RequestString.guide
+
+@$VER: RequestString.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestString"
+
+@{B}Nome@{UB}
+
+    RequestString [STRING] [TEXT] [TITLE] [NOGADS] [WIDTH] [SAFE] [PERSIST]
+                  [ENCRYPT] [COMPARE] [PUBSCREEN]
+
+
+@{B}Sinossi@{UB}
+
+    STRING, TEXT/K, TITLE/K, NOGADS/S, WIDTH/N, SAFE/S, PERSIST/S,
+    ENCRYPT/S, COMPARE/K, PUBSCREEN/K
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Mostra un requester con un gadget di stringa per l'input dell'utente.
+
+
+@{B}Parametri@{UB}
+
+    STRING     -- Contenuto iniziale del gadget di stringa.
+    TEXT       -- Stringa dell'etichetta.
+    TITLE      -- Stringa del titolo del requester. Aggiunge anche la barra
+                  di trascinamento, il gadget di chiusura e il gadget di
+                  profondità.
+    NOGADS     -- Sopprime i gadget quando è indicato l'argomento TITLE.
+    WIDTH      -- Larghezza minima in numero di caratteri.
+    SAFE       -- Nasconde l'input dell'utente con "*".
+    PERSIST    -- Intuition resta bloccato finché il requester non viene
+                  chiuso.
+    ENCRYPT    -- Cifra il risultato prima di restituirlo. Richiede che sia
+                  impostata una di queste variabili d'ambiente: USER,
+                  USERNAME o LOGIN.
+    COMPARE    -- Se la stringa inserita non è uguale all'argomento di
+                  COMPARE, restituisce WARN.
+    PUBSCREEN  -- Apre il requester sullo schermo pubblico indicato.
+
+
+@{B}Bug@{UB}
+    PERSIST non funziona sempre.
+    WIDTH non è implementato.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,39 @@
+@DATABASE AutoPoint.guide
+
+@$VER: AutoPoint.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AutoPoint"
+
+@{B}Nombre@{UB}
+
+    AutoPoint
+
+
+@{B}Sinopsis@{UB}
+
+    CX_PRIORITY/N/K, LAG/S
+
+
+@{B}Ubicación@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Función@{UB}
+
+    Activa automáticamente la ventana que hay bajo el puntero del ratón.
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  La prioridad del Commodity
+
+    LAG  --  Espera al siguiente evento del temporizador para activar la
+             ventana
+
+    MIDMOUSEPREVENTSACTIVATION  --  No activa la ventana bajo el ratón si
+                                    está pulsado el botón central
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

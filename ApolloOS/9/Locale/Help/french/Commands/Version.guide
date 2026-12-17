@@ -1,0 +1,52 @@
+@DATABASE Version.guide
+
+@$VER: Version.guide 1.0 (14.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Version"
+
+@{B}Nom@{UB}
+
+    Version [<library|device|file>] [<version #>] [<revision #>] [FILE] [FULL] [RES]
+
+
+@{B}Synopsis@{UB}
+
+    NAME/M,MD5SUM/S,VERSION/N,REVISION/N,FILE/S,FULL/S,RES/S,ARCH/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+Affiche ou vérifie la version et la révision d'un fichier, d'une
+bibliothèque ou d'un périphérique.
+
+
+@{B}Paramètres@{UB}
+
+NAME      -- nom du fichier, de la bibliothèque ou du périphérique à
+             vérifier. S'il est omis, la version et la révision du
+             Kickstart sont affichées.
+MD5SUM    -- calcul de l'empreinte MD5
+VERSION   -- vérifie la version et renvoie le code d'erreur 5 (WARN) si
+             la version du fichier est inférieure.
+REVISION  -- vérifie la révision et renvoie le code d'erreur 5 (WARN) si
+             la révision du fichier est inférieure.
+FILE      -- lit le fichier et ignore les bibliothèques et périphériques
+             déjà chargés
+FULL      -- affiche des informations supplémentaires
+RES       -- obtient la version des commandes résidentes
+ARCH      -- affiche des informations sur l'architecture d'un fichier
+
+
+@{B}Remarques@{UB}
+Si la balise de version se termine par une espace et un signe dollar,
+vous pouvez utiliser la commande Unix ident.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

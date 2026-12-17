@@ -1,0 +1,54 @@
+@DATABASE Info.guide
+
+@$VER: Info.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Info"
+
+@{B}Nom@{UB}
+
+    Info
+
+
+@{B}Synopsis@{UB}
+
+    DISKS/S, VOLS=VOLUMES/S, ALL/S, BLOCKS/S, DEVICES/M
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+Affiche des informations sur les périphériques de système de fichiers et
+les volumes. Sans paramètres, les informations de tous les périphériques
+et volumes trouvés dans le système sont affichées. Si vous ne voulez des
+informations que pour certains périphériques, vous pouvez donner leurs
+noms en paramètres.
+
+
+@{B}Paramètres@{UB}
+
+DISKS     --  affiche les informations sur les périphériques de système
+              de fichiers
+VOLS      --  affiche les informations sur les volumes
+ALL       --  affiche les informations sur les périphériques ou volumes
+              défectueux
+BLOCKS    --  affiche en plus la taille des blocs et leur utilisation
+DEVICES   --  noms des périphériques sur lesquels afficher des
+              informations
+
+
+@{B}Exemple@{UB}
+
+Info
+
+Unit                 Size    Used    Free Full Errs   State    Type Name
+Harddisk:         964.1M  776.7M  187.4M  81%    0 read/write  OFS AROS
+RAM:                8.0M    7.1M    7.1M  12%    0 read/write  OFS Ram Disk
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

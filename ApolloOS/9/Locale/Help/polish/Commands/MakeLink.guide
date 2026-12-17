@@ -1,0 +1,55 @@
+@DATABASE MakeLink.guide
+
+@$VER: MakeLink.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "MakeLink"
+
+@{B}Nazwa@{UB}
+
+    MakeLink
+
+
+@{B}Skîadnia@{UB}
+
+    FROM/A, TO/A, HARD/S, FORCE/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Tworzy dowiâzanie do pliku.
+
+
+@{B}Argumenty@{UB}
+
+    FROM   --  Nazwa dowiâzania
+    TO     --  Nazwa pliku lub katalogu, do którego prowadzi dowiâzanie
+    HARD   --  Jeôli podano, tworzone jest dowiâzanie twarde; domyôlnie
+               tworzone jest dowiâzanie symboliczne
+    FORCE  --  Pozwala, by dowiâzanie twarde wskazywaîo na katalog
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Makelink ls C:List
+     Tworzy plik 'ls' bëdâcy dowiâzaniem symbolicznym do polecenia
+     'List' w C:.
+
+
+@{B}Uwagi@{UB}
+
+    Nie wszystkie systemy plików obsîugujâ dowiâzania.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

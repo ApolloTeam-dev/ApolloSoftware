@@ -1,0 +1,44 @@
+@DATABASE Run.guide
+
+@$VER: Run.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Run"
+
+@{B}Naam@{UB}
+
+    Run
+
+
+@{B}Syntaxis@{UB}
+
+    QUIET/S,COMMAND/F
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Voert een programma uit, dat wil zeggen: start een programma als
+    achtergrondproces. De bovenliggende Shell blijft dus beschikbaar.
+
+
+@{B}Invoer@{UB}
+
+    QUIET    --  toont het nummer van de achtergrond-CLI niet
+
+    COMMAND  --  het uit te voeren programma met zijn argumenten
+
+
+@{B}Opmerkingen@{UB}
+
+    Om de huidige Shell te kunnen sluiten, leidt u de uitvoer om met
+
+         Run >NIL: program arguments
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,54 @@
+@DATABASE Unpack.guide
+
+@$VER: Unpack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unpack"
+
+@{B}Naam@{UB}
+
+    Unpack
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A, TO/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Commando om AROS-.pkg-bestanden uit te pakken.
+
+
+@{B}Invoer@{UB}
+
+    NAME    - De naam van het uit te pakken bestand.
+    TO - Het station of pad waarin wordt uitgepakt.
+
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+    
+
+@{B}Voorbeeld@{UB}
+
+    Unpack AROS.pkg TO Ram:
+    
+
+@{B}Opmerkingen@{UB}
+
+    Dit commando is geen programma zoals lha, lzx of unzip.
+    De .pkg-bestanden kunnen worden gemaakt met het Python-programma
+    in tools/package/pkg en daarna met bzip2 worden gecomprimeerd.
+
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

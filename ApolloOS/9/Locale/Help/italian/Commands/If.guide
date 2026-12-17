@@ -1,0 +1,80 @@
+@DATABASE If.guide
+
+@$VER: If.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "If"
+
+@{B}Nome@{UB}
+
+    If
+
+
+@{B}Sinossi@{UB}
+
+    NOT/S,WARN/S,ERROR/S,FAIL/S,,EQ/K,GT/K,GE/K,VAL/S,EXISTS/K
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Esegue tutti i comandi di un blocco se una data condizione è vera.
+    (Un blocco è una serie di righe di comando che termina con un comando
+    Else o EndIf.) A ogni comando If deve corrispondere un EndIf.
+    Se la condizione è falsa, l'esecuzione salta al corrispondente
+    comando Else o EndIf.
+
+
+@{B}Parametri@{UB}
+
+    NOT               --  Nega il valore della condizione
+
+    WARN              --  Vero se il codice di ritorno precedente era
+                          maggiore o uguale a 5.
+    ERROR             --  Vero se il codice di ritorno precedente era
+                          maggiore o uguale a 10.
+    FAIL              --  Vero se il codice di ritorno precedente era
+                          maggiore o uguale a 20.
+
+    EQ, GE, GT        --  Vero se il primo valore è rispettivamente
+                          uguale, maggiore o uguale, o maggiore del
+                          secondo.
+
+    VAL               --  Indica che il confronto deve trattare le
+                          stringhe come valori numerici.
+
+    EXISTS  <string>  --  Vero se il file o la directory <string> esiste.
+
+
+
+@{B}Esempio@{UB}
+
+    If 500 GT 200 VAL
+        echo "500 is greater than 200"
+    Else
+        If EXISTS S:User-Startup
+            echo "User-Startup script found in S:"
+            Execute S:User-Startup
+        EndIf
+    EndIf
+
+
+@{B}Note@{UB}
+
+    ERROR e FAIL hanno senso solo se il livello di errore dello script
+    è impostato tramite FailAt (il livello di errore standard è 10 e, se
+    un codice di ritorno raggiunge o supera questo valore, lo script
+    viene interrotto).
+
+
+@{B}Vedere anche@{UB}
+
+    Else, EndIf, FailAt
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

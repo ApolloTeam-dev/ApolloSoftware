@@ -1,0 +1,29 @@
+@DATABASE ResList.guide
+
+@$VER: ResList.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ResList"
+
+@{B}Nome@{UB}
+
+    ResList
+
+
+@{B}Sinossi@{UB}
+
+    (N/D)
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Visualizza un elenco di tutte le risorse.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

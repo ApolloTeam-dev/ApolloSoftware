@@ -1,0 +1,48 @@
+@DATABASE BindDrivers.guide
+
+@$VER: BindDrivers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "BindDrivers"
+
+@{B}Nome@{UB}
+
+    BindDrivers
+
+
+@{B}Sinossi@{UB}
+
+    DEVICES/S,DRIVERS/S,DIR/K/A
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Per tutti i driver di dispositivo con un file .info in SYS:Expansion,
+    carica il driver tramite Exec/InitResident() se il suo tooltype
+    PRODUCT= corrisponde a un dispositivo presente nel sistema e non
+    ancora configurato.
+
+
+@{B}Parametri@{UB}
+
+    DEVICES           -- Elenca tutti i dispositivi e i relativi
+                         collegamenti
+
+    DRIVERS           -- Elenca tutti i driver e i prodotti supportati
+
+    DIR <directory>   -- Directory in cui cercare, invece di
+                         SYS:Expansion/
+
+
+@{B}Esempio@{UB}
+
+    C:BindDrivers
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

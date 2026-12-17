@@ -1,0 +1,79 @@
+@DATABASE If.guide
+
+@$VER: If.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "If"
+
+@{B}Name@{UB}
+
+    If
+
+
+@{B}Übersicht@{UB}
+
+    NOT/S,WARN/S,ERROR/S,FAIL/S,,EQ/K,GT/K,GE/K,VAL/S,EXISTS/K
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Führt alle Befehle eines Blocks aus, wenn eine angegebene Bedingung
+    wahr ist. (Ein Block ist eine Folge von Befehlszeilen, die mit einem
+    Else- oder EndIf-Befehl endet.) Zu jedem If-Befehl muss es ein
+    zugehöriges EndIf geben. Ist die Bedingung falsch, springt die
+    Ausführung zum zugehörigen Else- bzw. EndIf-Befehl.
+
+
+@{B}Eingaben@{UB}
+
+    NOT               --  Kehrt den Wert der Bedingung um
+
+    WARN              --  Wahr, wenn der vorige Rückgabewert größer oder
+                          gleich 5 war.
+    ERROR             --  Wahr, wenn der vorige Rückgabewert größer oder
+                          gleich 10 war.
+    FAIL              --  Wahr, wenn der vorige Rückgabewert größer oder
+                          gleich 20 war.
+
+    EQ, GE, GT        --  Wahr, wenn der erste Wert gleich, größer oder
+                          gleich bzw. größer als der zweite ist.
+
+    VAL               --  Gibt an, dass der Vergleich die Zeichenketten
+                          als Zahlenwerte behandeln soll.
+
+    EXISTS  <string>  --  Wahr, wenn die Datei oder das Verzeichnis
+                          <string> existiert.
+
+
+@{B}Beispiel@{UB}
+
+    If 500 GT 200 VAL
+        echo "500 is greater than 200"
+    Else
+        If EXISTS S:User-Startup
+            echo "User-Startup script found in S:"
+            Execute S:User-Startup
+        EndIf
+    EndIf
+
+
+@{B}Hinweise@{UB}
+
+    ERROR und FAIL sind nur sinnvoll, wenn die Fehlergrenze des Skripts
+    mit FailAt gesetzt wurde (die Standardgrenze ist 10; erreicht oder
+    überschreitet ein Rückgabewert diesen Wert, wird das Skript
+    abgebrochen).
+
+
+@{B}Siehe auch@{UB}
+
+    Else, EndIf, FailAt
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

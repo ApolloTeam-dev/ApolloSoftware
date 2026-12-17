@@ -1,0 +1,38 @@
+@DATABASE Echo.guide
+
+@$VER: Echo.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Echo"
+
+@{B}Naam@{UB}
+
+    Echo [<string>] [NOLINE] [FIRST <n>] [LEN <n>] [TO <filename>]
+
+
+@{B}Syntaxis@{UB}
+
+    STRING/M,NOLINE/S,FIRST/K/N,LEN/K/N,TO/K
+
+
+@{B}Locatie@{UB}
+
+   C:
+
+
+@{B}Functie@{UB}
+
+    Toont een string.
+
+
+@{B}Invoer@{UB}
+
+    STRING -- de te tonen strings
+    NOLINE -- geen nieuwe regel aan het einde van de string
+    FIRST  -- eerste getoonde teken
+    LEN    -- aantal te tonen tekens
+    TO     -- bestand of apparaat voor de uitvoer
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

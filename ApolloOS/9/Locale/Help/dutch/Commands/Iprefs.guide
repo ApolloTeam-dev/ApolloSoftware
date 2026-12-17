@@ -1,0 +1,39 @@
+@DATABASE Iprefs.guide
+
+@$VER: Iprefs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Iprefs"
+
+@{B}Naam@{UB}
+
+    Iprefs
+
+
+@{B}Syntaxis@{UB}
+
+    (N/A)
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+Initialiseert bij het opstarten de voorkeurbestanden.
+
+
+@{B}Opmerkingen@{UB}
+Dit commando wordt bij het opstarten door het scriptbestand
+s:startup-sequence uitgevoerd. Daarna is het commando dus niet meer nodig.
+    
+
+@{B}Zie ook@{UB}
+    
+Decoration
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

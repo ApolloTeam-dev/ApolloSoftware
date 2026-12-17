@@ -1,0 +1,39 @@
+@DATABASE Unset.guide
+
+@$VER: Unset.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unset"
+
+@{B}Naam@{UB}
+
+    Unset
+
+
+@{B}Syntaxis@{UB}
+
+    NAME
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+   Verwijdert een lokale variabele.
+
+
+@{B}Invoer@{UB}
+
+    NAME    - De naam van de te verwijderen lokale variabele.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

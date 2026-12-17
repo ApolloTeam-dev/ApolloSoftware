@@ -1,0 +1,34 @@
+@DATABASE NoCapsLock.guide
+
+@$VER: NoCapsLock.guide 1.0 (24.11.2026)
+
+@NODE MAIN "NoCapsLock"
+
+
+@{B}Nazwa@{UB}
+
+    NoCapsLock
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyîâcza dziaîanie klawisza CAPS LOCK.
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet programu typu commodity
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

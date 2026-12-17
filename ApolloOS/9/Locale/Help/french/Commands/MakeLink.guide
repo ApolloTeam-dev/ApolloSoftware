@@ -1,0 +1,56 @@
+@DATABASE MakeLink.guide
+
+@$VER: MakeLink.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "MakeLink"
+
+@{B}Nom@{UB}
+
+    MakeLink
+
+
+@{B}Synopsis@{UB}
+
+    FROM/A, TO/A, HARD/S, FORCE/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Crée un lien vers un fichier.
+
+
+@{B}Paramètres@{UB}
+
+    FROM   --  Le nom du lien
+    TO     --  Le nom du fichier ou du répertoire vers lequel pointe le
+               lien
+    HARD   --  Si indiqué, le lien sera un lien physique ; par défaut,
+               un lien symbolique est créé
+    FORCE  --  Autorise un lien physique à pointer vers un répertoire
+
+
+@{B}Résultat@{UB}
+
+    Codes d'erreur DOS standard.
+
+
+@{B}Exemple@{UB}
+
+    Makelink ls C:List
+     Crée un fichier 'ls' qui est un lien symbolique vers la commande
+     'List' de C:.
+
+
+@{B}Remarques@{UB}
+
+    Tous les systèmes de fichiers ne gèrent pas les liens.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

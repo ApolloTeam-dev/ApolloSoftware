@@ -1,0 +1,54 @@
+@DATABASE Search.guide
+
+@$VER: Search.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Search"
+
+@{B}Nome@{UB}
+
+Search
+
+
+@{B}Sinopse@{UB}
+
+Search [FROM] {(name | pattern} [SEARCH] (string | pattern) [ALL]
+       [NONUM] [QUIET] [QUICK] [FILE] [PATTERN] [LINES=Number]
+
+
+@{B}Localização@{UB}
+
+C:
+
+
+@{B}Função@{UB}
+
+O Search procura um texto indicado (SEARCH) nos ficheiros contidos no
+directório FROM; se for indicada a opção ALL, também são pesquisados os
+subdirectórios do directório FROM. É mostrado o nome de todos os ficheiros
+que contêm o texto SEARCH, juntamente com os números das linhas em que o
+texto ocorre.
+    Se premir CTRL-C, a pesquisa é abandonada. CTRL-D abandona a pesquisa
+no ficheiro actual.
+
+
+@{B}Entradas@{UB}
+
+NONUM    --  não são mostrados os números de linha
+QUIET    --  não mostrar o nome do ficheiro que está a ser pesquisado
+QUICK    --  saída mais compacta
+FILE     --  procurar um ficheiro com um nome específico em vez de um
+             texto num ficheiro
+PATTERN  --  usar padrões na pesquisa
+CASE     --  distinguir maiúsculas de minúsculas nos padrões da pesquisa
+LINES    --  linhas adicionais a mostrar a seguir a uma linha encontrada
+
+
+@{B}Resultado@{UB}
+
+Se o objecto for encontrado, o indicador de condição é definido como 0.
+Caso contrário, é definido como WARN.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

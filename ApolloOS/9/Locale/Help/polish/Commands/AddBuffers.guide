@@ -1,0 +1,41 @@
+@DATABASE AddBuffers.guide
+
+@$VER: AddBuffers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AddBuffers"
+
+@{B}Nazwa@{UB}
+
+    AddBuffers (drive) [(N)]
+
+
+@{B}Skîadnia@{UB}
+
+    DRIVE/A, BUFFERS/N
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Dodaje bufory do listy buforów dostëpnych dla danego napëdu.
+    Dodanie buforów przyspiesza dostëp do dysku, ale ma të wadë, ûe
+    zuûywa pamiëê systemowâ (zwykle 512 bajtów na bufor). Podanie
+    liczby ujemnej odejmuje bufory od napëdu.
+        Jeôli podano tylko argument DRIVE, wyôwietlana jest liczba
+    buforów tego napëdu, bez zmiany przydziaîu buforów.
+
+
+@{B}Argumenty@{UB}
+
+    DRIVE    --  napëd, którego przydziaî buforów ma zostaê zmieniony
+    BUFFERS  --  liczba buforów do dodania do napëdu (lub odjëcia, gdy
+                 liczba jest ujemna).
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,47 @@
+@DATABASE SetDefaultFont.guide
+
+@$VER: SetDefaultFont.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDefaultFont"
+
+@{B}Naam@{UB}
+
+    SetDefaultFont
+
+
+@{B}Syntaxis@{UB}
+
+    FONTNAME/A,FONTSIZE/N/A,SCREEN/S
+
+
+@{B}Locatie@{UB}
+
+   C:
+
+
+@{B}Functie@{UB}
+
+    Stelt het standaard systeem-/schermlettertype in
+    
+
+@{B}Invoer@{UB}
+
+    FONTNAME  --  de naam van het lettertype
+    FONTSIZE  --  de grootte van het lettertype
+    SCREEN    --  indien opgegeven wordt het standaard schermlettertype
+                  ingesteld, anders het standaard systeemlettertype.
+
+
+@{B}Voorbeeld@{UB}
+
+    SetDefaultFont ttcourier 12
+
+
+@{B}Opmerkingen@{UB}
+    Het standaard systeemlettertype moet een vaste tekenbreedte hebben
+    (niet proportioneel)
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

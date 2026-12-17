@@ -1,0 +1,48 @@
+@DATABASE SetKeyboard.guide
+
+@$VER: SetKeyboard.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetKeyboard"
+
+@{B}Nome@{UB}
+
+    SetKeyboard
+
+
+@{B}Sinossi@{UB}
+
+    KEYMAP/A
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Imposta la mappa di tastiera (keymap) della Shell corrente.
+
+
+@{B}Parametri@{UB}
+
+    KEYMAP  --  la mappa di tastiera da usare con la Shell corrente
+
+
+@{B}Esempio@{UB}
+
+    SetKeyboard s
+
+    La Shell corrente userà la mappa di tastiera svedese.
+
+
+@{B}Note@{UB}
+
+    Per rendere una determinata mappa di tastiera quella predefinita per
+    tutte le Shell, indicare la scelta predefinita nel programma delle
+    preferenze Input.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,36 @@
+@DATABASE ASCIITable.guide
+
+@$VER: ASCIITable.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ASCIITable"
+
+@{B}Nome@{UB}
+
+    ASCIITable
+
+
+@{B}Sinopse@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Localização@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Função@{UB}
+
+    Insere caracteres na área de transferência a partir de uma interface
+    gráfica
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  Prioridade do broker do ASCIITable
+    CX_POPKEY    --  Combinação de teclas de atalho do ASCIITable
+    CX_POPUP     --  Aparecer no arranque
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

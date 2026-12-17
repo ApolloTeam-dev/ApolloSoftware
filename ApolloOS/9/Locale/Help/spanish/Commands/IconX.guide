@@ -1,0 +1,51 @@
+@DATABASE IconX.guide
+
+@$VER: IconX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconX"
+
+@{B}Nombre@{UB}
+
+    IconX
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/A
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Ejecuta scripts DOS desde el Workbench. Para usarlo hace falta un
+    icono para el script. Ponga 'IconX' como herramienta predeterminada.
+
+
+@{B}Entradas@{UB}
+
+    FILE - El nombre del archivo del script que se ejecuta.
+    
+    Tooltypes del icono del script:
+        WINDOW            -- Especificación de la ventana del Shell
+                             predeterminado:
+                             con:0/50//120/IconX/AUTO/WAIT/CLOSE
+        STACK=n           -- predeterminado: 40960
+        USERSHELL=YES|NO  -- predeterminado: YES
+        WAIT=n            -- Espera n segundos antes de cerrar la
+                             ventana (predeterminado 2)
+        DELAY=n           -- Espera n/50 segundos antes de cerrar la
+                             ventana
+
+
+@{B}Véase también@{UB}
+
+    Execute
+    
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

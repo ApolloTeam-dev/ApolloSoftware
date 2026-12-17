@@ -1,0 +1,132 @@
+@DATABASE List.guide
+
+@$VER: List.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "List"
+
+@{B}Nazwa@{UB}
+
+    List
+
+
+@{B}Format@{UB}
+
+    List [(dir | pattern | filename)] [ PAT (pattern)] [KEYS] [DATES]
+         [NODATES] [TO (name)] [SUB (string)] [SINCE (date)] [UPTO (date)]
+         [QUICK] [BLOCK] [NOHEAD] [FILES] [DIRS] [LFORMAT (string)] [ALL]
+
+
+@{B}Szablon@{UB}
+
+    DIR/M,P=PAT/K,KEYS/S,DATES/S,NODATES/S,TO/K,SUB/K,SINCE/K,UPTO/K,QUICK/S,BLOCK/S,NOHEAD/S,FILES/S,DIRS/S,LFORMAT/K,ALL/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyôwietla szczegóîowe informacje o plikach i katalogach w katalogu
+    bieûâcym lub w katalogu podanym w DIR.
+
+    Informacje o kaûdym pliku lub katalogu sâ przedstawiane w osobnym
+    wierszu i obejmujâ:
+
+    nazwë
+    rozmiar (w bajtach)
+    bity ochrony
+    datë i godzinë
+
+
+@{B}Argumenty@{UB}
+
+    DIR           --  Katalog do wyôwietlenia. Jeôli go pominiëto,
+                      wyôwietlany jest katalog bieûâcy.
+    PAT           --  Wyôwietla tylko pliki pasujâce do 'string'
+    KEYS          --  Wyôwietla numer bloku kaûdego pliku lub katalogu
+    DATES         --  Zawsze wyôwietla peînâ datë modyfikacji plików
+                      i katalogów zamiast nazwy dnia.
+    NODATES       --  Nie wyôwietla dat
+    TO (name)     --  Zapisuje listë do pliku zamiast na stdout
+    SUB (string)  --  Wyôwietla tylko pliki, których fragment nazwy
+                      pasuje do podciâgu 'string'
+    SINCE (date)  --  Wyôwietla tylko pliki nowsze niû 'date'
+    UPTO (date)   --  Wyôwietla tylko pliki starsze niû 'date'
+    QUICK         --  Wyôwietla tylko nazwy plików
+    BLOCK         --  Rozmiary plików podawane w blokach po 512 bajtów
+    NOHEAD        --  Nie wyôwietla ûadnego nagîówka
+    FILES         --  Wyôwietla tylko pliki
+    DIRS          --  Wyôwietla tylko katalogi
+    LFORMAT       --  Okreôla format listy w stylu printf
+    ALL           --  Wyôwietla rekurencyjnie zawartoôê katalogów
+
+
+    W ciâgach LFORMAT dostëpne sâ nastëpujâce atrybuty
+
+    %A  --  atrybuty pliku
+    %B  --  rozmiar pliku w blokach zamiast w bajtach
+    %C  --  komentarz pliku
+    %D  --  data modyfikacji
+    %E  --  rozszerzenie pliku
+    %F  --  bezwzglëdna ôcieûka pliku z etykietâ woluminu
+    %K  --  numer bloku klucza pliku
+    %L  --  rozmiar pliku w bajtach
+    %M  --  nazwa pliku bez rozszerzenia
+    %N  --  nazwa pliku
+    %P  --  ôcieûka pliku
+    %S  --  zastâpione przez %N i %P; przestarzaîe
+    %T  --  godzina modyfikacji
+
+
+    Dodatkowo po znaku % moûna uûyê, w tej kolejnoôci, nastëpujâcych
+    modyfikatorów, z których kaûdy jest opcjonalny:
+
+    wyrównanie do lewej        --  znak minus
+    minimalna szerokoôê pola   --  wartoôê
+    maksymalna szerokoôê wart. --  kropka i wartoôê
+
+    Maksymalna szerokoôê wartoôci nie jest dostëpna dla wszystkich pól
+    liczbowych.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+@{B}Przykîad@{UB}
+
+    1> List C:
+    Directory "c:" on Wednesday 12/18/14:
+    Assign                      6548 ---rwed Saturday    01:12:16
+    Copy                       17772 ---rwed Saturday    01:12:24
+    AddBuffers                  5268 ---rwed Saturday    01:14:46
+    Avail                       8980 ---rwed Saturday    01:14:51
+    Delete                      8756 ---rwed Saturday    01:14:59
+    Install                    13024 ---rwed Saturday    01:15:09
+    List                       20228 ---rwed Today       12:06:38
+    Which                       7840 ---rwed Saturday    01:16:09
+    8 file - 167 blocks used
+    1>
+    1> List C: lformat "[%10.5M] -- >%-4b<"
+    [     Assig] -- >13  <
+    [      Copy] -- >35  <
+    [     AddBu] -- >11  <
+    [     Avail] -- >18  <
+    [     Delet] -- >18  <
+    [     Insta] -- >26  <
+    [      List] -- >40  <
+    [     Which] -- >16  <
+    1>
+
+
+@{B}Zobacz takûe@{UB}
+
+    Dir
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

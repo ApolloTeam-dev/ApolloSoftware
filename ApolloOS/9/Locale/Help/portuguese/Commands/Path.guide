@@ -1,0 +1,46 @@
+@DATABASE Path.guide
+
+@$VER: Path.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Path"
+
+@{B}Nome@{UB}
+
+    Path [{<dir>}] [ADD] [SHOW] [RESET] [REMOVE] [QUIET] [HEAD]
+
+
+@{B}Sinopse@{UB}
+
+    PATH/M,ADD/S,SHOW/S,RESET/S,REMOVE/S,QUIET/S,HEAD/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Altera o caminho de procura de comandos. Sem argumentos, mostra o
+    caminho.
+
+
+@{B}Entradas@{UB}
+
+    PATH    -- caminho
+    ADD     -- acrescenta um caminho
+    SHOW    -- mostra o caminho
+    RESET   -- remove o caminho existente e substitui-o pelo novo caminho
+    REMOVE  -- remove o caminho indicado
+    QUIET   -- suprime o diálogo quando um caminho não é encontrado
+    HEAD    -- insere o caminho no início da lista de caminhos
+
+
+@{B}Exemplo@{UB}
+
+    path dh0:work add
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,73 @@
+@DATABASE Eval.guide
+
+@$VER: Eval.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eval"
+
+@{B}Name@{UB}
+
+    Eval
+
+
+@{B}Übersicht@{UB}
+
+    VALUE1/A,OP,VALUE2/M,TO/K,LFORMAT/K
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Berechnet einen ganzzahligen Ausdruck und gibt das Ergebnis aus. Das
+    Ergebnis wird auf die Standardausgabe geschrieben, sofern nicht die
+    Option TO verwendet wird, die das Ergebnis stattdessen in eine Datei
+    schreibt. Mit der Option LFORMAT lässt sich festlegen, wie das
+    Ergebnis ausgegeben wird. Zahlen mit dem Präfix 0x oder #x werden als
+    hexadezimal, Zahlen mit dem Präfix # oder 0 als oktal interpretiert.
+    Buchstaben werden durch ein vorangestelltes einfaches Anführungszeichen
+    (') gekennzeichnet und als ihr ASCII-Wert ausgewertet.
+
+
+@{B}Eingaben@{UB}
+
+    VALUE1,
+    OP,
+    VALUE2      --  Der zu berechnende Ausdruck. Folgende Operatoren
+                    werden unterstützt:
+
+                    Operator              Symbole
+                    ----------------------------------
+                    Addition              +
+                    Subtraktion           -
+                    Multiplikation        *
+                    Division              /
+                    Modulo                mod, M, m, %
+                    bitweises Und         &
+                    bitweises Oder        |
+                    bitweises Nicht       ~
+                    Linksverschiebung     lsh, L, l
+                    Rechtsverschiebung    rsh, R, r
+                    Negation              -
+                    exklusives Oder       xor, X, x
+                    bitweise Äquivalenz   eqv, E, e
+
+    TO          --  Datei, in die das Ergebnis geschrieben wird
+    LFORMAT     --  printf-ähnliche Angabe, was ausgegeben werden soll.
+                    Mögliche Platzhalter sind:
+
+                    %xd --  hexadezimale Ausgabe, Breite d Ziffern
+                    %od --  oktale Ausgabe, Breite d Ziffern
+                    %n  --  dezimale Ausgabe
+                    %c  --  Zeichenausgabe (das ANSI-Zeichen, das dem
+                            Ergebniswert entspricht)
+
+                    Mit *n in der LFORMAT-Zeichenkette wird ein
+                    Zeilenumbruch ausgegeben.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

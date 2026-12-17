@@ -1,0 +1,54 @@
+@DATABASE Skip.guide
+
+@$VER: Skip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Skip"
+
+@{B}Nom@{UB}
+
+    Skip
+
+
+@{B}Synopsis@{UB}
+
+    LABEL, BACK/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Saute à une autre position dans un script. Si une étiquette est
+    indiquée, l'exécution passe à la première commande Lab portant la
+    même étiquette. Sans étiquette, l'exécution passe à la première
+    commande EndSkip rencontrée.
+
+    Avec l'option BACK, la recherche de la commande Lab ou EndSkip
+    correspondante commence au début du script ; sinon, elle commence à
+    la commande Skip. Si aucune commande Lab/EndSkip correspondante
+    n'est trouvée, une erreur est renvoyée.
+
+
+@{B}Paramètres@{UB}
+
+    LABEL  --  L'étiquette vers laquelle sauter.
+
+    BACK   --  À indiquer si l'étiquette se trouve avant l'instruction
+               Skip dans le fichier script.
+
+
+@{B}Remarques@{UB}
+    Cette commande ne peut être utilisée que dans des scripts.
+
+
+@{B}Voir aussi@{UB}
+
+   Lab, EndSkip
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

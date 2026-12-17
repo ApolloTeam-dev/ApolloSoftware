@@ -1,0 +1,30 @@
+@DATABASE CheckMem.guide
+
+@$VER: CheckMem.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/CheckMem/CheckMem.c
+
+@NODE MAIN "CheckMem"
+
+@{B}Name@{UB}
+
+    CheckMem
+
+
+@{B}Synopsis@{UB}
+
+    (N/A)
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Triggers a memory check.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

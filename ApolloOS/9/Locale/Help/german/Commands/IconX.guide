@@ -1,0 +1,50 @@
+@DATABASE IconX.guide
+
+@$VER: IconX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconX"
+
+@{B}Name@{UB}
+
+    IconX
+
+
+@{B}Übersicht@{UB}
+
+    FILE/A
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Startet DOS-Skripte von der Workbench aus. Dazu benötigen Sie ein
+    Piktogramm für Ihr Skript. Tragen Sie 'IconX' als Standardwerkzeug ein.
+
+
+@{B}Eingaben@{UB}
+
+    FILE - Der Dateiname des auszuführenden Skripts.
+
+    Merkmale für das Piktogramm des Skripts:
+        WINDOW            -- Angaben zum Shell-Fenster
+                             Standard: con:0/50//120/IconX/AUTO/WAIT/CLOSE
+        STACK=n           -- Standard: 40960
+        USERSHELL=YES|NO  -- Standard: YES
+        WAIT=n            -- n Sekunden warten, bevor das Fenster
+                             geschlossen wird (Standard 2)
+        DELAY=n           -- n/50 Sekunden warten, bevor das Fenster
+                             geschlossen wird
+
+
+@{B}Siehe auch@{UB}
+
+    Execute
+    
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

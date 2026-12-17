@@ -1,0 +1,62 @@
+@DATABASE Dir.guide
+
+@$VER: Dir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Dir"
+
+@{B}Nome@{UB}
+
+Dir [(dir | pattern)] [OPT A | I | D | F] [ALL] [DIRS] [FILES] [INTER]
+
+
+
+@{B}Sinossi@{UB}
+
+DIR,OPT/K,ALL/S,DIRS/S,FILES/S,INTER/S
+
+
+@{B}Posizione@{UB}
+
+C:
+
+
+@{B}Funzione@{UB}
+
+DIR visualizza i file o le directory contenuti nella directory corrente o
+in quella specificata. Prima vengono elencate le directory, poi, in ordine
+alfabetico, i file su due colonne. Premendo CTRL-C si interrompe l'elenco
+della directory.
+
+
+
+@{B}Parametri@{UB}
+
+ALL    --  Visualizza ricorsivamente tutte le sottodirectory e i loro file.
+DIRS   --  Visualizza solo le directory.
+FILES  --  Visualizza solo i file.
+INTER  --  Entra nella modalità interattiva.
+
+           La modalità di elenco interattiva si ferma dopo ogni nome e
+           visualizza un punto interrogativo, dopo il quale si possono
+           inserire comandi. Questi comandi sono:
+
+           Return      --  Passa al file o alla directory successivi.
+           E/ENTER     --  Entra in una directory.
+           B/BACK      --  Torna indietro di un livello di directory.
+           DEL/DELETE  --  Elimina un file o una directory vuota.
+           T/TYPE      --  Visualizza il contenuto di un file.
+           C/COM       --  Usa il file o la directory come input di un
+                           comando DOS (indicato dopo C o COM oppure
+                           inserito separatamente in seguito).
+           Q/QUIT      --  Esce dalla modalità interattiva.
+
+
+@{B}Bug@{UB}
+
+La modalità interattiva non funziona del tutto. Si limita a scorrere la
+directory un elemento alla volta.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

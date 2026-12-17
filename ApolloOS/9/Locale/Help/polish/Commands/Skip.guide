@@ -1,0 +1,54 @@
+@DATABASE Skip.guide
+
+@$VER: Skip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Skip"
+
+@{B}Nazwa@{UB}
+
+    Skip
+
+
+@{B}Skîadnia@{UB}
+
+    LABEL, BACK/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Przechodzi do nowego miejsca w skrypcie. Jeôli podano etykietë,
+    sterowanie przechodzi do pierwszego znalezionego polecenia Lab
+    z tâ samâ etykietâ. Jeôli nie podano etykiety, sterowanie przechodzi
+    do pierwszego znalezionego polecenia EndSkip.
+
+    Jeôli podano sîowo kluczowe BACK, wyszukiwanie pasujâcego polecenia
+    Lab lub EndSkip rozpoczyna sië od poczâtku skryptu; w przeciwnym
+    razie wyszukiwanie zaczyna sië od polecenia Skip. Jeôli nie
+    znaleziono pasujâcego Lab/EndSkip, zwracany jest bîâd.
+
+
+@{B}Argumenty@{UB}
+
+    LABEL  --  Etykieta, do której naleûy przejôê.
+
+    BACK   --  Podaj, jeôli etykieta wystëpuje w pliku skryptu przed
+               poleceniem Skip.
+
+
+@{B}Uwagi@{UB}
+    Tego polecenia moûna uûywaê tylko w skryptach.
+
+
+@{B}Zobacz takûe@{UB}
+
+   Lab, EndSkip
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

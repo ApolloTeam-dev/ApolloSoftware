@@ -1,0 +1,40 @@
+@DATABASE Wait.guide
+
+@$VER: Wait.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Wait"
+
+@{B}Nombre@{UB}
+
+    Wait [(n)] [SEC | SECS | MIN | MINS] [ UNTIL (hora) ]
+
+
+@{B}Sinopsis@{UB}
+
+    TIME/N,SEC=SECS/S,MIN=MINS/S,UNTIL/K
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Espera un tiempo determinado o hasta una hora indicada. Wait sin
+    argumentos espera un segundo.
+
+
+@{B}Entradas@{UB}
+
+    TIME      --  el número de unidades de tiempo que se espera (por
+                  defecto, segundos)
+    SEC=SECS  --  usa segundos como unidad de tiempo
+    MIN=MINS  --  usa minutos como unidad de tiempo
+    UNTIL     --  espera hasta que se alcanza la hora indicada. La hora
+                  se da en el formato HH:MM.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

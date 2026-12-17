@@ -1,0 +1,79 @@
+@DATABASE If.guide
+
+@$VER: If.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "If"
+
+@{B}Nazwa@{UB}
+
+    If
+
+
+@{B}Skîadnia@{UB}
+
+    NOT/S,WARN/S,ERROR/S,FAIL/S,,EQ/K,GT/K,GE/K,VAL/S,EXISTS/K
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wykonuje wszystkie polecenia bloku, jeôli podany warunek jest
+    prawdziwy. (Blok to ciâg wierszy poleceï zakoïczony poleceniem Else
+    lub EndIf.) Kaûdemu poleceniu If musi odpowiadaê polecenie EndIf.
+    Jeôli warunek jest faîszywy, wykonywanie przechodzi do
+    odpowiadajâcego mu polecenia Else lub EndIf.
+
+
+@{B}Argumenty@{UB}
+
+    NOT               --  Neguje wartoôê warunku
+
+    WARN              --  Prawda, jeôli poprzedni kod powrotu byî wiëkszy
+                          lub równy 5.
+    ERROR             --  Prawda, jeôli poprzedni kod powrotu byî wiëkszy
+                          lub równy 10.
+    FAIL              --  Prawda, jeôli poprzedni kod powrotu byî wiëkszy
+                          lub równy 20.
+
+    EQ, GE, GT        --  Prawda, jeôli pierwsza wartoôê jest odpowiednio
+                          równa, wiëksza lub równa albo wiëksza od drugiej.
+
+    VAL               --  Oznacza, ûe porównanie ma traktowaê ciâgi znaków
+                          jako wartoôci liczbowe.
+
+    EXISTS  <string>  --  Prawda, jeôli plik lub katalog <string> istnieje.
+
+
+
+@{B}Przykîad@{UB}
+
+    If 500 GT 200 VAL
+        echo "500 is greater than 200"
+    Else
+        If EXISTS S:User-Startup
+            echo "User-Startup script found in S:"
+            Execute S:User-Startup
+        EndIf
+    EndIf
+
+
+@{B}Uwagi@{UB}
+
+    ERROR i FAIL majâ sens tylko wtedy, gdy poziom bîëdu skryptu ustawiono
+    poleceniem FailAt (standardowy poziom bîëdu wynosi 10 i jeôli
+    którykolwiek kod powrotu osiâgnie lub przekroczy të wartoôê, skrypt
+    zostanie przerwany).
+
+
+@{B}Zobacz takûe@{UB}
+
+    Else, EndIf, FailAt
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

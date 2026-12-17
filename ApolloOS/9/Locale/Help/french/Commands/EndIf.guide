@@ -1,0 +1,31 @@
+@DATABASE EndIf.guide
+
+@$VER: EndIf.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "EndIf"
+
+@{B}Nom@{UB}
+
+    EndIf
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Termine un bloc If. Si la condition de la commande If est fausse et
+    qu'aucune commande Else n'est présente, l'exécution saute jusqu'à la
+    commande EndIf correspondante.
+
+
+@{B}Voir aussi@{UB}
+
+    If, Else
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

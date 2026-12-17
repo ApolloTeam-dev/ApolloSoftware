@@ -1,0 +1,73 @@
+@DATABASE Eval.guide
+
+@$VER: Eval.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eval"
+
+@{B}Nome@{UB}
+
+    Eval
+
+
+@{B}Sinossi@{UB}
+
+    VALUE1/A,OP,VALUE2/M,TO/K,LFORMAT/K
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Valuta un'espressione intera e ne visualizza il risultato. Il
+    risultato viene scritto sullo standard output, a meno che non venga
+    usata l'opzione TO, che lo scrive invece in un file. Con l'opzione
+    LFORMAT è possibile stabilire come scrivere il risultato. I numeri
+    preceduti da 0x o #x vengono interpretati come esadecimali, quelli
+    preceduti da # o 0 come ottali. I caratteri alfabetici si indicano
+    con un apice iniziale (') e vengono valutati come il loro
+    equivalente ASCII.
+
+
+@{B}Parametri@{UB}
+
+    VALUE1,
+    OP,
+    VALUE2      --  L'espressione da valutare. Sono supportati i
+                    seguenti operatori
+
+                    Operatore             Simboli
+                    ----------------------------------
+                    addizione             +
+                    sottrazione           -
+                    moltiplicazione       *
+                    divisione             /
+                    modulo                mod, M, m, %
+                    and bit a bit         &
+                    or bit a bit          |
+                    not bit a bit         ~
+                    shift a sinistra      lsh, L, l
+                    shift a destra        rsh, R, r
+                    negazione             -
+                    or esclusivo          xor, X, x
+                    equivalenza bit a bit eqv, E, e
+
+    TO          --  File in cui scrivere il risultato
+    LFORMAT     --  specifica, simile a printf, di cosa scrivere.
+                    Le opzioni possibili sono:
+                     
+                    %xd --  output esadecimale, larghezza d cifre
+                    %od --  output ottale, larghezza d cifre
+                    %n  --  output decimale
+                    %c  --  output come carattere (il carattere ANSI
+                            corrispondente al valore del risultato)
+                            
+                    Indicando *n nella stringa LFORMAT viene emesso un
+                    ritorno a capo.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

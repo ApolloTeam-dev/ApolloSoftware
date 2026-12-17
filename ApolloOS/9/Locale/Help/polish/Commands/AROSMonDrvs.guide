@@ -1,0 +1,38 @@
+@DATABASE AROSMonDrvs.guide
+
+@$VER: AROSMonDrvs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AROSMonDrvs"
+
+@{B}Nazwa@{UB}
+
+    AROSMonDrvs
+
+
+@{B}Skîadnia@{UB}
+
+    NOCOMPOSITION/S,ONLYCOMPOSITION/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Polecenie robi prawie to samo, co C:LoadMonDrvs w innych systemach.
+    Dodatkowo jednak obsîuguje sortowanie sterowników ekranu wedîug
+    priorytetu. Jest to potrzebne, aby przydziaî identyfikatorów
+    monitorów byî bardziej przewidywalny.
+
+
+@{B}Argumenty@{UB}
+
+    NOCOMPOSITION   -- Îaduje tylko sterowniki monitorów
+    ONLYCOMPOSITION -- Îaduje tylko kompozytor (Compositor)
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

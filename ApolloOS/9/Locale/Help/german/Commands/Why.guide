@@ -1,0 +1,28 @@
+@DATABASE Why.guide
+
+@$VER: Why.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Why"
+
+@{B}Name@{UB}
+
+    Why
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Gibt zusätzliche Informationen aus, warum eine Operation
+    fehlgeschlagen ist. Schlägt ein Befehl fehl, wird normalerweise nur
+    eine kurze Meldung ausgegeben, die meist den Namen des
+    fehlgeschlagenen Befehls enthält, aber kaum Einzelheiten nennt. Why
+    liefert Einzelheiten zur fehlgeschlagenen Operation.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

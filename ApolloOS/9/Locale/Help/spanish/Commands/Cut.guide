@@ -1,0 +1,87 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Nombre@{UB}
+
+    Cut
+
+
+@{B}Formato@{UB}
+
+    CUT <cadena> [CHAR <rango> | WORD <rango> [SEPARATOR <cadena>] ]
+
+
+@{B}Plantilla@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Ubicación@{UB}
+
+    SYS:C
+
+
+@{B}Función@{UB}
+
+    Extrae algunos caracteres o palabras de una cadena.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno estándar de DOS.
+
+
+@{B}Notas@{UB}
+
+    Tanto  CHAR  (carácter)  como WORD (palabra) permiten indicar una posición
+    inicial y una final en la cadena original. Las palabras son cadenas
+    separadas por un SEPARATOR (por defecto un espacio (" ")), que también
+    puede ser una cadena.
+
+    El rango de posiciones se indica con números en la forma "P1-P2", donde
+    "P1" es la posición del primer carácter (o palabra) que se extrae de la
+    cadena original, "-" es el guion, y "P2" es la posición del último
+    carácter (o palabra) que se extrae.
+
+    Si solo se da una posición, se extrae un único carácter (o palabra), a
+    menos que también se ponga el guion: P- extrae una cadena que empieza en
+    el carácter (o palabra) de la posición P de la cadena original y llega
+    hasta el final, y -P extrae una cadena que empieza al principio de la
+    cadena original y termina en el carácter (o palabra) de la posición P de
+    la cadena original.
+
+EJEMPLOS
+
+    Ejemplo 1:
+    > Cut "A dummy sentence" CHAR 7
+    y
+    extrae un carácter.
+
+    Ejemplo 2:
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    extrae del carácter 6 al 12.
+
+    Ejemplo 3:
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    extrae del carácter 1 al 7 sin indicar la posición inicial.
+
+    Ejemplo 4:
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    extrae desde el carácter 12 de la cadena hasta el final.
+
+    Ejemplo 5:
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    extrae la segunda palabra (con un separador definido por el usuario).
+
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

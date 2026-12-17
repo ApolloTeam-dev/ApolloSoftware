@@ -1,0 +1,133 @@
+@DATABASE List.guide
+
+@$VER: List.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "List"
+
+@{B}Nome@{UB}
+
+    List
+
+
+@{B}Formato@{UB}
+
+    List [(dir | pattern | nomefile)] [ PAT (pattern)] [KEYS] [DATES]
+         [NODATES] [TO (nome)] [SUB (stringa)] [SINCE (data)] [UPTO (data)]
+         [QUICK] [BLOCK] [NOHEAD] [FILES] [DIRS] [LFORMAT (stringa)] [ALL]
+
+
+@{B}Modello@{UB}
+
+    DIR/M,P=PAT/K,KEYS/S,DATES/S,NODATES/S,TO/K,SUB/K,SINCE/K,UPTO/K,QUICK/S,BLOCK/S,NOHEAD/S,FILES/S,DIRS/S,LFORMAT/K,ALL/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Elenca informazioni dettagliate sui file e sulle directory della
+    directory corrente o della directory specificata con DIR.
+
+    Le informazioni su ogni file o directory vengono presentate su una
+    riga separata, che contiene le seguenti informazioni:
+
+    nome
+    dimensione (in byte)
+    bit di protezione
+    data e ora
+
+
+@{B}Parametri@{UB}
+
+    DIR           --  La directory da elencare. Se omessa, viene elencata
+                      la directory corrente.
+    PAT           --  Visualizza solo i file che corrispondono a 'string'
+    KEYS          --  Visualizza il numero di blocco di ogni file o
+                      directory
+    DATES         --  Visualizza sempre la data di modifica completa di
+                      file e directory invece del nome del giorno.
+    NODATES       --  Non visualizza le date
+    TO (name)     --  Scrive l'elenco in un file invece che su stdout
+    SUB (string)  --  Visualizza solo i file il cui nome contiene la
+                      sottostringa 'string'
+    SINCE (date)  --  Visualizza solo i file più recenti di 'date'
+    UPTO (date)   --  Visualizza solo i file più vecchi di 'date'
+    QUICK         --  Visualizza solo i nomi dei file
+    BLOCK         --  Le dimensioni dei file sono in blocchi da 512 byte
+    NOHEAD        --  Non visualizza alcuna intestazione
+    FILES         --  Visualizza solo i file
+    DIRS          --  Visualizza solo le directory
+    LFORMAT       --  Specifica l'output dell'elenco in stile printf
+    ALL           --  Elenca ricorsivamente il contenuto delle directory
+
+
+    Per le stringhe LFORMAT sono disponibili i seguenti attributi
+
+    %A  --  attributi del file
+    %B  --  dimensione del file in blocchi invece che in byte
+    %C  --  commento del file
+    %D  --  data di modifica
+    %E  --  estensione del file
+    %F  --  percorso assoluto del file, con il nome del volume
+    %K  --  numero del blocco chiave del file
+    %L  --  dimensione del file in byte
+    %M  --  nome del file senza estensione
+    %N  --  nome del file
+    %P  --  percorso del file
+    %S  --  sostituito da %N e %P; obsoleto
+    %T  --  ora di modifica
+
+
+    Inoltre, dopo il carattere % si possono usare, in quest'ordine, i
+    seguenti modificatori, ciascuno facoltativo:
+
+    allineamento a sinistra  --  segno meno
+    larghezza minima campo   --  valore
+    larghezza massima valore --  punto seguito da valore
+
+    La larghezza massima del valore non è disponibile per tutti i campi
+    numerici.
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    1> List C:
+    Directory "c:" on Wednesday 12/18/14:
+    Assign                      6548 ---rwed Saturday    01:12:16
+    Copy                       17772 ---rwed Saturday    01:12:24
+    AddBuffers                  5268 ---rwed Saturday    01:14:46
+    Avail                       8980 ---rwed Saturday    01:14:51
+    Delete                      8756 ---rwed Saturday    01:14:59
+    Install                    13024 ---rwed Saturday    01:15:09
+    List                       20228 ---rwed Today       12:06:38
+    Which                       7840 ---rwed Saturday    01:16:09
+    8 file - 167 blocks used
+    1>
+    1> List C: lformat "[%10.5M] -- >%-4b<"
+    [     Assig] -- >13  <
+    [      Copy] -- >35  <
+    [     AddBu] -- >11  <
+    [     Avail] -- >18  <
+    [     Delet] -- >18  <
+    [     Insta] -- >26  <
+    [      List] -- >40  <
+    [     Which] -- >16  <
+    1> 
+
+
+@{B}Vedere anche@{UB}
+
+    Dir
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

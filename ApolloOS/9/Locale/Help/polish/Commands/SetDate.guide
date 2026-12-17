@@ -1,0 +1,73 @@
+@DATABASE SetDate.guide
+
+@$VER: SetDate.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDate"
+
+@{B}Nazwa@{UB}
+
+    SetDate
+
+
+@{B}Format@{UB}
+
+    SetDate (file | pattern) [(weekday)] [(date)] [(time)] [ALL]
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A,WEEKDAY,DATE,TIME,ALL/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Zmienia datë i czas utworzenia lub ostatniej zmiany pliku lub
+    katalogu. Z opcjâ ALL zmienia równieû datë i czas wszystkich plików
+    i podkatalogów w katalogach pasujâcych do podanego wzorca. Jeôli
+    nie podano daty lub czasu, uûywana jest bieûâca data lub czas.
+
+
+@{B}Argumenty@{UB}
+
+    FILE     --  Plik (lub wzorzec), którego datë naleûy zmieniê.
+
+WEEKDAY  --  Okreôlenie dnia daty. Zaleûy od ustawieï regionalnych;
+             moûna uûywaê standardowych sîów kluczowych, takich jak
+         'Tomorrow' i 'Yesterday' (oczywiôcie w uûywanym
+         jëzyku).
+
+DATE     --  Data w formacie DD-MMM-YY.
+             MMM to numer lub pierwsze 3 litery angielskiej nazwy
+             miesiâca.
+
+TIME     --  Czas w formacie HH:MM:SS lub HH:MM.
+
+ALL      --  Przetwarza rekurencyjnie podkatalogi.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS
+
+
+@{B}Przykîad@{UB}
+
+    SetDate #? ALL
+
+Ustawia datë wszystkich plików i katalogów w bieûâcym katalogu
+i jego podkatalogach na bieûâcâ datë.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Date
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,33 @@
+@DATABASE LeakWatch.guide
+
+@$VER: LeakWatch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LeakWatch"
+
+@{B}Naam@{UB}
+
+    LeakWatch
+
+
+@{B}Syntaxis@{UB}
+
+    (N/A)
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Dit is vergelijkbaar met avail flush uitvoeren voor en na het starten
+    van een programma om geheugenlekken op te sporen, behalve dat dit
+    programma veel meer lekken probeert te vinden.
+
+    Druk op CTRL-F wanneer u op lekken wilt controleren.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

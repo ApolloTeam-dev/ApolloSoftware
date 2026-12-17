@@ -1,0 +1,41 @@
+@DATABASE Decoration.guide
+
+@$VER: Decoration.guide 1.0 (13.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Decoration"
+
+@{B}Name@{UB}
+
+    Decoration
+
+
+@{B}Übersicht@{UB}
+
+    (N/A)
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Ermöglicht frei gestaltbare Skins für Intuition-Fenster, -Menüs und
+    -Gadgets.
+
+
+@{B}Hinweise@{UB}
+
+    Muss vor Wanderer gestartet werden, normalerweise in der
+    S:startup-sequence.
+
+
+@{B}Siehe auch@{UB}
+
+    IPREFS
+    
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

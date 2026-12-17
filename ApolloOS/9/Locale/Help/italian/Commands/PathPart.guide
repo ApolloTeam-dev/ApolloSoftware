@@ -1,0 +1,41 @@
+@DATABASE PathPart.guide
+
+@$VER: PathPart.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "PathPart"
+
+@{B}Nome@{UB}
+
+    PathPart
+
+
+@{B}Formato@{UB}
+
+    PATHPART [DIR <percorso>] [FILE <percorso>] [ADD {<nome dispositivo | nome directory | nome file>}]
+
+
+@{B}Modello@{UB}
+
+    DIR/K,FILE/K,ADD/K/M
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Estrae il nome della directory o del file da un percorso, oppure
+    compone un percorso
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

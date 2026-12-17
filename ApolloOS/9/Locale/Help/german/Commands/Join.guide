@@ -1,0 +1,45 @@
+@DATABASE Join.guide
+
+@$VER: Join.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Join"
+
+@{B}Name@{UB}
+
+Join [FILE] {(file | pattern)} AS|TO (filename)
+
+
+@{B}Übersicht@{UB}
+
+FILE/M/A,AS=TO/K/A
+
+
+@{B}Speicherort@{UB}
+
+C:
+
+
+@{B}Funktion@{UB}
+
+Join fügt alle aufgeführten Dateien in der angegebenen Reihenfolge zu
+einer großen Datei zusammen. Die Zieldatei darf nicht denselben Namen
+haben wie eine der Quelldateien. Ein Name für die Zieldatei muss
+angegeben werden. Die ursprünglichen Dateien bleiben unverändert. In
+einem Durchgang können beliebig viele Dateien zusammengefügt werden.
+
+
+@{B}Eingaben@{UB}
+
+FILE   --  zusammenzufügende Dateien
+TO=AS  --  der Name der zusammengefügten Datei
+
+
+@{B}Beispiel@{UB}
+
+Join Text1.doc Text2.doc AS Text.doc
+(Fügt die beiden Textdateien zu einer zusammen.)
+    
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

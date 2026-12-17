@@ -1,0 +1,38 @@
+@DATABASE AROSMonDrvs.guide
+
+@$VER: AROSMonDrvs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AROSMonDrvs"
+
+@{B}Name@{UB}
+
+    AROSMonDrvs
+
+
+@{B}Übersicht@{UB}
+
+    NOCOMPOSITION/S,ONLYCOMPOSITION/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Dieser Befehl macht nahezu dasselbe wie C:LoadMonDrvs auf anderen
+    Systemen. Zusätzlich unterstützt er jedoch eine Sortierung der
+    Grafiktreiber nach Priorität. Diese ist nötig, damit die Vergabe
+    der Monitor-IDs besser vorhersehbar ist.
+
+
+@{B}Eingaben@{UB}
+
+    NOCOMPOSITION   -- Nur Monitore laden
+    ONLYCOMPOSITION -- Nur den Compositor laden
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

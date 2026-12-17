@@ -1,0 +1,49 @@
+@DATABASE Avail.guide
+
+@$VER: Avail.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Avail"
+
+@{B}Name@{UB}
+
+    Avail [CHIP | FAST | TOTAL | FLUSH] [H | HUMAN]
+
+
+@{B}Übersicht@{UB}
+
+    CHIP/S, FAST/S, TOTAL/S, FLUSH/S, H=HUMAN/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Gibt eine Übersicht über belegten und freien Speicher im System aus.
+    Um unbenutzten Speicher freizugeben, der möglicherweise noch belegt
+    ist (Libraries, Devices, Zeichensätze usw., die sich im Speicher
+    befinden, aber zurzeit nicht benutzt werden), verwenden Sie die
+    Option FLUSH.
+
+
+@{B}Eingaben@{UB}
+
+    CHIP   --  nur "Chip"-Speicher anzeigen
+    FAST   --  nur "Fast"-Speicher anzeigen
+    TOTAL  --  Angaben zum Speicher unabhängig von der Speicherart anzeigen
+    FLUSH  --  nicht benötigte Objekte aus dem Speicher entfernen
+    HUMAN  --  besser lesbare Werte anzeigen (Gigabyte als "G", Megabyte
+               als "M", Kilobyte als "K")
+
+
+@{B}Hinweise@{UB}
+
+    "Chip"- und "Fast"-Speicher sind Begriffe des Amiga-Computers und
+    treffen auf Ihre Hardware-Plattform möglicherweise nicht zu.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

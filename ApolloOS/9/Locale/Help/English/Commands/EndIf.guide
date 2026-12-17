@@ -1,0 +1,32 @@
+@DATABASE EndIf.guide
+
+@$VER: EndIf.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER rom/shellcommands/EndIf.c
+
+@NODE MAIN "EndIf"
+
+@{B}Name@{UB}
+
+    EndIf
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Ends an If block. If the condition of the If command is false,
+    execution will skip to the corresponding EndIf command, in case there
+    isn't an Else command present.
+
+
+@{B}See also@{UB}
+
+    If, Else
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

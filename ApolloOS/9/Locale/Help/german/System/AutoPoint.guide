@@ -1,0 +1,40 @@
+@DATABASE AutoPoint.guide
+
+@$VER: AutoPoint.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AutoPoint"
+
+@{B}Name@{UB}
+
+    AutoPoint
+
+
+@{B}Übersicht@{UB}
+
+    CX_PRIORITY/N/K, LAG/S
+
+
+@{B}Speicherort@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funktion@{UB}
+
+    Aktiviert automatisch das Fenster unter dem Mauszeiger.
+
+
+@{B}Eingaben@{UB}
+
+    CX_PRIORITY  --  Die Priorität des Commodities
+
+    LAG  --  Mit dem Aktivieren des Fensters bis zum nächsten
+             Timer-Ereignis warten
+
+    MIDMOUSEPREVENTSACTIVATION  --  Das Fenster unter dem Mauszeiger nicht
+                                    aktivieren, solange die mittlere
+                                    Maustaste gedrückt ist
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

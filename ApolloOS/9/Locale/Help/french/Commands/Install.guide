@@ -1,0 +1,56 @@
+@DATABASE Install.guide
+
+@$VER: Install.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Install"
+
+@{B}Nom@{UB}
+
+    Install
+
+
+@{B}Synopsis@{UB}
+
+    DRIVE/A, NOBOOT/S, CHECK/S, FFS/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Écrit un bloc d'amorce sur une disquette. Si NOBOOT est indiqué, la
+    disquette ne pourra pas amorcer l'ordinateur au démarrage (Amiga
+    uniquement)
+
+
+@{B}Paramètres@{UB}
+
+    DRIVE     --  Lecteur sur lequel écrire le bloc d'amorce
+    NOBOOT    --  À indiquer pour les lecteurs de disquettes PC
+    CHECK     --  Vérifie le bloc d'amorce existant
+    FFS       --  Pour les disquettes formatées en FFS
+
+
+@{B}Exemple@{UB}
+
+    Install df0: NOBOOT FFS
+
+
+@{B}Remarques@{UB}
+
+    Cette commande est assez inutile pour les lecteurs PC, car la
+    plupart des systèmes exigent que grub soit présent sur le disque
+    pour qu'AROS puisse démarrer.
+
+
+@{B}Voir aussi@{UB}
+
+    Install-i386-pc, Sys:System/Format
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

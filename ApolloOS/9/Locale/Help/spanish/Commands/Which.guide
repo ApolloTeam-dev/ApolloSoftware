@@ -1,0 +1,60 @@
+@DATABASE Which.guide
+
+@$VER: Which.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Which"
+
+@{B}Nombre@{UB}
+
+    Which
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/A, NORES/S, RES/S, ALL/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Busca y muestra la ubicación de un programa concreto.
+    Los programas residentes se marcan como RES, salvo que sean
+    residentes internos, en cuyo caso se marcan como INTERNAL.
+
+    Which busca en la lista de residentes, en el directorio actual, en
+    las rutas de comandos y en la asignación C:. Si no se encuentra el
+    elemento, el indicador de condición se pone a WARN, pero no se
+    muestra ningún error.
+
+
+@{B}Entradas@{UB}
+
+    FILE   --  el comando que se busca
+    NORES  --  no incluye los programas residentes en la búsqueda
+    RES    --  tiene en cuenta solo los programas residentes
+    ALL    --  busca todas las ubicaciones de FILE. Esto puede hacer que
+               la misma ubicación se muestre varias veces, por ejemplo
+               si el directorio actual es C: y FILE se encontró en C:
+
+
+@{B}Notas@{UB}
+
+    Por razones de compatibilidad, estos casos se tratan de forma
+    especial:
+    
+    Ruta absoluta:
+        Muestra la ruta expandida si existe y es un archivo, y no se
+        indica el argumento RES.
+        
+    Ruta que termina en ':':
+        Muestra la ruta expandida si existe y no se indica el argumento
+        RES.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

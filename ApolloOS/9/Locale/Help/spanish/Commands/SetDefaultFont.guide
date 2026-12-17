@@ -1,0 +1,47 @@
+@DATABASE SetDefaultFont.guide
+
+@$VER: SetDefaultFont.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDefaultFont"
+
+@{B}Nombre@{UB}
+
+    SetDefaultFont
+
+
+@{B}Sinopsis@{UB}
+
+    FONTNAME/A,FONTSIZE/N/A,SCREEN/S
+
+
+@{B}Ubicación@{UB}
+
+   C:
+
+
+@{B}Función@{UB}
+
+    Define la fuente predeterminada del sistema o de la pantalla
+    
+
+@{B}Entradas@{UB}
+
+    FONTNAME  --  el nombre de la fuente
+    FONTSIZE  --  el tamaño de la fuente
+    SCREEN    --  si se indica, define la fuente predeterminada de la
+                  pantalla; si no, la fuente predeterminada del sistema.
+
+
+@{B}Ejemplo@{UB}
+
+    SetDefaultFont ttcourier 12
+
+
+@{B}Notas@{UB}
+    La fuente predeterminada del sistema debe ser de ancho fijo (no
+    proporcional)
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

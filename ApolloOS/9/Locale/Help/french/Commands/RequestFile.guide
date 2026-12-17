@@ -1,0 +1,55 @@
+@DATABASE RequestFile.guide
+
+@$VER: RequestFile.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestFile"
+
+@{B}Nom@{UB}
+
+    RequestFile
+
+
+@{B}Synopsis@{UB}
+
+    DRAWER,FILE/K,PATTERN/K,TITLE/K,POSITIVE/K,NEGATIVE/K,
+    ACCEPTPATTERN/K,REJECTPATTERN/K,SAVEMODE/S,MULTISELECT/S,
+    DRAWERSONLY/S,NOICONS/S,PUBSCREEN/K,INITIALVOLUMES/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Ouvre une requête de fichier. Les fichiers sélectionnés sont affichés
+    séparés par des espaces. Si aucun fichier n'est sélectionné, le code
+    de retour est 5 (WARN).
+
+
+@{B}Paramètres@{UB}
+    DRAWER          -- contenu initial du champ tiroir
+    FILE            -- contenu initial du champ fichier
+    PATTERN         -- contenu du champ motif (p. ex. #?.c)
+    TITLE           -- titre de la boîte de dialogue
+    POSITIVE        -- texte du bouton de gauche
+    NEGATIVE        -- texte du bouton de droite
+    ACCEPTPATTERN   -- seuls les fichiers correspondant au motif sont affichés
+    REJECTPATTERN   -- les fichiers correspondant au motif ne sont pas affichés
+    SAVEMODE        -- la requête est affichée comme requête d'enregistrement
+    MULTISELECT     -- plusieurs fichiers peuvent être sélectionnés
+    DRAWERSONLY     -- seuls les tiroirs sont affichés
+    NOICONS         -- aucun fichier d'icône (#?.info) n'est affiché
+    PUBSCREEN       -- la requête s'ouvre sur l'écran public indiqué
+    INITIALVOLUMES  -- affiche les volumes
+
+
+@{B}Résultat@{UB}
+
+    Codes d'erreur DOS standard.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

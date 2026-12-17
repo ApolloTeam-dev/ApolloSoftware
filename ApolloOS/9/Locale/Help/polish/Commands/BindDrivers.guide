@@ -1,0 +1,47 @@
+@DATABASE BindDrivers.guide
+
+@$VER: BindDrivers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "BindDrivers"
+
+@{B}Nazwa@{UB}
+
+    BindDrivers
+
+
+@{B}Skîadnia@{UB}
+
+    DEVICES/S,DRIVERS/S,DIR/K/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Dla kaûdego sterownika urzâdzenia majâcego plik .info w katalogu
+    SYS:Expansion îaduje sterownik za pomocâ Exec/InitResident(), jeôli
+    jego typ narzëdzia PRODUCT= pasuje do urzâdzenia obecnego w
+    systemie i jeszcze nieskonfigurowanego.
+
+
+@{B}Argumenty@{UB}
+
+    DEVICES           -- Wyôwietla wszystkie urzâdzenia i ich powiâzania
+
+    DRIVERS           -- Wyôwietla wszystkie sterowniki i obsîugiwane
+                         przez nie produkty
+
+    DIR <directory>   -- Katalog do przeszukania zamiast SYS:Expansion/
+
+
+@{B}Przykîad@{UB}
+
+    C:BindDrivers
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

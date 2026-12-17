@@ -1,0 +1,40 @@
+@DATABASE Quit.guide
+
+@$VER: Quit.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Quit"
+
+@{B}Nome@{UB}
+
+    Quit
+
+
+@{B}Sinopse@{UB}
+
+    RC/N
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Termina um script com o código de retorno indicado. Recomenda-se o
+    uso dos códigos de retorno padrão 5, 10 e 20.
+
+
+@{B}Entradas@{UB}
+
+    RC   --  o código de retorno. Por omissão, 0.
+
+
+@{B}Notas@{UB}
+    Se este comando for chamado num script executado a partir de outro
+    script, toda a série de scripts encadeados pára.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

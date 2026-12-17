@@ -1,0 +1,54 @@
+@DATABASE Skip.guide
+
+@$VER: Skip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Skip"
+
+@{B}Naam@{UB}
+
+    Skip
+
+
+@{B}Syntaxis@{UB}
+
+    LABEL, BACK/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Springt naar een nieuwe positie in een script. Als een label is
+    opgegeven, gaat de uitvoering naar het eerste Lab-commando met
+    hetzelfde label. Als geen label is opgegeven, gaat de uitvoering naar
+    het eerste EndSkip-commando.
+
+    Als de schakelaar BACK is opgegeven, begint het zoeken naar een
+    passend Lab- of EndSkip-commando aan het begin van het script; anders
+    begint het zoeken bij het Skip-commando. Als geen passend
+    Lab/EndSkip wordt gevonden, wordt een fout teruggegeven.
+
+
+@{B}Invoer@{UB}
+
+    LABEL  --  Het label waarnaar wordt gesprongen.
+
+    BACK   --  Geef dit op als het label in het scriptbestand vóór de
+               Skip-opdracht staat.
+
+
+@{B}Opmerkingen@{UB}
+    Dit commando kan alleen in scripts worden gebruikt.
+
+
+@{B}Zie ook@{UB}
+
+   Lab, EndSkip
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

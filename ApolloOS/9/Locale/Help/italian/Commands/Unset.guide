@@ -1,0 +1,39 @@
+@DATABASE Unset.guide
+
+@$VER: Unset.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unset"
+
+@{B}Nome@{UB}
+
+    Unset
+
+
+@{B}Sinossi@{UB}
+
+    NAME
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+   Elimina una variabile locale.
+
+
+@{B}Parametri@{UB}
+
+    NAME    - Il nome della variabile locale da eliminare.
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

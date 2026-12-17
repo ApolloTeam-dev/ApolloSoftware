@@ -1,0 +1,45 @@
+@DATABASE Type.guide
+
+@$VER: Type.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Type"
+
+@{B}Nom@{UB}
+
+    Type {<file | pattern>} [TO <name>] [OPT H | N] [HEX | NUMBER]
+
+
+@{B}Synopsis@{UB}
+
+    FROM/A/M,TO/K,OPT/K,HEX/S,NUMBER/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Affiche le contenu d'un fichier
+
+
+@{B}Paramètres@{UB}
+
+    FROM   -- un ou plusieurs fichiers à afficher
+    TO     -- écrit la sortie dans un fichier
+    OPT    -- H ou N (voir HEX ou NUMBER)
+    HEX    -- affiche la sortie au format hexadécimal
+    NUMBER -- les lignes sont numérotées
+              HEX et NUMBER s'excluent mutuellement
+
+
+@{B}Exemple@{UB}
+
+    Type abc.txt
+    Type xyz.dat HEX
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

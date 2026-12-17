@@ -1,0 +1,81 @@
+@DATABASE If.guide
+
+@$VER: If.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "If"
+
+@{B}Nom@{UB}
+
+    If
+
+
+@{B}Synopsis@{UB}
+
+    NOT/S,WARN/S,ERROR/S,FAIL/S,,EQ/K,GT/K,GE/K,VAL/S,EXISTS/K
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Exécute toutes les commandes d'un bloc si une condition donnée est
+    vraie. (Un bloc est une suite de lignes de commande terminée par une
+    commande Else ou EndIf.) À chaque commande If doit correspondre un
+    EndIf. Si la condition est fausse, l'exécution saute jusqu'à la
+    commande Else ou EndIf correspondante.
+
+
+@{B}Paramètres@{UB}
+
+    NOT               --  Inverse la valeur de la condition
+
+    WARN              --  Vrai si le code de retour précédent était
+                          supérieur ou égal à 5.
+    ERROR             --  Vrai si le code de retour précédent était
+                          supérieur ou égal à 10.
+    FAIL              --  Vrai si le code de retour précédent était
+                          supérieur ou égal à 20.
+
+    EQ, GE, GT        --  Vrai si la première valeur est respectivement
+                          égale, supérieure ou égale, ou supérieure à la
+                          seconde.
+
+    VAL               --  Indique que la comparaison doit traiter les
+                          chaînes comme des valeurs numériques.
+
+    EXISTS  <string>  --  Vrai si le fichier ou le répertoire <string>
+                          existe.
+
+
+
+@{B}Exemple@{UB}
+
+    If 500 GT 200 VAL
+        echo "500 is greater than 200"
+    Else
+        If EXISTS S:User-Startup
+            echo "User-Startup script found in S:"
+            Execute S:User-Startup
+        EndIf
+    EndIf
+
+
+@{B}Remarques@{UB}
+
+    ERROR et FAIL ne sont utiles que si le niveau d'échec du script est
+    défini avec FailAt (le niveau d'échec standard est 10 et, si un code
+    de retour atteint ou dépasse cette valeur, le script est
+    interrompu).
+
+
+@{B}Voir aussi@{UB}
+
+    Else, EndIf, FailAt
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

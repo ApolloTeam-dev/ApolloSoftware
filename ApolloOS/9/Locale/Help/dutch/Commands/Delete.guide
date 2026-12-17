@@ -1,0 +1,56 @@
+@DATABASE Delete.guide
+
+@$VER: Delete.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Delete"
+
+@{B}Naam@{UB}
+
+Delete
+
+
+@{B}Syntaxis@{UB}
+
+Delete { (name | pattern) } [ALL] [QUIET] [FORCE]
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+Verwijdert bestanden en directory's. U kunt meerdere bestanden en
+directory's verwijderen door ze afzonderlijk op te sommen of door
+jokertekens te gebruiken. Druk op CTRL-C om het verwijderen van meerdere
+bestanden af te breken. Delete meldt welke bestanden het niet kon
+verwijderen.
+    Delete kan directory's die niet leeg zijn alleen verwijderen als de
+optie ALL wordt gebruikt. Gebruik de optie QUIET om te voorkomen dat de
+namen van bestanden en directory's tijdens het verwijderen worden getoond.
+Als de beveiligingsbit 'd' van een bestand of directory uit staat, kan het
+alleen worden verwijderd als de optie FORCE wordt gebruikt.
+
+
+@{B}Invoer@{UB}
+
+FILE/M/A  --  te verwijderen bestanden of directory's (patronen toegestaan)
+ALL/S     --  verwijdert directory's recursief
+QUIET/S   --  toont niet welke bestanden/directory's zijn verwijderd
+FORCE/S   --  verwijdert bestanden/directory's ook als ze tegen
+              verwijderen beveiligd zijn
+
+
+@{B}Voorbeeld@{UB}
+
+Delete RAM:T/#? ALL FORCE
+
+Verwijdert recursief alle directory's en bestanden in de directory RAM:T,
+ook als ze tegen verwijderen beveiligd zijn.
+
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

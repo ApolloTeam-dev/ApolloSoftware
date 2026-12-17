@@ -1,0 +1,35 @@
+@DATABASE Exchange.guide
+
+@$VER: Exchange.guide 1.0 (24.11.2026)
+
+@NODE MAIN "Exchange"
+
+@{B}Naam@{UB}
+
+    Exchange
+
+
+@{B}Syntaxis@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Locatie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Functie@{UB}
+
+    Beheert de commodities in het systeem
+
+
+@{B}Invoer@{UB}
+
+    CX_PRIORITY  --  Prioriteit van de Exchange-broker
+    CX_POPKEY    --  Sneltoetscombinatie voor Exchange
+    CX_POPUP     --  Venster verschijnt bij het starten
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

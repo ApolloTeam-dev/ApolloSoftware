@@ -1,0 +1,77 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Nome@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Sinossi@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Posizione@{UB}
+
+    SYS:Tools
+
+
+@{B}Funzione@{UB}
+
+    Trova le icone TrueColor (icone PNG e OS4) in un cassetto e nei suoi
+    sottocassetti e le converte in SmartIcons. Le SmartIcons sono icone a
+    tavolozza con due livelli di trasparenza (il formato di PeterK): il
+    Workbench le carica e le disegna circa tre volte più velocemente delle
+    icone TrueColor, e occupano meno della metà dello spazio. Tutte le
+    icone di ApolloOS sono SmartIcons.
+
+    Scegli un cassetto (o un intero volume) e premi Analizza. L'elenco
+    mostra tutte le icone TrueColor trovate, tutte selezionate. Converti
+    converte quelle selezionate. Prima di salvare la prima icona,
+    icon.library chiede una volta se le icone TrueColor possono essere
+    convertite: rispondi ALWAYS.
+
+    Con "Conserva gli originali" (attivo per impostazione predefinita)
+    ogni icona originale viene conservata in SYS:Backup/ApolloSmartIcons
+    sotto il suo volume e percorso. Ripristina le elenca e rimette al
+    loro posto quelle selezionate.
+
+
+@{B}Parametri@{UB}
+
+    DRAWER    - il cassetto da analizzare (predefinito SYS:).
+                Anche come tool type.
+    PUBSCREEN - apre la finestra su questo schermo pubblico.
+                Anche come tool type.
+
+
+@{B}Risultato@{UB}
+
+    Le icone mantengono posizione, tipo, strumento predefinito, tool
+    type e finestra del cassetto; cambia solo il formato dell'immagine.
+
+
+@{B}Note@{UB}
+
+    La conversione perde un po' di qualità: bagliori e ombre morbide
+    ottengono un bordo un po' più netto. Conserva gli originali se non
+    sei sicuro.
+
+    Richiede la icon.library di PeterK (quella che installa ApolloOS).
+    Altre icon.library mostrano le SmartIcons come normali icone a
+    colori.
+
+    I cassetti aperti durante la conversione mostrano le nuove icone dopo
+    Finestra > Aggiorna.
+
+
+@{B}Vedere anche@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

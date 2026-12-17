@@ -1,0 +1,74 @@
+@DATABASE Status.guide
+
+@$VER: Status.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Status"
+
+@{B}Nome@{UB}
+
+    Status
+
+
+@{B}Sinossi@{UB}
+
+    PROCESS/N,FULL/S,TCB/S,CLI=ALL/S,COM=COMMAND/K
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Visualizza informazioni sui processi in esecuzione all'interno di
+    Shell/CLI.
+
+
+@{B}Parametri@{UB}
+
+    PROCESS      --  Numero identificativo del processo.
+
+    FULL         --  Visualizza tutte le informazioni sui processi.
+
+    TCB          --  Come FULL, ma questa opzione omette il nome del
+                     processo.
+
+    CLI=ALL      --  Predefinito. Visualizza tutti i processi.
+
+    COM=COMMAND  --  Mostra l'ID di processo del comando indicato.
+                     Specificare il nome del comando.
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Status
+
+        Process  2: Loaded as command: c:status
+        Process  3: Loaded as command: c:NewIcons
+        Process  4: Loaded as command: GG:Sys/L/fifo-handler
+        Process  5: Loaded as command: Workbench
+        Process  6: Loaded as command: ToolsDaemon
+
+    Status full
+
+        Process  2: stk 300000, pri   0 Loaded as command: c:status
+        Process  3: stk  4096, pri   0 Loaded as command: c:NewIcons
+        Process  4: stk  4096, pri   0 Loaded as command: GG:Sys/L/fifo-handler
+        Process  5: stk  6000, pri   1 Loaded as command: Workbench
+        Process  6: stk  4000, pri   2 Loaded as command: ToolsDaemon
+
+
+@{B}Vedere anche@{UB}
+
+    <dos/dosextens.h>
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

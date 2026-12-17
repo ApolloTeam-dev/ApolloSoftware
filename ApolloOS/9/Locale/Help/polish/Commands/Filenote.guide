@@ -1,0 +1,81 @@
+@DATABASE Filenote.guide
+
+@$VER: Filenote.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Filenote"
+
+@{B}Nazwa@{UB}
+
+    Filenote
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A,COMMENT,ALL/S,QUIET/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Dodaje komentarz do pliku lub katalogu.
+
+    Filenote umoûliwia rekurencyjne przeszukanie wszystkich katalogów
+    i dodanie komentarza do kaûdego znalezionego pliku/katalogu, który
+    pasuje do podanego wzorca.
+
+
+@{B}Argumenty@{UB}
+
+    FILE    - Musi byê zawsze podany. Moûe to byê nazwa pliku z peînâ
+              ôcieûkâ lub wzorzec, do którego majâ pasowaê pliki.
+
+    COMMENT - Ciâg znaków, który ma zostaê dodany jako komentarz do
+              podanych plików/katalogów. Jeôli nie podano komentarza,
+              istniejâcy komentarz zostanie usuniëty.
+
+              Aby podaê komentarz zawierajâcy cudzysîowy, poprzedú kaûdy
+              cudzysîów gwiazdkâ.
+
+                np. Filenote FILE=RAM:test.txt COMMENT=*"hello*"
+
+    ALL     - Przeîâcznik logiczny. Jeôli zostanie podany, Filenote
+              rekurencyjnie przeszukuje katalogi pasujâce do podanego
+              wzorca.
+
+    QUIET   - Przeîâcznik logiczny. Jeôli zostanie podany, na stdout nie
+              bëdâ wypisywane ûadne informacje diagnostyczne.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Filenote ram: hello all
+
+        Przechodzi rekurencyjnie przez kaûdy katalog w RAM: i dodaje
+        "hello" jako komentarz do kaûdego pliku/katalogu.
+
+
+@{B}Uwagi@{UB}
+
+    Wynik polecenia Filenote z AROS jest bardziej przejrzysty
+    i uporzâdkowany niû w standardowym poleceniu Filenote.
+
+    Przypisania wielokrotne (multi-assign) nie sâ jeszcze obsîugiwane.
+
+
+@{B}Zobacz takûe@{UB}
+
+    dos.library/SetComment()
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

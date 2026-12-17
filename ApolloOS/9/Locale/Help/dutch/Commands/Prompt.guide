@@ -1,0 +1,59 @@
+@DATABASE Prompt.guide
+
+@$VER: Prompt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Prompt"
+
+@{B}Naam@{UB}
+
+    Prompt
+
+
+@{B}Syntaxis@{UB}
+
+    PROMPT
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Stelt de prompt voor de huidige Shell in.
+
+
+@{B}Invoer@{UB}
+
+    PROMPT  --  De in te stellen prompt als string. De volgende
+                commando's kunnen in printf-stijl worden gebruikt.
+
+                N  --  CLI-nummer
+                S  --  naam van de huidige directory
+                R  --  returncode van de laatste bewerking
+
+                Als geen prompt is opgegeven, wordt standaard "%N.%S> "
+                gebruikt.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Prompt "Oepir Risti.%N> " geeft:
+
+    Oepir Risti.10>      (als het CLI-nummer 10 was)
+
+
+@{B}Zie ook@{UB}
+
+    dos.library/SetPrompt()
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

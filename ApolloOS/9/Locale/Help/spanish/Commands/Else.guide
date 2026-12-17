@@ -1,0 +1,40 @@
+@DATABASE Else.guide
+
+@$VER: Else.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Else"
+
+@{B}Nombre@{UB}
+
+    Else
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Separa los bloques 'verdadero' y 'falso' de una instrucción If. El
+    bloque que sigue a un comando Else se ejecuta si la condición de la
+    instrucción If anterior era falsa.
+
+
+@{B}Ejemplo@{UB}
+
+    If EXISTS Sys:Devs
+        Copy random.device Sys:Devs/
+    Else
+        Echo "Cannot find Sys:Devs"
+    EndIf
+
+
+@{B}Véase también@{UB}
+
+    If, EndIf
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

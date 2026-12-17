@@ -1,0 +1,69 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Nazwa@{UB}
+
+    Assign [(name):] [{(target)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Skîadnia@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    ASSIGN tworzy odwoîanie do pliku lub katalogu. Odwoîanie jest
+    logicznâ nazwâ urzâdzenia, dziëki czemu do przypisanych obiektów
+    moûna wygodnie odwoîywaê sië przez të nazwë zamiast przez ôcieûki.
+
+    Jeôli podano argumenty NAME i TARGET, ASSIGN przypisuje podanâ
+    nazwë logicznâ do wskazanego celu. Jeôli podana nazwa NAME jest juû
+    przypisana do pliku lub katalogu, nowy cel zastëpuje poprzedni. Po
+    argumencie NAME musi znajdowaê sië dwukropek.
+
+    Jeôli podano tylko argument NAME, wszystkie przypisania tej nazwy
+    zostajâ usuniëte. Jeôli nie podano ûadnych argumentów, wyôwietlane
+    sâ wszystkie przypisania logiczne.
+
+
+@{B}Argumenty@{UB}
+
+    NAME      --  nazwa, która ma zostaê przypisana do pliku lub katalogu
+    TARGET    --  jeden lub wiëcej plików lub katalogów, do których ma
+                  zostaê przypisana nazwa NAME
+    LIST      --  wyôwietla wszystkie utworzone przypisania
+    EXISTS    --  wyôwietla cel podanego przypisania. Jeôli NAME nie
+                  jest przypisana, ustawia znacznik warunku na WARN
+    DISMOUNT  --  usuwa wolumin lub urzâdzenie NAME z listy DOS
+    DEFER     --  tworzy przypisanie do ôcieûki lub katalogu, które nie
+                  muszâ istnieê w chwili przypisania. Przy pierwszym
+                  odwoîaniu do NAME nazwa zostaje zwiâzana z obiektem
+    PATH      --  ôcieûka jest przypisywana przypisaniem niewiâûâcym.
+                  Oznacza to, ûe przypisanie jest wyznaczane na nowo przy
+                  kaûdym odwoîaniu do NAME. Podobnie jak przy DEFER,
+                  ôcieûka nie musi istnieê w chwili wykonania polecenia
+                  ASSIGN
+    ADD       --  nie zastëpuje przypisania, lecz dodaje kolejny obiekt
+                  do nazwy NAME (przypisania wielokrotne)
+    PREPEND   --  jak ADD, ale umieszcza przypisanie na poczâtku listy
+    REMOVE    --  usuwa przypisanie
+    VOLS      --  w trybie LIST pokazuje przypisane woluminy
+    DIRS      --  w trybie LIST pokazuje przypisane katalogi
+    DEVICES   --  w trybie LIST pokazuje przypisane urzâdzenia
+
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,55 @@
+@DATABASE Install.guide
+
+@$VER: Install.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Install"
+
+@{B}Nazwa@{UB}
+
+    Install
+
+
+@{B}Skîadnia@{UB}
+
+    DRIVE/A, NOBOOT/S, CHECK/S, FFS/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Zapisuje bootblock na dyskietce. Jeôli podano NOBOOT, z dyskietki
+    nie bëdzie moûna uruchomiê komputera (tylko Amiga)
+
+
+@{B}Argumenty@{UB}
+
+    DRIVE     --  Stacja dyskietek, na której ma zostaê zapisany bootblock
+    NOBOOT    --  Naleûy ustawiê dla stacji dyskietek PC
+    CHECK     --  Sprawdza istniejâcy bootblock
+    FFS       --  Dla dyskietek sformatowanych w FFS
+
+
+@{B}Przykîad@{UB}
+
+    Install df0: NOBOOT FFS
+
+
+@{B}Uwagi@{UB}
+
+    To polecenie jest raczej bezuûyteczne dla napëdów PC, poniewaû
+    wiëkszoôê systemów wymaga, aby do uruchomienia AROS na dysku byî
+    zainstalowany grub.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Install-i386-pc, Sys:System/Format
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

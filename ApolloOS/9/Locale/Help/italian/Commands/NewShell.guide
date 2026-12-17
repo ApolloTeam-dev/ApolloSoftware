@@ -1,0 +1,83 @@
+@DATABASE NewShell.guide
+
+@$VER: NewShell.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "NewShell"
+
+@{B}Nome@{UB}
+
+    NewShell
+
+
+@{B}Sinossi@{UB}
+
+    WINDOW,FROM
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Crea una nuova Shell in una nuova finestra console, che diventa la
+    finestra attiva. La nuova Shell eredita la maggior parte degli
+    attributi della Shell padre, come la directory corrente, la
+    dimensione dello stack, il prompt e così via. È tuttavia del tutto
+    indipendente dalla Shell padre.
+        La finestra della nuova Shell può essere specificata con la
+    parola chiave WINDOW.
+
+
+@{B}Parametri@{UB}
+
+    WINDOW  --  Specifica della finestra della Shell
+
+                X         --  numero di pixel dal bordo sinistro dello
+                              schermo
+                Y         --  numero di pixel dal bordo superiore dello
+                              schermo
+                WIDTH     --  larghezza della finestra della Shell in pixel
+                HEIGHT    --  altezza della finestra della Shell in pixel
+                TITLE     --  testo da mostrare nella barra del titolo
+                              della finestra della Shell
+                AUTO      --  la finestra appare automaticamente quando il
+                              programma richiede input o output
+                ALT       --  la finestra assume la dimensione e la
+                              posizione indicate quando si fa clic sul
+                              gadget di zoom
+                BACKDROP  --  la finestra è una finestra di sfondo
+                CLOSE     --  include un gadget di chiusura
+                INACTIVE  --  la finestra non viene attivata all'apertura
+                NOBORDER  --  la finestra è senza bordi, sono disponibili
+                              solo i gadget di dimensione, profondità e
+                              zoom
+                NOCLOSE   --  la finestra non ha il gadget di chiusura
+                NODEPTH   --  la finestra non ha il gadget di profondità
+                NODRAG    --  la finestra non può essere trascinata;
+                              implica NOCLOSE
+                NOSIZE    --  la finestra non ha il gadget di dimensione
+                SCREEN    --  nome di uno schermo pubblico su cui aprire
+                              la finestra
+                SIMPLE    --  se la finestra viene ingrandita, il testo si
+                              espande per riempire lo spazio disponibile
+                SMART     --  se la finestra viene ingrandita, il testo
+                              non si espande
+                WAIT      --  la finestra può essere chiusa solo con il
+                              gadget di chiusura o digitando CTRL-\.
+
+
+    FROM    --  File da eseguire prima di passare al normale
+                funzionamento della Shell. Se non viene indicato nulla,
+                viene usato S:Shell-Startup.
+
+
+@{B}Esempio@{UB}
+
+    NewShell "CON:10/10/640/480/My own shell/CLOSE"
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

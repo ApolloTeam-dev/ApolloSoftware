@@ -1,0 +1,35 @@
+@DATABASE Eject.guide
+
+@$VER: Eject.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eject"
+
+@{B}Nazwa@{UB}
+    Eject <device>
+
+
+@{B}Skîadnia@{UB}
+    DEVICE/A
+
+
+@{B}Poîoûenie@{UB}
+   C:
+
+
+@{B}Dziaîanie@{UB}
+    Wysuwa noônik z urzâdzenia. Funkcja ta nie jest obsîugiwana przez
+    wszystkie rodzaje urzâdzeï.
+
+
+@{B}Argumenty@{UB}
+    DEVICE  --  Nazwa urzâdzenia, z którego ma zostaê wysuniëty noônik.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Load
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

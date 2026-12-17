@@ -1,0 +1,196 @@
+@DATABASE Copy.guide
+
+@$VER: Copy.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Copy"
+
+@{B}Nazwa@{UB}
+
+    Copy
+
+
+@{B}Skîadnia@{UB}
+
+    FROM/M, TO, ALL/S, QUIET/S, BUF=BUFFER/K/N, CLONE/S, DATES/S, NOPRO/S,
+    COM=COMMENT/S, NOREQ/S,
+
+    PAT=PATTERN/K, DIRECT/S,SILENT/S, ERRWARN/S, MAKEDIR/S, MOVE/S,
+    DELETE/S, HARD=HARDLINK/S, SOFT=SOFTLINK/S, FOLNK=FORCELINK/S,
+    FODEL=FORCEDELETE/S, FOOVR=FORCEOVERWRITE/S, DONTOVR=DONTOVERWRITE/S,
+    FORCE/S,NEWER/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Tworzy identyczne kopie jednego lub wiëcej plików.
+
+
+@{B}Argumenty@{UB}
+
+    FROM      --  wiele plików wejôciowych
+    TO        --  plik lub katalog docelowy
+    ALL       --  przeszukuje takûe podkatalogi
+    QUIET     --  wyîâcza wszelkie komunikaty i okna zapytania
+    BUFFER    --  rozmiar bufora kopiowania w blokach po 512 bajtów
+                  (domyôlnie 1024 (= 512K))
+    CLONE     --  kopiuje takûe komentarz, bity ochrony i datë
+    DATES     --  kopiuje daty
+    NOPRO     --  nie kopiuje bitów ochrony
+    COMMENT   --  kopiuje komentarz pliku
+    NOREQ     --  wyîâcza okna zapytania
+
+    PATTERN   --  wzorzec, do którego muszâ pasowaê nazwy plików
+    DIRECT    --  tylko tryb kopiowania: kopiuje plik bez ûadnych testów
+                  i opcji
+    VERBOSE   --  wyôwietla wiëcej informacji
+    ERRWARN   --  nie kontynuuje, gdy kopiowanie jednego pliku sië nie
+                  powiodîo
+    MAKEDIR   --  tworzy katalogi
+    MOVE      --  usuwa pliki úródîowe po udanym skopiowaniu
+    DELETE    --  nie kopiuje, lecz usuwa pliki úródîowe
+    HARDLINK  --  tworzy dowiâzanie twarde do úródîa zamiast kopiowania
+    SOFTLINK  --  tworzy dowiâzanie symboliczne do úródîa zamiast
+                  kopiowania
+    FOLNK     --  tworzy takûe dowiâzania do katalogów
+    FODEL     --  usuwa takûe pliki chronione
+    FOOVR     --  nadpisuje takûe pliki chronione
+    DONTOVR   --  nigdy nie nadpisuje pliku docelowego
+    FORCE     --  NIE UÛYWAÊ. Tylko dla zgodnoôci wywoîaï.
+    NEWER     --  porównuje ciâgi wersji i nadpisuje tylko starsze pliki.
+
+
+Dokîadniejsze opisy:
+
+FROM:
+Plik(i) úródîowe. W przypadku katalogów plikami úródîowymi sâ wszystkie
+zawarte w nich pliki. Moûe zawieraê standardowe wzorce.
+
+TO:
+Plik docelowy lub, przy wielu úródîach, katalog docelowy. Katalogi docelowe
+sâ tworzone (wraz ze wszystkimi potrzebnymi katalogami nadrzëdnymi).
+
+ALL:
+Przeszukuje katalogi rekurencyjnie.
+
+QUIET:
+Copy dziaîa wtedy caîkowicie bezgîoônie. Nie sâ wyôwietlane ûadne
+komunikaty, nawet proôby o wîoûenie brakujâcego dysku ani informacje o
+innych problemach!
+
+BUF=BUFFER:
+Okreôla liczbë buforów po 512 bajtów uûywanych przy kopiowaniu. Domyôlnie
+200 buforów [100KB pamiëci]. Minimum to jeden bufor, ale nigdy nie naleûy
+go uûywaê.
+
+PAT=PATTERN:
+PATTERN pozwala podaê standardowy wzorzec DOS, do którego muszâ pasowaê
+wszystkie pliki. Przydaje sië razem z opcjâ ALL.
+
+Przykîad:
+Aby usunâê wszystkie pliki .info w drzewie katalogów, potrzebna jest ta
+opcja: Copy DELETE #? ALL PAT #?.info
+
+CLONE:
+Komentarz, data i bity ochrony plików úródîowych sâ kopiowane do pliku lub
+katalogu docelowego.
+
+DATES:
+Informacja o dacie úródîa jest kopiowana do celu.
+
+NOPRO:
+Bity ochrony úródeî NIE sâ kopiowane. Cel otrzymuje wiëc domyôlne bity
+[rwed].
+
+COM=COMMENT:
+Komentarz pliku jest kopiowany do celu.
+
+NOREQ:
+Gdy wystâpi bîâd, nie sâ wyôwietlane standardowe okna zapytania DOS.
+
+
+DIRECT:
+Niektóre urzâdzenia nie obsîugujâ czëôci uûywanych typów pakietów DOS.
+Ta opcja to bardzo proste kopiowanie, które jedynie bezpoôrednio otwiera
+úródîo i cel, bez ûadnych testów i sprawdzeï.
+Opcji ALL, PAT, CLONE, DATES, NOPRO, COM, MAKEDIR, MOVE, DELETE, HARD,
+SOFT, FOLNK, FODEL, FOOVR, DONTOVR ani wielu plików wejôciowych nie moûna
+podaê razem z DIRECT. Ta opcja wymaga jednego pliku wejôciowego i jednego
+wyjôciowego.
+Opcja ta jest potrzebna takûe do usuniëcia dowiâzania symbolicznego, które
+nie wskazuje juû prawidîowego pliku.
+Przykîad uûycia: 'Copy DIRECT text PRT:' drukuje plik o nazwie text.
+- Copy obsîuguje wiele takich przypadków automatycznie, ale czasem ta opcja
+moûe byê potrzebna.
+
+VERBOSE:
+Copy wyôwietla dodatkowe informacje.
+
+ERRWARN:
+Copy rozpoznaje i zwraca 3 rodzaje bîëdów dos.library:
+5   WARN    Przetworzenie jednego pliku nie powiodîo sië; Copy pomija
+            ten plik i przechodzi do nastëpnego.
+10  ERROR   Nie udaîo sië utworzyê katalogu lub wystâpiî inny powaûny
+            bîâd. Copy koïczy wtedy pracë.
+20  FAIL    Wystâpiî bardzo powaûny bîâd (brak pamiëci, bîâd Examine,
+            ...). Copy koïczy wtedy pracë.
+Przy opcji ERRWARN wynik 5 (WARN) staje sië wynikiem 10 (ERROR). Copy
+przerywa wiëc pracë przy kaûdym bîëdzie.
+
+MAKEDIR:
+Wszystkie nazwy podane w polu FROM sâ traktowane jako katalogi, które
+naleûy utworzyê.
+
+MOVE:
+Pliki nie sâ kopiowane, lecz przenoszone (lub zmienia sië ich nazwë).
+Oznacza to, ûe po przeniesieniu úródîo juû nie istnieje.
+
+DELETE:
+Niczego nie kopiuje, lecz usuwa pliki úródîowe!
+
+HARD=HARDLINK:
+Zamiast kopiowania plików tworzone jest dowiâzanie twarde. Dziaîa to tylko
+wtedy, gdy cel znajduje sië na tym samym urzâdzeniu co úródîo.
+Przy opcji ALL katalogi sâ przeszukiwane rekurencyjnie, w przeciwnym razie
+Copy tworzy dowiâzania do katalogów.
+
+SOFT=SOFTLINK:
+Zamiast kopiowania katalogów tworzone jest dowiâzanie symboliczne. Takie
+dowiâzania dziaîajâ takûe miëdzy róûnymi urzâdzeniami. Dowiâzania
+symboliczne sâ tworzone tylko dla katalogów; pliki sâ tu pomijane. Opcja
+FORCELINK jest wiëc zawsze wîâczona.
+UWAGA: Dowiâzania symboliczne nie sâ oficjalnie obsîugiwane przez system
+i mogâ byê niebezpieczne. Zalecam nie uûywaê tej opcji! Zobacz opis
+poniûej.
+
+FOLNK=FORCELINK:
+Ta opcja jest potrzebna, aby moûliwe byîo tworzenie dowiâzaï do katalogów.
+Moûliwe problemy opisuje sekcja "About links".
+
+FODEL=FORCEDELETE:
+Gdy ta opcja jest wîâczona, usuwane sâ takûe pliki chronione przed
+usuniëciem.
+
+FOOVR=FORCEOVERWRITE:
+Gdy ta opcja jest wîâczona, nadpisywane sâ takûe pliki chronione.
+
+DONTOVR=DONTOVERWRITE:
+Ta opcja zapobiega nadpisywaniu plików docelowych.
+
+NEWER:
+Ta opcja sprawdza ciâgi wersji pliku úródîowego i docelowego i nadpisuje
+plik tylko wtedy, gdy plik úródîowy jest nowszy od docelowego.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Delete, Rename, MakeDir, MakeLink
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

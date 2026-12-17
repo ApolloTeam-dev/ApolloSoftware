@@ -1,0 +1,47 @@
+@DATABASE Diskchange.guide
+
+@$VER: Diskchange.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Diskchange"
+
+@{B}Naam@{UB}
+
+    Diskchange
+
+
+@{B}Formaat@{UB}
+
+    Diskchange DEVICE
+
+
+@{B}Syntaxis@{UB}
+
+    DEVICE/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+      Diskchange is alleen bedoeld voor verwisselbare media. Als
+  bijvoorbeeld een interne diskettedrive op noclick staat, controleert
+  AROS niet of er een diskette aanwezig is. U moet een diskwissel dan
+  zelf doorgeven.
+
+
+@{B}Invoer@{UB}
+
+    DEVICE    --  De unit van het schijfapparaat.
+
+
+@{B}Voorbeeld@{UB}
+
+    Diskchange df0:
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

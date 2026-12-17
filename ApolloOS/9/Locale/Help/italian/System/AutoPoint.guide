@@ -1,0 +1,40 @@
+@DATABASE AutoPoint.guide
+
+@$VER: AutoPoint.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AutoPoint"
+
+@{B}Nome@{UB}
+
+    AutoPoint
+
+
+@{B}Sinossi@{UB}
+
+    CX_PRIORITY/N/K, LAG/S
+
+
+@{B}Posizione@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funzione@{UB}
+
+    Attiva automaticamente la finestra sotto il puntatore del mouse.
+
+
+@{B}Parametri@{UB}
+
+    CX_PRIORITY  --  La priorità della Commodity
+
+    LAG  --  Attende il successivo evento del timer per attivare la
+             finestra
+
+    MIDMOUSEPREVENTSACTIVATION  --  Non attiva la finestra sotto il mouse
+                                    se è premuto il pulsante centrale
+                                    del mouse
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

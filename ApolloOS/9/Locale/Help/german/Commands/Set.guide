@@ -1,0 +1,61 @@
+@DATABASE Set.guide
+
+@$VER: Set.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Set"
+
+@{B}Name@{UB}
+
+    Set
+
+
+@{B}Übersicht@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Setzt eine lokale Umgebungsvariable in der aktuellen Shell. Gibt es
+    globale Variablen mit demselben Namen, wird stattdessen die lokale
+    Variable verwendet.
+
+    Die Variable ist in diesem Fall nur in der Shell zugänglich, in der
+    sie definiert wurde.
+
+    Werden keine Parameter angegeben, wird die aktuelle Liste der lokalen
+    Variablen angezeigt.
+
+
+@{B}Eingaben@{UB}
+
+    NAME    - Der Name der zu setzenden lokalen Variablen.
+
+    STRING  - Der Wert der lokalen Variablen NAME.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Fehlercodes.
+
+
+@{B}Beispiel@{UB}
+
+    Set Jump 5
+
+        Setzt eine lokale Variable namens "Jump" auf den Wert "5".
+
+
+@{B}Siehe auch@{UB}
+
+    Get, Unset
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,63 @@
+@DATABASE Dir.guide
+
+@$VER: Dir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Dir"
+
+@{B}Nom@{UB}
+
+Dir [(dir | pattern)] [OPT A | I | D | F] [ALL] [DIRS] [FILES] [INTER]
+
+
+
+@{B}Synopsis@{UB}
+
+DIR,OPT/K,ALL/S,DIRS/S,FILES/S,INTER/S
+
+
+@{B}Emplacement@{UB}
+
+C:
+
+
+@{B}Fonction@{UB}
+
+DIR affiche les fichiers et répertoires contenus dans le répertoire
+courant ou indiqué. Les répertoires sont listés en premier, puis les
+fichiers, par ordre alphabétique sur deux colonnes. CTRL-C interrompt
+l'affichage du répertoire.
+
+
+
+@{B}Paramètres@{UB}
+
+ALL    --  Affiche récursivement tous les sous-répertoires et leurs
+           fichiers.
+DIRS   --  Affiche uniquement les répertoires.
+FILES  --  Affiche uniquement les fichiers.
+INTER  --  Passe en mode interactif.
+
+           Le mode interactif s'arrête après chaque nom et affiche un
+           point d'interrogation, après lequel vous pouvez saisir des
+           commandes. Ces commandes sont :
+
+           Return      --  Passe au fichier ou répertoire suivant.
+           E/ENTER     --  Entre dans un répertoire.
+           B/BACK      --  Remonte d'un niveau de répertoire.
+           DEL/DELETE  --  Supprime un fichier ou un répertoire vide.
+           T/TYPE      --  Affiche le contenu d'un fichier.
+           C/COM       --  Passe le fichier ou répertoire en entrée
+                           d'une commande DOS (indiquée après C ou COM,
+                           ou séparément ensuite).
+           Q/QUIT      --  Quitte le mode interactif.
+
+
+@{B}Bogues@{UB}
+
+Le mode interactif ne fonctionne pas entièrement. Il ne fait que
+parcourir le répertoire pas à pas.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,108 @@
+@DATABASE Partition.guide
+
+@$VER: Partition.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Partition"
+
+@{B}Nazwa@{UB}
+
+    Partition
+
+
+@{B}Skîadnia@{UB}
+
+    DEVICE, UNIT/N, SYSSIZE/K/N, SYSTYPE/K, SYSNAME/K, WORKSIZE/K/N,
+    MAXWORK/S, WORKTYPE/K, WORKNAME/K, WIPE/S, FORCE/S, QUIET/S, RDB/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Partition tworzy jednâ lub dwie partycje AROS na podanym dysku.
+    Istniejâce partycje zostajâ zachowane, chyba ûe podano opcjë WIPE
+    (lub wystâpi powaûny bîâd, za który nie bierzemy odpowiedzialnoôci).
+    Partycje utworzone tym poleceniem trzeba sformatowaê, zanim bëdzie
+    moûna ich uûywaê.
+
+    Domyôlnie tworzona jest jedna partycja systemowa SFS, zajmujâca
+    moûliwie najwiëkszy obszar wolnego miejsca. Mniejszy rozmiar moûna
+    wybraê argumentem SYSSIZE. Aby utworzyê takûe partycjë Work, trzeba
+    dodatkowo podaê WORKSIZE lub MAXWORK. Argument WORKSIZE pozwala
+    okreôliê rozmiar partycji Work, a przeîâcznik MAXWORK sprawia, ûe
+    partycja Work jest moûliwie najwiëksza.
+
+    Systemy plików partycji System i Work moûna okreôliê odpowiednio
+    argumentami SYSTYPE i WORKTYPE. Dostëpne sâ "SFS" (Smart Filesystem,
+    domyôlny) i "FFSIntl" (tradycyjny tzw. Fast Filesystem).
+
+    Nazwy urzâdzeï DOS partycji System i Work moûna okreôliê
+    odpowiednio argumentami SYSNAME i WORKNAME. Domyôlnie sâ to DH0
+    i DH1.
+
+    Jeôli na dysku, na którym uruchamiasz to polecenie, ma byê tylko
+    AROS, moûesz podaê opcjë WIPE, która niszczy wszystkie istniejâce
+    partycje na dysku. Zachowaj duûâ ostroûnoôê przy tej opcji: usuwa
+    ona wszystkie inne systemy operacyjne i dane na dysku i moûe mieê
+    katastrofalne skutki, jeôli przez pomyîkë zostanie podzielony
+    niewîaôciwy dysk.
+
+    Jeôli dysk nie zawiera jeszcze partycji rozszerzonej, zostanie ona
+    utworzona w najwiëkszym dostëpnym obszarze wolnego miejsca.
+    Partycje AROS sâ nastëpnie tworzone wewnâtrz niej jako partycje
+    logiczne. Uîatwia to póúniejsze dodawanie kolejnych partycji.
+
+
+@{B}Argumenty@{UB}
+
+    DEVICE -- Nazwa sterownika urzâdzenia (domyôlnie scsi.device)
+    UNIT -- Numer jednostki dysku (domyôlnie 0, czyli dysk primary
+        master przy uûyciu scsi.device)
+    SYSSIZE -- Rozmiar partycji System (startowej) w megabajtach.
+    SYSTYPE -- System plików partycji systemowej: "SFS" (domyôlny)
+        lub "FFSIntl".
+    SYSNAME -- Nazwa partycji systemowej (domyôlnie DH0).
+    WORKSIZE -- Rozmiar partycji Work (dodatkowej) w megabajtach. Aby
+        uûyê tej opcji, trzeba teû podaê SYSSIZE.
+    MAXWORK -- Partycja Work bëdzie moûliwie najwiëksza. Aby uûyê tej
+        opcji, trzeba teû podaê SYSSIZE.
+    WORKTYPE -- System plików partycji Work: "SFS" (domyôlny)
+        lub "FFSIntl".
+    WORKNAME -- Nazwa partycji Work (domyôlnie DH1).
+    WIPE -- Niszczy wszystkie inne partycje na dysku, takûe te uûywane
+        przez inne systemy operacyjne (UWAGA!).
+    FORCE -- Nie pyta o potwierdzenie przed podziaîem dysku.
+    QUIET -- Nie wypisuje ûadnych komunikatów. Tej opcji moûna uûyê
+        tylko razem z FORCE.
+    RDB -- Tworzy wyîâcznie partycje RDB; partycje MBR ani EBR nie
+        sâ tworzone.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Partition scsi.device 1 SYSSIZE 200 MAXWORK
+
+
+@{B}Uwagi@{UB}
+
+    Uûycie HDToolBox zamiast tego polecenia bywa bezpieczniejsze, gdyû
+    pokazuje on, gdzie na dysku zostanâ utworzone partycje, zanim
+    zmiany zostanâ zapisane na dysk. HDToolBox bywa jednak zawodny.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Sys:System/Format, SFSFormat
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,47 @@
+@DATABASE SetDefaultFont.guide
+
+@$VER: SetDefaultFont.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDefaultFont"
+
+@{B}Nazwa@{UB}
+
+    SetDefaultFont
+
+
+@{B}Skîadnia@{UB}
+
+    FONTNAME/A,FONTSIZE/N/A,SCREEN/S
+
+
+@{B}Poîoûenie@{UB}
+
+   C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustawia domyôlnâ czcionkë systemu/ekranu.
+
+
+@{B}Argumenty@{UB}
+
+    FONTNAME  --  nazwa czcionki
+    FONTSIZE  --  rozmiar czcionki
+    SCREEN    --  jeôli podano, ustawia domyôlnâ czcionkë ekranu,
+                  w przeciwnym razie domyôlnâ czcionkë systemowâ.
+
+
+@{B}Przykîad@{UB}
+
+    SetDefaultFont ttcourier 12
+
+
+@{B}Uwagi@{UB}
+    Domyôlna czcionka systemowa musi byê o staîej szerokoôci znaków
+    (nieproporcjonalna).
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

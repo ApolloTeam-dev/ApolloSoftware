@@ -1,0 +1,38 @@
+@DATABASE Echo.guide
+
+@$VER: Echo.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Echo"
+
+@{B}Nazwa@{UB}
+
+    Echo [<string>] [NOLINE] [FIRST <n>] [LEN <n>] [TO <filename>]
+
+
+@{B}Skîadnia@{UB}
+
+    STRING/M,NOLINE/S,FIRST/K/N,LEN/K/N,TO/K
+
+
+@{B}Poîoûenie@{UB}
+
+   C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyôwietla ciâg znaków.
+
+
+@{B}Argumenty@{UB}
+
+    STRING -- ciâgi znaków do wyôwietlenia
+    NOLINE -- bez znaku nowego wiersza na koïcu ciâgu
+    FIRST  -- pierwszy wyôwietlany znak
+    LEN    -- liczba znaków do wyôwietlenia
+    TO     -- plik lub urzâdzenie, do którego trafia wynik
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

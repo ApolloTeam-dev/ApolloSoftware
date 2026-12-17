@@ -1,0 +1,25 @@
+@DATABASE Debug.guide
+
+@$VER: Debug.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Debug"
+
+@{B}Nombre@{UB}
+    Debug
+
+
+@{B}Formato@{UB}
+    Debug
+
+
+@{B}Ubicación@{UB}
+    C:
+
+
+@{B}Función@{UB}
+    Activa el depurador integrado de AROS (SAD)
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

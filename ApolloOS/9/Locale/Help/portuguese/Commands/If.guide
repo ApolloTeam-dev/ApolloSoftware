@@ -1,0 +1,80 @@
+@DATABASE If.guide
+
+@$VER: If.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "If"
+
+@{B}Nome@{UB}
+
+    If
+
+
+@{B}Sinopse@{UB}
+
+    NOT/S,WARN/S,ERROR/S,FAIL/S,,EQ/K,GT/K,GE/K,VAL/S,EXISTS/K
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Executa todos os comandos de um bloco se uma dada condição for
+    verdadeira. (Um bloco é uma sequência de linhas de comando terminada
+    por um comando Else ou EndIf.) Para cada comando If tem de existir um
+    EndIf correspondente. Se a condição for falsa, a execução salta para
+    o comando Else ou EndIf correspondente.
+
+
+@{B}Entradas@{UB}
+
+    NOT               --  Inverte o valor da condição
+
+    WARN              --  Verdadeiro se o código de retorno anterior for
+                          maior ou igual a 5.
+    ERROR             --  Verdadeiro se o código de retorno anterior for
+                          maior ou igual a 10.
+    FAIL              --  Verdadeiro se o código de retorno anterior for
+                          maior ou igual a 20.
+
+    EQ, GE, GT        --  Verdadeiro se o primeiro valor for,
+                          respectivamente, igual, maior ou igual, ou
+                          maior do que o segundo.
+
+    VAL               --  Indica que a comparação deve tratar os textos
+                          como valores numéricos.
+
+    EXISTS  <string>  --  Verdadeiro se o ficheiro ou directório <string>
+                          existir.
+
+
+
+@{B}Exemplo@{UB}
+
+    If 500 GT 200 VAL
+        echo "500 is greater than 200"
+    Else
+        If EXISTS S:User-Startup
+            echo "User-Startup script found in S:"
+            Execute S:User-Startup
+        EndIf
+    EndIf
+
+
+@{B}Notas@{UB}
+
+    ERROR e FAIL só fazem sentido se o nível de falha do script for
+    definido com FailAt (o nível de falha padrão é 10 e, se algum código
+    de retorno igualar ou exceder este valor, o script é interrompido).
+
+
+@{B}Ver também@{UB}
+
+    Else, EndIf, FailAt
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

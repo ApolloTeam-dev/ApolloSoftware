@@ -1,0 +1,36 @@
+@DATABASE Exchange.guide
+
+@$VER: Exchange.guide 1.0 (24.11.2026)
+
+@NODE MAIN "Exchange"
+
+
+@{B}Nazwa@{UB}
+
+    Exchange
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Zarzâdza programami typu commodity dziaîajâcymi w systemie
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet brokera programu Exchange
+    CX_POPKEY    --  Kombinacja klawiszy wywoîujâcych Exchange
+    CX_POPUP     --  Pokazuje okno po uruchomieniu
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

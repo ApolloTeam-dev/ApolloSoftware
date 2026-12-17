@@ -1,0 +1,63 @@
+@DATABASE FailAt.guide
+
+@$VER: FailAt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "FailAt"
+
+@{B}Nombre@{UB}
+    FailAt
+
+
+@{B}Formato@{UB}
+    FailAt <límite>
+
+
+@{B}Sinopsis@{UB}
+    RCLIM/N
+
+
+@{B}Ubicación@{UB}
+    C:
+
+
+@{B}Función@{UB}
+    FailAt fija el límite de código de retorno del script del Shell
+    actual. Si algún comando termina con un código de fallo igual o
+    mayor que este valor, el script se interrumpe.
+
+    Los códigos de fallo habituales son:
+        0   - Sin error
+        5   - Advertencia
+        10  - Error
+        20  - Fallo
+
+    El valor normal del límite de código de retorno es 10.
+
+
+@{B}Ejemplo@{UB}
+    Si tenemos un script con los comandos
+
+        Copy RAM:SomeFile DF0:
+        Echo "Done!"
+
+    y el archivo RAM:SomeFile no existe, el comando Copy termina con:
+
+        Copy: object not found
+        Copy: returned with error code 20
+
+    y el script se interrumpe. Pero si se incluye el comando
+
+        FailAt 21
+
+    el script se completa, ya que el código de retorno de Copy es menor
+    que el límite de código de retorno.
+
+
+@{B}Notas@{UB}
+    Si este comando se llama en un script que se ejecuta desde otro
+    script, el script padre hereda el nuevo nivel de fallo.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

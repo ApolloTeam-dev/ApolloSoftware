@@ -1,0 +1,35 @@
+@DATABASE DepthMenu.guide
+
+@$VER: DepthMenu.guide 1.0 (24.11.2026)
+
+@NODE MAIN "DepthMenu"
+
+
+@{B}Nazwa@{UB}
+
+    DepthMenu
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Pokazuje menu podrëczne z listâ ekranów i okien, gdy uûytkownik kliknie
+    gadûet gîëbi ekranu lub okna.
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet programu typu commodity
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

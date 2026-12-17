@@ -1,0 +1,33 @@
+@DATABASE LeakWatch.guide
+
+@$VER: LeakWatch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LeakWatch"
+
+@{B}Name@{UB}
+
+    LeakWatch
+
+
+@{B}Übersicht@{UB}
+
+    (N/A)
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Das entspricht in etwa einem "avail flush" vor und nach dem Ausführen
+    eines Programms, um Speicherlecks zu finden, nur dass dieses Programm
+    noch viel mehr Lecks zu finden versucht.
+
+    Drücken Sie CTRL-F, wann immer Sie auf Lecks prüfen möchten.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

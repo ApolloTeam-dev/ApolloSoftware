@@ -1,0 +1,64 @@
+@DATABASE Pipe.guide
+
+@$VER: Pipe.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Pipe"
+
+@{B}Name@{UB}
+
+    Pipe <command>
+
+
+@{B}Übersicht@{UB}
+
+    COMMAND/F
+
+
+@{B}Speicherort@{UB}
+
+   C:
+
+
+@{B}Funktion@{UB}
+
+    Zerlegt COMMAND anhand der Umgebungsvariablen _pchar und _mchar in
+    Teile.
+
+    Wo _pchar steht, werden die Befehle links und rechts davon über ein
+    PIPE: verbunden, von Output() der linken Seite zu Input() der rechten
+    Seite.
+
+    Wo _mchar steht, werden die Befehle nacheinander ausgeführt, ohne
+    PIPE: dazwischen; Input() und Output() kommen vom Terminal.
+
+
+@{B}Eingaben@{UB}
+
+    COMMAND -- der auszuführende Befehl
+
+
+@{B}Beispiel@{UB}
+
+    > set _pchar "|"
+    > set _mchar ";"
+    > echo Hello ; echo World
+    Hello
+    World
+    > Type S:Startup-Sequence | Sort
+
+
+@{B}Hinweise@{UB}
+
+    Anhand der Umgebungsvariablen "_pchar" und "_mchar" wird bestimmt,
+    wo der Befehl zerlegt wird und welche Aktion ausgeführt wird.
+
+
+@{B}Fehler@{UB}
+
+    Beachten Sie, dass _pchar und _mchar auf 2 Zeichen begrenzt sind;
+    weitere Zeichen werden stillschweigend ignoriert.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

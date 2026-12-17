@@ -1,0 +1,66 @@
+@DATABASE Setenv.guide
+
+@$VER: Setenv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Setenv"
+
+@{B}Name@{UB}
+
+    Setenv
+
+
+@{B}Übersicht@{UB}
+
+    NAME,SAVE/S,STRING/F
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Setzt von der aktuellen Shell aus eine globale Variable. Auf diese
+    Variablen kann jedes Programm jederzeit zugreifen.
+
+    Diese Variablen werden normalerweise nicht im Verzeichnis ENVARC:
+    gespeichert und stehen Programmen daher nur bis zum nächsten Neustart
+    des Betriebssystems zur Verfügung. Mit dem Argument SAVE wird die
+    Variable zusätzlich in ENVARC: gespeichert.
+
+    Werden keine Parameter angegeben, wird die aktuelle Liste der
+    globalen Variablen angezeigt.
+
+
+@{B}Eingaben@{UB}
+
+    NAME    - Der Name der zu setzenden globalen Variablen.
+
+    SAVE    - Die Variable zusätzlich in ENVARC: speichern
+
+    STRING  - Der Wert der globalen Variablen NAME.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Fehlercodes.
+
+
+@{B}Beispiel@{UB}
+
+    Setenv EDITOR Ed
+
+        Jedes Programm, das die Variable "EDITOR" ausliest, kann so den
+        Namen des Texteditors ermitteln, den der Benutzer verwenden
+        möchte.
+
+
+@{B}Siehe auch@{UB}
+
+    Getenv, Unsetenv
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

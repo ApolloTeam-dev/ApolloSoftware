@@ -1,0 +1,33 @@
+@DATABASE LeakWatch.guide
+
+@$VER: LeakWatch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/LeakWatch/LeakWatch.c
+
+@NODE MAIN "LeakWatch"
+
+@{B}Name@{UB}
+
+    LeakWatch
+
+
+@{B}Synopsis@{UB}
+
+    (N/A)
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    It's like doing avail flush before and after executing a program to detect
+    memleaks, excepted that this program tries to detect much more leaks.
+
+    Press CRTL-f whenever you want to check for leak.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

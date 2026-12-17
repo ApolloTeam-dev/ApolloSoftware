@@ -1,0 +1,5 @@
+home_url=https://apolloupdate.com
+lang=english
+plugins_seen=1
+screenmode=wb
+style=1

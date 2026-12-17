@@ -1,0 +1,41 @@
+@DATABASE ClickToFront.guide
+
+@$VER: ClickToFront.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ClickToFront"
+
+
+@{B}Nazwa@{UB}
+
+    ClickToFront
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K, QUALIFIER/K, NUMCLICKS/N/K
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Automatycznie przenosi okno na wierzch i aktywuje je po klikniëciu
+    w nim.
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet programu typu commodity
+    
+    QUALIFIER    --  Klawisz modyfikujâcy, który musi byê wciôniëty przy
+                     klikniëciu (LEFT_ALT, RIGHT_ALT, CTRL lub NONE).
+    
+    NUMCLICKS    --  Liczba klikniëê potrzebna do przeniesienia okna na
+                     wierzch. Wartoôê musi byê wiëksza od 0.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

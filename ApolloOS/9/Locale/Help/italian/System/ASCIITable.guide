@@ -1,0 +1,35 @@
+@DATABASE ASCIITable.guide
+
+@$VER: ASCIITable.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ASCIITable"
+
+@{B}Nome@{UB}
+
+    ASCIITable
+
+
+@{B}Sinossi@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Posizione@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funzione@{UB}
+
+    Inserisce caratteri nella clipboard tramite un'interfaccia grafica
+
+
+@{B}Parametri@{UB}
+
+    CX_PRIORITY  --  Priorità del broker di ASCIITable
+    CX_POPKEY    --  Combinazione di tasti rapidi per ASCIITable
+    CX_POPUP     --  Si apre all'avvio
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

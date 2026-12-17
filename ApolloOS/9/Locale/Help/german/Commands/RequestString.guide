@@ -1,0 +1,58 @@
+@DATABASE RequestString.guide
+
+@$VER: RequestString.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestString"
+
+@{B}Name@{UB}
+
+    RequestString [STRING] [TEXT] [TITLE] [NOGADS] [WIDTH] [SAFE] [PERSIST]
+                  [ENCRYPT] [COMPARE] [PUBSCREEN]
+
+
+@{B}Übersicht@{UB}
+
+    STRING, TEXT/K, TITLE/K, NOGADS/S, WIDTH/N, SAFE/S, PERSIST/S,
+    ENCRYPT/S, COMPARE/K, PUBSCREEN/K
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Zeigt einen Requester mit einem Texteingabefeld für eine Eingabe des
+    Benutzers.
+
+
+@{B}Eingaben@{UB}
+
+    STRING     -- Anfänglicher Inhalt des Texteingabefelds.
+    TEXT       -- Beschriftungstext.
+    TITLE      -- Titel des Requesters. Fügt außerdem eine Titelleiste zum
+                  Verschieben, ein Schließ-Gadget und ein Tiefen-Gadget
+                  hinzu.
+    NOGADS     -- Unterdrückt die Gadgets, wenn das Argument TITLE
+                  angegeben ist.
+    WIDTH      -- Mindestbreite in Zeichen.
+    SAFE       -- Verbirgt die Eingabe durch "*".
+    PERSIST    -- Intuition ist blockiert, bis der Requester beendet wird.
+    ENCRYPT    -- Verschlüsselt das Ergebnis vor der Rückgabe. Dazu muss
+                  eine der folgenden Umgebungsvariablen gesetzt sein:
+                  USER, USERNAME oder LOGIN.
+    COMPARE    -- Ist die eingegebene Zeichenkette nicht gleich dem
+                  Argument von COMPARE, wird WARN zurückgegeben.
+    PUBSCREEN  -- Öffnet den Requester auf dem angegebenen öffentlichen
+                  Bildschirm.
+
+
+@{B}Fehler@{UB}
+    PERSIST funktioniert nicht immer.
+    WIDTH ist nicht implementiert.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

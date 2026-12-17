@@ -1,0 +1,55 @@
+@DATABASE MakeLink.guide
+
+@$VER: MakeLink.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "MakeLink"
+
+@{B}Nome@{UB}
+
+    MakeLink
+
+
+@{B}Sinopse@{UB}
+
+    FROM/A, TO/A, HARD/S, FORCE/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Cria uma ligação a um ficheiro.
+
+
+@{B}Entradas@{UB}
+
+    FROM   --  O nome da ligação
+    TO     --  O nome do ficheiro ou directório para onde aponta a ligação
+    HARD   --  Se for indicado, a ligação é uma ligação física; por
+               omissão é criada uma ligação simbólica
+    FORCE  --  Permitir que uma ligação física aponte para um directório
+
+
+@{B}Resultado@{UB}
+
+    Códigos de erro DOS padrão.
+
+
+@{B}Exemplo@{UB}
+
+    Makelink ls C:List
+     Cria um ficheiro 'ls' com uma ligação simbólica para o comando
+     'List' em C:.
+
+
+@{B}Notas@{UB}
+
+    Nem todos os sistemas de ficheiros suportam ligações.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

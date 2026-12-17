@@ -1,0 +1,40 @@
+@DATABASE Fault.guide
+
+@$VER: Fault.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Fault"
+
+@{B}Nom@{UB}
+    Fault
+
+
+@{B}Format@{UB}
+    Fault <error number>
+
+
+@{B}Synopsis@{UB}
+    NUMBERS/N/M
+
+
+@{B}Emplacement@{UB}
+    C:
+
+
+@{B}Fonction@{UB}
+    Fault affiche le message correspondant au numéro d'erreur indiqué.
+    Vous pouvez donner plusieurs numéros d'erreur à la fois, mais ils
+    doivent être séparés par des espaces.
+
+
+@{B}Exemple@{UB}
+
+    1.SYS:> Fault 205
+    Fault 205: object not found
+
+        Ceci vous indique que le code d'erreur 205 signifie qu'un objet
+        du disque est introuvable.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

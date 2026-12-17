@@ -1,0 +1,60 @@
+@DATABASE Prompt.guide
+
+@$VER: Prompt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Prompt"
+
+@{B}Nom@{UB}
+
+    Prompt
+
+
+@{B}Synopsis@{UB}
+
+    PROMPT
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Définit l'invite du Shell en cours.
+
+
+@{B}Paramètres@{UB}
+
+    PROMPT  --  L'invite à définir, sous forme de chaîne. Les commandes
+                suivantes peuvent être utilisées, dans le style de
+                printf.
+
+                N  --  numéro du CLI
+                S  --  nom du répertoire courant
+                R  --  code de retour de la dernière opération
+
+                Si aucune invite n'est indiquée, "%N.%S> " est utilisé
+                par défaut.
+
+
+@{B}Résultat@{UB}
+
+    Codes de retour DOS standard.
+
+
+@{B}Exemple@{UB}
+
+    Prompt "Oepir Risti.%N> " donne :
+
+    Oepir Risti.10>      (si le numéro du CLI était 10)
+
+
+@{B}Voir aussi@{UB}
+
+    dos.library/SetPrompt()
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

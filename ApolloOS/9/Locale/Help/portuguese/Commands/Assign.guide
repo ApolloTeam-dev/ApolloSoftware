@@ -1,0 +1,71 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Nome@{UB}
+
+    Assign [(nome):] [{(destino)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Sinopse@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    ASSIGN cria uma referência a um ficheiro ou directório. A referência
+    é um nome de dispositivo lógico, o que torna muito cómodo indicar
+    objectos atribuídos através da referência em vez dos seus caminhos.
+
+    Se forem indicados os argumentos NAME e TARGET, ASSIGN atribui o nome
+    lógico indicado ao destino especificado. Se o NAME indicado já
+    estiver atribuído a um ficheiro ou directório, o novo destino
+    substitui o anterior. Deve ser incluído um sinal de dois pontos a
+    seguir ao argumento NAME.
+
+    Se for indicado apenas o argumento NAME, todos os assigns desse NAME
+    são removidos. Se não for indicado nenhum argumento, são listados
+    todos os assigns lógicos.
+
+
+@{B}Entradas@{UB}
+
+    NAME      --  o nome que deve ser atribuído a um ficheiro ou directório
+    TARGET    --  um ou mais ficheiros ou directórios aos quais atribuir
+                  o NAME
+    LIST      --  listar todos os assigns feitos
+    EXISTS    --  mostrar o destino do assign indicado. Se NAME não
+                  estiver atribuído, define o indicador de condição como
+                  WARN
+    DISMOUNT  --  remover o volume ou dispositivo NAME da lista DOS
+    DEFER     --  fazer um ASSIGN a um caminho ou directório que não
+                  precisa de existir no momento da atribuição. Na primeira
+                  vez que NAME é referido, NAME é ligado ao objecto
+    PATH      --  o caminho é atribuído com um assign não vinculativo.
+                  Isto significa que o assign é reavaliado sempre que se
+                  faz uma referência a NAME. Tal como com DEFER, o caminho
+                  não precisa de existir quando o comando ASSIGN é
+                  executado
+    ADD       --  não substituir um assign, mas acrescentar outro objecto
+                  a um NAME (multi-assigns)
+    PREPEND   --  como ADD, mas coloca o assign no início da lista
+    REMOVE    --  remover um ASSIGN
+    VOLS      --  mostrar os volumes atribuídos no modo LIST
+    DIRS      --  mostrar os directórios atribuídos no modo LIST
+    DEVICES   --  mostrar os dispositivos atribuídos no modo LIST
+
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

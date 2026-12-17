@@ -1,0 +1,26 @@
+@DATABASE Beep.guide
+
+@$VER: Beep.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Beep"
+
+@{B}Nazwa@{UB}
+    Beep
+
+
+@{B}Format@{UB}
+    Beep
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    BEEP wydaje sygnaî dúwiëkowy za pomocâ funkcji Intuition
+    DisplayBeep(NULL).
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

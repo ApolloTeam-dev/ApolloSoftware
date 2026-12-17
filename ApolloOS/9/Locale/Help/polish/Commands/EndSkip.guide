@@ -1,0 +1,29 @@
+@DATABASE EndSkip.guide
+
+@$VER: EndSkip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "EndSkip"
+
+@{B}Nazwa@{UB}
+
+    EndSkip
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Koïczy blok pomijania (Skip) w skrypcie.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Skip, Lab
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

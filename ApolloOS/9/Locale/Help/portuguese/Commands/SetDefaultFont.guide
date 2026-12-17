@@ -1,0 +1,48 @@
+@DATABASE SetDefaultFont.guide
+
+@$VER: SetDefaultFont.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDefaultFont"
+
+@{B}Nome@{UB}
+
+    SetDefaultFont
+
+
+@{B}Sinopse@{UB}
+
+    FONTNAME/A,FONTSIZE/N/A,SCREEN/S
+
+
+@{B}Localização@{UB}
+
+   C:
+
+
+@{B}Função@{UB}
+
+    Define o tipo de letra predefinido do sistema/do écran
+
+
+@{B}Entradas@{UB}
+
+    FONTNAME  --  o nome do tipo de letra
+    FONTSIZE  --  o tamanho do tipo de letra
+    SCREEN    --  se for indicado, define o tipo de letra predefinido do
+                  écran; caso contrário, define o tipo de letra
+                  predefinido do sistema.
+
+
+@{B}Exemplo@{UB}
+
+    SetDefaultFont ttcourier 12
+
+
+@{B}Notas@{UB}
+    O tipo de letra predefinido do sistema tem de ser de espaçamento fixo
+    (não proporcional)
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

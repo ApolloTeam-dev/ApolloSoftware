@@ -1,0 +1,51 @@
+@DATABASE Version.guide
+
+@$VER: Version.guide 1.0 (14.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Version"
+
+@{B}Nazwa@{UB}
+
+    Version [<library|device|file>] [<version #>] [<revision #>] [FILE] [FULL] [RES]
+
+
+@{B}Skîadnia@{UB}
+
+    NAME/M,MD5SUM/S,VERSION/N,REVISION/N,FILE/S,FULL/S,RES/S,ARCH/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+Wypisuje lub sprawdza informacje o wersji i rewizji pliku, biblioteki
+lub urzâdzenia.
+
+
+@{B}Argumenty@{UB}
+
+NAME      -- nazwa sprawdzanego pliku, biblioteki lub urzâdzenia. Jeôli
+             nie podano, wypisywana jest wersja i rewizja Kickstartu.
+MD5SUM    -- oblicza skrót wiadomoôci (MD5)
+VERSION   -- sprawdza wersjë i zwraca kod bîëdu 5 (WARN), jeôli wersja
+             pliku jest niûsza.
+REVISION  -- sprawdza rewizjë i zwraca kod bîëdu 5 (WARN), jeôli
+             rewizja pliku jest niûsza.
+FILE      -- odczytuje z pliku, ignorujâc aktualnie zaîadowane
+             biblioteki i urzâdzenia
+FULL      -- wypisuje dodatkowe informacje
+RES       -- pobiera wersjë poleceï rezydentnych
+ARCH      -- wyôwietla informacje o architekturze pliku
+
+
+@{B}Uwagi@{UB}
+Jeôli znacznik wersji koïczy sië spacjâ i znakiem dolara, moûna uûyê
+uniksowego polecenia ident.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

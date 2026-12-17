@@ -1,0 +1,56 @@
+@DATABASE Delete.guide
+
+@$VER: Delete.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Delete"
+
+@{B}Nombre@{UB}
+
+Delete
+
+
+@{B}Sinopsis@{UB}
+
+Delete { (nombre | patrón) } [ALL] [QUIET] [FORCE]
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+Borra archivos y directorios. Se pueden borrar varios archivos y
+directorios indicándolos por separado o con comodines. Para interrumpir un
+borrado múltiple, pulse CTRL-C. Delete informa al usuario de los archivos
+que no ha podido borrar.
+    Delete no puede borrar directorios que no estén vacíos, a menos que
+se use la opción ALL. Para que no se muestren los nombres de los archivos
+y directorios mientras se borran, use la opción QUIET. Si el bit de
+protección 'd' de un archivo o directorio está desactivado, no se puede
+borrar a menos que se use la opción FORCE.
+
+
+@{B}Entradas@{UB}
+
+FILE/M/A  --  archivos o directorios que se borran (puede contener
+              patrones)
+ALL/S     --  borra los directorios de forma recursiva
+QUIET/S   --  no muestra qué archivos/directorios se han borrado
+FORCE/S   --  borra archivos/directorios aunque estén protegidos contra
+              borrado
+
+
+@{B}Ejemplo@{UB}
+
+Delete RAM:T/#? ALL FORCE
+
+Borra de forma recursiva todos los directorios y archivos del directorio
+RAM:T, aunque estén protegidos contra borrado.
+
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

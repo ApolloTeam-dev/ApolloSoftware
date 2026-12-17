@@ -1,0 +1,35 @@
+@DATABASE ASCIITable.guide
+
+@$VER: ASCIITable.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ASCIITable"
+
+@{B}Naam@{UB}
+
+    ASCIITable
+
+
+@{B}Syntaxis@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Locatie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Functie@{UB}
+
+    Plaatst tekens vanuit een grafische interface op het klembord
+
+
+@{B}Invoer@{UB}
+
+    CX_PRIORITY  --  Prioriteit van de ASCIITable-broker
+    CX_POPKEY    --  Sneltoetscombinatie voor ASCIITable
+    CX_POPUP     --  Venster verschijnt bij het starten
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

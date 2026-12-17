@@ -1,0 +1,86 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Nome@{UB}
+
+    Cut
+
+
+@{B}Formato@{UB}
+
+    CUT <texto> [CHAR <intervalo> | WORD <intervalo> [SEPARATOR <texto>] ]
+
+
+@{B}Modelo@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Localização@{UB}
+
+    SYS:C
+
+
+@{B}Função@{UB}
+
+    Extrai alguns caracteres ou palavras de um texto.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno DOS padrão.
+
+
+@{B}Notas@{UB}
+
+    Os argumentos CHAR (carácter) e WORD (palavra) permitem definir uma
+    posição inicial e uma posição final no texto original. As palavras são
+    textos separados por um SEPARATOR (por omissão, um espaço (" ")), que
+    também pode ser um texto.
+
+    O intervalo de posições é indicado com números no formato "P1-P2", em
+    que "P1" é a posição do primeiro carácter (ou palavra) a extrair do
+    texto original, "-" é o hífen (sinal de menos) e "P2" é a posição do
+    último carácter (ou palavra) a extrair.
+
+    Se for indicada apenas uma posição, é extraído apenas um carácter (ou
+    palavra), a não ser que também seja indicado o hífen: P- extrai um
+    texto que começa no carácter (ou palavra) na posição P do texto
+    original e vai até ao fim, e -P extrai um texto que começa no início
+    do texto original e termina no carácter (ou palavra) na posição P do
+    texto original.
+
+EXEMPLOS
+
+    Exemplo 1:
+    > Cut "A dummy sentence" CHAR 7
+    y
+    extrai um carácter.
+
+    Exemplo 2:
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    extrai do carácter 6 ao 12.
+
+    Exemplo 3:
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    extrai do carácter 1 ao 7 sem indicar a posição inicial.
+
+    Exemplo 4:
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    extrai desde o carácter 12 do texto até ao fim.
+
+    Exemplo 5:
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    extrai a segunda palavra (com um separador definido pelo utilizador).
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

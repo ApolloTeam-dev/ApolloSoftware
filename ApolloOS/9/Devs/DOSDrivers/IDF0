@@ -1,0 +1,11 @@
+/* ApolloOS R10: no FileSystem line, the default FFS handler (the ROM afs
+   handler is resident as "FastFileSystem"; "afs-handler" does not exist) */
+Device         = diskimage.device
+Unit           = 0
+BlockSize      = 512
+Surfaces       = 2
+BlocksPerTrack = 11
+LowCyl         = 0
+HighCyl        = 79
+Reserved       = 2
+Activate       = 1

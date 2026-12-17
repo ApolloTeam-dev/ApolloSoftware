@@ -1,0 +1,20 @@
+ApolloOS, the default theme of ApolloOS R10.
+
+It has no window decorator, no button images and no Zune settings of its
+own: windows keep Intuition's own frames and MUI programs keep your Zune
+settings (Prefs/Zune). Choose another theme in Prefs/Appearance; it shows
+after a reboot.
+
+THEME: points to the chosen theme, THEMEIMAGES: to its button images in
+the chosen size (THEME:Images/<size>pt): AROS programs and Zune classes
+load them from there (Save, Use, Cancel). This theme has none: the
+buttons are plain text buttons, as under MUI 5, and a missing image is
+simply not found.
+
+Preview.png is what Prefs/Appearance shows for this theme: Intuition's
+own frames, shot on a V4 (ApolloOS R10 tools/tests/amiga/PreviewScene).
+
+The other themes come from AROS (AROS Public License, see
+SYS:Licences). With a theme that has rounded title bar corners
+(AROSDefault, AmigaOS4.x, DarkEnder, Darkness, MacOSX-Lion, Xstream),
+opaque window dragging is slower than with this one.

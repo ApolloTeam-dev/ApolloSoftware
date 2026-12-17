@@ -1,0 +1,48 @@
+@DATABASE Identify.guide
+
+@$VER: Identify.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Identify"
+
+@{B}Nazwa@{UB}
+
+    Identify
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/M/A, VERBOSE/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Rozpoznaje typ pliku lub katalogu
+
+
+@{B}Argumenty@{UB}
+
+    FILE     --  plik do rozpoznania
+    VERBOSE  --  wîâcza szczegóîowe komunikaty
+
+
+@{B}Przykîad@{UB}
+
+    > Identify S:Startup-Sequence
+    S:Startup-Sequence:     Text/ascii
+
+    (Rozpoznaje startup-sequence jako plik tekstowy.)
+
+
+@{B}Zobacz takûe@{UB}
+
+    AddDatatypes
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

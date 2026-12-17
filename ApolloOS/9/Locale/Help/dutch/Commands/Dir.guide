@@ -1,0 +1,63 @@
+@DATABASE Dir.guide
+
+@$VER: Dir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Dir"
+
+@{B}Naam@{UB}
+
+Dir [(dir | pattern)] [OPT A | I | D | F] [ALL] [DIRS] [FILES] [INTER]
+
+
+
+@{B}Syntaxis@{UB}
+
+DIR,OPT/K,ALL/S,DIRS/S,FILES/S,INTER/S
+
+
+@{B}Locatie@{UB}
+
+C:
+
+
+@{B}Functie@{UB}
+
+DIR toont de bestanden en directory's in de huidige of de opgegeven
+directory. Eerst worden de directory's getoond, daarna de bestanden in
+alfabetische volgorde in twee kolommen. Met CTRL-C breekt u de
+directorylijst af.
+
+
+
+@{B}Invoer@{UB}
+
+ALL    --  Toont alle subdirectory's en hun bestanden recursief.
+DIRS   --  Toont alleen directory's.
+FILES  --  Toont alleen bestanden.
+INTER  --  Start de interactieve modus.
+
+           De interactieve modus stopt na elke naam en toont een
+           vraagteken waarop u commando's kunt invoeren. Deze
+           commando's zijn:
+
+           Return      --  Naar het volgende bestand of de volgende
+                           directory.
+           E/ENTER     --  Opent een directory.
+           B/BACK      --  Gaat één directoryniveau terug.
+           DEL/DELETE  --  Verwijdert een bestand of een lege directory.
+           T/TYPE      --  Toont de inhoud van een bestand.
+           C/COM       --  Gebruikt het bestand of de directory als
+                           invoer voor een DOS-commando (dat na de C of
+                           COM wordt opgegeven, of later apart).
+           Q/QUIT      --  Verlaat de interactieve modus.
+
+
+@{B}Bekende fouten@{UB}
+
+De interactieve modus werkt nog niet volledig. Hij loopt alleen stap voor
+stap door de directory.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

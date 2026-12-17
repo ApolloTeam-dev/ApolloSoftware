@@ -1,0 +1,35 @@
+@DATABASE CD.guide
+
+@$VER: CD.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CD"
+
+@{B}Naam@{UB}
+
+    CD
+
+
+@{B}Syntaxis@{UB}
+
+    DIR
+
+
+@{B}Locatie@{UB}
+
+    C:
+       
+
+@{B}Functie@{UB}
+
+    Zonder argument toont het de naam van de huidige directory.
+    Met argument wijzigt het de huidige directory.
+    
+
+@{B}Invoer@{UB}
+
+    DIR -- pad dat de nieuwe huidige directory wordt
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

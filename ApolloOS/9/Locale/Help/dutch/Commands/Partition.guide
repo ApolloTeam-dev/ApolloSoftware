@@ -1,0 +1,112 @@
+@DATABASE Partition.guide
+
+@$VER: Partition.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Partition"
+
+@{B}Naam@{UB}
+
+    Partition
+
+
+@{B}Syntaxis@{UB}
+
+    DEVICE, UNIT/N, SYSSIZE/K/N, SYSTYPE/K, SYSNAME/K, WORKSIZE/K/N,
+    MAXWORK/S, WORKTYPE/K, WORKNAME/K, WIPE/S, FORCE/S, QUIET/S, RDB/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Partition maakt een of twee AROS-partities aan op een opgegeven
+    schijf. Bestaande partities blijven behouden, tenzij de optie WIPE is
+    opgegeven (of er een ernstige bug optreedt, waarvoor wij geen
+    verantwoordelijkheid nemen). Partities die met dit commando zijn
+    aangemaakt, moeten worden geformatteerd voordat ze bruikbaar zijn.
+
+    Standaard wordt één SFS-systeempartitie aangemaakt die zo veel
+    mogelijk vrije ruimte gebruikt. Met het argument SYSSIZE kunt u een
+    kleinere grootte kiezen. Om ook een Work-partitie aan te maken, moet
+    daarnaast WORKSIZE of MAXWORK worden opgegeven. Met het argument
+    WORKSIZE geeft u de grootte van de Work-partitie op; de schakelaar
+    MAXWORK maakt de Work-partitie zo groot mogelijk.
+
+    De bestandssystemen voor de System- en Work-partitie kunt u opgeven
+    met respectievelijk de argumenten SYSTYPE en WORKTYPE. De beschikbare
+    keuzes zijn "SFS" (Smart Filesystem, de standaard) en "FFSIntl" (het
+    traditionele zogeheten Fast Filesystem).
+
+    De DOS-apparaatnamen voor de System- en Work-partitie kunt u opgeven
+    met respectievelijk de argumenten SYSNAME en WORKNAME. Standaard zijn
+    dat DH0 en DH1.
+
+    Wilt u op de schijf waarop u dit commando uitvoert alleen AROS
+    gebruiken, dan kunt u de optie WIPE opgeven; die vernietigt alle
+    bestaande partities op de schijf. Wees heel voorzichtig met deze
+    optie: ze verwijdert alle andere besturingssystemen en gegevens op de
+    schijf, en kan rampzalig zijn als per ongeluk de verkeerde schijf
+    wordt gepartitioneerd.
+
+    Als de schijf nog geen uitgebreide partitie bevat, wordt er een
+    aangemaakt in het grootste beschikbare gebied met vrije ruimte. De
+    AROS-partities worden daarbinnen als logische partitie aangemaakt.
+    Zo wordt het toevoegen van verdere partities eenvoudiger.
+
+
+@{B}Invoer@{UB}
+
+    DEVICE -- Naam van de device driver (standaard scsi.device)
+    UNIT -- Het unitnummer van de schijf (standaard 0; bij scsi.device
+        is dat de primary master)
+    SYSSIZE -- De grootte van de System-partitie (opstartpartitie) in
+        megabytes.
+    SYSTYPE -- Het bestandssysteem voor de systeempartitie: "SFS" (de
+        standaard) of "FFSIntl".
+    SYSNAME -- De naam voor de systeempartitie (standaard DH0).
+    WORKSIZE -- De grootte van de Work-partitie (tweede partitie) in
+        megabytes. Voor deze optie moet ook SYSSIZE worden opgegeven.
+    MAXWORK -- Maakt de Work-partitie zo groot mogelijk. Voor deze optie
+        moet ook SYSSIZE worden opgegeven.
+    WORKTYPE -- Het bestandssysteem voor de Work-partitie: "SFS" (de
+        standaard) of "FFSIntl".
+    WORKNAME -- De naam voor de Work-partitie (standaard DH1).
+    WIPE -- Vernietigt alle andere partities op de schijf, ook die van
+        andere besturingssystemen (LET OP!).
+    FORCE -- Vraagt niet om bevestiging voordat de schijf wordt
+        gepartitioneerd.
+    QUIET -- Geeft geen uitvoer. Deze optie kan alleen worden gebruikt
+        als ook FORCE is opgegeven.
+    RDB -- Maakt alleen RDB-partities aan; er worden geen MBR- of
+        EBR-partities aangemaakt.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Partition scsi.device 1 SYSSIZE 200 MAXWORK
+
+
+@{B}Opmerkingen@{UB}
+
+    HDToolBox gebruiken in plaats van dit commando kan soms veiliger zijn,
+    omdat het laat zien waar de partities op de schijf komen voordat de
+    wijzigingen naar de schijf worden geschreven. HDToolBox kan echter
+    onbetrouwbaar zijn.
+
+
+@{B}Zie ook@{UB}
+    
+    Sys:System/Format, SFSFormat
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

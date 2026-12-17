@@ -1,0 +1,48 @@
+@DATABASE Avail.guide
+
+@$VER: Avail.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Avail"
+
+@{B}Nome@{UB}
+
+    Avail [CHIP | FAST | TOTAL | FLUSH] [H | HUMAN]
+
+
+@{B}Sinossi@{UB}
+
+    CHIP/S, FAST/S, TOTAL/S, FLUSH/S, H=HUMAN/S        
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Fornisce un riepilogo dell'utilizzo e della disponibilità di memoria
+    nel sistema. Per liberare la memoria inutilizzata che potrebbe essere
+    ancora allocata (librerie, device, font e simili presenti in memoria
+    ma attualmente non in uso), usare l'opzione FLUSH.
+
+
+@{B}Parametri@{UB}
+
+    CHIP   --  mostra solo la memoria "chip"
+    FAST   --  mostra solo la memoria "fast"
+    TOTAL  --  mostra informazioni sulla memoria indipendentemente dal tipo
+    FLUSH  --  rimuove gli elementi non necessari presenti in memoria
+    HUMAN  --  visualizza valori più leggibili (gigabyte come "G",
+               megabyte come "M", kilobyte come "K")
+
+
+@{B}Note@{UB}
+
+    La memoria "chip" e "fast" è legata ai computer Amiga e potrebbe
+    non essere applicabile alla propria piattaforma hardware.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

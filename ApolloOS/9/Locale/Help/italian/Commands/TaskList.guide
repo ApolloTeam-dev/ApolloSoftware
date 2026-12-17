@@ -1,0 +1,29 @@
+@DATABASE TaskList.guide
+
+@$VER: TaskList.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "TaskList"
+
+@{B}Nome@{UB}
+
+    TaskList
+
+
+@{B}Sinossi@{UB}
+
+    (N/D)
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Visualizza un elenco di tutti i task.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

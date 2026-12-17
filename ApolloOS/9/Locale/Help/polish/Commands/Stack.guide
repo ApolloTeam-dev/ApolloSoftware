@@ -1,0 +1,31 @@
+@DATABASE Stack.guide
+
+@$VER: Stack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Stack"
+
+@{B}Nazwa@{UB}
+    Stack
+
+
+@{B}Format@{UB}
+    Stack [[SIZE] (stack size)]
+
+
+@{B}Skîadnia@{UB}
+    SIZE/N
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    Stack ustawia domyôlny rozmiar stosu bieûâcego Shella. Jest to
+    rozmiar stosu poleceï uruchamianych z tego Shella. Jeôli uûyjesz
+    Stack bez argumentów, zostanie wypisany bieûâcy rozmiar stosu.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

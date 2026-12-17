@@ -1,0 +1,63 @@
+@DATABASE Pipe.guide
+
+@$VER: Pipe.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Pipe"
+
+@{B}Nazwa@{UB}
+
+    Pipe <command>
+
+
+@{B}Skîadnia@{UB}
+
+    COMMAND/F
+
+
+@{B}Poîoûenie@{UB}
+
+   C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Dzieli COMMAND na fragmenty przy uûyciu zmiennych ôrodowiskowych
+    _pchar i _mchar.
+
+    W miejscu wystâpienia _pchar polecenia po obu stronach sâ îâczone
+    przez PIPE: - z Output() lewej strony do Input() prawej strony.
+
+    W miejscu wystâpienia _mchar polecenia sâ wykonywane kolejno, bez
+    PIPE: pomiëdzy nimi, a Input() i Output() pochodzâ z terminala.
+
+
+@{B}Argumenty@{UB}
+
+    COMMAND -- polecenie do wykonania
+
+
+@{B}Przykîad@{UB}
+
+    > set _pchar "|"
+    > set _mchar ";"
+    > echo Hello ; echo World
+    Hello
+    World
+    > Type S:Startup-Sequence | Sort
+
+
+@{B}Uwagi@{UB}
+
+    Zmienne ôrodowiskowe "_pchar" i "_mchar" okreôlajâ, gdzie podzieliê
+    polecenie i jakâ czynnoôê wykonaê.
+
+
+@{B}Bîëdy@{UB}
+
+    _pchar i _mchar sâ ograniczone do 2 znaków - dalsze znaki sâ
+    pomijane bez ostrzeûenia.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,25 @@
+@DATABASE Beep.guide
+
+@$VER: Beep.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Beep"
+
+@{B}Nome@{UB}
+    Beep
+
+
+@{B}Formato@{UB}
+    Beep
+
+
+@{B}Posizione@{UB}
+    C:
+
+
+@{B}Funzione@{UB}
+    BEEP emette un segnale tramite DisplayBeep(NULL) di Intuition.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

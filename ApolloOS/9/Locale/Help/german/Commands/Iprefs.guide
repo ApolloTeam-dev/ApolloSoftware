@@ -1,0 +1,40 @@
+@DATABASE Iprefs.guide
+
+@$VER: Iprefs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Iprefs"
+
+@{B}Name@{UB}
+
+    Iprefs
+
+
+@{B}Übersicht@{UB}
+
+    (N/A)
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+Initialisiert beim Systemstart die Voreinstellungsdateien.
+
+
+@{B}Hinweise@{UB}
+Dieser Befehl wird beim Systemstart von der Skriptdatei
+s:startup-sequence ausgeführt. Danach wird er also eigentlich nicht
+mehr gebraucht.
+
+
+@{B}Siehe auch@{UB}
+
+Decoration
+    
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

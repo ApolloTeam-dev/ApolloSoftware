@@ -1,0 +1,52 @@
+@DATABASE Help.guide
+
+@$VER: Help.guide 1.0 (10.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Help"
+
+@{B}Naam@{UB}
+
+    Help name (section)
+
+
+@{B}Syntaxis@{UB}
+
+    NAME, SECTION
+
+
+@{B}Locatie@{UB}
+
+    SYS:Utilities
+
+
+@{B}Functie@{UB}
+
+    Toont hulpinformatie over commando's en systeemprogramma's.
+    De helpbestanden staan in HELP:dutch, met een subdirectory voor
+    elke sectie. Het programma "Multiview" wordt gebruikt om de
+    guide-bestanden te tonen. Als NAME noch SECTION is opgegeven, wordt
+    een indexpagina getoond.
+
+
+@{B}Invoer@{UB}
+
+    NAME    --  de naam van het commando of programma waarvan u de hulp
+                wilt bekijken. Hoofdletters en kleine letters maken in de
+                naam niet uit.
+    SECTION --  de sectie waarin het helpdocument wordt gezocht. Op dit
+                moment zijn "commands" en "system" beschikbaar. Als u
+                geen sectie opgeeft, worden alle beschikbare secties
+                doorzocht. Hoofdletters en kleine letters maken in de
+                sectie niet uit.
+
+
+@{B}Voorbeeld@{UB}
+
+    Help dir
+    Help dir commands
+    Help help
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

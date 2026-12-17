@@ -1,0 +1,63 @@
+@DATABASE FailAt.guide
+
+@$VER: FailAt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "FailAt"
+
+@{B}Nazwa@{UB}
+    FailAt
+
+
+@{B}Format@{UB}
+    FailAt <limit>
+
+
+@{B}Skîadnia@{UB}
+    RCLIM/N
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    FailAt ustawia graniczny kod powrotu bieûâcego skryptu Shell. Jeôli
+    którekolwiek polecenie zwróci kod bîëdu równy tej wartoôci lub
+    wyûszy, skrypt zostanie przerwany.
+
+    Typowe kody bîëdów:
+        0   - Brak bîëdu
+        5   - Ostrzeûenie
+        10  - Bîâd
+        20  - Awaria
+
+    Zwykîa wartoôê granicznego kodu powrotu to 10.
+
+
+@{B}Przykîad@{UB}
+    Jeôli skrypt zawiera polecenia
+
+        Copy RAM:SomeFile DF0:
+        Echo "Done!"
+
+    a plik RAM:SomeFile nie istnieje, polecenie Copy zwróci:
+
+        Copy: object not found
+        Copy: returned with error code 20
+
+    i skrypt zostanie przerwany. Jeôli jednak dodasz polecenie
+
+        FailAt 21
+
+    to skrypt wykona sië do koïca, poniewaû kod powrotu polecenia Copy
+    jest mniejszy od granicznego kodu powrotu.
+
+
+@{B}Uwagi@{UB}
+    Jeôli to polecenie zostanie wywoîane w skrypcie uruchomionym z innego
+    skryptu, nowy poziom bîëdu zostanie przejëty przez skrypt nadrzëdny.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

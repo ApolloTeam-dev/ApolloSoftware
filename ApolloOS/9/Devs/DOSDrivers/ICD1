@@ -1,0 +1,12 @@
+FileSystem     = L:cdrom-handler
+Device         = diskimage.device
+Unit           = 5
+BlockSize      = 2048
+Surfaces       = 1
+BlocksPerTrack = 0
+LowCyl         = 0
+HighCyl        = 0
+Reserved       = 0
+Activate       = 1
+Stacksize      = 10000
+Control        = "R J ML"   /* CDVDFS: Rock Ridge, Joliet, mixed case (as legacy CD0) */

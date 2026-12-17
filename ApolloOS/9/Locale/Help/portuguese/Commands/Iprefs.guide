@@ -1,0 +1,39 @@
+@DATABASE Iprefs.guide
+
+@$VER: Iprefs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Iprefs"
+
+@{B}Nome@{UB}
+
+    Iprefs
+
+
+@{B}Sinopse@{UB}
+
+    (N/A)
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+Inicializa os ficheiros de preferências no arranque.
+
+
+@{B}Notas@{UB}
+Este comando é executado no arranque pelo ficheiro de script
+s:startup-sequence. Por isso, não é realmente necessário usá-lo depois.
+
+
+@{B}Ver também@{UB}
+
+Decoration
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,40 @@
+@DATABASE Decoration.guide
+
+@$VER: Decoration.guide 1.0 (13.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Decoration"
+
+@{B}Nombre@{UB}
+
+    Decoration
+
+
+@{B}Sinopsis@{UB}
+
+    (N/A)
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Permite aspectos (skins) definibles por el usuario para las ventanas,
+    los menús y los gadgets de Intuition.
+    
+
+@{B}Notas@{UB}
+
+    Debe iniciarse antes de Wanderer, normalmente en S:startup-sequence
+    
+
+@{B}Véase también@{UB}
+
+    IPREFS
+    
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

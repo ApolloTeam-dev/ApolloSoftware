@@ -1,0 +1,35 @@
+@DATABASE CD.guide
+
+@$VER: CD.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CD"
+
+@{B}Nome@{UB}
+
+    CD
+
+
+@{B}Sinossi@{UB}
+
+    DIR
+
+
+@{B}Posizione@{UB}
+
+    C:
+       
+
+@{B}Funzione@{UB}
+
+    Senza argomenti mostra il nome della directory corrente.
+    Con un argomento cambia la directory corrente.
+    
+
+@{B}Parametri@{UB}
+
+    DIR -- percorso da impostare come directory corrente
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

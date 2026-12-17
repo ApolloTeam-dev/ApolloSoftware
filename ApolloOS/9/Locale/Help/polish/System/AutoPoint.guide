@@ -1,0 +1,40 @@
+@DATABASE AutoPoint.guide
+
+@$VER: AutoPoint.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AutoPoint"
+
+
+@{B}Nazwa@{UB}
+
+    AutoPoint
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K, LAG/S
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Automatycznie aktywuje okno znajdujâce sië pod wskaúnikiem myszy.
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet programu typu commodity
+
+    LAG  --  Czeka na nastëpne zdarzenie zegara przed aktywacjâ okna
+
+    MIDMOUSEPREVENTSACTIVATION  --  Nie aktywuje okna pod wskaúnikiem
+                                    myszy, gdy wciôniëty jest ôrodkowy
+                                    przycisk myszy
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

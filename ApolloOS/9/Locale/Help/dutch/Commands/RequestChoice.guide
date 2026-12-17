@@ -1,0 +1,81 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Naam@{UB}
+
+    RequestChoice
+
+
+@{B}Syntaxis@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Geeft AmigaDOS-scripts toegang tot de functie EasyRequest() voor
+    invoer.
+
+
+@{B}Invoer@{UB}
+
+    TITLE       - De tekst in de titelbalk van de requester.
+
+    BODY        - De tekst in de hoofdtekst van de requester.
+
+    GADGETS     - De tekst voor elk van de knoppen.
+
+    PUBSCREEN   - De naam van het publieke scherm waarop de requester
+                  wordt geopend.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        Dit spreekt voor zich, behalve de "*N". Die is het equivalent
+        van '\n' in C en geeft een nieuwe regel in de hoofdtekst van de
+        requester. Deze requester wordt op het Workbench-scherm geopend.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Dit doet precies hetzelfde als hierboven, behalve dat de
+        requester op het publieke scherm van Directory Opus wordt
+        geopend.
+
+
+@{B}Opmerkingen@{UB}
+
+    Gebruik *n of *N voor een nieuwe regel in de hoofdtekst van de
+    requester.
+
+    Gebruik *" voor een aanhalingsteken in de hoofdtekst van de
+    requester.
+
+    In het CLI-sjabloon is de optie GADGETS altijd verplicht; dit wijkt
+    af van het oorspronkelijke programma. Zo hoeven we niet te
+    controleren of de gadgets zijn opgegeven.
+
+
+@{B}Zie ook@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,47 @@
+@DATABASE Reboot.guide
+
+@$VER: Reboot.guide 1.0 (16.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Reboot"
+
+@{B}Name@{UB}
+
+    Reboot
+
+
+@{B}Übersicht@{UB}
+
+    COLD/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Startet den Rechner neu
+
+
+@{B}Eingaben@{UB}
+
+    COLD --  führt einen Kaltstart (vollständigen Neustart) des Rechners
+             durch. Andernfalls wird nur AROS neu gestartet.
+
+
+@{B}Hinweise@{UB}
+
+    Alle Programme und Daten im Speicher gehen verloren, und jeder
+    Zugriff auf Datenträger wird beendet. Vergewissern Sie sich, dass Ihr
+    Rechner gerade nicht auf einen Datenträger zugreift.
+
+
+@{B}Siehe auch@{UB}
+
+    Shutdown
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

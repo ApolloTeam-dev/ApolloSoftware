@@ -1,0 +1,45 @@
+@DATABASE Join.guide
+
+@$VER: Join.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Join"
+
+@{B}Nome@{UB}
+
+Join [FILE] {(file | pattern)} AS|TO (filename)
+
+
+@{B}Sinopse@{UB}
+
+FILE/M/A,AS=TO/K/A
+
+
+@{B}Localização@{UB}
+
+C:
+
+
+@{B}Função@{UB}
+
+O Join cria um único ficheiro grande a partir de todos os ficheiros
+indicados, juntando-os pela ordem dada. O ficheiro de destino não pode ter
+o mesmo nome que nenhum dos ficheiros de origem. Tem de indicar um nome
+para o ficheiro de destino. Os ficheiros originais não são alterados.
+Pode juntar qualquer número de ficheiros numa só operação.
+
+
+@{B}Entradas@{UB}
+
+FILE   --  ficheiros a juntar
+TO=AS  --  o nome do ficheiro combinado
+
+
+@{B}Exemplo@{UB}
+
+Join Text1.doc Text2.doc AS Text.doc
+(Isto junta os dois ficheiros de texto num só.)
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

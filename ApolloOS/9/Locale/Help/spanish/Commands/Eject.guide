@@ -1,0 +1,35 @@
+@DATABASE Eject.guide
+
+@$VER: Eject.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eject"
+
+@{B}Nombre@{UB}
+    Eject <dispositivo>
+
+
+@{B}Sinopsis@{UB}
+    DEVICE/A
+
+
+@{B}Ubicación@{UB}
+   C:
+
+
+@{B}Función@{UB}
+    Expulsa el soporte de un dispositivo. No todos los tipos de
+    dispositivo admiten esta función.
+
+
+@{B}Entradas@{UB}
+    DEVICE  --  Nombre del dispositivo cuyo soporte se expulsa.
+
+
+@{B}Véase también@{UB}
+
+    Load
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,45 @@
+@DATABASE Join.guide
+
+@$VER: Join.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Join"
+
+@{B}Nazwa@{UB}
+
+Join [FILE] {(file | pattern)} AS|TO (filename)
+
+
+@{B}Skîadnia@{UB}
+
+FILE/M/A,AS=TO/K/A
+
+
+@{B}Poîoûenie@{UB}
+
+C:
+
+
+@{B}Dziaîanie@{UB}
+
+Join tworzy jeden duûy plik ze wszystkich podanych plików, îâczâc je
+w podanej kolejnoôci. Plik docelowy nie moûe mieê takiej samej nazwy
+jak którykolwiek z plików wejôciowych. Nazwë pliku docelowego trzeba
+podaê. Pliki oryginalne pozostajâ niezmienione. W jednej operacji
+moûna poîâczyê dowolnâ liczbë plików.
+
+
+@{B}Argumenty@{UB}
+
+FILE   --  pliki do poîâczenia
+TO=AS  --  nazwa poîâczonego pliku
+
+
+@{B}Przykîad@{UB}
+
+Join Text1.doc Text2.doc AS Text.doc
+(Îâczy dwa pliki tekstowe w jeden.)
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

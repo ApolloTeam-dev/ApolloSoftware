@@ -1,0 +1,59 @@
+@DATABASE Which.guide
+
+@$VER: Which.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Which"
+
+@{B}Name@{UB}
+
+    Which
+
+
+@{B}Übersicht@{UB}
+
+    FILE/A, NORES/S, RES/S, ALL/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Sucht ein bestimmtes Programm und gibt seinen Speicherort aus.
+    Residente Programme werden mit RES gekennzeichnet, sofern sie nicht
+    intern resident sind; dann werden sie mit INTERNAL gekennzeichnet.
+
+    Which durchsucht die residente Liste, das aktuelle Verzeichnis, die
+    Befehlspfade und die Zuweisung C:. Wird das Objekt nicht gefunden,
+    wird das Bedingungsflag auf WARN gesetzt, aber kein Fehler
+    ausgegeben.
+
+
+@{B}Eingaben@{UB}
+
+    FILE   --  der zu suchende Befehl
+    NORES  --  residente Programme nicht in die Suche einbeziehen
+    RES    --  nur residente Programme berücksichtigen
+    ALL    --  alle Fundorte von FILE ermitteln. Dabei kann derselbe Ort
+               mehrfach ausgegeben werden, zum Beispiel wenn das aktuelle
+               Verzeichnis C: ist und FILE in C: gefunden wurde
+
+
+@{B}Hinweise@{UB}
+
+    Aus Kompatibilitätsgründen werden folgende Fälle gesondert behandelt:
+
+    Absoluter Pfad:
+        Gibt den erweiterten Pfad aus, wenn er existiert, eine Datei ist
+        und kein Argument RES angegeben ist.
+
+    Pfad, der mit ':' endet:
+        Gibt den erweiterten Pfad aus, wenn er existiert und kein
+        Argument RES angegeben ist.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

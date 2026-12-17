@@ -1,0 +1,63 @@
+@DATABASE Lock.guide
+
+@$VER: Lock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lock"
+
+@{B}Nombre@{UB}
+    Lock
+
+
+@{B}Formato@{UB}
+    Lock <unidad> [ON|OFF] [<clave>]
+
+
+@{B}Sinopsis@{UB}
+    DRIVE/A,ON/S,OFF/S,PASSKEY
+
+
+@{B}Ubicación@{UB}
+    C:
+
+
+@{B}Función@{UB}
+    Lock protege contra escritura o vuelve a permitir la escritura en el
+    dispositivo o la partición indicados. Esta protección contra
+    escritura es una protección por software que gestiona el sistema de
+    archivos del volumen. Por eso la protección se anula (vuelve a ser
+    escribible) en el siguiente reinicio del sistema.
+
+    Se puede indicar una clave opcional para proteger el bloqueo con
+    contraseña. Para desbloquear el volumen hay que usar la misma clave
+    con la que se bloqueó. La clave puede tener cualquier longitud.
+
+    El volumen indicado DEBE ser el nombre del dispositivo o del volumen
+    raíz, no una asignación.
+
+
+@{B}Ejemplo@{UB}
+    
+    1.SYS:> Lock Work:
+
+        Bloquea el volumen llamado Work: sin clave.
+
+    1.SYS:> Lock Work:
+    1.SYS:> MakeDir Work:SomeDir
+    Can't create directory Work:Test
+    MakeDir: Disk is write-protected
+
+        El volumen Work: está bloqueado, así que no se puede crear un
+        directorio.
+
+    1.SYS:> Lock Work: OFF
+
+        Desbloquea el volumen Work.
+
+    1.SYS:> Lock Work: MyPassword
+
+        Bloquea Work: con la clave "MyPassword"
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

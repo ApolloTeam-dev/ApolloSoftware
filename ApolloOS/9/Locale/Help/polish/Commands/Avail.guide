@@ -1,0 +1,48 @@
+@DATABASE Avail.guide
+
+@$VER: Avail.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Avail"
+
+@{B}Nazwa@{UB}
+
+    Avail [CHIP | FAST | TOTAL | FLUSH] [H | HUMAN]
+
+
+@{B}Skîadnia@{UB}
+
+    CHIP/S, FAST/S, TOTAL/S, FLUSH/S, H=HUMAN/S        
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyôwietla podsumowanie uûycia i dostëpnoôci pamiëci w systemie.
+    Aby zwolniê nieuûywanâ pamiëê, która moûe byê nadal zajëta
+    (biblioteki, urzâdzenia, fonty itp. obecne w pamiëci, ale aktualnie
+    nieuûywane), uûyj opcji FLUSH.
+
+
+@{B}Argumenty@{UB}
+
+    CHIP   --  pokazuje tylko pamiëê "chip"
+    FAST   --  pokazuje tylko pamiëê "fast"
+    TOTAL  --  pokazuje informacje o pamiëci niezaleûnie od jej typu
+    FLUSH  --  usuwa z pamiëci niepotrzebne elementy
+    HUMAN  --  wyôwietla wartoôci w czytelniejszej postaci (gigabajty
+               jako "G", megabajty jako "M", kilobajty jako "K")
+
+
+@{B}Uwagi@{UB}
+
+    Pamiëê "chip" i "fast" jest zwiâzana z komputerem Amiga i moûe nie
+    dotyczyê Twojej platformy sprzëtowej.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

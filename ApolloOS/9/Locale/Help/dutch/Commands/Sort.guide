@@ -1,0 +1,39 @@
+@DATABASE Sort.guide
+
+@$VER: Sort.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Sort"
+
+@{B}Naam@{UB}
+
+    Sort
+
+
+@{B}Syntaxis@{UB}
+
+    FROM/A,TO/A,COLSTART/K,CASE/S,NUMERIC/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+       
+
+@{B}Functie@{UB}
+
+    Sorteert de inhoud van een tekstbestand
+    
+
+@{B}Invoer@{UB}
+
+    FROM      -- het te lezen bestand
+    TO        -- het bestand voor de uitvoer
+    COLSTART  -- kolom waar de vergelijking begint
+    CASE      -- sorteert met onderscheid tussen hoofdletters en kleine
+                 letters. Regels met hoofdletters komen eerst
+    NUMERIC   -- regels worden als getallen opgevat
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,80 @@
+@DATABASE If.guide
+
+@$VER: If.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "If"
+
+@{B}Naam@{UB}
+
+    If
+
+
+@{B}Syntaxis@{UB}
+
+    NOT/S,WARN/S,ERROR/S,FAIL/S,,EQ/K,GT/K,GE/K,VAL/S,EXISTS/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Voert alle commando's in een blok uit als een gegeven voorwaarde waar
+    is. (Een blok is een reeks commandoregels die eindigt met een Else-
+    of EndIf-commando.) Bij elk If-commando hoort een bijbehorende EndIf.
+    Als de voorwaarde onwaar is, springt de uitvoering naar het
+    bijbehorende Else- of EndIf-commando.
+
+
+@{B}Invoer@{UB}
+
+    NOT               --  Keert de waarde van de voorwaarde om
+
+    WARN              --  Waar als de vorige returncode groter dan of
+                          gelijk aan 5 was.
+    ERROR             --  Waar als de vorige returncode groter dan of
+                          gelijk aan 10 was.
+    FAIL              --  Waar als de vorige returncode groter dan of
+                          gelijk aan 20 was.
+
+    EQ, GE, GT        --  Waar als de eerste waarde respectievelijk gelijk
+                          aan, groter dan of gelijk aan, of groter dan de
+                          tweede is.
+
+    VAL               --  Geeft aan dat de vergelijking de strings als
+                          getallen moet behandelen.
+
+    EXISTS  <string>  --  Waar als het bestand of de directory <string>
+                          bestaat.
+
+
+
+@{B}Voorbeeld@{UB}
+
+    If 500 GT 200 VAL
+        echo "500 is greater than 200"
+    Else
+        If EXISTS S:User-Startup
+            echo "User-Startup script found in S:"
+            Execute S:User-Startup
+        EndIf
+    EndIf
+
+
+@{B}Opmerkingen@{UB}
+
+    ERROR en FAIL zijn alleen zinvol als het foutniveau van het script met
+    FailAt is ingesteld (het standaardfoutniveau is 10; als een returncode
+    deze waarde bereikt of overschrijdt, wordt het script afgebroken).
+
+
+@{B}Zie ook@{UB}
+
+    Else, EndIf, FailAt
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

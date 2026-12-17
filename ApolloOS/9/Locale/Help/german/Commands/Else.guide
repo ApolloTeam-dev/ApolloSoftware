@@ -1,0 +1,40 @@
+@DATABASE Else.guide
+
+@$VER: Else.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Else"
+
+@{B}Name@{UB}
+
+    Else
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Trennt den "wahr"- und den "falsch"-Block einer If-Anweisung. Der
+    Block nach einem Else-Befehl wird ausgeführt, wenn die Bedingung der
+    vorangehenden If-Anweisung falsch war.
+
+
+@{B}Beispiel@{UB}
+
+    If EXISTS Sys:Devs
+        Copy random.device Sys:Devs/
+    Else
+        Echo "Cannot find Sys:Devs"
+    EndIf
+
+
+@{B}Siehe auch@{UB}
+
+    If, EndIf
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

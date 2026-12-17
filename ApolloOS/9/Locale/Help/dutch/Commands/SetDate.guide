@@ -1,0 +1,73 @@
+@DATABASE SetDate.guide
+
+@$VER: SetDate.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDate"
+
+@{B}Naam@{UB}
+
+    SetDate
+
+
+@{B}Formaat@{UB}
+
+    SetDate (file | pattern) [(weekday)] [(date)] [(time)] [ALL]
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A,WEEKDAY,DATE,TIME,ALL/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Wijzigt de datum en tijd van het aanmaken of de laatste wijziging van
+    een bestand of directory. Met de optie ALL worden ook de datum en tijd
+    gewijzigd van alle bestanden en subdirectory's in directory's die aan
+    het opgegeven patroon voldoen. Als de datum of de tijd niet is
+    opgegeven, wordt de huidige datum of tijd gebruikt.
+
+
+@{B}Invoer@{UB}
+
+    FILE     --  Bestand (of patroon) waarvan de datum wordt gewijzigd.
+
+WEEKDAY  --  Opgave van de dag van de datum. Dit is taalafhankelijk, en u
+             kunt standaardwoorden gebruiken zoals 'Morgen' en
+         'Gisteren' (uiteraard in de gebruikte taal).
+
+DATE     --  Een datum in de vorm DD-MMM-YY.
+             MMM is ofwel het nummer of de eerste 3 letters van de
+             Engelse maandnaam.
+
+TIME     --  Tijd in de vorm HH:MM:SS of HH:MM.
+
+ALL      --  Doorloopt ook de subdirectory's.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes
+
+
+@{B}Voorbeeld@{UB}
+
+    SetDate #? ALL
+
+Zet de datum van alle bestanden en directory's in de huidige directory en
+haar subdirectory's op de huidige datum.
+
+
+@{B}Zie ook@{UB}
+
+    Date
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

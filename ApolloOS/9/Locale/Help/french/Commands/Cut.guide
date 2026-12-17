@@ -1,0 +1,87 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Nom@{UB}
+
+    Cut
+
+
+@{B}Format@{UB}
+
+    CUT <string> [CHAR <range> | WORD <range> [SEPARATOR <string>] ]
+
+
+@{B}Modèle@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Emplacement@{UB}
+
+    SYS:C
+
+
+@{B}Fonction@{UB}
+
+    Extrait des caractères ou des mots d'une chaîne.
+
+
+@{B}Résultat@{UB}
+
+    Codes de retour DOS standard.
+
+
+@{B}Remarques@{UB}
+
+    Les paramètres CHAR (caractère) et WORD (mot) permettent tous deux de
+    définir une position de début et de fin dans la chaîne d'origine. Les
+    mots sont des chaînes séparées par un SEPARATOR (par défaut une espace
+    (" ")), qui peut aussi être une chaîne.
+
+    La plage de positions s'indique par des nombres de la forme « P1-P2 »,
+    où « P1 » est la position du premier caractère (ou mot) à extraire de
+    la chaîne d'origine, « - » est le trait d'union (signe moins) et « P2 »
+    est la position du dernier caractère (ou mot) à extraire.
+
+    Si une seule position est indiquée, un seul caractère (ou mot) est
+    extrait, sauf si le trait d'union est aussi indiqué : P- extrait une
+    chaîne allant du caractère (ou mot) en position P de la chaîne
+    d'origine jusqu'à la fin, et -P extrait une chaîne allant du début de
+    la chaîne d'origine jusqu'au caractère (ou mot) en position P.
+
+EXEMPLES
+
+    Exemple 1 :
+    > Cut "A dummy sentence" CHAR 7
+    y
+    extrait un caractère.
+
+    Exemple 2 :
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    extrait du caractère 6 au caractère 12.
+
+    Exemple 3 :
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    extrait du caractère 1 au caractère 7 sans indiquer la position de
+    début.
+
+    Exemple 4 :
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    extrait du caractère 12 de la chaîne jusqu'à la fin.
+
+    Exemple 5 :
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    extrait le deuxième mot (avec un séparateur défini par l'utilisateur).
+
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

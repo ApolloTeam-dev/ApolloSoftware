@@ -1,0 +1,59 @@
+@DATABASE WaitX.guide
+
+@$VER: WaitX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "WaitX"
+
+@{B}Nazwa@{UB}
+
+    WaitX
+
+
+@{B}Skîadnia@{UB}
+
+    D=DATE/K,T=TIME/K,YR=YEARS/K/N,MN=MONTHS/K/N,DY=DAYS/K/N,H=HOURS/K/N,
+    M=MINS/K/N,S=SECS/K/N,L=LOOP/K/N,A=ALWAYS/S,V=VERBOSE/S,HELP/S,CMDLINE/F
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    WaitX czeka okreôlony czas, a nastëpnie wykonuje
+    podane polecenie.
+
+
+@{B}Argumenty@{UB}
+
+    D=DATE     -- Czeka do osiâgniëcia daty DATE
+    T=TIME     -- Czeka do osiâgniëcia godziny TIME
+    YR=YEARS   -- Ile lat czekaê
+    MN=MONTHS  -- Ile miesiëcy czekaê
+    DY=DAYS    -- Ile dni czekaê
+    H=HOURS    -- Ile godzin czekaê
+    M=MINS     -- Ile minut czekaê
+    S=SECS     -- Ile sekund czekaê
+    L=LOOP     -- Ile razy wykonaê CMDLINE
+    A=ALWAYS   -- Wykonuje CMDLINE w kaûdym ustawionym odstëpie/czasie/dacie
+    V=VERBOSE  -- Wypisuje dodatkowe informacje o tym, co robi waitx
+
+
+@{B}Uwagi@{UB}
+
+    Na podstawie WaitX z domeny publicznej:
+        http://aminet.net/package/util/cli/waitx
+        Programowanie: Sigbjorn Skjaeret <cisc@c2i.net>
+        Pomysî i dokumentacja: Nicholas Stallard <snowy@netphile.de>
+
+
+@{B}Bîëdy@{UB}
+
+    Podczas oczekiwania nie wraca do znaku zachëty. Jest to zamierzone.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

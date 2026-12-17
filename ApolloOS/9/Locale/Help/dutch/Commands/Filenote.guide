@@ -1,0 +1,82 @@
+@DATABASE Filenote.guide
+
+@$VER: Filenote.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Filenote"
+
+@{B}Naam@{UB}
+
+    Filenote
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A,COMMENT,ALL/S,QUIET/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Voegt commentaar toe aan een bestand of directory.
+
+    Filenote kan alle directory's recursief doorzoeken en commentaar
+    toevoegen aan elk gevonden bestand of elke gevonden directory die aan
+    het opgegeven bestandspatroon voldoet.
+
+
+@{B}Invoer@{UB}
+
+    FILE    - Moet altijd worden opgegeven. Kan een bestandsnaam met
+              volledig pad zijn of een bestandspatroon waaraan moet
+              worden voldaan.
+
+    COMMENT - De string die als commentaar aan de opgegeven bestanden
+              of directory's wordt toegevoegd. Als er geen commentaar
+              is opgegeven, wordt bestaand commentaar verwijderd.
+
+              Wilt u een commentaar met aanhalingstekens erin opgeven,
+              zet dan een sterretje voor elk aanhalingsteken.
+
+                bijv. Filenote FILE=RAM:test.txt COMMENT=*"hello*"
+
+    ALL     - Booleaanse schakelaar. Indien opgegeven doorzoekt Filenote
+              de directory's die aan het opgegeven patroon voldoen
+              recursief.
+
+    QUIET   - Booleaanse schakelaar. Indien opgegeven wordt er geen
+              diagnostische tekst naar stdout geschreven.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Filenote ram: hello all
+
+        Doorloopt alle directory's in RAM: en voegt "hello" als
+        commentaar toe aan elk bestand en elke directory.
+
+
+@{B}Opmerkingen@{UB}
+
+    De uitvoer van de AROS-versie van Filenote is netter en
+    overzichtelijker dan die van het standaardcommando Filenote.
+
+    Ondersteunt nog geen multi-assigns.
+
+
+@{B}Zie ook@{UB}
+
+    dos.library/SetComment()
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

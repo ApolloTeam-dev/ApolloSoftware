@@ -1,0 +1,87 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Nazwa@{UB}
+
+    Cut
+
+
+@{B}Format@{UB}
+
+    CUT <string> [CHAR <range> | WORD <range> [SEPARATOR <string>] ]
+
+
+@{B}Szablon@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:C
+
+
+@{B}Dziaîanie@{UB}
+
+    Wycina wybrane znaki lub sîowa z ciâgu znaków.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+@{B}Uwagi@{UB}
+
+    Argumenty CHAR (znak) i WORD (sîowo) pozwalajâ okreôliê pozycjë
+    poczâtkowâ i koïcowâ w ciâgu oryginalnym. Sîowa to ciâgi rozdzielone
+    separatorem SEPARATOR (domyôlnie znak spacji (" ")), który moûe byê
+    takûe ciâgiem znaków.
+
+    Zakres pozycji podaje sië liczbami w postaci "P1-P2", gdzie "P1" to
+    pozycja pierwszego wycinanego znaku (lub sîowa) w ciâgu oryginalnym,
+    "-" to znak îâcznika-minusa, a "P2" to pozycja ostatniego wycinanego
+    znaku (lub sîowa).
+
+    Jeôli podano tylko jednâ pozycjë, wycinany jest tylko jeden znak (lub
+    sîowo), chyba ûe podano teû znak îâcznika-minusa: P- wycina ciâg od
+    znaku (lub sîowa) na pozycji P w ciâgu oryginalnym aû do koïca, a -P
+    wycina ciâg od poczâtku ciâgu oryginalnego do znaku (lub sîowa) na
+    pozycji P w ciâgu oryginalnym.
+
+PRZYKÎADY
+
+    Przykîad 1:
+    > Cut "A dummy sentence" CHAR 7
+    y
+    wycina jeden znak.
+
+    Przykîad 2:
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    wycina znaki od 6 do 12.
+
+    Przykîad 3:
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    wycina znaki od 1 do 7 bez podawania pozycji poczâtkowej.
+
+    Przykîad 4:
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    wycina znaki od 12. znaku ciâgu aû do koïca.
+
+    Przykîad 5:
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    wycina drugie sîowo (przy uûyciu separatora podanego przez
+    uûytkownika).
+
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

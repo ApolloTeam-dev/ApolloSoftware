@@ -1,0 +1,52 @@
+@DATABASE GfxControl.guide
+
+@$VER: GfxControl.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "GfxControl"
+
+@{B}Nombre@{UB}
+
+    GfxControl
+
+
+@{B}Sinopsis@{UB}
+
+    PREVENT_DIRECT_BITMAP_ACCESS=PDBA/S,
+    ALLOW_DIRECT_BITMAP_ACCESS=ADBA/S,
+    DUMP/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Cambia algunas opciones internas de cybergraphics.library
+    
+
+@{B}Entradas@{UB}
+
+    PREVENT_DIRECT_BITMAP_ACCESS   --  Hace que las llamadas a
+                                       LockBitMapTagList() fallen
+                                       siempre
+
+    ALLOW_DIRECT_BITMAP_ACCESS     --  Deja que LockBitMapTagList() pase
+                                       al controlador gráfico, que puede
+                                       admitirlo o no. (predeterminado)
+
+    DUMP                           --  Muestra la configuración actual
+    
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno estándar de DOS.
+
+
+@{B}Notas@{UB}
+    Por defecto 
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

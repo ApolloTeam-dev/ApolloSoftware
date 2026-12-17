@@ -1,0 +1,47 @@
+@DATABASE SetKeyboard.guide
+
+@$VER: SetKeyboard.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetKeyboard"
+
+@{B}Nazwa@{UB}
+
+    SetKeyboard
+
+
+@{B}Skîadnia@{UB}
+
+    KEYMAP/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustawia mapë klawiatury dla bieûâcego Shella.
+
+
+@{B}Argumenty@{UB}
+
+    KEYMAP  --  mapa klawiatury uûywana w bieûâcym Shellu
+
+
+@{B}Przykîad@{UB}
+
+    SetKeyboard s
+
+    Bieûâcy Shell bëdzie uûywaî szwedzkiej mapy klawiatury.
+
+
+@{B}Uwagi@{UB}
+
+    Aby wybrana mapa klawiatury byîa domyôlna dla wszystkich Shelli,
+    wskaû swój wybór w programie preferencji Input.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

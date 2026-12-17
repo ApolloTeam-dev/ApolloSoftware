@@ -1,0 +1,28 @@
+@DATABASE Why.guide
+
+@$VER: Why.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Why"
+
+@{B}Nome@{UB}
+
+    Why
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Mostra informação adicional sobre o motivo da falha de uma operação.
+    Normalmente, quando um comando falha, é mostrada uma mensagem breve
+    que inclui geralmente o nome do comando que falhou, mas dá poucos
+    pormenores. O Why fornece os pormenores relacionados com a operação
+    que falhou.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

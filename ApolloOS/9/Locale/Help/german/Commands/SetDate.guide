@@ -1,0 +1,74 @@
+@DATABASE SetDate.guide
+
+@$VER: SetDate.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDate"
+
+@{B}Name@{UB}
+
+    SetDate
+
+
+@{B}Format@{UB}
+
+    SetDate (file | pattern) [(weekday)] [(date)] [(time)] [ALL]
+
+
+@{B}Übersicht@{UB}
+
+    FILE/A,WEEKDAY,DATE,TIME,ALL/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Ändert Datum und Uhrzeit der Erstellung bzw. letzten Änderung einer
+    Datei oder eines Verzeichnisses. Mit der Option ALL werden auch Datum
+    und Uhrzeit aller Dateien und Unterverzeichnisse in Verzeichnissen
+    geändert, die zum angegebenen Muster passen. Fehlt das Datum oder die
+    Uhrzeit, wird das aktuelle Datum bzw. die aktuelle Uhrzeit verwendet.
+
+
+@{B}Eingaben@{UB}
+
+    FILE     --  Datei (oder Muster), deren Datum geändert werden soll.
+
+WEEKDAY  --  Angabe des Tages für das Datum. Dies hängt von der
+             Ländereinstellung ab; Sie können übliche Schlüsselwörter
+         wie 'Tomorrow' und 'Yesterday' verwenden (natürlich in der
+         eingestellten Sprache).
+
+DATE     --  Ein Datum im Format DD-MMM-YY.
+             MMM ist entweder die Zahl oder die ersten 3 Buchstaben des
+             englischen Monatsnamens.
+
+TIME     --  Uhrzeit im Format HH:MM:SS oder HH:MM.
+
+ALL      --  Unterverzeichnisse rekursiv durchlaufen.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte
+
+
+@{B}Beispiel@{UB}
+
+    SetDate #? ALL
+
+Setzt das Datum aller Dateien und Verzeichnisse im aktuellen Verzeichnis
+und seinen Unterverzeichnissen auf das aktuelle Datum.
+
+
+@{B}Siehe auch@{UB}
+
+    Date
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

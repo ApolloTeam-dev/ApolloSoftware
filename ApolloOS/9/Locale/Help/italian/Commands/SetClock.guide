@@ -1,0 +1,57 @@
+@DATABASE SetClock.guide
+
+@$VER: SetClock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetClock"
+
+@{B}Nome@{UB}
+    SetClock
+
+
+@{B}Formato@{UB}
+    SetClock {LOAD|SAVE|RESET}
+
+
+@{B}Sinossi@{UB}
+    LOAD/S,SAVE/S,RESET/S
+
+
+@{B}Posizione@{UB}
+    C:
+
+
+@{B}Funzione@{UB}
+    SetClock può essere usato per:
+        o caricare l'ora dall'orologio con batteria tampone,
+        o salvare l'ora nell'orologio con batteria tampone,
+        o azzerare l'orologio con batteria tampone.
+
+
+@{B}Esempio@{UB}
+
+    SetClock LOAD
+
+        imposta l'ora di sistema dall'orologio con batteria tampone.
+        Nella maggior parte dei sistemi ciò avviene automaticamente
+        all'avvio del sistema.
+
+    SetClock SAVE
+
+        imposta l'ora dell'orologio con batteria tampone in base
+        all'ora attuale dell'orologio di sistema.
+
+    SetClock RESET
+
+        azzera l'orologio con batteria tampone al valore
+        1 gennaio 1978 00:00:00. Si usa soprattutto se l'orologio
+        con batteria tampone presenta un errore e non risponde ai
+        normali comandi di caricamento e salvataggio.
+
+
+@{B}Vedere anche@{UB}
+    Date, Sys:Prefs/Time
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

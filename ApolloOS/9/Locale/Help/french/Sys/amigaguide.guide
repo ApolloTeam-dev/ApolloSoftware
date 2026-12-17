@@ -1,0 +1,148 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Boutons " link HELP_BUTTONS}
+   2) @{" Menus " link HELP_MENUS}
+   3) @{" Touches " link HELP_KEYSTROKES}
+   4) @{" Souris " link HELP_MOUSE}
+   5) @{" Touches fléchées " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Boutons"
+@{b}Sommaire (Contents)@{ub}
+Affiche le document de sommaire de la base de données actuelle.
+
+@{b}Index@{ub}
+Affiche le document d'index de la base de données actuelle.
+
+@{b}Aide (Help)@{ub}
+Affiche le document d'aide de la base de données actuelle. Si la base de
+données n'a pas son propre document, une base d'aide globale est affichée.
+
+@{b}Retour (Retrace)@{ub}
+Revient au document affiché précédemment.
+
+@{b}Parcourir (Browse)@{ub}
+Parcourt les documents dans l'ordre où ils sont placés dans la base de
+données.
+@endnode
+
+
+@node HELP_MENUS "Menus"
+@{b}Projet@{ub}
+
+ Ouvrir
+ Ouvre une requête de sélection de fichier.
+
+ Sauver sous
+ Enregistre l'objet actuel dans un fichier.
+
+ Imprimer
+ Imprime le document actuel.
+
+ À propos
+ Affiche des informations sur le document actuel.
+
+ Quitter
+ Termine le programme.
+
+@{b}Édition@{ub}
+
+ Marquer
+ Marque un bloc de texte à placer dans le presse-papiers.
+
+ Copier
+ Copie le document actuel dans le presse-papiers.
+
+ Tout sélectionner
+ Sélectionne toutes les lignes du document actuel.
+
+ Annuler la sélection
+ Désélectionne la sélection actuelle.
+
+@{b}Fenêtre@{ub}
+
+ Diminuer
+ Rend la fenêtre aussi petite que possible.
+
+ Normale
+ Adapte la taille de la fenêtre à son contenu actuel.
+
+ Agrandir
+ Rend la fenêtre aussi grande que possible.
+
+@{b}Configuration@{ub}
+
+ Sauver comme configuration par défaut
+ Enregistre la position actuelle de la fenêtre.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Touches"
+@{b}HELP@{ub}
+Affiche ce document.
+
+@{b}ESC@{ub}
+Ferme la fenêtre actuelle.
+
+@{b}Retour arrière (Backspace)@{ub}
+Fait défiler d'une page vers l'arrière.
+
+@{b}Espace@{ub}
+Fait défiler d'une page vers l'avant.
+
+@{b}>@{ub}
+Va à la fin du document actuel.
+
+@{b}<@{ub}
+Va au début du document actuel.
+@endnode
+
+
+@node HELP_ARROWS "Touches fléchées"
+@{b}Haut@{ub}
+Fait défiler le document vers le haut.
+
+@{b}Bas@{ub}
+Fait défiler le document vers le bas.
+
+@{b}Shift-Haut@{ub}
+Fait défiler le document d'une page vers le haut.
+
+@{b}Shift-Bas@{ub}
+Fait défiler le document d'une page vers le bas.
+
+@{b}Alt-Haut@{ub}
+Va au début du document.
+
+@{b}Alt-Bas@{ub}
+Va à la fin du document.
+
+@{b}Gauche@{ub}
+Fait défiler le document vers la gauche.
+
+@{b}Droite@{ub}
+Fait défiler le document vers la droite.
+
+@{b}Shift-Gauche@{ub}
+Fait défiler le document vers la gauche d'une largeur de fenêtre.
+
+@{b}Shift-Droite@{ub}
+Fait défiler le document vers la droite d'une largeur de fenêtre.
+
+@{b}Alt-Gauche@{ub}
+Va au bord gauche du document.
+
+@{b}Alt-Droite@{ub}
+Va au bord droit du document.
+@endnode
+
+
+@node HELP_MOUSE "Souris"
+@{b}Bouton de sélection@{ub}
+Active l'élément situé sous le pointeur de la souris.
+@endnode

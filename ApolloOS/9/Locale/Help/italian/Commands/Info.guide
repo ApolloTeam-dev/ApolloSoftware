@@ -1,0 +1,51 @@
+@DATABASE Info.guide
+
+@$VER: Info.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Info"
+
+@{B}Nome@{UB}
+
+    Info
+
+
+@{B}Sinossi@{UB}
+
+    DISKS/S, VOLS=VOLUMES/S, ALL/S, BLOCKS/S, DEVICES/M
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+Mostra informazioni sui dispositivi di file system e sui volumi. Senza
+argomenti vengono visualizzate informazioni su tutti i dispositivi e i
+volumi presenti nel sistema. Se si desiderano informazioni solo su alcuni
+dispositivi, i loro nomi possono essere indicati come argomenti.
+
+
+@{B}Parametri@{UB}
+
+DISKS     --  mostra informazioni sui dispositivi di file system
+VOLS      --  mostra informazioni sui volumi
+ALL       --  mostra informazioni anche su dispositivi o volumi difettosi
+BLOCKS    --  mostra informazioni aggiuntive su dimensione e uso dei
+              blocchi
+DEVICES   --  nomi dei dispositivi su cui mostrare informazioni
+
+
+@{B}Esempio@{UB}
+
+Info
+
+Unit                 Size    Used    Free Full Errs   State    Type Name
+Harddisk:         964.1M  776.7M  187.4M  81%    0 read/write  OFS AROS
+RAM:                8.0M    7.1M    7.1M  12%    0 read/write  OFS Ram Disk
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,42 @@
+@DATABASE AddBuffers.guide
+
+@$VER: AddBuffers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AddBuffers"
+
+@{B}Name@{UB}
+
+    AddBuffers (drive) [(N)]
+
+
+@{B}Übersicht@{UB}
+
+    DRIVE/A, BUFFERS/N
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Fügt der Liste der verfügbaren Puffer eines bestimmten Laufwerks
+    Puffer hinzu. Zusätzliche Puffer beschleunigen den Zugriff auf den
+    Datenträger, belegen aber Systemspeicher (typischerweise 512 Bytes
+    pro Puffer). Eine negative Zahl entfernt Puffer vom Laufwerk.
+        Wird nur das Argument DRIVE angegeben, so wird die Anzahl der
+    Puffer dieses Laufwerks angezeigt, ohne die Pufferzuteilung zu
+    ändern.
+
+
+@{B}Eingaben@{UB}
+
+    DRIVE    --  das Laufwerk, dessen Pufferzuteilung geändert werden soll
+    BUFFERS  --  die Anzahl der Puffer, die einem Laufwerk hinzugefügt
+                 (bzw. bei einer negativen Zahl abgezogen) werden sollen.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

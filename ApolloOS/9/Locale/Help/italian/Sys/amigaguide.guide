@@ -1,0 +1,147 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Pulsanti " link HELP_BUTTONS}
+   2) @{" Menu " link HELP_MENUS}
+   3) @{" Tasti " link HELP_KEYSTROKES}
+   4) @{" Mouse " link HELP_MOUSE}
+   5) @{" Tasti cursore " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Pulsanti"
+@{b}Contents@{ub} (Sommario)
+Mostra il documento del sommario del database corrente.
+
+@{b}Index@{ub} (Indice)
+Mostra il documento indice del database corrente.
+
+@{b}Help@{ub} (Aiuto)
+Mostra il documento di aiuto del database corrente. Se il database
+non ha un proprio documento, viene mostrato un database di aiuto globale.
+
+@{b}Retrace@{ub} (Indietro)
+Torna al documento mostrato in precedenza.
+
+@{b}Browse@{ub} (Sfoglia)
+Scorre i documenti nell'ordine in cui si trovano nel database.
+@endnode
+
+
+@node HELP_MENUS "Menu"
+@{b}Progetto@{ub}
+
+ Apri
+ Apre un requester di selezione file.
+
+ Salva come
+ Salva l'oggetto corrente in un file.
+
+ Stampa
+ Stampa il documento corrente.
+
+ Informazioni
+ Mostra informazioni sul documento corrente.
+
+ Esci
+ Termina il programma.
+
+@{b}Modifica@{ub}
+
+ Marca
+ Marca un blocco di testo da memorizzare nella clipboard.
+
+ Copia
+ Copia il documento corrente nella clipboard.
+
+ Seleziona tutto
+ Seleziona tutte le righe del documento corrente.
+
+ Annulla selezione
+ Annulla la selezione corrente.
+
+@{b}Finestra@{ub}
+
+ Dimensione minima
+ Rende la finestra il più piccola possibile.
+
+ Dimensione normale
+ Adatta la dimensione della finestra al contenuto corrente.
+
+ Dimensione massima
+ Rende la finestra il più grande possibile.
+
+@{b}Impostazioni@{ub}
+
+ Salva come predefinite
+ Salva la posizione attuale della finestra.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Tasti"
+@{b}HELP@{ub}
+Mostra questo documento.
+
+@{b}ESC@{ub}
+Chiude la finestra corrente.
+
+@{b}Backspace@{ub}
+Scorre indietro di una pagina.
+
+@{b}Spazio@{ub}
+Scorre avanti di una pagina.
+
+@{b}>@{ub}
+Salta alla fine del documento corrente.
+
+@{b}<@{ub}
+Salta all'inizio del documento corrente.
+@endnode
+
+
+@node HELP_ARROWS "Tasti cursore"
+@{b}Su@{ub}
+Scorre il documento verso l'alto.
+
+@{b}Giù@{ub}
+Scorre il documento verso il basso.
+
+@{b}Shift-Su@{ub}
+Scorre il documento verso l'alto di una pagina.
+
+@{b}Shift-Giù@{ub}
+Scorre il documento verso il basso di una pagina.
+
+@{b}Alt-Su@{ub}
+Salta all'inizio del documento.
+
+@{b}Alt-Giù@{ub}
+Salta alla fine del documento.
+
+@{b}Sinistra@{ub}
+Scorre il documento verso sinistra.
+
+@{b}Destra@{ub}
+Scorre il documento verso destra.
+
+@{b}Shift-Sinistra@{ub}
+Scorre il documento verso sinistra della larghezza della finestra.
+
+@{b}Shift-Destra@{ub}
+Scorre il documento verso destra della larghezza della finestra.
+
+@{b}Alt-Sinistra@{ub}
+Salta al bordo sinistro del documento.
+
+@{b}Alt-Destra@{ub}
+Salta al bordo destro del documento.
+@endnode
+
+
+@node HELP_MOUSE "Mouse"
+@{b}Pulsante di selezione@{ub}
+Attiva l'elemento sotto il puntatore del mouse.
+@endnode

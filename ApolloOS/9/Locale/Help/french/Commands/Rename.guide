@@ -1,0 +1,63 @@
+@DATABASE Rename.guide
+
+@$VER: Rename.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Rename"
+
+@{B}Nom@{UB}
+
+    Rename
+
+
+@{B}Synopsis@{UB}
+
+    Rename [{FROM}] <name> [TO|AS] <name> [QUIET]
+
+    FROM/A/M,TO=AS/A,QUIET/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Renomme un répertoire ou un fichier. Rename peut aussi se comporter
+    comme la commande UNIX mv, qui déplace un ou plusieurs fichiers vers
+    un autre emplacement du disque.
+
+
+@{B}Paramètres@{UB}
+
+    FROM   --  Le ou les noms du ou des fichiers à renommer ou à
+               déplacer. Plusieurs fichiers peuvent être indiqués ; cela
+               sert à déplacer des fichiers dans un nouveau répertoire.
+
+    TO|AS  --  Le nom que l'on souhaite donner au fichier.
+
+    QUIET  --  Supprime toute sortie de la commande.
+
+
+@{B}Résultat@{UB}
+
+    Codes d'erreur DOS standard.
+
+
+@{B}Exemple@{UB}
+
+    Rename letter1.doc letter2.doc letters
+
+        Déplace letter1.doc et letter2.doc dans le répertoire letters.
+
+    Rename ram:a ram:b quiet
+    Rename from ram:a to ram:b quiet
+    Rename from=ram:a to=ram:b quiet
+
+        Toutes ces variantes renomment le fichier "a" en "b" sans
+        afficher d'information de diagnostic.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,24 @@
+@DATABASE EndCLI.guide
+
+@$VER: EndCLI.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "EndCLI"
+
+@{B}Naam@{UB}
+
+    EndCLI
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Sluit een Shell/CLI af.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

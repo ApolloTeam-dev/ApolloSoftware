@@ -1,0 +1,117 @@
+@DATABASE Partition.guide
+
+@$VER: Partition.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Partition"
+
+@{B}Nom@{UB}
+
+    Partition
+
+
+@{B}Synopsis@{UB}
+
+    DEVICE, UNIT/N, SYSSIZE/K/N, SYSTYPE/K, SYSNAME/K, WORKSIZE/K/N,
+    MAXWORK/S, WORKTYPE/K, WORKNAME/K, WIPE/S, FORCE/S, QUIET/S, RDB/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Partition crée une ou deux partitions AROS sur un disque donné. Les
+    partitions existantes sont conservées, sauf si l'option WIPE est
+    indiquée (ou si un bogue grave se produit, ce dont nous déclinons
+    toute responsabilité). Les partitions créées par cette commande
+    doivent être formatées avant de pouvoir être utilisées.
+
+    Par défaut, une seule partition System en SFS est créée, en utilisant
+    le plus grand espace libre possible. Une taille plus petite peut être
+    choisie avec le paramètre SYSSIZE. Pour créer aussi une partition
+    Work, il faut indiquer en plus WORKSIZE ou MAXWORK. Le paramètre
+    WORKSIZE permet de définir la taille de la partition Work, tandis
+    que l'option MAXWORK rend la partition Work aussi grande que
+    possible.
+
+    Les systèmes de fichiers utilisés par les partitions System et Work
+    peuvent être indiqués respectivement avec les paramètres SYSTYPE et
+    WORKTYPE. Les choix possibles sont "SFS" (Smart Filesystem, par
+    défaut) et "FFSIntl" (le traditionnel Fast Filesystem).
+
+    Les noms de périphérique DOS utilisés pour les partitions System et
+    Work peuvent être indiqués respectivement avec les paramètres
+    SYSNAME et WORKNAME. Par défaut, ce sont DH0 et DH1.
+
+    Si vous ne souhaitez utiliser qu'AROS sur le disque sur lequel vous
+    lancez cette commande, vous pouvez indiquer l'option WIPE, qui
+    détruit toutes les partitions existantes du disque. Soyez très
+    prudent avec cette option : elle supprime tous les autres systèmes
+    d'exploitation et toutes les données du disque, et peut avoir des
+    conséquences désastreuses si le mauvais disque est partitionné par
+    erreur.
+
+    Si le disque ne contient pas encore de partition étendue, une
+    partition étendue est créée dans la plus grande zone d'espace libre
+    disponible. Les partitions AROS sont ensuite créées comme partitions
+    logiques à l'intérieur de celle-ci. Cela facilite l'ajout ultérieur
+    d'autres partitions.
+
+
+@{B}Paramètres@{UB}
+
+    DEVICE -- Nom du pilote de périphérique (scsi.device par défaut)
+    UNIT -- Le numéro d'unité du disque (0 par défaut, ce qui correspond
+        au maître primaire avec scsi.device)
+    SYSSIZE -- La taille de la partition System (d'amorçage) en
+        mégaoctets.
+    SYSTYPE -- Le système de fichiers de la partition système, soit
+        "SFS" (par défaut), soit "FFSIntl".
+    SYSNAME -- Le nom de la partition système (DH0 par défaut).
+    WORKSIZE -- La taille de la partition Work (secondaire) en
+        mégaoctets. Pour utiliser cette option, SYSSIZE doit aussi être
+        indiqué.
+    MAXWORK -- Rend la partition Work aussi grande que possible. Pour
+        utiliser cette option, SYSSIZE doit aussi être indiqué.
+    WORKTYPE -- Le système de fichiers de la partition Work, soit
+        "SFS" (par défaut), soit "FFSIntl".
+    WORKNAME -- Le nom de la partition Work (DH1 par défaut).
+    WIPE -- Détruit toutes les autres partitions du disque, y compris
+        celles utilisées par d'autres systèmes d'exploitation
+        (ATTENTION !).
+    FORCE -- Ne demande pas de confirmation avant de partitionner le
+        disque.
+    QUIET -- N'affiche aucune sortie. Cette option ne peut être utilisée
+        que si FORCE est aussi indiqué.
+    RDB -- Ne crée que des partitions RDB ; aucune partition MBR ou EBR
+        ne sera créée.
+
+
+@{B}Résultat@{UB}
+
+    Codes d'erreur DOS standard.
+
+
+@{B}Exemple@{UB}
+
+    Partition scsi.device 1 SYSSIZE 200 MAXWORK
+
+
+@{B}Remarques@{UB}
+
+    Utiliser HDToolBox à la place de cette commande peut parfois être
+    plus sûr, car il montre où les partitions seront créées sur le
+    disque avant que les modifications n'y soient écrites. HDToolBox
+    peut toutefois être peu fiable.
+
+
+@{B}Voir aussi@{UB}
+
+    Sys:System/Format, SFSFormat
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,40 @@
+@DATABASE Else.guide
+
+@$VER: Else.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Else"
+
+@{B}Nazwa@{UB}
+
+    Else
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Oddziela bloki 'prawda' i 'faîsz' instrukcji If. Blok nastëpujâcy po
+    poleceniu Else jest wykonywany, jeôli warunek w poprzedzajâcej
+    instrukcji If byî faîszywy.
+
+
+@{B}Przykîad@{UB}
+
+    If EXISTS Sys:Devs
+        Copy random.device Sys:Devs/
+    Else
+        Echo "Cannot find Sys:Devs"
+    EndIf
+
+
+@{B}Zobacz takûe@{UB}
+
+    If, EndIf
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

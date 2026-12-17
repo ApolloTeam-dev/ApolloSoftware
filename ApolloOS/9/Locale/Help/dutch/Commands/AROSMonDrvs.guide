@@ -1,0 +1,38 @@
+@DATABASE AROSMonDrvs.guide
+
+@$VER: AROSMonDrvs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AROSMonDrvs"
+
+@{B}Naam@{UB}
+
+    AROSMonDrvs
+
+
+@{B}Syntaxis@{UB}
+
+    NOCOMPOSITION/S,ONLYCOMPOSITION/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Dit commando doet vrijwel hetzelfde als C:LoadMonDrvs op andere
+    systemen. Daarnaast ondersteunen wij echter sortering van
+    beeldschermdrivers op prioriteit. Dit is nodig om de toewijzing van
+    monitor-ID's beter voorspelbaar te maken.
+
+
+@{B}Invoer@{UB}
+
+    NOCOMPOSITION   -- Alleen monitors laden
+    ONLYCOMPOSITION -- Alleen de compositor laden
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

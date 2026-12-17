@@ -1,0 +1,56 @@
+@DATABASE RequestString.guide
+
+@$VER: RequestString.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestString"
+
+@{B}Nome@{UB}
+
+    RequestString [STRING] [TEXT] [TITLE] [NOGADS] [WIDTH] [SAFE] [PERSIST]
+                  [ENCRYPT] [COMPARE] [PUBSCREEN]
+
+
+@{B}Sinopse@{UB}
+
+    STRING, TEXT/K, TITLE/K, NOGADS/S, WIDTH/N, SAFE/S, PERSIST/S,
+    ENCRYPT/S, COMPARE/K, PUBSCREEN/K
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Mostra um requisitor com um campo de texto para o utilizador
+    introduzir dados.
+
+
+@{B}Entradas@{UB}
+
+    STRING     -- Conteúdo inicial do campo de texto.
+    TEXT       -- Texto da etiqueta.
+    TITLE      -- Título do requisitor. Acrescenta também uma barra de
+                  arrastamento, um gadget de fecho e um gadget de
+                  profundidade.
+    NOGADS     -- Suprime os gadgets quando é indicado o argumento TITLE.
+    WIDTH      -- Largura mínima em número de caracteres.
+    SAFE       -- Oculta o que o utilizador escreve com "*".
+    PERSIST    -- A Intuition fica bloqueada até o requisitor ser fechado.
+    ENCRYPT    -- Cifra o resultado antes de o devolver. Exige que esteja
+                  definida uma destas variáveis de ambiente: USER,
+                  USERNAME ou LOGIN.
+    COMPARE    -- Se o texto introduzido não for igual ao argumento de
+                  COMPARE, devolve WARN.
+    PUBSCREEN  -- Abre o requisitor no écran público indicado.
+
+
+@{B}Erros conhecidos@{UB}
+    PERSIST nem sempre funciona.
+    WIDTH não está implementado.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

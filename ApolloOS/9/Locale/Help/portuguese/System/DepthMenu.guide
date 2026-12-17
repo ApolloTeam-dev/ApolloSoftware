@@ -1,0 +1,35 @@
+@DATABASE DepthMenu.guide
+
+@$VER: DepthMenu.guide 1.0 (24.11.2026)
+
+@NODE MAIN "DepthMenu"
+
+@{B}Nome@{UB}
+
+    DepthMenu
+
+
+@{B}Sinopse@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Localização@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Função@{UB}
+
+    Mostra um menu de contexto com a lista de écrans e janelas depois de
+    o utilizador clicar no gadget de profundidade de um écran ou de uma
+    janela.
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  A prioridade da commodity
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

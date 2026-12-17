@@ -1,0 +1,40 @@
+@DATABASE Ask.guide
+
+@$VER: Ask.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Ask"
+
+@{B}Nombre@{UB}
+
+    Ask <pregunta>
+
+
+@{B}Sinopsis@{UB}
+
+    PROMPT/A
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Pide al usuario una respuesta. Las respuestas posibles son y (sí)
+    y n o Return (no). Si se elige y, el código de retorno pasa a 5.
+
+
+@{B}Entradas@{UB}
+
+    PROMPT -- el texto que se muestra en la ventana
+
+
+@{B}Véase también@{UB}
+    
+    RequestChoice
+    
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

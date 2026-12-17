@@ -1,0 +1,25 @@
+@DATABASE Debug.guide
+
+@$VER: Debug.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Debug"
+
+@{B}Naam@{UB}
+    Debug
+
+
+@{B}Formaat@{UB}
+    Debug
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    Activeert de ingebouwde AROS-debugger (SAD)
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

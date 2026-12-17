@@ -1,0 +1,81 @@
+@DATABASE NewShell.guide
+
+@$VER: NewShell.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "NewShell"
+
+@{B}Nome@{UB}
+
+    NewShell
+
+
+@{B}Sinopse@{UB}
+
+    WINDOW,FROM
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Cria uma nova Shell numa nova janela de consola. Esta janela passa a
+    ser a janela activa. A nova Shell herda a maior parte dos atributos
+    da Shell-mãe, como o directório actual, o tamanho da pilha, o prompt,
+    etc. No entanto, é totalmente independente da Shell-mãe.
+        A janela da nova Shell pode ser especificada com a palavra-chave
+    WINDOW.
+
+
+@{B}Entradas@{UB}
+
+    WINDOW  --  Especificação da janela da Shell
+
+                X         --  número de píxeis a partir da margem
+                              esquerda do écran
+                Y         --  número de píxeis a partir da margem
+                              superior do écran
+                WIDTH     --  largura da janela da Shell em píxeis
+                HEIGHT    --  altura da janela da Shell em píxeis
+                TITLE     --  texto a mostrar na barra de título da
+                              janela da Shell
+                AUTO      --  a janela aparece automaticamente quando o
+                              programa precisa de entrada ou saída
+                ALT       --  a janela aparece no tamanho e na posição
+                              indicados quando se clica no gadget de zoom
+                BACKDROP  --  a janela é uma janela de fundo
+                CLOSE     --  incluir um gadget de fecho
+                INACTIVE  --  a janela não é activada ao ser aberta
+                NOBORDER  --  a janela não tem margem; só estão
+                              disponíveis os gadgets de tamanho,
+                              profundidade e zoom
+                NOCLOSE   --  a janela não tem gadget de fecho
+                NODEPTH   --  a janela não tem gadget de profundidade
+                NODRAG    --  a janela não pode ser arrastada; implica
+                              NOCLOSE
+                NOSIZE    --  a janela não tem gadget de tamanho
+                SCREEN    --  nome de um écran público onde abrir a
+                              janela
+                SIMPLE    --  se a janela for ampliada, o texto expande-se
+                              para ocupar o espaço disponível
+                SMART     --  se a janela for ampliada, o texto não se
+                              expande
+                WAIT      --  a janela só pode ser fechada com o gadget
+                              de fecho ou introduzindo CTRL-\.
+
+
+    FROM    --  Ficheiro a executar antes de passar ao funcionamento
+                normal da Shell. Se não for indicado nada, é usado
+                S:Shell-Startup.
+
+
+@{B}Exemplo@{UB}
+
+    NewShell "CON:10/10/640/480/My own shell/CLOSE"
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

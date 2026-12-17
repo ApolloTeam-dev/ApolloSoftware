@@ -1,0 +1,44 @@
+@DATABASE CopyToPAR.guide
+
+@$VER: CopyToPAR.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/CopyToPAR/CopyToPAR.c
+
+@NODE MAIN "CopyToPAR"
+
+@{B}Name@{UB}
+
+    CopyToPAR
+
+
+@{B}Synopsis@{UB}
+
+    FILE/A,USB/S,QUIET/S
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Copies (or sends) a file to parallel.device or usbparallel.device.
+    
+
+@{B}Inputs@{UB}
+
+    FILE   --  Either a file, a directory or a pattern to match.
+
+    USB    --  Use usbparallel.device.
+
+    QUIET  --  Suppresses any output to the shell.
+
+
+@{B}Result@{UB}
+
+    Standard DOS return codes.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

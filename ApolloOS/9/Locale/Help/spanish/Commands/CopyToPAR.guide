@@ -1,0 +1,43 @@
+@DATABASE CopyToPAR.guide
+
+@$VER: CopyToPAR.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CopyToPAR"
+
+@{B}Nombre@{UB}
+
+    CopyToPAR
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/A,USB/S,QUIET/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Copia (o envía) un archivo a parallel.device o usbparallel.device.
+    
+
+@{B}Entradas@{UB}
+
+    FILE   --  Un archivo, un directorio o un patrón.
+
+    USB    --  Usa usbparallel.device.
+
+    QUIET  --  Suprime toda salida al Shell.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno estándar de DOS.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,34 @@
+@DATABASE DepthMenu.guide
+
+@$VER: DepthMenu.guide 1.0 (24.11.2026)
+
+@NODE MAIN "DepthMenu"
+
+@{B}Naam@{UB}
+
+    DepthMenu
+
+
+@{B}Syntaxis@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Locatie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Functie@{UB}
+
+    Toont een pop-upmenu met een lijst van schermen en vensters nadat de
+    gebruiker op de dieptegadget van een scherm of venster heeft geklikt.
+
+
+@{B}Invoer@{UB}
+
+    CX_PRIORITY  --  De prioriteit van de Commodity
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,40 @@
+@DATABASE Wait.guide
+
+@$VER: Wait.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Wait"
+
+@{B}Naam@{UB}
+
+    Wait [(n)] [SEC | SECS | MIN | MINS] [ UNTIL (time) ]
+
+
+@{B}Syntaxis@{UB}
+
+    TIME/N,SEC=SECS/S,MIN=MINS/S,UNTIL/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Wacht een bepaalde tijd of tot een opgegeven tijdstip. Wait zonder
+    argumenten wacht één seconde.
+
+
+@{B}Invoer@{UB}
+
+    TIME      --  het aantal tijdseenheden om te wachten (standaard
+                  seconden)
+    SEC=SECS  --  zet de tijdseenheid op seconden
+    MIN=MINS  --  zet de tijdseenheid op minuten
+    UNTIL     --  wacht tot het opgegeven tijdstip is bereikt. Het
+                  tijdstip wordt opgegeven in de vorm HH:MM.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

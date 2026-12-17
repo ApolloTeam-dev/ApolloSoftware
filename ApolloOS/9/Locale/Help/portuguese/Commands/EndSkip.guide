@@ -1,0 +1,29 @@
+@DATABASE EndSkip.guide
+
+@$VER: EndSkip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "EndSkip"
+
+@{B}Nome@{UB}
+
+    EndSkip
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Termina um bloco de salto (Skip) num script.
+
+
+@{B}Ver também@{UB}
+
+    Skip, Lab
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

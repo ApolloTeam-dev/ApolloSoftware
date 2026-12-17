@@ -1,0 +1,134 @@
+@DATABASE List.guide
+
+@$VER: List.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "List"
+
+@{B}Name@{UB}
+
+    List
+
+
+@{B}Format@{UB}
+
+    List [(dir | pattern | filename)] [ PAT (pattern)] [KEYS] [DATES]
+         [NODATES] [TO (name)] [SUB (string)] [SINCE (date)] [UPTO (date)]
+         [QUICK] [BLOCK] [NOHEAD] [FILES] [DIRS] [LFORMAT (string)] [ALL]
+
+
+@{B}Schablone@{UB}
+
+    DIR/M,P=PAT/K,KEYS/S,DATES/S,NODATES/S,TO/K,SUB/K,SINCE/K,UPTO/K,QUICK/S,BLOCK/S,NOHEAD/S,FILES/S,DIRS/S,LFORMAT/K,ALL/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Listet ausführliche Informationen über die Dateien und Verzeichnisse
+    im aktuellen Verzeichnis oder in dem mit DIR angegebenen Verzeichnis
+    auf.
+
+    Die Angaben zu jeder Datei bzw. jedem Verzeichnis stehen in einer
+    eigenen Zeile und umfassen:
+
+    Name
+    Größe (in Bytes)
+    Schutzbits
+    Datum und Uhrzeit
+
+
+@{B}Eingaben@{UB}
+
+    DIR           --  Das aufzulistende Verzeichnis. Fehlt die Angabe,
+                      wird das aktuelle Verzeichnis aufgelistet.
+    PAT           --  Nur Dateien anzeigen, die zu 'string' passen
+    KEYS          --  Die Blocknummer jeder Datei bzw. jedes Verzeichnisses
+                      anzeigen
+    DATES         --  Immer das vollständige Änderungsdatum von Dateien
+                      und Verzeichnissen anzeigen statt eines Wochentags.
+    NODATES       --  Kein Datum anzeigen
+    TO (name)     --  Die Liste in eine Datei statt auf stdout schreiben
+    SUB (string)  --  Nur Dateien anzeigen, deren Name die Zeichenkette
+                      'string' enthält
+    SINCE (date)  --  Nur Dateien anzeigen, die neuer als 'date' sind
+    UPTO (date)   --  Nur Dateien anzeigen, die älter als 'date' sind
+    QUICK         --  Nur die Dateinamen anzeigen
+    BLOCK         --  Dateigrößen in Blöcken zu 512 Bytes
+    NOHEAD        --  Keine Kopfzeilen ausgeben
+    FILES         --  Nur Dateien anzeigen
+    DIRS          --  Nur Verzeichnisse anzeigen
+    LFORMAT       --  Die Ausgabe im printf-Stil festlegen
+    ALL           --  Den Inhalt von Verzeichnissen rekursiv auflisten
+
+
+    Folgende Platzhalter stehen in LFORMAT-Zeichenketten zur Verfügung:
+
+    %A  --  Dateiattribute
+    %B  --  Dateigröße in Blöcken statt in Bytes
+    %C  --  Dateikommentar
+    %D  --  Änderungsdatum
+    %E  --  Dateierweiterung
+    %F  --  absoluter Dateipfad mit Datenträgername
+    %K  --  Nummer des Schlüsselblocks der Datei
+    %L  --  Dateigröße in Bytes
+    %M  --  Dateiname ohne Erweiterung
+    %N  --  Dateiname
+    %P  --  Dateipfad
+    %S  --  durch %N und %P ersetzt; veraltet
+    %T  --  Änderungszeit
+
+
+    Zusätzlich können nach dem Zeichen % folgende Modifikatoren, jeweils
+    optional, in dieser Reihenfolge verwendet werden:
+
+    linksbündig          --  Minuszeichen
+    Mindestfeldbreite    --  Wert
+    maximale Wertbreite  --  Punkt und Wert
+
+    Die maximale Wertbreite ist nicht für alle numerischen Felder
+    verfügbar.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+@{B}Beispiel@{UB}
+
+    1> List C:
+    Directory "c:" on Wednesday 12/18/14:
+    Assign                      6548 ---rwed Saturday    01:12:16
+    Copy                       17772 ---rwed Saturday    01:12:24
+    AddBuffers                  5268 ---rwed Saturday    01:14:46
+    Avail                       8980 ---rwed Saturday    01:14:51
+    Delete                      8756 ---rwed Saturday    01:14:59
+    Install                    13024 ---rwed Saturday    01:15:09
+    List                       20228 ---rwed Today       12:06:38
+    Which                       7840 ---rwed Saturday    01:16:09
+    8 file - 167 blocks used
+    1>
+    1> List C: lformat "[%10.5M] -- >%-4b<"
+    [     Assig] -- >13  <
+    [      Copy] -- >35  <
+    [     AddBu] -- >11  <
+    [     Avail] -- >18  <
+    [     Delet] -- >18  <
+    [     Insta] -- >26  <
+    [      List] -- >40  <
+    [     Which] -- >16  <
+    1>
+
+
+@{B}Siehe auch@{UB}
+
+    Dir
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

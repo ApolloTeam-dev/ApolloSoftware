@@ -1,0 +1,47 @@
+@DATABASE Diskchange.guide
+
+@$VER: Diskchange.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Diskchange"
+
+@{B}Nome@{UB}
+
+    Diskchange
+
+
+@{B}Formato@{UB}
+
+    Diskchange DEVICE
+
+
+@{B}Sinossi@{UB}
+
+    DEVICE/A
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+      Diskchange è pensato solo per i supporti rimovibili. Per esempio, se
+  un'unità floppy interna è impostata su noclick, AROS non effettua il
+  controllo della presenza del disco. Ogni cambio di disco deve quindi
+  essere comunicato manualmente.
+
+
+@{B}Parametri@{UB}
+
+    DEVICE    --  L'unità disco.
+
+
+@{B}Esempio@{UB}
+
+    Diskchange df0:
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

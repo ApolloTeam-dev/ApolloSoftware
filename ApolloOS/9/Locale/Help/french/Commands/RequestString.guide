@@ -1,0 +1,54 @@
+@DATABASE RequestString.guide
+
+@$VER: RequestString.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestString"
+
+@{B}Nom@{UB}
+
+    RequestString [STRING] [TEXT] [TITLE] [NOGADS] [WIDTH] [SAFE] [PERSIST]
+                  [ENCRYPT] [COMPARE] [PUBSCREEN]
+
+
+@{B}Synopsis@{UB}
+
+    STRING, TEXT/K, TITLE/K, NOGADS/S, WIDTH/N, SAFE/S, PERSIST/S,
+    ENCRYPT/S, COMPARE/K, PUBSCREEN/K
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Affiche une requête avec un champ de saisie de texte.
+
+
+@{B}Paramètres@{UB}
+
+    STRING     -- Contenu initial du champ de saisie.
+    TEXT       -- Texte de l'étiquette.
+    TITLE      -- Titre de la requête. Ajoute aussi une barre de déplacement,
+                  un gadget de fermeture et un gadget de profondeur.
+    NOGADS     -- Supprime ces gadgets lorsque l'argument TITLE est indiqué.
+    WIDTH      -- Largeur minimale, en nombre de caractères.
+    SAFE       -- Masque la saisie de l'utilisateur par des « * ».
+    PERSIST    -- Intuition est bloqué jusqu'à la fermeture de la requête.
+    ENCRYPT    -- Chiffre le résultat avant de le renvoyer. L'une de ces
+                  variables d'environnement doit être définie : USER,
+                  USERNAME ou LOGIN.
+    COMPARE    -- Si le texte saisi n'est pas égal à l'argument de
+                  COMPARE, renvoie WARN.
+    PUBSCREEN  -- Ouvre la requête sur l'écran public indiqué.
+
+
+@{B}Bogues@{UB}
+    PERSIST ne fonctionne pas toujours.
+    WIDTH n'est pas implémenté.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE
