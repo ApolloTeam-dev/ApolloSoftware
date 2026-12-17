@@ -1,0 +1,4 @@
+; Drivers/usbnmi - read by ApolloUpdate, see README.md
+MANAGED=Yes
+MINCORE=
+DESCRIPTION=
