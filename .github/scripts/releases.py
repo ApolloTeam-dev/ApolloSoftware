@@ -23,7 +23,7 @@ Layout (the contract with the ApolloUpdate client):
                                            ($F80000) and extended ($E00000)
                                            ROM (ApolloOS, AmigaOS)
     ROM / EXP / Release / EXP + ROM-Modules
-                                           the 192KB Expansion ROM
+                                           the 256KB Expansion ROM
                                            ($F00000; AmigaOS, later ApolloOS)
     ROM and EXP are for every system, as the core: a V4 boots any
         ROM-Modules: the ROM's modules in ROM order (the order matters),
@@ -85,7 +85,7 @@ KEYS = ("AVL", "MANAGED", "MINCORE", "DESCRIPTION")   # and OS.<release>, MINCOR
 INFO = "Info"
 ROM_CATS = {"Cores": "ApolloUpdate/Cores", "ROM": "ApolloUpdate"}   # flashed: not SYS:
 ROMS = {"ROM": (OSES, (1048576, 1048576)),        # the Names in ROM: their systems (every
-        "EXP": (OSES, (1, 196608))}               # one: a V4 boots any) and image size min, max
+        "EXP": (OSES, (1, 262144))}               # one: a V4 boots any) and image size min, max
 CORE_JIC = (8388828, 8388832)   # bytes of a V4 core (.jic), as ApolloFlash takes it
 MODULES = "ROM-Modules"          # a ROM release's module list, in ROM order
 INDEX = "ApolloSoftware.index"
@@ -571,7 +571,7 @@ def check_exp(root, names, errors):
             packed = romlink.packed_size(built)
             if packed > romlink.PACKED_MAX:
                 errors.append(f"{label}: packed it has {packed} bytes - the flash holds {romlink.PACKED_MAX} "
-                              f"($710000-$72FFFF): {packed - romlink.PACKED_MAX} bytes too many")
+                              f"($710000-$74FFFF): {packed - romlink.PACKED_MAX} bytes too many")
 
 
 def check_public(root, names, public, errors):
