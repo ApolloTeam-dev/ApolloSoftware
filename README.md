@@ -298,6 +298,7 @@ never by hand, and come as pull requests.
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.46-beta; ApolloOS-R10: -, beta 2.46-beta) | 2.46-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.17-beta; ApolloOS-R10: -, beta 48.17-beta) | 48.17-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
+| Drivers | usbnmi | **-** | 1.0-beta | ✓ | ✓ | ✓ | ✓ |  |  |
 | Drivers | v4net.device | **3.2** | - | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
 | Drivers | vampiregfx.card | **1.61** | 2.0-beta |  |  | ✓ | ✓ |  | Picasso 96 RTG Driver |
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
@@ -341,5 +342,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-58 items: 44 for ApolloOS-R9.6, 44 for ApolloOS-R10, 54 for AmigaOS, 33 for OtherOS.
+59 items: 45 for ApolloOS-R9.6, 45 for ApolloOS-R10, 55 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
