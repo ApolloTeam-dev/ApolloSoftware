@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-romlink.py - builds the EXP (the 192KB Expansion ROM at $F00000) from
+romlink.py - builds the EXP (the 256KB Expansion ROM at $F00000) from
 its modules, as Remus does: byte-identical to Remus 1.81 (checked against
 the 48.00 build and two test compiles, 13-10-2026) but for the header's
 jump, which is JMP (A5) - the jump back to the ROM that called the
@@ -31,7 +31,7 @@ import struct
 import sys
 
 BASE = 0xF00000                 # where the EXP sits
-SIZE = 0x30000                  # 192KB
+SIZE = 0x40000                  # 256KB: $F00000-$F3FFFF, the boot ROM's next image goes to $F40000
 ALIGN = 4
 HEADER = bytes.fromhex("11114ed500f801520000ffff")      # + version.w revision.w
 END = 24                        # the end block
@@ -126,13 +126,14 @@ def hunks(data, label="module"):
 
 
 # ---------------------------------------------------------------------------
-# the packed size: the EXP is flashed NOVA-packed into a 128KB block
-# ($710000-$72FFFF); the core unpacks it to $F00000. Port of ApolloUpdate's
+# the packed size: the EXP is flashed NOVA-packed into 256KB of flash
+# ($710000-$74FFFF, the ROM starts at $750000); the core's boot ROM unpacks
+# it to $F00000. Port of ApolloUpdate's
 # nova.c (pknova7 of ApolloFlash / ApolloExpROM): the same length, byte for
 # byte. Only the length is needed here.
 # ---------------------------------------------------------------------------
 
-PACKED_MAX = 0x20000            # the flash block of the EXP
+PACKED_MAX = 0x40000            # the EXP's flash, $710000-$74FFFF
 NOVA_HEADER = 12
 NOVA_DIST_EXP = 65535           # ApolloExpROM's search distance
 
