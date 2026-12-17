@@ -234,6 +234,47 @@ Before it copies, ApolloUpdate deletes whatever is already in its drawer in
 `SYS:ApolloUpdate`, so the drawer only holds what was just installed. Then
 it starts the flash tool (for now, a requester shows what would be flashed).
 
+## ApolloOS and ApolloROM: ApolloOS updates
+
+From ApolloOS R10 10.0.0 on, ApolloUpdate also updates the native ApolloOS
+parts: the files the ApolloOS-R10-Dev build compiles, and its ROM. The
+software ApolloOS ships (the other categories) and the EXP are updated as
+before. The versions are `major.minor.patch`, and each is one folder
+whose files are copied 1:1 to SYS:, like a release of any other entry:
+
+```
+ApolloOS/10/                   10.0.0  the complete tree (C/, Libs/, ...)
+ApolloOS/10/10.0/10.0.1/       10.0.1  the files changed since 10.0.0
+ApolloOS/10/10.0/10.0.2/       10.0.2  the files changed since 10.0.1
+ApolloOS/10/10.1/              10.1.0  the files changed since 10.0.0
+ApolloOS/10/10.1/10.1.1/       10.1.1  the files changed since 10.1.0
+ApolloOS/11/                   11.0.0  the files changed since 10.0.0
+ApolloROM/<the same folders>/  ROM + ROM-Modules, only for a version whose ROM changed
+```
+
+- A minor rolls up every patch of the minor before it, a major every
+  version of the major before it. ApolloUpdate applies what a V4 lacks
+  oldest first: majors, then minors, then patches. It only adds and
+  replaces files, it never deletes one.
+- Only the newest version may be a beta (`10.1.1-beta`), shown with the
+  Beta switch. Approved, it loses `-beta`; not approved, it is removed and
+  the next number is made, so numbers can be missing.
+- A released version never changes. The pull request check refuses it,
+  and a beta that changes in place.
+- `ApolloOS/Info`: `MANAGED`, `DESCRIPTION`, `MINCORE.<version>`.
+- A version's Readme is its only file in the `ApolloUpdate` drawer:
+  `ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt` (and its
+  icon); ApolloUpdate puts it on the Workbench. An update never changes
+  S:Startup-Sequence or S:User-Startup: the Readme says what to change.
+- The ROM's release name (`AOSV` at $F800A0) is `R<version>`, with
+  `-beta` for a beta. `ROM-Modules` lists the ROM's modules in ROM order,
+  one `<module> <version>` per line: the version the module last changed
+  in (`exec.library 10.1.0`).
+- `ROM/ROM` keeps the ApolloOS R9.6 ROMs.
+
+The versions are made by the ApolloOS-R10-Dev build (`make os-package`),
+never by hand, and come as pull requests.
+
 ## Releases
 
 <!-- releases:start -->
