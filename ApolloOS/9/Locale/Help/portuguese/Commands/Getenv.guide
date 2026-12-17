@@ -1,0 +1,51 @@
+@DATABASE Getenv.guide
+
+@$VER: Getenv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Getenv"
+
+@{B}Nome@{UB}
+
+    Getenv
+
+
+@{B}Sinopse@{UB}
+
+    NAME/A
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Obtém a informação guardada na variável global indicada.
+
+
+@{B}Entradas@{UB}
+
+    NAME - O nome da variável global.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de erro DOS padrão.
+
+
+@{B}Exemplo@{UB}
+
+    Getenv Kickstart
+
+        Obtém a versão da ROM Kickstart.
+
+
+@{B}Ver também@{UB}
+
+    Setenv, Unsetenv
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

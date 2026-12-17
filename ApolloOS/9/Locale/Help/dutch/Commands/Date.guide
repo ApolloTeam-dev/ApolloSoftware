@@ -1,0 +1,46 @@
+@DATABASE Date.guide
+
+@$VER: Date.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Date"
+
+@{B}Naam@{UB}
+
+    Date [<day>] [<date>] [<time>] [TO | VER <filename>]
+
+
+@{B}Syntaxis@{UB}
+
+    DAY,DATE,TIME,TO=VER/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Toont of zet de systeemdatum en/of -tijd.
+
+
+@{B}Invoer@{UB}
+
+    DAY  -- zet de datum met een naam (monday, tuesday, ... , tomorrow,
+            yesterday)
+    DATE -- zet de datum in de vorm DD-MMM-YY.
+            Voor MMM ofwel het nummer of de eerste 3 letters van de
+            Engelse maandnaam
+    TIME -- zet de tijd in de vorm HH:MM:SS
+    TO   -- de uitvoer gaat naar een bestand
+
+
+@{B}Voorbeeld@{UB}
+
+    date 2-feb-06
+    date 21:10
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

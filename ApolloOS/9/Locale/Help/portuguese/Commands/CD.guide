@@ -1,0 +1,35 @@
+@DATABASE CD.guide
+
+@$VER: CD.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CD"
+
+@{B}Nome@{UB}
+
+    CD
+
+
+@{B}Sinopse@{UB}
+
+    DIR
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Sem argumento, mostra o nome do directório actual.
+    Com argumento, muda o directório actual.
+
+
+@{B}Entradas@{UB}
+
+    DIR -- caminho do novo directório actual
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

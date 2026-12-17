@@ -1,0 +1,38 @@
+@DATABASE AROSMonDrvs.guide
+
+@$VER: AROSMonDrvs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AROSMonDrvs"
+
+@{B}Nome@{UB}
+
+    AROSMonDrvs
+
+
+@{B}Sinopse@{UB}
+
+    NOCOMPOSITION/S,ONLYCOMPOSITION/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Este comando faz quase o mesmo que C:LoadMonDrvs faz noutros
+    sistemas. No entanto, suporta adicionalmente a ordenação por
+    prioridade dos controladores de écran. Isto é necessário para tornar
+    a atribuição dos IDs de monitor mais previsível.
+
+
+@{B}Entradas@{UB}
+
+    NOCOMPOSITION   -- Carregar apenas os monitores
+    ONLYCOMPOSITION -- Carregar apenas o compositor
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

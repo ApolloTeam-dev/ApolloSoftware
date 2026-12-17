@@ -1,0 +1,46 @@
+@DATABASE AltKeyQ.guide
+
+@$VER: AltKeyQ.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AltKeyQ"
+
+@{B}Name@{UB}
+
+    AltKeyQ
+
+
+@{B}Übersicht@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Speicherort@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funktion@{UB}
+
+    Zeichen eingeben, indem Sie die ALT-Taste gedrückt halten und die
+    ANSI-Nummer des Zeichens eintippen. Es ist ein Nachbau eines
+    Commodities gleichen Namens aus dem Aminet.
+
+
+@{B}Eingaben@{UB}
+
+    CX_PRIORITY  --  Die Priorität des Commodities
+
+
+@{B}Beispiel@{UB}
+
+    <Alt> 1 2 0 fügt 'x' in den Eingabestrom ein.
+
+
+@{B}Fehler@{UB}
+
+    Sie können nur Zeichen eingeben, die in der Tastaturbelegung Ihrer
+    Tastatur definiert sind.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

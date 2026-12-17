@@ -1,0 +1,29 @@
+@DATABASE ResList.guide
+
+@$VER: ResList.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ResList"
+
+@{B}Nazwa@{UB}
+
+    ResList
+
+
+@{B}Skîadnia@{UB}
+
+    (N/A)
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wypisuje listë wszystkich zasobów (resources).
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

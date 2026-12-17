@@ -1,0 +1,38 @@
+@DATABASE Echo.guide
+
+@$VER: Echo.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Echo"
+
+@{B}Nombre@{UB}
+
+    Echo [<cadena>] [NOLINE] [FIRST <n>] [LEN <n>] [TO <archivo>]
+
+
+@{B}Sinopsis@{UB}
+
+    STRING/M,NOLINE/S,FIRST/K/N,LEN/K/N,TO/K
+
+
+@{B}Ubicación@{UB}
+
+   C:
+
+
+@{B}Función@{UB}
+
+    Muestra una cadena.
+
+
+@{B}Entradas@{UB}
+
+    STRING -- las cadenas que se muestran
+    NOLINE -- sin salto de línea al final de la cadena
+    FIRST  -- primer carácter que se muestra
+    LEN    -- número de caracteres que se muestran
+    TO     -- archivo o dispositivo de salida
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,73 @@
+@DATABASE Eval.guide
+
+@$VER: Eval.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eval"
+
+@{B}Naam@{UB}
+
+    Eval
+
+
+@{B}Syntaxis@{UB}
+
+    VALUE1/A,OP,VALUE2/M,TO/K,LFORMAT/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Berekent een expressie met gehele getallen en toont het resultaat.
+    Het resultaat gaat naar de standaarduitvoer, tenzij de optie TO
+    wordt gebruikt; dan wordt het resultaat naar een bestand geschreven.
+    Met de optie LFORMAT kunt u bepalen hoe het resultaat wordt
+    weergegeven. Getallen met het voorvoegsel 0x of #x worden als
+    hexadecimaal opgevat, getallen met het voorvoegsel # of 0 als
+    octaal. Letters worden aangeduid met een enkel aanhalingsteken (')
+    ervoor en worden als hun ASCII-waarde berekend.
+
+
+@{B}Invoer@{UB}
+
+    VALUE1,
+    OP,
+    VALUE2      --  De te berekenen expressie. De volgende operatoren
+                    worden ondersteund
+
+                    Operator              Symbolen
+                    ----------------------------------
+                    optellen              +
+                    aftrekken             -
+                    vermenigvuldigen      *
+                    delen                 /
+                    modulo                mod, M, m, %
+                    bitsgewijze en        &
+                    bitsgewijze of        |
+                    bitsgewijze niet      ~
+                    schuif links          lsh, L, l
+                    schuif rechts         rsh, R, r
+                    negatie               -
+                    exclusieve of         xor, X, x
+                    bitsgewijze gelijkheid eqv, E, e
+
+    TO          --  Bestand waarnaar het resultaat wordt geschreven
+    LFORMAT     --  printf-achtige opgave van wat er wordt geschreven.
+                    De mogelijke opties zijn:
+                     
+                    %xd --  hexadecimale uitvoer, breedte d cijfers
+                    %od --  octale uitvoer, breedte d cijfers
+                    %n  --  decimale uitvoer
+                    %c  --  tekenuitvoer (het ANSI-teken dat bij de
+                            resultaatwaarde hoort)
+                            
+                    Met *n in de LFORMAT-string wordt een nieuwe regel
+                    uitgevoerd.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

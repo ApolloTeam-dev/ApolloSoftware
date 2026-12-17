@@ -1,0 +1,39 @@
+@DATABASE AutoPoint.guide
+
+@$VER: AutoPoint.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AutoPoint"
+
+@{B}Nome@{UB}
+
+    AutoPoint
+
+
+@{B}Sinopse@{UB}
+
+    CX_PRIORITY/N/K, LAG/S
+
+
+@{B}Localização@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Função@{UB}
+
+    Activa automaticamente a janela que está sob o ponteiro do rato.
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  A prioridade da commodity
+
+    LAG  --  Esperar pelo evento seguinte do temporizador para activar a
+             janela
+
+    MIDMOUSEPREVENTSACTIVATION  --  Não activar a janela sob o rato se o
+                                    botão do meio do rato estiver premido
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

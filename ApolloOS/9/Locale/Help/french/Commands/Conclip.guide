@@ -1,0 +1,51 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Nom@{UB}
+
+    Conclip
+
+
+@{B}Format@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <unitnumber>] [OFF]
+
+
+@{B}Synopsis@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+      Active les fonctions couper/copier/coller du presse-papiers dans
+  les fenêtres de console et les champs de saisie. Cela permet
+  d'utiliser un presse-papiers global au système.
+
+
+@{B}Paramètres@{UB}
+
+    CLIPUNIT=UNIT -- le numéro de l'unité d'échange du presse-papiers
+    ON/S    --  Active Conclip (l'unité par défaut est fixée à 1)
+    OFF/S   --  Désactive Conclip
+
+
+@{B}Exemple@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Fixe à 1 l'unité du presse-papiers global. Les presse-papiers
+    disponibles peuvent être consultés dans clips: avec Dir Clips:
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

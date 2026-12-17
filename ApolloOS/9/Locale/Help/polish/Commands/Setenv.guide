@@ -1,0 +1,66 @@
+@DATABASE Setenv.guide
+
+@$VER: Setenv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Setenv"
+
+@{B}Nazwa@{UB}
+
+    Setenv
+
+
+@{B}Skîadnia@{UB}
+
+    NAME,SAVE/S,STRING/F
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustawia zmiennâ globalnâ z poziomu bieûâcego Shella. Zmienne te sâ
+    dostëpne dla kaûdego programu, uruchomionego w dowolnym momencie.
+
+    Zmienne te zwykle nie sâ zapisywane w katalogu ENVARC:, dlatego
+    programy mogâ z nich korzystaê tylko podczas bieûâcej pracy systemu
+    operacyjnego. Przy uûyciu argumentu SAVE zmienna jest zapisywana
+    równieû w ENVARC:
+
+    Jeôli nie podano ûadnych parametrów, wyôwietlana jest bieûâca lista
+    zmiennych globalnych.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    - Nazwa ustawianej zmiennej globalnej.
+
+    SAVE    - Zapisuje zmiennâ równieû w ENVARC:
+
+    STRING  - Wartoôê zmiennej globalnej NAME.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Setenv EDITOR Ed
+
+        Kaûdy program, który odczytuje zmiennâ "EDITOR", moûe poznaê
+        nazwë edytora tekstu, którego uûytkownik chce uûywaê,
+        sprawdzajâc zawartoôê tej zmiennej.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Getenv, Unsetenv
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

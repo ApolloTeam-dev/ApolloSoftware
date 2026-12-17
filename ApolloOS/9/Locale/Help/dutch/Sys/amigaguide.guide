@@ -1,0 +1,148 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Knoppen " link HELP_BUTTONS}
+   2) @{" Menu's " link HELP_MENUS}
+   3) @{" Toetsen " link HELP_KEYSTROKES}
+   4) @{" Muis " link HELP_MOUSE}
+   5) @{" Cursortoetsen " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Knoppen"
+@{b}Contents@{ub}
+Toont het inhoudsdocument van de huidige database.
+
+@{b}Index@{ub}
+Toont het indexdocument van de huidige database.
+
+@{b}Help@{ub}
+Toont het helpdocument van de huidige database. Als de database geen eigen
+helpdocument heeft, wordt een algemene helpdatabase getoond.
+
+@{b}Retrace@{ub}
+Springt terug naar het vorige getoonde document.
+
+@{b}Browse@{ub}
+Loopt door de documenten in de volgorde waarin ze in de database staan.
+@endnode
+
+
+@node HELP_MENUS "Menu's"
+@{b}Project@{ub}
+
+ Openen
+ Opent een bestandsrequester.
+
+ Opslaan als
+ Slaat het huidige object op in een bestand.
+
+ Afdrukken
+ Drukt het huidige document af.
+
+ Over
+ Toont informatie over het huidige document.
+
+ Stoppen
+ Beëindigt het programma.
+
+@{b}Bewerken@{ub}
+
+ Markeren
+ Markeert een tekstblok dat op het klembord wordt gezet.
+
+ Kopiëren
+ Kopieert het huidige document naar het klembord.
+
+ Alles selecteren
+ Selecteert alle regels van het huidige document.
+
+ Selectie opheffen
+ Heft de huidige selectie op.
+
+@{b}Venster@{ub}
+
+ Minimaliseren
+ Maakt het venster zo klein mogelijk.
+
+ Normaal
+ Past de grootte van het venster aan de huidige inhoud aan.
+
+ Maximaliseren
+ Maakt het venster zo groot mogelijk.
+
+@{b}Instellingen@{ub}
+
+ Opslaan als standaard
+ Slaat de huidige vensterpositie op.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Toetsen"
+@{b}HELP@{ub}
+Toont dit document.
+
+@{b}ESC@{ub}
+Sluit het huidige venster.
+
+@{b}Backspace@{ub}
+Bladert één pagina terug.
+
+@{b}Spatiebalk@{ub}
+Bladert één pagina vooruit.
+
+@{b}>@{ub}
+Springt naar het einde van het huidige document.
+
+@{b}<@{ub}
+Springt naar het begin van het huidige document.
+@endnode
+
+
+@node HELP_ARROWS "Cursortoetsen"
+@{b}Omhoog@{ub}
+Schuift omhoog door het document.
+
+@{b}Omlaag@{ub}
+Schuift omlaag door het document.
+
+@{b}Shift-Omhoog@{ub}
+Schuift één pagina omhoog door het document.
+
+@{b}Shift-Omlaag@{ub}
+Schuift één pagina omlaag door het document.
+
+@{b}Alt-Omhoog@{ub}
+Springt naar het begin van het document.
+
+@{b}Alt-Omlaag@{ub}
+Springt naar het einde van het document.
+
+@{b}Links@{ub}
+Schuift naar links door het document.
+
+@{b}Rechts@{ub}
+Schuift naar rechts door het document.
+
+@{b}Shift-Links@{ub}
+Schuift één vensterbreedte naar links door het document.
+
+@{b}Shift-Rechts@{ub}
+Schuift één vensterbreedte naar rechts door het document.
+
+@{b}Alt-Links@{ub}
+Springt naar de linkerrand van het document.
+
+@{b}Alt-Rechts@{ub}
+Springt naar de rechterrand van het document.
+@endnode
+
+
+@node HELP_MOUSE "Muis"
+@{b}Selectieknop@{ub}
+Activeert het element onder de muisaanwijzer.
+@endnode
+

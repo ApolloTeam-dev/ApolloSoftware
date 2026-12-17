@@ -1,0 +1,28 @@
+@DATABASE Why.guide
+
+@$VER: Why.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Why"
+
+@{B}Nome@{UB}
+
+    Why
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Visualizza informazioni aggiuntive sul motivo per cui un'operazione
+    non è riuscita. Di solito, quando un comando non riesce, viene
+    visualizzato un breve messaggio che in genere contiene il nome del
+    comando non riuscito, ma fornisce pochi dettagli. Why aggiunge i
+    dettagli relativi all'operazione non riuscita.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

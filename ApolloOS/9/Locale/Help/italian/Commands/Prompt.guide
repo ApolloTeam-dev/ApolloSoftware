@@ -1,0 +1,59 @@
+@DATABASE Prompt.guide
+
+@$VER: Prompt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Prompt"
+
+@{B}Nome@{UB}
+
+    Prompt
+
+
+@{B}Sinossi@{UB}
+
+    PROMPT
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Imposta il prompt della Shell corrente.
+
+
+@{B}Parametri@{UB}
+
+    PROMPT  --  Il prompt da impostare, sotto forma di stringa. Si
+                possono usare i seguenti comandi, in stile printf.
+
+                N  --  numero della CLI
+                S  --  nome della directory corrente
+                R  --  codice di ritorno dell'ultima operazione
+
+                Se non viene indicato alcun prompt, viene usato
+                "%N.%S> " come predefinito.
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Prompt "Oepir Risti.%N> " produce:
+
+    Oepir Risti.10>      (se il numero della CLI era 10)
+
+
+@{B}Vedere anche@{UB}
+
+    dos.library/SetPrompt()
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

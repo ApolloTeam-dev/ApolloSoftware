@@ -1,0 +1,46 @@
+@DATABASE Path.guide
+
+@$VER: Path.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Path"
+
+@{B}Nazwa@{UB}
+
+    Path [{<dir>}] [ADD] [SHOW] [RESET] [REMOVE] [QUIET] [HEAD]
+
+
+@{B}Skîadnia@{UB}
+
+    PATH/M,ADD/S,SHOW/S,RESET/S,REMOVE/S,QUIET/S,HEAD/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Zmienia ôcieûkë wyszukiwania poleceï. Bez argumentów wyôwietla
+    ôcieûkë.
+
+
+@{B}Argumenty@{UB}
+
+    PATH    -- ôcieûka
+    ADD     -- dodaje ôcieûkë
+    SHOW    -- wyôwietla ôcieûkë
+    RESET   -- usuwa istniejâcâ ôcieûkë i zastëpuje jâ nowâ
+    REMOVE  -- usuwa podanâ ôcieûkë
+    QUIET   -- pomija okno dialogowe, gdy ôcieûka nie zostanie znaleziona
+    HEAD    -- wstawia ôcieûkë na poczâtek listy ôcieûek
+
+
+@{B}Przykîad@{UB}
+
+    path dh0:work add
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

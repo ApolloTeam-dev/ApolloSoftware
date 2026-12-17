@@ -1,0 +1,56 @@
+@DATABASE MakeLink.guide
+
+@$VER: MakeLink.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "MakeLink"
+
+@{B}Naam@{UB}
+
+    MakeLink
+
+
+@{B}Syntaxis@{UB}
+
+    FROM/A, TO/A, HARD/S, FORCE/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Maakt een link naar een bestand.
+
+
+@{B}Invoer@{UB}
+
+    FROM   --  De naam van de link
+    TO     --  De naam van het bestand of de directory waarnaar de link
+               wijst
+    HARD   --  Indien opgegeven wordt de link een hardlink; standaard
+               wordt een softlink gemaakt
+    FORCE  --  Staat toe dat een hardlink naar een directory wijst
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Makelink ls C:List
+     Maakt een bestand 'ls' aan met een softlink naar het commando 'List'
+     in C:.
+
+
+@{B}Opmerkingen@{UB}
+
+    Niet alle bestandssystemen ondersteunen links.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

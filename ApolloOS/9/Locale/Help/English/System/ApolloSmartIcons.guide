@@ -1,0 +1,73 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/Tools/ApolloSmartIcons/main.c
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Name@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Synopsis@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Location@{UB}
+
+    SYS:Tools
+
+
+@{B}Function@{UB}
+
+    Finds TrueColor icons (PNG and OS4 icons) in a drawer and its
+    subdrawers and converts them into SmartIcons. SmartIcons are
+    palette icons with two levels of transparency (PeterK's format):
+    the Workbench loads and draws them about three times faster than
+    TrueColor icons, and they need less than half the space. All of
+    ApolloOS's own icons are SmartIcons.
+
+    Choose a drawer (or a whole volume) and press Scan. The list shows
+    every TrueColor icon found, all selected. Convert converts the
+    selected ones. Before it saves the first icon, icon.library asks
+    once whether TrueColor icons may be converted: answer ALWAYS.
+
+    With "Keep originals" (on by default) every original icon is kept
+    in SYS:Backup/ApolloSmartIcons under its volume and path. Restore
+    lists them and puts the selected ones back in place.
+
+
+@{B}Inputs@{UB}
+
+    DRAWER    - the drawer to scan (default SYS:). Also a tool type.
+    PUBSCREEN - open the window on this public screen. Also a tool type.
+
+
+@{B}Result@{UB}
+
+    Icons keep their position, type, default tool, tool types and
+    drawer window; only the image format changes.
+
+
+@{B}Notes@{UB}
+
+    Conversion loses some quality: soft glows and shadows get a
+    slightly harder edge. Keep the originals if you are not sure.
+
+    Needs PeterK's icon.library (the one ApolloOS installs). Other
+    icon.libraries show SmartIcons as normal colour icons.
+
+    Drawers that are open while you convert show the new icons after
+    Window > Update.
+
+
+@{B}See also@{UB}
+
+    SYS:Prefs/Appearance
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

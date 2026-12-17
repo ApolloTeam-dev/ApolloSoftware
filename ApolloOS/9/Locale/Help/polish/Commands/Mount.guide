@@ -1,0 +1,51 @@
+@DATABASE Mount.guide
+
+@$VER: Mount.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Mount"
+
+@{B}Nazwa@{UB}
+
+    Mount
+
+
+@{B}Format@{UB}
+
+    Mount <Device> <From>
+
+
+@{B}Skîadnia@{UB}
+
+    DEVICE/M, FROM/K
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wczytuje i montuje urzâdzenie
+
+
+@{B}Argumenty@{UB}
+
+    DEVICE -- Typ urzâdzenia, które ma zostaê zamontowane
+    FROM   -- Szuka urzâdzenia w tej liôcie montowania (mountlist)
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Mount DEVS:FAT0
+    (Montuje urzâdzenie FAT zdefiniowane w pliku DEVS:FAT0)
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

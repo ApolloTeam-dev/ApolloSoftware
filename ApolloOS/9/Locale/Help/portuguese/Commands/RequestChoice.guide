@@ -1,0 +1,78 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Nome@{UB}
+
+    RequestChoice
+
+
+@{B}Sinopse@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Permite que os scripts AmigaDOS usem a função EasyRequest() para
+    obter respostas.
+
+
+@{B}Entradas@{UB}
+
+    TITLE       - O texto a mostrar na barra de título do requisitor.
+
+    BODY        - O texto a mostrar no corpo do requisitor.
+
+    GADGETS     - O texto de cada um dos botões.
+
+    PUBSCREEN   - O nome do écran público onde abrir o requisitor.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno DOS padrão.
+
+
+@{B}Exemplo@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        Isto é auto-explicativo, excepto o "*N". Equivale a usar '\n'
+        em C para obter uma mudança de linha no corpo do requisitor.
+        Este requisitor abre no écran do Workbench.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Faz exactamente o mesmo que o anterior, mas abre no écran
+        público do Directory Opus.
+
+
+@{B}Notas@{UB}
+
+    Para inserir uma mudança de linha no corpo do requisitor, use *n ou
+    *N.
+
+    Para inserir aspas no corpo do requisitor, use *".
+
+    O modelo da CLI trata a opção GADGETS como SEMPRE indicada; isto é
+    diferente do programa original. Assim, não é preciso verificar se os
+    gadgets foram indicados.
+
+
+@{B}Ver também@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

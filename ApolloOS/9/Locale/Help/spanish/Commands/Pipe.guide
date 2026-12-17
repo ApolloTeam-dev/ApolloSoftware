@@ -1,0 +1,64 @@
+@DATABASE Pipe.guide
+
+@$VER: Pipe.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Pipe"
+
+@{B}Nombre@{UB}
+
+    Pipe <comando>
+
+
+@{B}Sinopsis@{UB}
+
+    COMMAND/F
+
+
+@{B}Ubicación@{UB}
+
+   C:
+
+
+@{B}Función@{UB}
+
+    Usa las variables de entorno _pchar y _mchar para dividir COMMAND en
+    fragmentos.
+
+    Donde aparece _pchar, los comandos de ambos lados se conectan con un
+    PIPE: desde el Output() del lado izquierdo al Input() del lado
+    derecho.
+
+    Donde aparece _mchar, los comandos se ejecutan uno tras otro, sin
+    PIPE: entre ellos, y Input() y Output() vienen del terminal.
+
+
+@{B}Entradas@{UB}
+
+    COMMAND -- el comando que se ejecuta
+
+
+@{B}Ejemplo@{UB}
+
+    > set _pchar "|"
+    > set _mchar ";"
+    > echo Hello ; echo World
+    Hello
+    World
+    > Type S:Startup-Sequence | Sort
+    
+
+@{B}Notas@{UB}
+
+    Las variables de entorno "_pchar" y "_mchar" determinan dónde se
+    divide el comando y qué acción se realiza.
+
+
+@{B}Errores@{UB}
+
+    Tenga en cuenta que _pchar y _mchar están limitadas a 2 caracteres;
+    los caracteres adicionales se ignoran sin aviso.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

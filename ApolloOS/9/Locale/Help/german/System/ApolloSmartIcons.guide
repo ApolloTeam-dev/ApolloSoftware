@@ -1,0 +1,76 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Name@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Übersicht@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Speicherort@{UB}
+
+    SYS:Tools
+
+
+@{B}Funktion@{UB}
+
+    Findet TrueColor-Piktogramme (PNG- und OS4-Piktogramme) in einer
+    Schublade und ihren Unterschubladen und wandelt sie in SmartIcons um.
+    SmartIcons sind Paletten-Piktogramme mit zwei Stufen Transparenz
+    (PeterKs Format): Die Workbench lädt und zeichnet sie etwa dreimal so
+    schnell wie TrueColor-Piktogramme, und sie brauchen weniger als die
+    Hälfte des Platzes. Alle Piktogramme von ApolloOS sind SmartIcons.
+
+    Wählen Sie eine Schublade (oder ein ganzes Laufwerk) und drücken Sie
+    Suchen. Die Liste zeigt alle gefundenen TrueColor-Piktogramme, alle
+    ausgewählt. Umwandeln wandelt die ausgewählten um. Bevor sie das
+    erste Piktogramm speichert, fragt die icon.library einmal, ob
+    TrueColor-Piktogramme umgewandelt werden dürfen: Antworten Sie ALWAYS.
+
+    Mit "Originale aufbewahren" (vorgegeben) bleibt jedes Original in
+    SYS:Backup/ApolloSmartIcons unter seinem Laufwerk und Pfad.
+    Wiederherstellen zeigt sie und legt die ausgewählten an ihren Platz
+    zurück.
+
+
+@{B}Eingaben@{UB}
+
+    DRAWER    - die zu durchsuchende Schublade (vorgegeben SYS:).
+                Auch als Merkmal (Tool Type).
+    PUBSCREEN - das Fenster auf diesem öffentlichen Bildschirm öffnen.
+                Auch als Merkmal (Tool Type).
+
+
+@{B}Ergebnis@{UB}
+
+    Piktogramme behalten Position, Typ, Standardprogramm, Merkmale und
+    Schubladenfenster; nur das Bildformat ändert sich.
+
+
+@{B}Hinweise@{UB}
+
+    Die Umwandlung kostet etwas Qualität: Weiche Leuchteffekte und
+    Schatten bekommen eine etwas härtere Kante. Behalten Sie die
+    Originale, wenn Sie unsicher sind.
+
+    Braucht PeterKs icon.library (die ApolloOS installiert). Andere
+    icon.libraries zeigen SmartIcons als normale Farb-Piktogramme.
+
+    Schubladen, die während der Umwandlung offen sind, zeigen die neuen
+    Piktogramme nach Fenster > Aktualisieren.
+
+
+@{B}Siehe auch@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

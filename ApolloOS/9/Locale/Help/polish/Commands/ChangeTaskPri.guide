@@ -1,0 +1,55 @@
+@DATABASE ChangeTaskPri.guide
+
+@$VER: ChangeTaskPri.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ChangeTaskPri"
+
+@{B}Nazwa@{UB}
+    ChangeTaskPri
+
+
+@{B}Format@{UB}
+    ChangeTaskPri <priority> [ PROCESS <process number> ]
+
+
+@{B}Skîadnia@{UB}
+    PRI=PRIORITY/A/N,PROCESS/K/N
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    Polecenie ChangeTaskPri zmienia bieûâcy priorytet wykonywania
+    zadania. Poniewaû AROS jest wielozadaniowym systemem operacyjnym,
+    zmieniajâc priorytety zadaï moûna okreôliê, które z nich otrzymajâ
+    wiëcej czasu procesora.
+
+    Wartoôê |priority| moûe wynosiê od -128 do 127, jednak wartoôci
+    wiëksze niû 4 nie sâ zalecane, poniewaû mogâ zakîócaê waûne
+    procesy systemowe. Wyûsze wartoôci dajâ zadaniom wyûszy priorytet
+    procesora.
+
+    Poleceniem Status moûna przejrzeê listë dziaîajâcych zadaï i ich
+    numery procesów.
+
+
+@{B}Przykîad@{UB}
+    
+    1.SYS:> ChangeTaskPri 1 Process 1
+
+        Ustawia priorytet bieûâcego procesu na 1.
+
+    1.SYS:> ChangeTaskPri 1
+
+        Równieû ustawia priorytet bieûâcego procesu na 1.
+
+
+@{B}Zobacz takûe@{UB}
+    Status
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,47 @@
+@DATABASE BindDrivers.guide
+
+@$VER: BindDrivers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "BindDrivers"
+
+@{B}Name@{UB}
+
+    BindDrivers
+
+
+@{B}Übersicht@{UB}
+
+    DEVICES/S,DRIVERS/S,DIR/K/A
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Für alle Gerätetreiber mit einer .info-Datei in SYS:Expansion wird
+    der Treiber über Exec/InitResident() geladen, wenn sein Merkmal
+    PRODUCT= zu einem Gerät passt, das im System vorhanden und noch
+    nicht konfiguriert ist.
+
+
+@{B}Eingaben@{UB}
+
+    DEVICES           -- Alle Geräte und ihre Bindungen auflisten
+
+    DRIVERS           -- Alle Treiber und die von ihnen unterstützten
+                         Produkte auflisten
+
+    DIR <directory>   -- Zu durchsuchendes Verzeichnis statt SYS:Expansion/
+
+
+@{B}Beispiel@{UB}
+
+    C:BindDrivers
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

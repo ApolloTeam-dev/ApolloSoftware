@@ -1,0 +1,41 @@
+@DATABASE Ask.guide
+
+@$VER: Ask.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER rom/shellcommands/Ask.c
+
+@NODE MAIN "Ask"
+
+@{B}Name@{UB}
+
+    Ask <prompt>
+
+
+@{B}Synopsis@{UB}
+
+    PROMPT/A
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Prompts the user for an input. Possible inputs are y for yes
+    and n or Return for no. Selecting y sets the return code to 5.
+
+
+@{B}Inputs@{UB}
+
+    PROMPT -- the string is displayed in the window
+
+
+@{B}See also@{UB}
+    
+    RequestChoice
+    
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

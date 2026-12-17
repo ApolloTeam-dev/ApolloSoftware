@@ -1,0 +1,41 @@
+@DATABASE Quit.guide
+
+@$VER: Quit.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Quit"
+
+@{B}Name@{UB}
+
+    Quit
+
+
+@{B}Übersicht@{UB}
+
+    RC/N
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Beendet ein Skript mit dem angegebenen Rückgabewert. Es wird
+    empfohlen, die üblichen Rückgabewerte 5, 10 und 20 zu verwenden.
+
+
+@{B}Eingaben@{UB}
+
+    RC   --  der Rückgabewert. Standard ist 0.
+
+
+@{B}Hinweise@{UB}
+    Wird dieser Befehl in einem Skript aufgerufen, das von einem anderen
+    Skript ausgeführt wird, wird die gesamte Kette verschachtelter
+    Skripte beendet.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

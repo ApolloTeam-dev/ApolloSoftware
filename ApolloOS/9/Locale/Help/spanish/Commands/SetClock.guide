@@ -1,0 +1,57 @@
+@DATABASE SetClock.guide
+
+@$VER: SetClock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetClock"
+
+@{B}Nombre@{UB}
+    SetClock
+
+
+@{B}Formato@{UB}
+    SetClock {LOAD|SAVE|RESET}
+
+
+@{B}Sinopsis@{UB}
+    LOAD/S,SAVE/S,RESET/S
+
+
+@{B}Ubicación@{UB}
+    C:
+
+
+@{B}Función@{UB}
+    SetClock sirve para:
+        o Cargar la hora del reloj con batería,
+        o Guardar la hora en el reloj con batería,
+        o Reiniciar el reloj con batería.
+
+
+@{B}Ejemplo@{UB}
+
+    SetClock LOAD
+
+        ajusta la hora del sistema a partir del reloj con batería.
+        En la mayoría de los sistemas esto se hace automáticamente al
+        arrancar el sistema.
+
+    SetClock SAVE
+
+        ajusta la hora del reloj con batería a partir de la hora
+        actual del reloj del sistema.
+
+    SetClock RESET
+
+        reinicia el reloj con batería al valor 1 de enero de 1978
+        00:00:00. Se usa sobre todo si el reloj con batería tiene un
+        error y no responde a los comandos normales de carga y
+        guardado.
+
+
+@{B}Véase también@{UB}
+    Date, Sys:Prefs/Time
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

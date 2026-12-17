@@ -1,0 +1,65 @@
+@DATABASE Break.guide
+
+@$VER: Break.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Break"
+
+@{B}Nazwa@{UB}
+    Break
+
+
+@{B}Format@{UB}
+    Break <process> [ALL|C|D|E|F]
+
+
+@{B}Skîadnia@{UB}
+    PROCESS/N,PORT,NAME/K,ALL/S,C/S,D/S,E/S,F/S
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    BREAK wysyîa jeden lub wiëcej sygnaîów do procesu CLI.
+    Argument PROCESS okreôla numer procesu CLI, do którego ma zostaê
+    wysîany sygnaî. Polecenie STATUS wyôwietla wszystkie dziaîajâce
+    procesy CLI wraz z ich numerami.
+    Moûna teû podaê nazwë publicznego portu i wysîaê sygnaîy do
+    zadania tego portu.
+
+    Opcja ALL wysyîa wszystkie sygnaîy naraz; odpowiednie opcje wysyîajâ
+    dowolnâ kombinacjë znaczników CTRL-C, CTRL-D, CTRL-E i CTRL-F.
+    Jeôli podano tylko numer procesu CLI, wysyîany jest sygnaî CTRL-C.
+
+    Uûycie polecenia BREAK daje ten sam efekt, co uaktywnienie okna
+    konsoli procesu i naciôniëcie odpowiedniej kombinacji klawiszy.
+
+    Zwykîe znaczenie klawiszy:
+        CTRL-C      -       Zatrzymuje proces
+        CTRL-D      -       Zatrzymuje skrypt Shella
+        CTRL-E      -       Zamyka okno procesu
+        CTRL-F      -       Uaktywnia okno procesu
+
+    Nie wszystkie programy reagujâ na te sygnaîy, jednak wiëkszoôê
+    powinna reagowaê na CTRL-C.
+
+
+@{B}Przykîad@{UB}
+
+    1.SYS:> BREAK 1
+
+        Wysyîa sygnaî CTRL-C do procesu numer 1.
+
+    1.SYS:> BREAK 4 E
+
+        Wysyîa sygnaî CTRL-E do procesu numer 4.
+
+    1.SYS:> BREAK NAME c:dhcpclient
+
+        Wysyîa sygnaî CTRL-C do procesu o nazwie "c:dhcpclient".
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

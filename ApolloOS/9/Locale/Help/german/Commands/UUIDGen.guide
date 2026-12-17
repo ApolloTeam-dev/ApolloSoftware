@@ -1,0 +1,38 @@
+@DATABASE UUIDGen.guide
+
+@$VER: UUIDGen.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "UUIDGen"
+
+@{B}Name@{UB}
+
+    UUIDGen
+
+
+@{B}Übersicht@{UB}
+
+    RANDOM/S, AMOUNT/N
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Erzeugt einen oder mehrere weltweit eindeutige Bezeichner (UUIDs).
+    Sie können zeitbasiert oder zufällig sein. Beachten Sie, dass die
+    Qualität zufällig erzeugter UUIDs mangelhaft sein kann, da es unter
+    AROS keine hochwertigen Rauschgeneratoren gibt.
+
+
+@{B}Eingaben@{UB}
+
+    RANDOM --  Zufallsbasierte statt zeitbasierter UUID erzeugen
+    AMOUNT --  Anzahl der zu erzeugenden UUIDs. Standard ist 1.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

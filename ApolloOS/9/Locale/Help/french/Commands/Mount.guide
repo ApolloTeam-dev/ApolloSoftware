@@ -1,0 +1,51 @@
+@DATABASE Mount.guide
+
+@$VER: Mount.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Mount"
+
+@{B}Nom@{UB}
+
+    Mount
+
+
+@{B}Format@{UB}
+
+    Mount <Device> <From>
+
+
+@{B}Synopsis@{UB}
+
+    DEVICE/M, FROM/K
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Charge et monte un périphérique
+
+
+@{B}Paramètres@{UB}
+
+    DEVICE -- Le type de périphérique à monter
+    FROM   -- Recherche le périphérique dans cette mountlist
+
+
+@{B}Résultat@{UB}
+
+    Codes d'erreur DOS standard.
+
+
+@{B}Exemple@{UB}
+
+    Mount DEVS:FAT0
+    (Monte un périphérique FAT défini dans le fichier DEVS:FAT0)
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,41 @@
+@DATABASE PathPart.guide
+
+@$VER: PathPart.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "PathPart"
+
+@{B}Naam@{UB}
+
+    PathPart
+
+
+@{B}Formaat@{UB}
+
+    PATHPART [DIR <path name>] [FILE <path name>] [ADD {<device name | directory name | file name>}]
+
+
+@{B}Sjabloon@{UB}
+
+    DIR/K,FILE/K,ADD/K/M
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Haalt de directory- of bestandsnaam uit een pad, of stelt een pad
+    samen
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

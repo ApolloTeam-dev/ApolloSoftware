@@ -1,0 +1,44 @@
+@DATABASE Run.guide
+
+@$VER: Run.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Run"
+
+@{B}Nombre@{UB}
+
+    Run
+
+
+@{B}Sinopsis@{UB}
+
+    QUIET/S,COMMAND/F
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Ejecuta un programa, es decir, lo inicia como proceso en segundo
+    plano. Esto significa que no ocupa el Shell padre.
+
+
+@{B}Entradas@{UB}
+
+    QUIET    --  no muestra el número del CLI en segundo plano
+
+    COMMAND  --  el programa que se ejecuta, junto con sus argumentos
+
+
+@{B}Notas@{UB}
+
+    Para poder cerrar el Shell actual, redirija la salida con
+
+         Run >NIL: programa argumentos
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

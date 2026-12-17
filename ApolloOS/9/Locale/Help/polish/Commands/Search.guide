@@ -1,0 +1,56 @@
+@DATABASE Search.guide
+
+@$VER: Search.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Search"
+
+@{B}Nazwa@{UB}
+
+Search
+
+
+@{B}Skîadnia@{UB}
+
+Search [FROM] {(name | pattern} [SEARCH] (string | pattern) [ALL]
+       [NONUM] [QUIET] [QUICK] [FILE] [PATTERN] [LINES=Number]
+
+
+@{B}Poîoûenie@{UB}
+
+C:
+
+
+@{B}Dziaîanie@{UB}
+
+Search przeszukuje pliki zawarte w katalogu FROM w poszukiwaniu
+podanego ciâgu znaków (SEARCH); jeôli podano sîowo kluczowe ALL,
+przeszukiwane sâ równieû podkatalogi katalogu FROM. Wyôwietlana jest
+nazwa kaûdego pliku zawierajâcego ciâg SEARCH wraz z numerami
+wierszy, w których ten ciâg wystâpiî.
+    Naciôniëcie CTRL-C przerywa wyszukiwanie. CTRL-D przerywa
+przeszukiwanie bieûâcego pliku.
+
+
+@{B}Argumenty@{UB}
+
+NONUM    --  numery wierszy nie sâ wyôwietlane
+QUIET    --  nie wyôwietla nazwy przeszukiwanego pliku
+QUICK    --  bardziej zwiëzîe wyjôcie
+FILE     --  szuka pliku o okreôlonej nazwie zamiast ciâgu znaków
+             w pliku
+PATTERN  --  uûywa dopasowywania wzorców podczas wyszukiwania
+CASE     --  uûywa dopasowywania wzorców z rozróûnianiem wielkoôci
+             liter podczas wyszukiwania
+LINES    --  dodatkowe wiersze, które majâ byê pokazane po wierszu
+             z dopasowaniem
+
+
+@{B}Wynik@{UB}
+
+Jeôli obiekt zostanie znaleziony, znacznik warunku jest ustawiany na 0.
+W przeciwnym razie jest ustawiany na WARN.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

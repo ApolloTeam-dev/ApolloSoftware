@@ -1,0 +1,68 @@
+@DATABASE UnSetEnv.guide
+
+@$VER: UnSetEnv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "UnSetEnv"
+
+@{B}Naam@{UB}
+
+    UnSetEnv
+
+
+@{B}Syntaxis@{UB}
+
+    NAME,SAVE/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Verwijdert vanuit de huidige Shell een globale variabele. Deze
+    variabelen zijn op elk moment toegankelijk voor elk programma dat
+    draait.
+
+    Deze variabelen worden gewoonlijk niet in de directory ENVARC:
+    opgeslagen en kunnen dus alleen door programma's worden gebruikt
+    zolang het besturingssysteem draait. Is de variabele met het argument
+    SAVE gezet, dan is hij ook in ENVARC: opgeslagen en kan hij daar met
+    UnSetEnv en het argument SAVE worden verwijderd.
+
+    Als er geen parameter is opgegeven, wordt de huidige lijst van
+    globale variabelen getoond.
+
+
+@{B}Invoer@{UB}
+
+    NAME    - De naam van de te verwijderen globale variabele.
+
+    SAVE    - Verwijdert de variabele ook in ENVARC:
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    UnSetEnv EDITOR SAVE
+
+        Elk programma dat de variabele "EDITOR" leest (zoals More en
+        MultiView), kan aan de inhoud ervan zien welke teksteditor de
+        gebruiker wil gebruiken. Dit commando verwijdert deze variabele
+        in het RAM (in ENV:) _en_ in ENVARC: (aangenomen dat hij daar al
+        was gezet, bijvoorbeeld met het argument SAVE van SetEnv).
+
+
+@{B}Zie ook@{UB}
+
+    GetEnv, SetEnv
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

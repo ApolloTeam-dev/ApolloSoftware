@@ -1,0 +1,49 @@
+@DATABASE IconX.guide
+
+@$VER: IconX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconX"
+
+@{B}Naam@{UB}
+
+    IconX
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Start DOS-scripts vanaf de Workbench. Hiervoor hebt u een pictogram
+    voor uw script nodig. Stel 'IconX' in als standaardprogramma.
+
+
+@{B}Invoer@{UB}
+
+    FILE - De bestandsnaam van het uit te voeren script.
+    
+    Tooltypes voor het scriptpictogram:
+        WINDOW            -- Specificatie van het Shell-venster
+                             standaard: con:0/50//120/IconX/AUTO/WAIT/CLOSE
+        STACK=n           -- standaard: 40960
+        USERSHELL=YES|NO  -- standaard: YES
+        WAIT=n            -- Wacht n seconden voordat het venster sluit
+                             (standaard 2)
+        DELAY=n           -- Wacht n/50 seconden voordat het venster sluit
+
+
+@{B}Zie ook@{UB}
+
+    Execute
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

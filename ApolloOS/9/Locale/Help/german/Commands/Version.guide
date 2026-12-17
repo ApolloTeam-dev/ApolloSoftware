@@ -1,0 +1,52 @@
+@DATABASE Version.guide
+
+@$VER: Version.guide 1.0 (14.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Version"
+
+@{B}Name@{UB}
+
+    Version [<library|device|file>] [<version #>] [<revision #>] [FILE] [FULL] [RES]
+
+
+@{B}Übersicht@{UB}
+
+    NAME/M,MD5SUM/S,VERSION/N,REVISION/N,FILE/S,FULL/S,RES/S,ARCH/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+Gibt die Versions- und Revisionsangaben einer Datei, Library oder eines
+Devices aus oder prüft sie.
+
+
+@{B}Eingaben@{UB}
+
+NAME      -- Name der zu prüfenden Datei, Library oder des Devices. Fehlt
+             die Angabe, werden Version und Revision des Kickstarts
+             ausgegeben.
+MD5SUM    -- Berechnung der MD5-Prüfsumme
+VERSION   -- prüft die Version und gibt den Fehlercode 5 (WARN) zurück,
+             wenn die Version der Datei niedriger ist.
+REVISION  -- prüft die Revision und gibt den Fehlercode 5 (WARN) zurück,
+             wenn die Revision der Datei niedriger ist.
+FILE      -- liest aus der Datei und ignoriert bereits geladene Libraries
+             und Devices
+FULL      -- gibt zusätzliche Informationen aus
+RES       -- ermittelt die Version residenter Befehle
+ARCH      -- zeigt Informationen zur Architektur einer Datei an
+
+
+@{B}Hinweise@{UB}
+Endet die Kennung mit einem Leerzeichen und einem Dollarzeichen, können
+Sie auch den Unix-Befehl ident verwenden.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

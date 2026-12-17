@@ -1,0 +1,55 @@
+@DATABASE Delete.guide
+
+@$VER: Delete.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Delete"
+
+@{B}Nome@{UB}
+
+Delete
+
+
+@{B}Sinopse@{UB}
+
+Delete { (name | pattern) } [ALL] [QUIET] [FORCE]
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+Apaga ficheiros e directórios. Pode apagar vários ficheiros e directórios
+indicando-os separadamente ou usando caracteres universais. Para
+interromper uma eliminação múltipla, prima CTRL-C. O Delete informa o
+utilizador sobre os ficheiros que não conseguiu apagar.
+    O Delete não consegue apagar directórios que não estejam vazios, a
+não ser que seja usada a opção ALL. Para não mostrar os nomes dos
+ficheiros e directórios à medida que são apagados, use a opção QUIET. Se
+o bit de protecção 'd' de um ficheiro ou directório estiver desligado,
+este não pode ser apagado, a não ser que seja usada a opção FORCE.
+
+
+@{B}Entradas@{UB}
+
+FILE/M/A  --  ficheiros ou directórios a apagar (pode conter padrões)
+ALL/S     --  apagar directórios recursivamente
+QUIET/S   --  não mostrar que ficheiros/directórios foram apagados
+FORCE/S   --  apagar ficheiros/directórios mesmo que estejam protegidos
+              contra eliminação
+
+
+@{B}Exemplo@{UB}
+
+Delete RAM:T/#? ALL FORCE
+
+Apaga recursivamente todos os directórios e ficheiros do directório RAM:T,
+mesmo que estejam protegidos contra eliminação.
+
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

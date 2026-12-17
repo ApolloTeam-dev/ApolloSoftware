@@ -1,0 +1,63 @@
+@DATABASE Dir.guide
+
+@$VER: Dir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Dir"
+
+@{B}Nome@{UB}
+
+Dir [(dir | pattern)] [OPT A | I | D | F] [ALL] [DIRS] [FILES] [INTER]
+
+
+
+@{B}Sinopse@{UB}
+
+DIR,OPT/K,ALL/S,DIRS/S,FILES/S,INTER/S
+
+
+@{B}Localização@{UB}
+
+C:
+
+
+@{B}Função@{UB}
+
+DIR mostra os ficheiros e directórios contidos no directório actual ou no
+directório indicado. Primeiro são listados os directórios e depois, por
+ordem alfabética, os ficheiros, em duas colunas. Premir CTRL-C interrompe
+a listagem do directório.
+
+
+
+@{B}Entradas@{UB}
+
+ALL    --  Mostrar recursivamente todos os subdirectórios e os seus
+           ficheiros.
+DIRS   --  Mostrar apenas directórios.
+FILES  --  Mostrar apenas ficheiros.
+INTER  --  Entrar no modo interactivo.
+
+           O modo de listagem interactivo pára após cada nome e mostra
+           um ponto de interrogação, no qual pode introduzir comandos.
+           Estes comandos são:
+
+           Return      --  Passar ao ficheiro ou directório seguinte.
+           E/ENTER     --  Entrar num directório.
+           B/BACK      --  Recuar um nível de directório.
+           DEL/DELETE  --  Apagar um ficheiro ou um directório vazio.
+           T/TYPE      --  Mostrar o conteúdo de um ficheiro.
+           C/COM       --  Usar o ficheiro ou directório como entrada de
+                           um comando DOS (indicado a seguir ao C ou COM,
+                           ou indicado em separado mais tarde).
+           Q/QUIT      --  Sair do modo interactivo.
+
+
+@{B}Erros conhecidos@{UB}
+
+O modo interactivo não funciona completamente. Apenas percorre o
+directório passo a passo.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,59 @@
+@DATABASE Resident.guide
+
+@$VER: Resident.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Resident"
+
+@{B}Name@{UB}
+
+    Resident
+
+
+@{B}Übersicht@{UB}
+
+    NAME,FILE,REMOVE/S,ADD/S,REPLACE/S,PURE=FORCE/S,SYSTEM/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Verwaltet die Liste der residenten Befehle. Diese Befehle werden
+    einmal geladen und dann aus dem Speicher ausgeführt.
+
+    Nur "pure" Befehle können resident gemacht werden, d. h. sie müssen
+    wiedereintrittsfähig und mehrfach ausführbar sein. Bei solchen
+    Befehlen ist das Schutzbit "P" gesetzt.
+
+    Ohne Argumente aufgerufen, listet der Befehl die residenten Befehle
+    auf.
+
+
+@{B}Eingaben@{UB}
+
+    NAME    -- Der Referenzname des residenten Befehls. Ist kein Name
+               angegeben, wird der Dateiteil des Arguments FILE
+               verwendet.
+    FILE    -- Der Dateiname des Befehls. Er muss ein absoluter Pfad
+               sein.
+    REMOVE  -- Deaktiviert einen residenten Befehl.
+    ADD     -- Fügt mehrere Versionen desselben Befehls hinzu.
+    REPLACE -- Existiert bereits ein residenter Befehl, wird er ersetzt.
+               Das ist die Standardoption.
+    FORCE   -- Fügt auch Befehle hinzu, bei denen das Bit "P" nicht
+               gesetzt ist.
+    SYSTEM  -- Fügt einen Befehl der residenten Liste des Systems hinzu.
+               Diese Befehle können nicht entfernt werden.
+
+
+@{B}Beispiel@{UB}
+
+    RESIDENT C:COPY
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

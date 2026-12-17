@@ -1,0 +1,77 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Nome@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Sinopse@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Localização@{UB}
+
+    SYS:Tools
+
+
+@{B}Função@{UB}
+
+    Procura ícones TrueColor (ícones PNG e OS4) num directório e nos seus
+    subdirectórios e converte-os em SmartIcons. Os SmartIcons são ícones
+    de paleta com dois níveis de transparência (o formato do PeterK): o
+    Workbench carrega-os e desenha-os cerca de três vezes mais depressa do
+    que os ícones TrueColor, e ocupam menos de metade do espaço. Todos os
+    ícones do ApolloOS são SmartIcons.
+
+    Escolha um directório (ou um volume inteiro) e prima Procurar. A
+    lista mostra todos os ícones TrueColor encontrados, todos
+    seleccionados. Converter converte os seleccionados. Antes de gravar o
+    primeiro ícone, a icon.library pergunta uma vez se os ícones
+    TrueColor podem ser convertidos: responda ALWAYS.
+
+    Com "Guardar os originais" (activo por omissão) cada ícone original
+    fica guardado em SYS:Backup/ApolloSmartIcons sob o seu
+    volume e caminho. Restaurar lista-os e volta a pôr os seleccionados
+    no seu lugar.
+
+
+@{B}Entradas@{UB}
+
+    DRAWER    - o directório a procurar (por omissão SYS:).
+                Também como tipo de ferramenta (tool type).
+    PUBSCREEN - abre a janela neste écran público.
+                Também como tipo de ferramenta (tool type).
+
+
+@{B}Resultado@{UB}
+
+    Os ícones mantêm a posição, o tipo, a ferramenta por omissão, os
+    tipos de ferramenta e a janela do directório; só muda o formato da
+    imagem.
+
+
+@{B}Notas@{UB}
+
+    A conversão perde alguma qualidade: os brilhos e as sombras suaves
+    ficam com uma margem um pouco mais dura. Guarde os originais se não
+    tiver a certeza.
+
+    Precisa da icon.library do PeterK (a que o ApolloOS instala). Outras
+    icon.library mostram os SmartIcons como ícones de cor normais.
+
+    Os directórios abertos durante a conversão mostram os novos ícones
+    depois de Janela > Actualizar.
+
+
+@{B}Ver também@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

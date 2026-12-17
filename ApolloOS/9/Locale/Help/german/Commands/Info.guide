@@ -1,0 +1,51 @@
+@DATABASE Info.guide
+
+@$VER: Info.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Info"
+
+@{B}Name@{UB}
+
+    Info
+
+
+@{B}Übersicht@{UB}
+
+    DISKS/S, VOLS=VOLUMES/S, ALL/S, BLOCKS/S, DEVICES/M
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+Zeigt Informationen über Dateisystem-Geräte und Datenträger an. Ohne
+Argumente werden Informationen über alle im System gefundenen Geräte und
+Datenträger angezeigt. Werden Informationen nur zu bestimmten Geräten
+gewünscht, können deren Namen als Argumente angegeben werden.
+
+
+@{B}Eingaben@{UB}
+
+DISKS     --  Informationen über Dateisystem-Geräte anzeigen
+VOLS      --  Informationen über Datenträger anzeigen
+ALL       --  Informationen über fehlerhafte Geräte oder Datenträger
+              anzeigen
+BLOCKS    --  zusätzlich Blockgröße und Blockbelegung anzeigen
+DEVICES   --  Namen der Geräte, über die informiert werden soll
+
+
+@{B}Beispiel@{UB}
+
+Info
+
+Unit                 Size    Used    Free Full Errs   State    Type Name
+Harddisk:         964.1M  776.7M  187.4M  81%    0 read/write  OFS AROS
+RAM:                8.0M    7.1M    7.1M  12%    0 read/write  OFS Ram Disk
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

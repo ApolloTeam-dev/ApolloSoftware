@@ -1,0 +1,2 @@
+; ApolloOS: start AmiFire with the ApolloUpdate page (the dock's AmiFire)
+Run >NIL: SYS:Tools/AmiFire/AmiFire URL=https://apolloupdate.com

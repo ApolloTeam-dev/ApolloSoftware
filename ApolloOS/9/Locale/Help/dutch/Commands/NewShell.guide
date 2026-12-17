@@ -1,0 +1,85 @@
+@DATABASE NewShell.guide
+
+@$VER: NewShell.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "NewShell"
+
+@{B}Naam@{UB}
+
+    NewShell
+
+
+@{B}Syntaxis@{UB}
+
+    WINDOW,FROM
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Opent een nieuwe Shell in een nieuw consolevenster. Dit venster wordt
+    het actieve venster. De nieuwe Shell neemt de meeste eigenschappen
+    van de bovenliggende Shell over, zoals de huidige directory, de
+    stackgrootte, de prompt enzovoort. Hij is echter volledig
+    onafhankelijk van de bovenliggende Shell.
+        Het venster van de nieuwe Shell kunt u opgeven met het sleutelwoord
+    WINDOW.
+
+
+@{B}Invoer@{UB}
+
+    WINDOW  --  Specificatie van het Shell-venster
+
+                X         --  aantal pixels vanaf de linkerrand van het
+                              scherm
+                Y         --  aantal pixels vanaf de bovenrand van het
+                              scherm
+                WIDTH     --  breedte van het Shell-venster in pixels
+                HEIGHT    --  hoogte van het Shell-venster in pixels
+                TITLE     --  tekst in de titelbalk van het
+                              Shell-venster
+                AUTO      --  het venster verschijnt automatisch wanneer
+                              het programma invoer of uitvoer nodig heeft
+                ALT       --  het venster verschijnt in de opgegeven
+                              grootte en positie wanneer op de zoomgadget
+                              wordt geklikt
+                BACKDROP  --  het venster is een achtergrondvenster
+                CLOSE     --  met sluitgadget
+                INACTIVE  --  het venster wordt bij het openen niet
+                              actief gemaakt
+                NOBORDER  --  het venster heeft geen rand; alleen de
+                              gadgets voor grootte, diepte en zoom zijn
+                              beschikbaar
+                NOCLOSE   --  het venster heeft geen sluitgadget
+                NODEPTH   --  het venster heeft geen dieptegadget
+                NODRAG    --  het venster kan niet worden versleept;
+                              impliceert NOCLOSE
+                NOSIZE    --  het venster heeft geen groottegadget
+                SCREEN    --  naam van een publiek scherm waarop het
+                              venster wordt geopend
+                SIMPLE    --  als het venster wordt vergroot, vult de
+                              tekst de beschikbare ruimte
+                SMART     --  als het venster wordt vergroot, wordt de
+                              tekst niet uitgebreid
+                WAIT      --  het venster kan alleen worden gesloten door
+                              de sluitgadget te selecteren of CTRL-\ in
+                              te voeren.
+
+
+    FROM    --  Bestand dat wordt uitgevoerd voordat de Shell normaal
+                verder gaat. Als niets is opgegeven, wordt
+                S:Shell-Startup gebruikt.
+
+
+@{B}Voorbeeld@{UB}
+
+    NewShell "CON:10/10/640/480/My own shell/CLOSE"
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

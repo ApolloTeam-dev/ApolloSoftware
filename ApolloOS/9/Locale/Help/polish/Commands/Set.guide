@@ -1,0 +1,61 @@
+@DATABASE Set.guide
+
+@$VER: Set.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Set"
+
+@{B}Nazwa@{UB}
+
+    Set
+
+
+@{B}Skîadnia@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustawia lokalnâ zmiennâ ôrodowiskowâ w bieûâcym Shellu. Jeôli
+    istniejâ zmienne globalne o tej samej nazwie, zamiast nich zostanie
+    uûyta zmienna lokalna.
+
+    W tym przypadku zmienna jest dostëpna tylko w Shellu, w którym
+    zostaîa zdefiniowana.
+
+    Jeôli nie podano ûadnych parametrów, wyôwietlana jest bieûâca lista
+    zmiennych lokalnych.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    - Nazwa ustawianej zmiennej lokalnej.
+
+    STRING  - Wartoôê zmiennej lokalnej NAME.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Set Jump 5
+
+        Ustawia zmiennâ lokalnâ o nazwie "Jump" na wartoôê "5".
+
+
+@{B}Zobacz takûe@{UB}
+
+    Get, Unset
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

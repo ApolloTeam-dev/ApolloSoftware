@@ -1,0 +1,62 @@
+@DATABASE Which.guide
+
+@$VER: Which.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Which"
+
+@{B}Nazwa@{UB}
+
+    Which
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A, NORES/S, RES/S, ALL/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyszukuje i wypisuje poîoûenie okreôlonego programu.
+    Programy rezydentne sâ oznaczane jako RES, chyba ûe sâ
+    wewnëtrznymi programami rezydentnymi; wtedy sâ oznaczane
+    jako INTERNAL.
+
+    Which przeszukuje listë programów rezydentnych, bieûâcy katalog,
+    ôcieûki poleceï oraz przypisanie (assign) C:. Jeôli element nie
+    zostaî znaleziony, znacznik warunku jest ustawiany na WARN, ale
+    ûaden bîâd nie jest wypisywany.
+
+
+@{B}Argumenty@{UB}
+
+    FILE   --  szukane polecenie
+    NORES  --  nie uwzglëdnia w wyszukiwaniu programów rezydentnych
+    RES    --  uwzglëdnia tylko programy rezydentne
+    ALL    --  znajduje wszystkie poîoûenia FILE. Moûe to spowodowaê
+               kilkukrotne wypisanie tego samego poîoûenia, na
+               przykîad gdy bieûâcym katalogiem jest C:, a FILE
+               znaleziono w C:
+
+
+@{B}Uwagi@{UB}
+
+    Ze wzglëdów zgodnoôci nastëpujâce przypadki sâ obsîugiwane
+    w szczególny sposób:
+    
+    Ôcieûka bezwzglëdna:
+        Wypisuje rozwiniëtâ ôcieûkë, jeôli istnieje i jest plikiem
+        oraz nie podano argumentu RES.
+        
+    Ôcieûka zakoïczona znakiem ':':
+        Wypisuje rozwiniëtâ ôcieûkë, jeôli istnieje i nie podano
+        argumentu RES.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

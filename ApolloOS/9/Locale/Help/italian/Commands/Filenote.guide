@@ -1,0 +1,82 @@
+@DATABASE Filenote.guide
+
+@$VER: Filenote.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Filenote"
+
+@{B}Nome@{UB}
+
+    Filenote
+
+
+@{B}Sinossi@{UB}
+
+    FILE/A,COMMENT,ALL/S,QUIET/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Aggiunge un commento a un file o a una directory.
+
+    Filenote permette di esaminare ricorsivamente tutte le directory,
+    aggiungendo commenti a ogni file/directory trovato che corrisponde al
+    pattern di file specificato.
+
+
+@{B}Parametri@{UB}
+
+    FILE    - Deve essere sempre specificato. Può essere un nome di file
+              con il percorso completo oppure un pattern di file a cui
+              cercare le corrispondenze.
+
+    COMMENT - La stringa da aggiungere come commento ai file/directory
+              specificati. Se non viene indicato alcun commento,
+              l'eventuale commento esistente viene eliminato.
+
+              Per indicare un commento che contiene virgolette, far
+              precedere ogni virgoletta da un asterisco.
+
+                i.e. Filenote FILE=RAM:test.txt COMMENT=*"hello*"
+
+    ALL     - Opzione booleana. Se specificata, Filenote esamina
+              ricorsivamente le directory che corrispondono al pattern
+              indicato.
+
+    QUIET   - Opzione booleana. Se specificata, non viene visualizzato
+              alcun testo diagnostico su stdout.
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Filenote ram: hello all
+
+        Percorre ricorsivamente ogni directory di RAM: aggiungendo "hello"
+        come commento a ogni file/directory.
+
+
+@{B}Note@{UB}
+
+    L'output del Filenote di AROS è più ordinato e strutturato di quello
+    del comando Filenote standard.
+
+    Le assegnazioni multiple non sono ancora supportate.
+
+
+@{B}Vedere anche@{UB}
+
+    dos.library/SetComment()
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

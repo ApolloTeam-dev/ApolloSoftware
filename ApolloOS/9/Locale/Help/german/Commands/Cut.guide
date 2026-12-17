@@ -1,0 +1,90 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Name@{UB}
+
+    Cut
+
+
+@{B}Format@{UB}
+
+    CUT <string> [CHAR <range> | WORD <range> [SEPARATOR <string>] ]
+
+
+@{B}Schablone@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Speicherort@{UB}
+
+    SYS:C
+
+
+@{B}Funktion@{UB}
+
+    Schneidet einzelne Zeichen oder Wörter aus einer Zeichenkette aus.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+@{B}Hinweise@{UB}
+
+    Sowohl CHAR (Zeichen) als auch WORD erlauben es, eine Anfangs- und
+    eine Endposition in der ursprünglichen Zeichenkette festzulegen.
+    Wörter sind Zeichenketten, die durch einen SEPARATOR getrennt sind
+    (Standard ist ein Leerzeichen (" ")); der Trenner kann auch eine
+    Zeichenkette sein.
+
+    Der Positionsbereich wird mit Zahlen in der Form "P1-P2" angegeben.
+    Dabei ist "P1" die Position des ersten auszuschneidenden Zeichens
+    (bzw. Worts) in der ursprünglichen Zeichenkette, "-" der Bindestrich
+    und "P2" die Position des letzten auszuschneidenden Zeichens (bzw.
+    Worts).
+
+    Wird nur eine Position angegeben, wird nur ein Zeichen (bzw. Wort)
+    ausgeschnitten, es sei denn, der Bindestrich wird mit angegeben: P-
+    liefert eine Zeichenkette, die beim Zeichen (bzw. Wort) an Position P
+    der ursprünglichen Zeichenkette beginnt und bis zum Ende reicht, und
+    -P liefert eine Zeichenkette, die am Anfang der ursprünglichen
+    Zeichenkette beginnt und mit dem Zeichen (bzw. Wort) an Position P
+    endet.
+
+BEISPIELE
+
+    Beispiel 1:
+    > Cut "A dummy sentence" CHAR 7
+    y
+    ein Zeichen ausschneiden.
+
+    Beispiel 2:
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    Zeichen 6 bis 12 ausschneiden.
+
+    Beispiel 3:
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    Zeichen 1 bis 7 ausschneiden, ohne die Anfangsposition anzugeben.
+
+    Beispiel 4:
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    ab Zeichen 12 bis zum Ende der Zeichenkette ausschneiden.
+
+    Beispiel 5:
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    das zweite Wort ausschneiden (mit einem selbst gewählten Trenner).
+
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

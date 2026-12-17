@@ -1,0 +1,43 @@
+@DATABASE Decoration.guide
+
+@$VER: Decoration.guide 1.0 (13.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/Decoration/decoration.c
+
+@NODE MAIN "Decoration"
+
+@{B}Name@{UB}
+
+    Decoration
+
+
+@{B}Synopsis@{UB}
+
+    (N/A)
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Allows user definable skins for the intuition windows, menus and gadgets.
+    Provides the screen/window/menu decoration classes, using
+    decorator.library for configuration loading, rendering and
+    compositing support.
+    
+
+@{B}Notes@{UB}
+
+    Must be launched before Wanderer - usually in the S:startup-sequence
+    
+
+@{B}See also@{UB}
+
+    IPREFS
+    
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

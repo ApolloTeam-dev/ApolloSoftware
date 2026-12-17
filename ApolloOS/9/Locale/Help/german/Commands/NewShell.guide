@@ -1,0 +1,84 @@
+@DATABASE NewShell.guide
+
+@$VER: NewShell.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "NewShell"
+
+@{B}Name@{UB}
+
+    NewShell
+
+
+@{B}Übersicht@{UB}
+
+    WINDOW,FROM
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Öffnet eine neue Shell in einem neuen Konsolenfenster. Dieses Fenster
+    wird zum aktiven Fenster. Die neue Shell übernimmt die meisten
+    Eigenschaften der übergeordneten Shell, etwa das aktuelle Verzeichnis,
+    die Stackgröße, den Prompt usw. Sie ist jedoch völlig unabhängig von
+    der übergeordneten Shell.
+        Das Fenster der neuen Shell kann mit dem Schlüsselwort WINDOW
+    festgelegt werden.
+
+
+@{B}Eingaben@{UB}
+
+    WINDOW  --  Angaben zum Shell-Fenster
+
+                X         --  Abstand in Pixeln vom linken Rand des
+                              Bildschirms
+                Y         --  Abstand in Pixeln vom oberen Rand des
+                              Bildschirms
+                WIDTH     --  Breite des Shell-Fensters in Pixeln
+                HEIGHT    --  Höhe des Shell-Fensters in Pixeln
+                TITLE     --  Text in der Titelleiste des
+                              Shell-Fensters
+                AUTO      --  das Fenster erscheint automatisch, wenn das
+                              Programm eine Ein- oder Ausgabe benötigt
+                ALT       --  das Fenster erscheint in der angegebenen
+                              Größe und Position, wenn das Zoom-Gadget
+                              angeklickt wird
+                BACKDROP  --  das Fenster ist ein Hintergrundfenster
+                CLOSE     --  mit Schließ-Gadget
+                INACTIVE  --  das Fenster wird beim Öffnen nicht aktiviert
+                NOBORDER  --  das Fenster hat keinen Rahmen; nur das
+                              Größen-, das Tiefen- und das Zoom-Gadget
+                              sind vorhanden
+                NOCLOSE   --  das Fenster hat kein Schließ-Gadget
+                NODEPTH   --  das Fenster hat kein Tiefen-Gadget
+                NODRAG    --  das Fenster kann nicht verschoben werden;
+                              schließt NOCLOSE ein
+                NOSIZE    --  das Fenster hat kein Größen-Gadget
+                SCREEN    --  Name eines öffentlichen Bildschirms, auf dem
+                              das Fenster geöffnet wird
+                SIMPLE    --  wird das Fenster vergrößert, füllt der Text
+                              den verfügbaren Platz aus
+                SMART     --  wird das Fenster vergrößert, wird der Text
+                              nicht erweitert
+                WAIT      --  das Fenster lässt sich nur über das
+                              Schließ-Gadget oder durch Eingabe von
+                              CTRL-\ schließen.
+
+
+    FROM    --  Datei, die ausgeführt wird, bevor die Shell normal
+                arbeitet. Ist nichts angegeben, wird S:Shell-Startup
+                verwendet.
+
+
+@{B}Beispiel@{UB}
+
+    NewShell "CON:10/10/640/480/My own shell/CLOSE"
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

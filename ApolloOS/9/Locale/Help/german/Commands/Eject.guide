@@ -1,0 +1,36 @@
+@DATABASE Eject.guide
+
+@$VER: Eject.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eject"
+
+@{B}Name@{UB}
+    Eject <device>
+
+
+@{B}Übersicht@{UB}
+    DEVICE/A
+
+
+@{B}Speicherort@{UB}
+   C:
+
+
+@{B}Funktion@{UB}
+    Wirft das Medium aus einem Laufwerk aus. Diese Funktion wird nicht
+    von allen Gerätearten unterstützt.
+
+
+@{B}Eingaben@{UB}
+    DEVICE  --  Name des Laufwerks, aus dem das Medium ausgeworfen
+                werden soll.
+
+
+@{B}Siehe auch@{UB}
+
+    Load
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

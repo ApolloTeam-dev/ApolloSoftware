@@ -1,0 +1,49 @@
+@DATABASE IconX.guide
+
+@$VER: IconX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconX"
+
+@{B}Nazwa@{UB}
+
+    IconX
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Uruchamia skrypty DOS z Workbencha. Aby z niego skorzystaê, skrypt
+    musi mieê ikonë. Ustaw 'IconX' jako jej domyôlne narzëdzie.
+
+
+@{B}Argumenty@{UB}
+
+    FILE - Nazwa pliku skryptu do wykonania.
+
+    Typy narzëdzia (Tooltypes) ikony skryptu:
+        WINDOW            -- Specyfikacja okna Shell
+                             domyôlnie: con:0/50//120/IconX/AUTO/WAIT/CLOSE
+        STACK=n           -- domyôlnie: 40960
+        USERSHELL=YES|NO  -- domyôlnie: YES
+        WAIT=n            -- Czeka n sekund przed zamkniëciem okna
+                             (domyôlnie 2)
+        DELAY=n           -- Czeka n/50 sekundy przed zamkniëciem okna
+
+
+@{B}Zobacz takûe@{UB}
+
+    Execute
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

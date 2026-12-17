@@ -1,0 +1,47 @@
+@DATABASE Diskchange.guide
+
+@$VER: Diskchange.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Diskchange"
+
+@{B}Name@{UB}
+
+    Diskchange
+
+
+@{B}Format@{UB}
+
+    Diskchange DEVICE
+
+
+@{B}Übersicht@{UB}
+
+    DEVICE/A
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+      Diskchange ist nur für Wechselmedien gedacht. Ist zum Beispiel ein
+  internes Diskettenlaufwerk auf "noclick" eingestellt, prüft AROS
+  nicht, ob eine Diskette eingelegt ist. Jeden Diskettenwechsel müssen
+  Sie dann von Hand bekanntgeben.
+
+
+@{B}Eingaben@{UB}
+
+    DEVICE    --  Die Einheit des Diskettenlaufwerks.
+
+
+@{B}Beispiel@{UB}
+
+    Diskchange df0:
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

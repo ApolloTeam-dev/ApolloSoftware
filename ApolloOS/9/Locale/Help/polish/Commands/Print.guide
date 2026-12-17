@@ -1,0 +1,41 @@
+@DATABASE Print.guide
+
+@$VER: Print.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Print"
+
+@{B}Nazwa@{UB}
+
+    Print
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/M
+    PRTUNIT/N
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Drukuje plik przy uûyciu datatypes.library
+
+
+@{B}Argumenty@{UB}
+
+    FILE f      --  Nazwa pliku do wydrukowania
+    PRTUNIT n   --  Jednostka drukarki
+
+
+@{B}Wynik@{UB}
+
+    Pliki zostanâ wydrukowane na podanej jednostce drukarki
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

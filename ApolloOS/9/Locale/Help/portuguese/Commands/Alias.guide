@@ -1,0 +1,64 @@
+@DATABASE Alias.guide
+
+@$VER: Alias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Alias"
+
+@{B}Nome@{UB}
+
+    Alias
+
+
+@{B}Sinopse@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Alias permite criar um nome alternativo para outros comandos DOS.
+    Se Alias for usado sem parâmetros, mostra a lista actual de aliases
+    definidos na Shell actual.
+
+    Usando um par de parênteses rectos dentro de um alias, é possível
+    passar parâmetros ao 'novo' comando DOS.
+
+    Se não forem indicados parâmetros, é mostrada a lista actual de
+    aliases.
+
+
+@{B}Entradas@{UB}
+
+    NAME    - O nome do alias a definir.
+
+    STRING  - O valor do alias NAME.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de erro DOS padrão.
+
+
+@{B}Exemplo@{UB}
+
+    Alias DF "Type [] number"
+
+        Ao escrever "DF S:Shell-Startup" na Shell, está na realidade a
+        executar o comando "Type S:Shell-Startup number". Isto mostra o
+        conteúdo do ficheiro S:Shell-Startup na Shell, com os números de
+        linha do lado esquerdo.
+
+
+@{B}Ver também@{UB}
+
+    Unalias
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

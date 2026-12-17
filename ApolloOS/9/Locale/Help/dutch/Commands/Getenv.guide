@@ -1,0 +1,52 @@
+@DATABASE Getenv.guide
+
+@$VER: Getenv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Getenv"
+
+@{B}Naam@{UB}
+
+    Getenv
+
+
+@{B}Syntaxis@{UB}
+
+    NAME/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Haalt de informatie op die in de opgegeven globale variabele is
+    opgeslagen.
+
+
+@{B}Invoer@{UB}
+
+    NAME - De naam van de globale variabele.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Getenv Kickstart
+
+        Dit haalt de versie van de Kickstart-ROM op.
+
+
+@{B}Zie ook@{UB}
+
+    Setenv, Unsetenv
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

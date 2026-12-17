@@ -1,0 +1,51 @@
+@DATABASE Help.guide
+
+@$VER: Help.guide 1.0 (10.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Help"
+
+@{B}Nombre@{UB}
+
+    Help nombre (sección)
+
+
+@{B}Sinopsis@{UB}
+
+    NAME, SECTION
+
+
+@{B}Ubicación@{UB}
+
+    SYS:Utilities
+
+
+@{B}Función@{UB}
+
+    Muestra la ayuda de los comandos y de las aplicaciones del sistema.
+    Los archivos de ayuda se guardan en HELP:spanish, con un
+    subdirectorio para cada sección. Para mostrar los archivos guide se
+    usa la utilidad "Multiview". Si no se indica ni NAME ni SECTION, se
+    muestra una página de índice.
+
+
+@{B}Entradas@{UB}
+
+    NAME    --  el nombre del comando o de la aplicación cuya ayuda se
+                quiere ver. No distingue mayúsculas y minúsculas.
+    SECTION --  la sección en la que se busca el documento de ayuda.
+                Actualmente están disponibles "commands" y "system". Si
+                no se indica la sección, se busca en todas las secciones
+                disponibles. La sección no distingue mayúsculas y
+                minúsculas.
+
+
+@{B}Ejemplo@{UB}
+
+    Help dir
+    Help dir commands
+    Help help
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

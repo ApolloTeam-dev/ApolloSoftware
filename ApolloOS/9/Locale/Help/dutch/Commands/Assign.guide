@@ -1,0 +1,73 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Naam@{UB}
+
+    Assign [(name):] [{(target)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Syntaxis@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    ASSIGN maakt een verwijzing naar een bestand of directory. De
+    verwijzing is een logische apparaatnaam, waardoor u toegewezen
+    objecten heel gemakkelijk via de verwijzing kunt aanduiden in plaats
+    van via hun pad.
+
+    Als de argumenten NAME en TARGET zijn opgegeven, wijst ASSIGN de
+    opgegeven logische naam toe aan het opgegeven doel. Is de opgegeven
+    NAME al toegewezen aan een bestand of directory, dan vervangt het
+    nieuwe doel het vorige. Na het argument NAME moet een dubbele punt
+    staan.
+
+    Als alleen het argument NAME is opgegeven, worden alle assigns voor
+    die NAME verwijderd. Worden er helemaal geen argumenten opgegeven,
+    dan worden alle logische assigns getoond.
+
+
+@{B}Invoer@{UB}
+
+    NAME      --  de naam die aan een bestand of directory moet worden
+                  toegewezen
+    TARGET    --  een of meer bestanden of directory's waaraan NAME wordt
+                  toegewezen
+    LIST      --  toont alle gemaakte assigns
+    EXISTS    --  toont het doel van de opgegeven assign. Is NAME niet
+                  toegewezen, dan wordt de conditievlag op WARN gezet
+    DISMOUNT  --  verwijdert het volume of apparaat NAME uit de DOS-lijst
+    DEFER     --  maakt een ASSIGN naar een pad of directory die op het
+                  moment van toewijzen nog niet hoeft te bestaan. De
+                  eerste keer dat naar NAME wordt verwezen, wordt NAME
+                  aan het object gekoppeld
+    PATH      --  het pad wordt met een niet-bindende assign toegewezen.
+                  Dit betekent dat de assign telkens opnieuw wordt
+                  geëvalueerd wanneer naar NAME wordt verwezen. Net als
+                  bij DEFER hoeft het pad niet te bestaan wanneer het
+                  commando ASSIGN wordt uitgevoerd
+    ADD       --  vervangt een assign niet, maar voegt een extra object
+                  voor NAME toe (multi-assigns)
+    PREPEND   --  als ADD, maar zet de assign vooraan in de lijst
+    REMOVE    --  verwijdert een ASSIGN
+    VOLS      --  toont toegewezen volumes in LIST-modus
+    DIRS      --  toont toegewezen directory's in LIST-modus
+    DEVICES   --  toont toegewezen apparaten in LIST-modus
+
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

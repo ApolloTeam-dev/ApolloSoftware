@@ -1,0 +1,41 @@
+@DATABASE Print.guide
+
+@$VER: Print.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Print"
+
+@{B}Nombre@{UB}
+
+    Print
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/M
+    PRTUNIT/N
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Imprime un archivo mediante datatypes.library
+
+
+@{B}Entradas@{UB}
+
+    FILE f      --  Nombre del archivo que se imprime
+    PRTUNIT n   --  Unidad de impresora
+
+
+@{B}Resultado@{UB}
+
+    Los archivos se imprimen en la unidad de impresora indicada
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

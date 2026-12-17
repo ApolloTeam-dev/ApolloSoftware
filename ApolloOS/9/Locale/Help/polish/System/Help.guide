@@ -1,0 +1,51 @@
+@DATABASE Help.guide
+
+@$VER: Help.guide 1.0 (10.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Help"
+
+
+@{B}Nazwa@{UB}
+
+    Help name (section)
+
+
+@{B}Skîadnia@{UB}
+
+    NAME, SECTION
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:Utilities
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyôwietla pomoc dotyczâcâ poleceï i aplikacji systemowych.
+    Pliki pomocy sâ przechowywane w HELP:polish, w osobnym podkatalogu
+    dla kaûdej sekcji. Do wyôwietlania plików AmigaGuide sîuûy program
+    "Multiview". Jeôli nie podano ani NAME, ani SECTION, wyôwietlana jest
+    strona indeksu.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    --  nazwa polecenia lub aplikacji, której pomoc chcesz
+                wyôwietliê. Wielkoôê liter w nazwie nie ma znaczenia.
+    SECTION --  sekcja, w której bëdzie szukany dokument pomocy.
+                Obecnie dostëpne sâ "commands" i "system". Jeôli nie
+                podasz sekcji, przeszukane zostanâ wszystkie dostëpne
+                sekcje. Wielkoôê liter w nazwie sekcji nie ma znaczenia.
+
+
+@{B}Przykîad@{UB}
+
+    Help dir
+    Help dir commands
+    Help help
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

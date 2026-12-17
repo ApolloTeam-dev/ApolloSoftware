@@ -1,0 +1,41 @@
+@DATABASE PathPart.guide
+
+@$VER: PathPart.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER rom/shellcommands/PathPart.c
+
+@NODE MAIN "PathPart"
+
+@{B}Name@{UB}
+
+    PathPart
+
+
+@{B}Format@{UB}
+
+    PATHPART [DIR <path name>] [FILE <path name>] [ADD {<device name | directory name | file name>}]
+
+
+@{B}Template@{UB}
+
+    DIR/K,FILE/K,ADD/K/M
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Extracts directory or file name from a path, or assembles a path
+
+
+@{B}Result@{UB}
+
+    Standard DOS return codes.
+
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

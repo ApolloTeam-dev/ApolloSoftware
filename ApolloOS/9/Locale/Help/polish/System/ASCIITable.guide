@@ -1,0 +1,36 @@
+@DATABASE ASCIITable.guide
+
+@$VER: ASCIITable.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ASCIITable"
+
+
+@{B}Nazwa@{UB}
+
+    ASCIITable
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Wstawia znaki do schowka za pomocâ interfejsu graficznego
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet brokera programu ASCIITable
+    CX_POPKEY    --  Kombinacja klawiszy wywoîujâcych ASCIITable
+    CX_POPUP     --  Pokazuje okno po uruchomieniu
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

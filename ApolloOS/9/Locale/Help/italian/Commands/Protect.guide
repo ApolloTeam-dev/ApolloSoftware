@@ -1,0 +1,70 @@
+@DATABASE Protect.guide
+
+@$VER: Protect.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Protect"
+
+@{B}Nome@{UB}
+
+    Protect
+
+
+@{B}Sinossi@{UB}
+
+    FILE/A,FLAGS,ADD/S,SUB/S,ALL/S,QUIET/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Aggiunge o rimuove bit di protezione da un file o da una directory.
+    
+    Protect permette di usare i pattern e la scansione ricorsiva delle
+    directory per proteggere molti file/directory in una volta sola.
+
+
+@{B}Parametri@{UB}
+
+    FILE   --  Un file, una directory o un pattern di ricerca.
+    FLAGS  --  Uno o più dei seguenti flag:
+
+                S - Script
+                P - Pure (rientrante)
+                A - Archivio
+                R - Lettura
+                W - Scrittura
+                E - Esecuzione
+                D - Eliminazione
+
+    ADD    --  Imposta i bit, rendendo quindi consentita l'operazione.
+    SUB    --  Azzera i bit, rendendo quindi non consentita l'operazione.
+    ALL    --  Permette una scansione ricorsiva del volume/della
+               directory.
+    QUIET  --  Sopprime ogni output nella Shell.
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Protect ram: e add all
+
+        Percorre ricorsivamente il volume ram: e imposta il bit di
+        esecuzione.
+
+
+@{B}Vedere anche@{UB}
+
+    dos.library/SetProtection()
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

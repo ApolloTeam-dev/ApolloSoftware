@@ -1,0 +1,45 @@
+@DATABASE Run.guide
+
+@$VER: Run.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Run"
+
+@{B}Name@{UB}
+
+    Run
+
+
+@{B}Übersicht@{UB}
+
+    QUIET/S,COMMAND/F
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Führt ein Programm aus, d. h. startet ein Programm als
+    Hintergrundprozess. Es übernimmt also nicht die aufrufende Shell.
+
+
+@{B}Eingaben@{UB}
+
+    QUIET    --  unterdrückt die Ausgabe der Nummer des Hintergrund-CLIs
+
+    COMMAND  --  das auszuführende Programm samt seinen Argumenten
+
+
+@{B}Hinweise@{UB}
+
+    Damit die aktuelle Shell geschlossen werden kann, leiten Sie die
+    Ausgabe um mit
+
+         Run >NIL: program arguments
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

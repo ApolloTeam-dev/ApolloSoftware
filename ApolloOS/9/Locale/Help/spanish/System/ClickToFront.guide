@@ -1,0 +1,40 @@
+@DATABASE ClickToFront.guide
+
+@$VER: ClickToFront.guide 1.0 (24.11.2026)
+
+@NODE MAIN "ClickToFront"
+
+@{B}Nombre@{UB}
+
+    ClickToFront
+
+
+@{B}Sinopsis@{UB}
+
+    CX_PRIORITY/N/K, QUALIFIER/K, NUMCLICKS/N/K
+
+
+@{B}Ubicación@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Función@{UB}
+
+    Trae al frente y activa automáticamente una ventana al hacer clic en
+    ella.
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  La prioridad del Commodity
+    
+    QUALIFIER    --  Tecla calificadora que debe acompañar a los clics
+                     (LEFT_ALT, RIGHT_ALT, CTRL o NONE).
+    
+    NUMCLICKS    --  Número de clics para traer la ventana al frente. El
+                     valor debe ser mayor que 0.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

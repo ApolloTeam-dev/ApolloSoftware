@@ -1,0 +1,80 @@
+@DATABASE NewShell.guide
+
+@$VER: NewShell.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "NewShell"
+
+@{B}Nazwa@{UB}
+
+    NewShell
+
+
+@{B}Skîadnia@{UB}
+
+    WINDOW,FROM
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Tworzy nowy Shell w nowym oknie konsoli. To okno staje sië oknem
+    aktywnym. Nowy Shell dziedziczy wiëkszoôê atrybutów Shella
+    nadrzëdnego, takich jak bieûâcy katalog, rozmiar stosu, znak zachëty
+    itd. Jest jednak caîkowicie niezaleûny od Shella nadrzëdnego.
+        Okno naleûâce do nowego Shella moûna okreôliê za pomocâ
+    sîowa kluczowego WINDOW.
+
+
+@{B}Argumenty@{UB}
+
+    WINDOW  --  Specyfikacja okna Shella
+
+                X         --  odlegîoôê w pikselach od lewej krawëdzi
+                              ekranu
+                Y         --  odlegîoôê w pikselach od górnej krawëdzi
+                              ekranu
+                WIDTH     --  szerokoôê okna Shella w pikselach
+                HEIGHT    --  wysokoôê okna Shella w pikselach
+                TITLE     --  tekst wyôwietlany na pasku tytuîowym
+                              okna Shella
+                AUTO      --  okno pojawia sië automatycznie, gdy
+                              program potrzebuje wejôcia lub wyjôcia
+                ALT       --  okno przyjmuje podany rozmiar i poîoûenie
+                              po klikniëciu gadûetu powiëkszania
+                BACKDROP  --  okno jest oknem tîa
+                CLOSE     --  okno ma gadûet zamykania
+                INACTIVE  --  okno nie staje sië aktywne po otwarciu
+                NOBORDER  --  okno nie ma ramki, dostëpne sâ tylko
+                              gadûety rozmiaru, gîëbi i powiëkszania
+                NOCLOSE   --  okno nie ma gadûetu zamykania
+                NODEPTH   --  okno nie ma gadûetu gîëbi
+                NODRAG    --  okna nie moûna przeciâgaê; oznacza teû
+                              NOCLOSE
+                NOSIZE    --  okno nie ma gadûetu rozmiaru
+                SCREEN    --  nazwa ekranu publicznego, na którym ma
+                              zostaê otwarte okno
+                SIMPLE    --  po powiëkszeniu okna tekst rozszerza sië,
+                              wypeîniajâc dostëpne miejsce
+                SMART     --  po powiëkszeniu okna tekst nie rozszerza
+                              sië
+                WAIT      --  okno moûna zamknâê tylko gadûetem
+                              zamykania lub wpisujâc CTRL-\.
+
+
+    FROM    --  Plik wykonywany przed przejôciem do normalnej pracy
+                Shella. Jeôli nic nie podano, uûywany jest
+                S:Shell-Startup.
+
+
+@{B}Przykîad@{UB}
+
+    NewShell "CON:10/10/640/480/My own shell/CLOSE"
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

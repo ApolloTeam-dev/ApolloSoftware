@@ -1,0 +1,62 @@
+@DATABASE WaitX.guide
+
+@$VER: WaitX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "WaitX"
+
+@{B}Name@{UB}
+
+    WaitX
+
+
+@{B}Übersicht@{UB}
+
+    D=DATE/K,T=TIME/K,YR=YEARS/K/N,MN=MONTHS/K/N,DY=DAYS/K/N,H=HOURS/K/N,
+    M=MINS/K/N,S=SECS/K/N,L=LOOP/K/N,A=ALWAYS/S,V=VERBOSE/S,HELP/S,CMDLINE/F
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    WaitX wartet eine angegebene Zeit lang und führt dann den
+    angegebenen Befehl aus.
+
+
+@{B}Eingaben@{UB}
+
+    D=DATE     -- Wartet, bis DATE erreicht ist
+    T=TIME     -- Wartet, bis TIME erreicht ist
+    YR=YEARS   -- Wie viele Jahre gewartet werden soll
+    MN=MONTHS  -- Wie viele Monate gewartet werden soll
+    DY=DAYS    -- Wie viele Tage gewartet werden soll
+    H=HOURS    -- Wie viele Stunden gewartet werden soll
+    M=MINS     -- Wie viele Minuten gewartet werden soll
+    S=SECS     -- Wie viele Sekunden gewartet werden soll
+    L=LOOP     -- Wie oft CMDLINE ausgeführt werden soll
+    A=ALWAYS   -- CMDLINE in jedem eingestellten Intervall bzw. zu jeder
+                  eingestellten Uhrzeit bzw. jedem Datum ausführen
+    V=VERBOSE  -- Zusätzliche Informationen darüber ausgeben, was WaitX
+                  gerade tut
+
+
+@{B}Hinweise@{UB}
+
+    Basiert auf dem Public-Domain-Programm WaitX:
+        http://aminet.net/package/util/cli/waitx
+        Programmierung: Sigbjørn Skjæret <cisc@c2i.net>
+        Idee & Dokumentation: Nicholas Stallard <snowy@netphile.de>
+
+
+@{B}Fehler@{UB}
+
+    Kehrt während des Wartens nicht zum Prompt zurück. Das ist so
+    beabsichtigt.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

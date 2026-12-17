@@ -1,0 +1,48 @@
+@DATABASE SetKeyboard.guide
+
+@$VER: SetKeyboard.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetKeyboard"
+
+@{B}Nome@{UB}
+
+    SetKeyboard
+
+
+@{B}Sinopse@{UB}
+
+    KEYMAP/A
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Define o mapa de teclado da Shell actual.
+
+
+@{B}Entradas@{UB}
+
+    KEYMAP  --  o mapa de teclado a usar na Shell actual
+
+
+@{B}Exemplo@{UB}
+
+    SetKeyboard s
+
+    Faz com que a Shell actual use o mapa de teclado sueco.
+
+
+@{B}Notas@{UB}
+
+    Para tornar um mapa de teclado o predefinido em todas as Shells, use
+    o programa de preferências Input para indicar a sua escolha
+    predefinida.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

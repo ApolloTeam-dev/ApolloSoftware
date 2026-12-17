@@ -1,0 +1,28 @@
+@DATABASE Why.guide
+
+@$VER: Why.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Why"
+
+@{B}Nazwa@{UB}
+
+    Why
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wypisuje dodatkowe informacje o tym, dlaczego operacja sië nie
+    powiodîa. Zwykle gdy polecenie zawodzi, wypisywany jest krótki
+    komunikat, który zazwyczaj zawiera nazwë polecenia, które zawiodîo,
+    ale podaje niewiele szczegóîów. Why uzupeînia szczegóîy dotyczâce
+    nieudanej operacji.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

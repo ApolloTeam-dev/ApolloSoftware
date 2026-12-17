@@ -1,0 +1,64 @@
+@DATABASE Alias.guide
+
+@$VER: Alias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Alias"
+
+@{B}Name@{UB}
+
+    Alias
+
+
+@{B}Übersicht@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Mit Alias können Sie einen anderen Namen für andere DOS-Befehle
+    festlegen. Wird Alias ohne Parameter aufgerufen, zeigt es die Liste
+    der Aliase an, die in der aktuellen Shell definiert sind.
+
+    Mit einem Paar eckiger Klammern innerhalb eines Alias können Sie dem
+    "neuen" DOS-Befehl Parameter übergeben.
+
+    Werden keine Parameter angegeben, wird die aktuelle Liste der Aliase
+    angezeigt.
+
+
+@{B}Eingaben@{UB}
+
+    NAME    - Der Name des zu setzenden Alias.
+
+    STRING  - Der Wert des Alias NAME.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Fehlercodes.
+
+
+@{B}Beispiel@{UB}
+
+    Alias DF "Type [] number"
+
+        Wenn Sie in der Shell "DF S:Shell-Startup" eingeben, führen Sie
+        in Wirklichkeit den Befehl "Type S:Shell-Startup number" aus.
+        Dieser zeigt den Inhalt der Datei S:Shell-Startup in der Shell
+        an, mit Zeilennummern am linken Rand.
+
+
+@{B}Siehe auch@{UB}
+
+    Unalias
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

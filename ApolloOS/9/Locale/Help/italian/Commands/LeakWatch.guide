@@ -1,0 +1,34 @@
+@DATABASE LeakWatch.guide
+
+@$VER: LeakWatch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LeakWatch"
+
+@{B}Nome@{UB}
+
+    LeakWatch
+
+
+@{B}Sinossi@{UB}
+
+    (N/D)
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    È come eseguire avail flush prima e dopo l'esecuzione di un programma
+    per rilevare perdite di memoria, con la differenza che questo programma
+    cerca di rilevare molte più perdite.
+
+    Premere CTRL-f ogni volta che si vuole controllare la presenza di
+    perdite.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

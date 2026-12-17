@@ -1,0 +1,59 @@
+@DATABASE WaitX.guide
+
+@$VER: WaitX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "WaitX"
+
+@{B}Nombre@{UB}
+
+    WaitX
+
+
+@{B}Sinopsis@{UB}
+
+    D=DATE/K,T=TIME/K,YR=YEARS/K/N,MN=MONTHS/K/N,DY=DAYS/K/N,H=HOURS/K/N,
+    M=MINS/K/N,S=SECS/K/N,L=LOOP/K/N,A=ALWAYS/S,V=VERBOSE/S,HELP/S,CMDLINE/F
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    WaitX espera un tiempo determinado y después ejecuta el comando
+    indicado.
+
+
+@{B}Entradas@{UB}
+
+    D=DATE     -- Espera hasta que se alcanza DATE
+    T=TIME     -- Espera hasta que se alcanza TIME
+    YR=YEARS   -- Cuántos años se espera
+    MN=MONTHS  -- Cuántos meses se espera
+    DY=DAYS    -- Cuántos días se espera
+    H=HOURS    -- Cuántas horas se espera
+    M=MINS     -- Cuántos minutos se espera
+    S=SECS     -- Cuántos segundos se espera
+    L=LOOP     -- Cuántas veces se ejecuta CMDLINE
+    A=ALWAYS   -- Ejecuta CMDLINE en cada intervalo/hora/fecha fijado
+    V=VERBOSE  -- Muestra información adicional sobre lo que hace WaitX
+
+
+@{B}Notas@{UB}
+
+    Basado en el WaitX de dominio público:
+        http://aminet.net/package/util/cli/waitx
+        Programación: Sigbjørn Skjæret <cisc@c2i.net>
+        Idea y documentación: Nicholas Stallard <snowy@netphile.de>
+
+
+@{B}Errores@{UB}
+
+    No vuelve al prompt mientras espera. Es intencionado.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

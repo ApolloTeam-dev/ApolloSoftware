@@ -1,0 +1,39 @@
+@DATABASE Play.guide
+
+@$VER: Play.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Play"
+
+@{B}Nom@{UB}
+
+    Play
+
+
+@{B}Synopsis@{UB}
+
+    FILE/A
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Joue un fichier son à l'aide de datatypes.library
+
+
+@{B}Paramètres@{UB}
+
+    FILE f   --  Nom du fichier à jouer
+
+
+@{B}Résultat@{UB}
+
+    Le son est joué sur le périphérique audio par défaut
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

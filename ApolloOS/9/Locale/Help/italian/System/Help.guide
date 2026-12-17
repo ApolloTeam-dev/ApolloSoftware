@@ -1,0 +1,52 @@
+@DATABASE Help.guide
+
+@$VER: Help.guide 1.0 (10.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Help"
+
+@{B}Nome@{UB}
+
+    Help nome (sezione)
+
+
+@{B}Sinossi@{UB}
+
+    NAME, SECTION
+
+
+@{B}Posizione@{UB}
+
+    SYS:Utilities
+
+
+@{B}Funzione@{UB}
+
+    Mostra le informazioni di aiuto per i comandi e le applicazioni di
+    sistema. I file di aiuto si trovano in HELP:italian, con una
+    sottodirectory per ogni sezione. Per mostrare i file guida viene usata
+    l'utility "Multiview". Se non vengono indicati né NAME né SECTION,
+    viene mostrata una pagina indice.
+
+
+@{B}Parametri@{UB}
+
+    NAME    --  il nome del comando o dell'applicazione di cui si vuole
+                visualizzare l'aiuto. Il nome non distingue tra
+                maiuscole e minuscole.
+    SECTION --  la sezione in cui cercare il documento di aiuto.
+                Attualmente sono disponibili "commands" e "system". Se
+                la sezione non viene indicata, vengono esaminate tutte
+                le sezioni disponibili. La sezione non distingue tra
+                maiuscole e minuscole.
+
+
+@{B}Esempio@{UB}
+
+    Help dir
+    Help dir commands
+    Help help
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

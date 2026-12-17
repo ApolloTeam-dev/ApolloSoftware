@@ -1,0 +1,33 @@
+@DATABASE NoCapsLock.guide
+
+@$VER: NoCapsLock.guide 1.0 (24.11.2026)
+
+@NODE MAIN "NoCapsLock"
+
+@{B}Nome@{UB}
+
+    NoCapsLock
+
+
+@{B}Sinossi@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Posizione@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funzione@{UB}
+
+    Rende inefficace il tasto CAPS LOCK.
+
+
+@{B}Parametri@{UB}
+
+    CX_PRIORITY  --  La priorità della Commodity
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

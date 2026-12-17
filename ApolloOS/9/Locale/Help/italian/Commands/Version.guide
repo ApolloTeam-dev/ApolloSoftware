@@ -1,0 +1,52 @@
+@DATABASE Version.guide
+
+@$VER: Version.guide 1.0 (14.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Version"
+
+@{B}Nome@{UB}
+
+    Version [<libreria|device|file>] [<n. versione>] [<n. revisione>] [FILE] [FULL] [RES]
+
+
+@{B}Sinossi@{UB}
+
+    NAME/M,MD5SUM/S,VERSION/N,REVISION/N,FILE/S,FULL/S,RES/S,ARCH/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+Visualizza o controlla le informazioni di versione e revisione di un file,
+di una libreria o di un device.
+
+
+@{B}Parametri@{UB}
+
+NAME      -- nome del file, della libreria o del device da controllare.
+             Se non indicato, visualizza versione e revisione del
+             Kickstart.
+MD5SUM    -- calcolo del message digest (MD5)
+VERSION   -- controlla la versione e restituisce il codice di errore 5
+             (warn) se la versione del file è inferiore.
+REVISION  -- controlla la revisione e restituisce il codice di errore 5
+             (warn) se la revisione del file è inferiore.
+FILE      -- legge dal file e ignora le librerie e i device attualmente
+             caricati
+FULL      -- visualizza informazioni aggiuntive
+RES       -- legge la versione dei comandi residenti
+ARCH      -- visualizza informazioni sull'architettura di un file
+
+
+@{B}Note@{UB}
+Se il tag contiene uno spazio finale e il simbolo del dollaro, è possibile
+usare il comando Unix ident.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,57 @@
+@DATABASE SetClock.guide
+
+@$VER: SetClock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetClock"
+
+@{B}Nom@{UB}
+    SetClock
+
+
+@{B}Format@{UB}
+    SetClock {LOAD|SAVE|RESET}
+
+
+@{B}Synopsis@{UB}
+    LOAD/S,SAVE/S,RESET/S
+
+
+@{B}Emplacement@{UB}
+    C:
+
+
+@{B}Fonction@{UB}
+    SetClock permet de :
+        o charger l'heure depuis l'horloge sauvegardée par pile,
+        o enregistrer l'heure dans l'horloge sauvegardée par pile,
+        o réinitialiser l'horloge sauvegardée par pile.
+
+
+@{B}Exemple@{UB}
+
+    SetClock LOAD
+
+        règle l'heure système d'après l'horloge sauvegardée par pile.
+        Sur la plupart des systèmes, cela se fait automatiquement au
+        démarrage.
+
+    SetClock SAVE
+
+        règle l'horloge sauvegardée par pile d'après l'heure actuelle
+        de l'horloge système.
+
+    SetClock RESET
+
+        réinitialise l'horloge sauvegardée par pile à la valeur du
+        1er janvier 1978 00:00:00. Cela sert surtout lorsque
+        l'horloge sauvegardée par pile présente une erreur et ne
+        répond plus aux commandes normales LOAD et SAVE.
+
+
+@{B}Voir aussi@{UB}
+    Date, Sys:Prefs/Time
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,50 @@
+@DATABASE Help.guide
+
+@$VER: Help.guide 1.0 (10.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Help"
+
+@{B}Name@{UB}
+
+    Help name (section)
+
+
+@{B}Übersicht@{UB}
+
+    NAME, SECTION
+
+
+@{B}Speicherort@{UB}
+
+    SYS:Utilities
+
+
+@{B}Funktion@{UB}
+
+    Zeigt Hilfe zu Befehlen und Systemprogrammen an. Die Hilfedateien
+    liegen in HELP:german mit einem Unterverzeichnis für jeden
+    Abschnitt. Zum Anzeigen der Guide-Dateien wird das Programm
+    "Multiview" verwendet. Ist weder NAME noch SECTION angegeben, wird
+    eine Indexseite angezeigt.
+
+
+@{B}Eingaben@{UB}
+
+    NAME    --  der Name des Befehls oder Programms, dessen Hilfe Sie
+                sehen möchten. Groß-/Kleinschreibung spielt keine Rolle.
+    SECTION --  der Abschnitt, in dem das Hilfedokument gesucht wird.
+                Zurzeit gibt es "commands" und "system". Geben Sie keinen
+                Abschnitt an, werden alle vorhandenen Abschnitte
+                durchsucht. Groß-/Kleinschreibung spielt keine Rolle.
+
+
+@{B}Beispiel@{UB}
+
+    Help dir
+    Help dir commands
+    Help help
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,72 @@
+@DATABASE Eval.guide
+
+@$VER: Eval.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eval"
+
+@{B}Nome@{UB}
+
+    Eval
+
+
+@{B}Sinopse@{UB}
+
+    VALUE1/A,OP,VALUE2/M,TO/K,LFORMAT/K
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Avalia uma expressão inteira e mostra o resultado. O resultado é
+    escrito na saída padrão, a não ser que seja usada a opção TO, que
+    escreve o resultado num ficheiro. Com a opção LFORMAT é possível
+    determinar como o resultado é escrito. Os números precedidos de 0x ou
+    #x são interpretados como hexadecimais e os precedidos de # ou 0 como
+    octais. Os caracteres alfabéticos são indicados com uma plica (')
+    inicial e são avaliados como o seu equivalente ASCII.
+
+
+@{B}Entradas@{UB}
+
+    VALUE1,
+    OP,
+    VALUE2      --  A expressão a avaliar. São suportados os seguintes
+                    operadores
+
+                    Operador              Símbolos
+                    ----------------------------------
+                    adição                +
+                    subtracção            -
+                    multiplicação         *
+                    divisão               /
+                    módulo                mod, M, m, %
+                    E bit a bit           &
+                    OU bit a bit          |
+                    NÃO bit a bit         ~
+                    deslocar à esquerda   lsh, L, l
+                    deslocar à direita    rsh, R, r
+                    negação               -
+                    OU exclusivo          xor, X, x
+                    equivalência bit a bit eqv, E, e
+
+    TO          --  Ficheiro onde escrever o resultado
+    LFORMAT     --  especificação do que escrever, ao estilo de printf.
+                    As opções possíveis são:
+
+                    %xd --  saída hexadecimal, com d algarismos
+                    %od --  saída octal, com d algarismos
+                    %n  --  saída decimal
+                    %c  --  saída de carácter (o carácter ANSI que
+                            corresponde ao valor do resultado)
+
+                    Indicando *n na cadeia LFORMAT, é escrita uma mudança
+                    de linha.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

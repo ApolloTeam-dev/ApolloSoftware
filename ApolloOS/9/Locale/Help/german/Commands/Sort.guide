@@ -1,0 +1,39 @@
+@DATABASE Sort.guide
+
+@$VER: Sort.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Sort"
+
+@{B}Name@{UB}
+
+    Sort
+
+
+@{B}Übersicht@{UB}
+
+    FROM/A,TO/A,COLSTART/K,CASE/S,NUMERIC/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Sortiert den Inhalt einer Textdatei
+
+
+@{B}Eingaben@{UB}
+
+    FROM      -- zu lesende Datei
+    TO        -- Datei für die Ausgabe
+    COLSTART  -- Spalte, ab der verglichen wird
+    CASE      -- beim Sortieren Groß-/Kleinschreibung beachten;
+                 Großgeschriebenes wird zuerst ausgegeben
+    NUMERIC   -- Zeilen werden als Zahlen interpretiert
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

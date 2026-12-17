@@ -1,0 +1,112 @@
+@DATABASE Partition.guide
+
+@$VER: Partition.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Partition"
+
+@{B}Name@{UB}
+
+    Partition
+
+
+@{B}Übersicht@{UB}
+
+    DEVICE, UNIT/N, SYSSIZE/K/N, SYSTYPE/K, SYSNAME/K, WORKSIZE/K/N,
+    MAXWORK/S, WORKTYPE/K, WORKNAME/K, WIPE/S, FORCE/S, QUIET/S, RDB/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Partition legt auf einem Laufwerk eine oder zwei AROS-Partitionen an.
+    Vorhandene Partitionen bleiben erhalten, sofern nicht die Option WIPE
+    angegeben wird (oder ein schwerer Fehler auftritt, für den wir keine
+    Verantwortung übernehmen). Mit diesem Befehl angelegte Partitionen
+    müssen formatiert werden, bevor sie benutzt werden können.
+
+    Standardmäßig wird eine einzelne SFS-Systempartition angelegt, die
+    den größtmöglichen freien Bereich belegt. Mit dem Argument SYSSIZE
+    lässt sich eine kleinere Größe wählen. Um zusätzlich eine
+    Work-Partition anzulegen, muss außerdem WORKSIZE oder MAXWORK
+    angegeben werden. Mit dem Argument WORKSIZE lässt sich die Größe der
+    Work-Partition angeben, während der Schalter MAXWORK die
+    Work-Partition so groß wie möglich macht.
+
+    Die Dateisysteme der System- und der Work-Partition lassen sich mit
+    den Argumenten SYSTYPE bzw. WORKTYPE angeben. Zur Auswahl stehen
+    "SFS" (Smart Filesystem, der Standard) und "FFSIntl" (das
+    traditionelle sogenannte Fast Filesystem).
+
+    Die DOS-Gerätenamen der System- und der Work-Partition lassen sich
+    mit den Argumenten SYSNAME bzw. WORKNAME angeben. Standardmäßig sind
+    dies DH0 und DH1.
+
+    Wenn Sie auf dem Laufwerk, auf dem Sie diesen Befehl ausführen, nur
+    AROS verwenden möchten, können Sie die Option WIPE angeben; sie
+    zerstört alle vorhandenen Partitionen auf dem Laufwerk. Gehen Sie mit
+    dieser Option sehr vorsichtig um: Sie löscht alle anderen
+    Betriebssysteme und Daten auf dem Laufwerk und kann katastrophale
+    Folgen haben, wenn versehentlich das falsche Laufwerk partitioniert
+    wird.
+
+    Enthält das Laufwerk noch keine erweiterte Partition, wird eine im
+    größten verfügbaren freien Bereich angelegt. Die AROS-Partitionen
+    werden dann als logische Partitionen darin angelegt. Dadurch lassen
+    sich später leichter weitere Partitionen hinzufügen.
+
+
+@{B}Eingaben@{UB}
+
+    DEVICE -- Name des Gerätetreibers (standardmäßig scsi.device)
+    UNIT -- Die Einheitennummer des Laufwerks (standardmäßig 0; bei
+        scsi.device ist das der Primary Master)
+    SYSSIZE -- Die Größe der System-(Boot-)Partition in Megabyte.
+    SYSTYPE -- Das Dateisystem der Systempartition, entweder "SFS" (der
+        Standard) oder "FFSIntl".
+    SYSNAME -- Der Name der Systempartition (standardmäßig DH0).
+    WORKSIZE -- Die Größe der Work-Partition (zweite Partition) in
+        Megabyte. Für diese Option muss auch SYSSIZE angegeben werden.
+    MAXWORK -- Die Work-Partition so groß wie möglich machen. Für diese
+        Option muss auch SYSSIZE angegeben werden.
+    WORKTYPE -- Das Dateisystem der Work-Partition, entweder "SFS" (der
+        Standard) oder "FFSIntl".
+    WORKNAME -- Der Name der Work-Partition (standardmäßig DH1).
+    WIPE -- Alle anderen Partitionen auf dem Laufwerk zerstören,
+        einschließlich derer anderer Betriebssysteme (VORSICHT!).
+    FORCE -- Vor dem Partitionieren des Laufwerks nicht nachfragen.
+    QUIET -- Keine Ausgabe. Diese Option kann nur zusammen mit FORCE
+        verwendet werden.
+    RDB -- Nur RDB-Partitionen anlegen; es werden keine MBR- oder
+        EBR-Partitionen angelegt.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Fehlercodes.
+
+
+@{B}Beispiel@{UB}
+
+    Partition scsi.device 1 SYSSIZE 200 MAXWORK
+
+
+@{B}Hinweise@{UB}
+
+    HDToolBox statt dieses Befehls zu verwenden kann manchmal sicherer
+    sein, da es anzeigt, wo die Partitionen auf dem Laufwerk angelegt
+    werden, bevor die Änderungen auf den Datenträger geschrieben werden.
+    HDToolBox kann jedoch unzuverlässig sein.
+
+
+@{B}Siehe auch@{UB}
+
+    Sys:System/Format, SFSFormat
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,68 @@
+@DATABASE Protect.guide
+
+@$VER: Protect.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Protect"
+
+@{B}Nombre@{UB}
+
+    Protect
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/A,FLAGS,ADD/S,SUB/S,ALL/S,QUIET/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Añade o quita bits de protección de un archivo o directorio.
+    
+    Protect admite patrones y el recorrido recursivo de directorios,
+    para proteger muchos archivos/directorios de una sola vez.
+
+
+@{B}Entradas@{UB}
+
+    FILE   --  Un archivo, un directorio o un patrón.
+    FLAGS  --  Uno o varios de los indicadores siguientes:
+
+                S - Script
+                P - Pure (puro)
+                A - Archive (archivado)
+                R - Read (lectura)
+                W - Write (escritura)
+                E - Execute (ejecución)
+                D - Delete (borrado)
+
+    ADD    --  Activa los bits y, por tanto, permite la operación.
+    SUB    --  Desactiva los bits y, por tanto, no permite la operación.
+    ALL    --  Recorre de forma recursiva el volumen/directorio.
+    QUIET  --  Suprime toda salida al Shell.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno estándar de DOS.
+
+
+@{B}Ejemplo@{UB}
+
+    Protect ram: e add all
+
+        Recorre el volumen ram: y activa el bit de ejecución.
+
+
+@{B}Véase también@{UB}
+
+    dos.library/SetProtection()
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,35 @@
+@DATABASE Eject.guide
+
+@$VER: Eject.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eject"
+
+@{B}Nome@{UB}
+    Eject <dispositivo>
+
+
+@{B}Sinossi@{UB}
+    DEVICE/A
+
+
+@{B}Posizione@{UB}
+   C:
+
+
+@{B}Funzione@{UB}
+    Espelle il supporto da un dispositivo. Questa funzione non è
+    supportata da tutti i tipi di dispositivo.
+
+
+@{B}Parametri@{UB}
+    DEVICE  --  Nome del dispositivo da cui espellere il supporto.
+
+
+@{B}Vedere anche@{UB}
+
+    Load
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

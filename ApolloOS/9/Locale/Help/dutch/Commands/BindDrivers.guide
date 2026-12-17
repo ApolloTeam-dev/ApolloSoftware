@@ -1,0 +1,48 @@
+@DATABASE BindDrivers.guide
+
+@$VER: BindDrivers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "BindDrivers"
+
+@{B}Naam@{UB}
+
+    BindDrivers
+
+
+@{B}Syntaxis@{UB}
+
+    DEVICES/S,DRIVERS/S,DIR/K/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Laadt voor alle device drivers met een .info-bestand in
+    SYS:Expansion de driver via Exec/InitResident(), als het tooltype
+    PRODUCT= overeenkomt met een apparaat dat in het systeem aanwezig is
+    en nog niet is geconfigureerd.
+
+
+@{B}Invoer@{UB}
+
+    DEVICES           -- Toont alle apparaten en hun koppelingen
+
+    DRIVERS           -- Toont alle drivers en de producten die ze
+                         ondersteunen
+
+    DIR <directory>   -- Te doorzoeken directory, in plaats van
+                         SYS:Expansion/
+
+
+@{B}Voorbeeld@{UB}
+
+    C:BindDrivers
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

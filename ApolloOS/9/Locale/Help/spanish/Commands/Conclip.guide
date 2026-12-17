@@ -1,0 +1,52 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Nombre@{UB}
+
+    Conclip
+
+
+@{B}Formato@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <número de unidad>] [OFF]
+
+
+@{B}Sinopsis@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+      Activa las funciones de cortar/copiar/pegar del portapapeles en
+  las ventanas de consola y en los campos de texto. Esto permite usar
+  un portapapeles global del sistema.
+
+
+@{B}Entradas@{UB}
+
+    CLIPUNIT=UNIT -- el número de la unidad de intercambio del
+                     portapapeles
+    ON/S    --  Activa Conclip (la unidad predeterminada será la 1)
+    OFF/S   --  Desactiva Conclip
+
+
+@{B}Ejemplo@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Esto pone a 1 la unidad global del portapapeles. Los portapapeles
+    disponibles se pueden consultar en CLIPS: con Dir Clips:
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

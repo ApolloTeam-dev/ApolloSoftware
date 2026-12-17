@@ -1,0 +1,195 @@
+@DATABASE Copy.guide
+
+@$VER: Copy.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Copy"
+
+@{B}Naam@{UB}
+
+    Copy
+
+
+@{B}Syntaxis@{UB}
+
+    FROM/M, TO, ALL/S, QUIET/S, BUF=BUFFER/K/N, CLONE/S, DATES/S, NOPRO/S,
+    COM=COMMENT/S, NOREQ/S,
+
+    PAT=PATTERN/K, DIRECT/S,SILENT/S, ERRWARN/S, MAKEDIR/S, MOVE/S,
+    DELETE/S, HARD=HARDLINK/S, SOFT=SOFTLINK/S, FOLNK=FORCELINK/S,
+    FODEL=FORCEDELETE/S, FOOVR=FORCEOVERWRITE/S, DONTOVR=DONTOVERWRITE/S,
+    FORCE/S,NEWER/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Maakt identieke kopieën van een of meer bestanden.
+
+
+@{B}Invoer@{UB}
+
+    FROM      --  meerdere invoerbestanden
+    TO        --  doelbestand of doeldirectory
+    ALL       --  doorzoekt ook alle subdirectory's
+    QUIET     --  onderdrukt alle uitvoer en requesters
+    BUFFER    --  grootte van de kopieerbuffer in blokken van 512 bytes
+                  (standaard 1024 (= 512K))
+    CLONE     --  kopieert ook commentaar, beveiligingsbits en datum
+    DATES     --  kopieert datums
+    NOPRO     --  kopieert geen beveiligingsbits
+    COMMENT   --  kopieert het bestandscommentaar
+    NOREQ     --  onderdrukt requesters
+
+    PATTERN   --  een patroon waaraan de bestandsnamen moeten voldoen
+    DIRECT    --  alleen kopieermodus: kopieert het bestand zonder enige
+                  controles of opties
+    VERBOSE   --  geeft meer uitvoer
+    ERRWARN   --  gaat niet verder als één bestand is mislukt
+    MAKEDIR   --  maakt directory's aan
+    MOVE      --  verwijdert de bronbestanden na geslaagd kopiëren
+    DELETE    --  kopieert niet, maar verwijdert de bronbestanden
+    HARDLINK  --  maakt een hardlink naar de bron in plaats van te kopiëren
+    SOFTLINK  --  maakt een softlink naar de bron in plaats van te kopiëren
+    FOLNK     --  maakt ook links naar directory's
+    FODEL     --  verwijdert ook beveiligde bestanden
+    FOOVR     --  overschrijft ook beveiligde bestanden
+    DONTOVR   --  overschrijft het doel nooit
+    FORCE     --  NIET GEBRUIKEN. Alleen voor compatibiliteit van aanroepen.
+    NEWER     --  vergelijkt versiestrings en overschrijft alleen oudere
+                  bestanden.
+
+
+Uitgebreidere beschrijvingen:
+
+FROM:
+Bronbestand(en). Bij directory's zijn alle bestanden daarin bronbestanden.
+Standaardpatronen zijn toegestaan.
+
+TO:
+Doelbestand of, bij meerdere bronnen, doeldirectory. Doeldirectory's worden
+aangemaakt (inclusief alle benodigde bovenliggende directory's).
+
+ALL:
+Doorzoekt directory's recursief.
+
+QUIET:
+Copy werkt hier volledig stil. Er wordt echt geen uitvoer gegeven, ook geen
+verzoeken om ontbrekende schijven of bij andere problemen!
+
+BUF=BUFFER:
+Geeft het aantal buffers van 512 bytes voor het kopiëren op. Standaard zijn
+dat 200 buffers [100 KB geheugen]. Eén buffer is het minimum, maar dat zou
+nooit gebruikt moeten worden.
+
+PAT=PATTERN:
+Met PATTERN kunt u een standaard DOS-patroon opgeven waaraan alle bestanden
+moeten voldoen. Dit is nuttig in combinatie met de optie ALL.
+
+Voorbeeld:
+Als u alle .info-bestanden in een directorystructuur wilt verwijderen, hebt
+u deze optie nodig: Copy DELETE #? ALL PAT #?.info
+
+CLONE:
+Het bestandscommentaar, de datum en de beveiligingsbits van de bronbestanden
+worden naar het doelbestand of de doeldirectory gekopieerd.
+
+DATES:
+De datuminformatie van de bron wordt naar het doel gekopieerd.
+
+NOPRO:
+De beveiligingsbits van de bronnen worden NIET gekopieerd. Het doel krijgt
+dus de standaardbits [rwed].
+
+COM=COMMENT:
+Het bestandscommentaar wordt naar het doel gekopieerd.
+
+NOREQ:
+Bij een fout worden geen standaard DOS-requesters getoond.
+
+
+DIRECT:
+Sommige apparaten staan een aantal van de gebruikte DOS-packettypes niet
+toe. Deze optie is een heel eenvoudig kopieercommando, dat alleen de bron
+en het doel rechtstreeks opent, zonder enige tests en controles.
+De opties ALL, PAT, CLONE, DATES, NOPRO, COM, MAKEDIR, MOVE, DELETE, HARD,
+SOFT, FOLNK, FODEL, FOOVR, DONTOVR en meerdere invoerbestanden kunnen niet
+samen met DIRECT worden opgegeven. Deze optie vereist één invoer- en één
+uitvoerbestand.
+Ook als u een softlink wilt verwijderen die niet meer naar een geldig
+bestand wijst, hebt u deze optie nodig.
+Voorbeeld: 'Copy DIRECT text PRT:' drukt een bestand met de naam text af.
+- Copy handelt veel van zulke gevallen automatisch af, maar soms is deze
+optie misschien toch nodig.
+
+VERBOSE:
+Copy geeft extra uitvoer.
+
+ERRWARN:
+Copy kent de 3 soorten fouten van dos.library en geeft ze terug:
+5   WARN    Het verwerken van één bestand is mislukt; Copy slaat dit
+            bestand over en gaat verder met het volgende.
+10  ERROR   Het aanmaken van een directory is mislukt of er trad een
+            andere ernstige fout op. Copy stopt daarna.
+20  FAIL    Er trad een echt zware fout op (geen geheugen, Examine
+            mislukt, ...). Copy stopt daarna.
+Met de optie ERRWARN wordt resultaat 5 (WARN) omgezet in resultaat 10
+(ERROR). Copy breekt dan dus bij elke fout af.
+
+MAKEDIR:
+Alle namen in het veld FROM worden opgevat als directory's die moeten
+worden aangemaakt.
+
+MOVE:
+De bestanden worden niet gekopieerd, maar verplaatst (of hernoemd). Dit
+betekent dat de bron na het verplaatsen niet meer bestaat.
+
+DELETE:
+Hiermee wordt niets gekopieerd, maar worden de bronbestanden verwijderd!
+
+HARD=HARDLINK:
+In plaats van de bestanden te kopiëren wordt een hardlink aangemaakt. Dit
+werkt alleen als het doel op hetzelfde apparaat staat als de bron.
+Met de optie ALL worden de directory's recursief doorzocht; anders maakt
+Copy links naar de directory's.
+
+SOFT=SOFTLINK:
+In plaats van directory's te kopiëren wordt een softlink aangemaakt. Deze
+links zijn ook tussen verschillende apparaten bruikbaar. Softlinks worden
+alleen voor directory's aangemaakt; bestanden worden hier overgeslagen. De
+optie FORCELINK staat daarom altijd aan.
+LET OP: Softlinks worden officieel niet door het OS ondersteund en kunnen
+gevaarlijk zijn. Ik raad af deze optie te gebruiken! Zie de beschrijving
+hieronder.
+
+FOLNK=FORCELINK:
+Deze optie is nodig als het linken van directory's mogelijk moet zijn. Zie
+de sectie "About links" voor mogelijke problemen.
+
+FODEL=FORCEDELETE:
+Als deze optie aan staat, worden bestanden ook verwijderd als ze tegen
+verwijderen beveiligd zijn.
+
+FOOVR=FORCEOVERWRITE:
+Als deze optie aan staat, worden bestanden ook overschreven als ze
+beveiligd zijn.
+
+DONTOVR=DONTOVERWRITE:
+Deze optie voorkomt dat doelbestanden worden overschreven.
+
+NEWER:
+Deze optie leest de versiestrings van de bron- en doelbestanden en
+overschrijft alleen als het bronbestand nieuwer is dan het doelbestand.
+
+
+@{B}Zie ook@{UB}
+
+    Delete, Rename, MakeDir, MakeLink
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

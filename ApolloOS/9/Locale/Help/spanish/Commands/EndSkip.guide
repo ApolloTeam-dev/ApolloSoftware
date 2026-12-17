@@ -1,0 +1,29 @@
+@DATABASE EndSkip.guide
+
+@$VER: EndSkip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "EndSkip"
+
+@{B}Nombre@{UB}
+
+    EndSkip
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Termina un bloque Skip en un script.
+
+
+@{B}Véase también@{UB}
+
+    Skip, Lab
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,44 @@
+@DATABASE Lab.guide
+
+@$VER: Lab.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lab"
+
+@{B}Naam@{UB}
+
+    Lab
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Declareert een label in een scriptbestand. Een Skip-commando kan naar
+    dit label verwijzen.
+
+
+@{B}Voorbeeld@{UB}
+
+   If NOT EXISTS S:User-Startup
+       Skip NoUserSeq
+   EndIf
+
+   FailAt 20
+   Execute S:User-Startup
+   Quit
+
+   Lab NoUserSeq
+   Echo "No User-Startup found"
+
+
+@{B}Zie ook@{UB}
+
+   Skip
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

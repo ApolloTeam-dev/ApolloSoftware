@@ -1,0 +1,80 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Nombre@{UB}
+
+    RequestChoice
+
+
+@{B}Sinopsis@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Permite que los scripts de AmigaDOS usen la función EasyRequest()
+    para obtener una respuesta.
+
+
+@{B}Entradas@{UB}
+
+    TITLE       - El texto que se muestra en la barra de título del
+                  requester.
+
+    BODY        - El texto que se muestra en el cuerpo del requester.
+
+    GADGETS     - El texto de cada uno de los botones.
+
+    PUBSCREEN   - El nombre de la pantalla pública en la que se abre el
+                  requester.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno estándar de DOS.
+
+
+@{B}Ejemplo@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        Se explica por sí mismo, salvo el "*N". Equivale a usar '\n'
+        en C para obtener un salto de línea en el cuerpo del requester.
+        Este requester se abre en la pantalla del Workbench.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Hace exactamente lo mismo que el anterior, salvo que se abre en
+        la pantalla pública de Directory Opus.
+
+
+@{B}Notas@{UB}
+
+    Para poner un salto de línea en el cuerpo del requester, use *n o
+    *N.
+
+    Para poner comillas en el cuerpo del requester, use *".
+
+    La plantilla CLI define la opción GADGETS como SIEMPRE presente; esto
+    difiere del programa original. Así no hay que comprobar si se han
+    indicado los gadgets.
+
+
+@{B}Véase también@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

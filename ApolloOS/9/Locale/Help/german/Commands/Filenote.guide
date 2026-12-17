@@ -1,0 +1,82 @@
+@DATABASE Filenote.guide
+
+@$VER: Filenote.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Filenote"
+
+@{B}Name@{UB}
+
+    Filenote
+
+
+@{B}Übersicht@{UB}
+
+    FILE/A,COMMENT,ALL/S,QUIET/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Versieht eine Datei oder ein Verzeichnis mit einem Kommentar.
+
+    Filenote kann alle Verzeichnisse rekursiv durchsuchen und jede
+    gefundene Datei bzw. jedes Verzeichnis, das zum angegebenen
+    Dateimuster passt, mit einem Kommentar versehen.
+
+
+@{B}Eingaben@{UB}
+
+    FILE    - Muss immer angegeben werden. Kann ein Dateiname mit
+              vollständigem Pfad oder ein Dateimuster sein, das passen
+              muss.
+
+    COMMENT - Die Zeichenkette, die der/den angegebenen Datei(en) bzw.
+              Verzeichnis(sen) als Kommentar hinzugefügt wird. Wird kein
+              Kommentar angegeben, wird ein vorhandener Kommentar
+              gelöscht.
+
+              Für einen Kommentar mit eingebetteten Anführungszeichen
+              stellen Sie jedem Anführungszeichen einen Stern voran.
+
+                z. B. Filenote FILE=RAM:test.txt COMMENT=*"hello*"
+
+    ALL     - Schalter. Ist er angegeben, durchsucht Filenote die
+              Verzeichnisse, die zum angegebenen Muster passen, rekursiv.
+
+    QUIET   - Schalter. Ist er angegeben, wird kein Diagnosetext auf
+              stdout ausgegeben.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+@{B}Beispiel@{UB}
+
+    Filenote ram: hello all
+
+        Durchläuft rekursiv jedes Verzeichnis in RAM: und versieht jede
+        Datei bzw. jedes Verzeichnis mit dem Kommentar "hello".
+
+
+@{B}Hinweise@{UB}
+
+    Die Ausgabe des AROS-Filenote ist übersichtlicher und besser
+    gegliedert als die des üblichen Filenote-Befehls.
+
+    Mehrfachzuweisungen werden noch nicht unterstützt.
+
+
+@{B}Siehe auch@{UB}
+
+    dos.library/SetComment()
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

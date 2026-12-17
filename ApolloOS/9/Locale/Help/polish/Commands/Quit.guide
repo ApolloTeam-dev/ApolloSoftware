@@ -1,0 +1,40 @@
+@DATABASE Quit.guide
+
+@$VER: Quit.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Quit"
+
+@{B}Nazwa@{UB}
+
+    Quit
+
+
+@{B}Skîadnia@{UB}
+
+    RC/N
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Koïczy skrypt z podanym kodem powrotu. Zalecane jest uûywanie
+    standardowych kodów powrotu 5, 10 i 20.
+
+
+@{B}Argumenty@{UB}
+
+    RC   --  kod powrotu. Domyôlnie 0.
+
+
+@{B}Uwagi@{UB}
+    Jeôli to polecenie zostanie wywoîane w skrypcie uruchomionym z innego
+    skryptu, zatrzymany zostanie caîy ciâg zagnieûdûonych skryptów.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

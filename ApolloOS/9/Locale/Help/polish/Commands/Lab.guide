@@ -1,0 +1,44 @@
+@DATABASE Lab.guide
+
+@$VER: Lab.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lab"
+
+@{B}Nazwa@{UB}
+
+    Lab
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Deklaruje etykietë w pliku skryptu. Do etykiety moûna sië odwoîaê
+    w poleceniu Skip.
+
+
+@{B}Przykîad@{UB}
+
+   If NOT EXISTS S:User-Startup
+       Skip NoUserSeq
+   EndIf
+
+   FailAt 20
+   Execute S:User-Startup
+   Quit
+
+   Lab NoUserSeq
+   Echo "No User-Startup found"
+
+
+@{B}Zobacz takûe@{UB}
+
+   Skip
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

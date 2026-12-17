@@ -1,0 +1,40 @@
+@DATABASE Ask.guide
+
+@$VER: Ask.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Ask"
+
+@{B}Naam@{UB}
+
+    Ask <prompt>
+
+
+@{B}Syntaxis@{UB}
+
+    PROMPT/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Vraagt de gebruiker om invoer. Mogelijke invoer is y voor ja en n
+    of Return voor nee. Kiezen van y zet de returncode op 5.
+
+
+@{B}Invoer@{UB}
+
+    PROMPT -- de tekst die in het venster wordt getoond
+
+
+@{B}Zie ook@{UB}
+    
+    RequestChoice
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

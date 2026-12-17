@@ -1,0 +1,55 @@
+@DATABASE RequestFile.guide
+
+@$VER: RequestFile.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestFile"
+
+@{B}Nazwa@{UB}
+
+    RequestFile
+
+
+@{B}Skîadnia@{UB}
+
+    DRAWER,FILE/K,PATTERN/K,TITLE/K,POSITIVE/K,NEGATIVE/K,
+    ACCEPTPATTERN/K,REJECTPATTERN/K,SAVEMODE/S,MULTISELECT/S,
+    DRAWERSONLY/S,NOICONS/S,PUBSCREEN/K,INITIALVOLUMES/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Otwiera okno wyboru pliku. Wybrane pliki sâ wypisywane, oddzielone
+    spacjami. Jeôli nie wybrano ûadnego pliku, kod powrotu wynosi 5
+    (WARN).
+
+
+@{B}Argumenty@{UB}
+    DRAWER          -- poczâtkowa zawartoôê pola szuflady
+    FILE            -- poczâtkowa zawartoôê pola pliku
+    PATTERN         -- zawartoôê pola wzorca (np. #?.c)
+    TITLE           -- tytuî okna dialogowego
+    POSITIVE        -- tekst lewego przycisku
+    NEGATIVE        -- tekst prawego przycisku
+    ACCEPTPATTERN   -- wyôwietlane sâ tylko pliki pasujâce do wzorca
+    REJECTPATTERN   -- pliki pasujâce do wzorca nie sâ wyôwietlane
+    SAVEMODE        -- okno jest wyôwietlane jako okno zapisu
+    MULTISELECT     -- moûna wybraê wiëcej niû jeden plik
+    DRAWERSONLY     -- wyôwietlane sâ tylko szuflady
+    NOICONS         -- pliki ikon (#?.info) nie sâ wyôwietlane
+    PUBSCREEN       -- okno jest otwierane na podanym ekranie publicznym
+    INITIALVOLUMES  -- wyôwietla woluminy
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

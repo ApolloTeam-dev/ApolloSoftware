@@ -1,0 +1,56 @@
+@DATABASE RequestString.guide
+
+@$VER: RequestString.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestString"
+
+@{B}Nazwa@{UB}
+
+    RequestString [STRING] [TEXT] [TITLE] [NOGADS] [WIDTH] [SAFE] [PERSIST]
+                  [ENCRYPT] [COMPARE] [PUBSCREEN]
+
+
+@{B}Skîadnia@{UB}
+
+    STRING, TEXT/K, TITLE/K, NOGADS/S, WIDTH/N, SAFE/S, PERSIST/S,
+    ENCRYPT/S, COMPARE/K, PUBSCREEN/K
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyôwietla okno zapytania z polem tekstowym do wprowadzenia danych
+    przez uûytkownika.
+
+
+@{B}Argumenty@{UB}
+
+    STRING     -- Poczâtkowa zawartoôê pola tekstowego.
+    TEXT       -- Tekst etykiety.
+    TITLE      -- Tytuî okna zapytania. Dodaje teû pasek przeciâgania,
+                  gadûet zamykania i gadûet gîëbi.
+    NOGADS     -- Pomija gadûety, gdy podano argument TITLE.
+    WIDTH      -- Minimalna szerokoôê jako liczba znaków.
+    SAFE       -- Ukrywa wpisywany tekst za pomocâ "*".
+    PERSIST    -- Intuition jest zablokowane do zamkniëcia okna
+                  zapytania.
+    ENCRYPT    -- Szyfruje wynik przed zwróceniem. Wymaga ustawienia
+                  jednej z tych zmiennych ôrodowiskowych: USER, USERNAME
+                  lub LOGIN.
+    COMPARE    -- Jeôli wpisany tekst róûni sië od argumentu COMPARE,
+                  zwracany jest WARN.
+    PUBSCREEN  -- Otwiera okno zapytania na podanym ekranie publicznym.
+
+
+@{B}Bîëdy@{UB}
+    PERSIST nie zawsze dziaîa.
+    WIDTH nie jest zaimplementowane.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

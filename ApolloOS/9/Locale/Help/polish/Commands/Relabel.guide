@@ -1,0 +1,35 @@
+@DATABASE Relabel.guide
+
+@$VER: Relabel.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Relabel"
+
+@{B}Nazwa@{UB}
+
+    Relabel
+
+
+@{B}Skîadnia@{UB}
+
+    DRIVE/A, NAME/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Zmienia nazwë woluminu
+
+
+@{B}Argumenty@{UB}
+
+    DRIVE   --  Wolumin, którego nazwa ma zostaê zmieniona
+    NAME    --  Nowa nazwa
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

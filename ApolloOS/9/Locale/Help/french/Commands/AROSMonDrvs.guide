@@ -1,0 +1,38 @@
+@DATABASE AROSMonDrvs.guide
+
+@$VER: AROSMonDrvs.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AROSMonDrvs"
+
+@{B}Nom@{UB}
+
+    AROSMonDrvs
+
+
+@{B}Synopsis@{UB}
+
+    NOCOMPOSITION/S,ONLYCOMPOSITION/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Cette commande fait presque la même chose que C:LoadMonDrvs sur
+    d'autres systèmes. En plus, elle trie les pilotes d'affichage selon
+    leur priorité. Cela est nécessaire pour rendre plus prévisible
+    l'attribution des identifiants de moniteur.
+
+
+@{B}Paramètres@{UB}
+
+    NOCOMPOSITION   -- Charge uniquement les moniteurs
+    ONLYCOMPOSITION -- Charge uniquement le compositeur
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

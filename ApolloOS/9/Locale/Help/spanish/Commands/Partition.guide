@@ -1,0 +1,112 @@
+@DATABASE Partition.guide
+
+@$VER: Partition.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Partition"
+
+@{B}Nombre@{UB}
+
+    Partition
+
+
+@{B}Sinopsis@{UB}
+
+    DEVICE, UNIT/N, SYSSIZE/K/N, SYSTYPE/K, SYSNAME/K, WORKSIZE/K/N,
+    MAXWORK/S, WORKTYPE/K, WORKNAME/K, WIPE/S, FORCE/S, QUIET/S, RDB/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Partition crea una o dos particiones AROS en la unidad indicada.
+    Las particiones existentes se conservan, a menos que se indique la
+    opción WIPE (o que se produzca un error grave, del que no nos hacemos
+    responsables). Las particiones creadas con este comando deben
+    formatearse antes de poder usarse.
+
+    Por defecto se crea una única partición System con SFS, usando el
+    mayor espacio libre posible. Con el argumento SYSSIZE se puede elegir
+    un tamaño menor. Para crear también una partición Work, hay que
+    indicar además WORKSIZE o MAXWORK. El argumento WORKSIZE permite
+    indicar el tamaño de la partición Work, mientras que la opción
+    MAXWORK hace la partición Work lo más grande posible.
+
+    Los sistemas de archivos de las particiones System y Work se pueden
+    indicar con los argumentos SYSTYPE y WORKTYPE, respectivamente. Las
+    opciones disponibles son "SFS" (Smart Filesystem, la predeterminada)
+    y "FFSIntl" (el tradicional Fast Filesystem).
+
+    Los nombres de dispositivo DOS de las particiones System y Work se
+    pueden indicar con los argumentos SYSNAME y WORKNAME,
+    respectivamente. Por defecto son DH0 y DH1.
+
+    Si solo quiere usar AROS en la unidad en la que ejecuta este
+    comando, puede indicar la opción WIPE, que destruye todas las
+    particiones existentes de la unidad. Tenga mucho cuidado con esta
+    opción: borra todos los demás sistemas operativos y datos de la
+    unidad, y puede ser desastrosa si por error se particiona la unidad
+    equivocada.
+
+    Si la unidad no contiene ya una partición extendida, se crea una en
+    la mayor zona de espacio libre disponible. Las particiones AROS se
+    crean entonces dentro de ella como particiones lógicas. Así es más
+    fácil añadir más particiones después.
+
+
+@{B}Entradas@{UB}
+
+    DEVICE -- Nombre del controlador de dispositivo (por defecto
+        scsi.device)
+    UNIT -- El número de unidad de la unidad de disco (por defecto 0,
+        que es el maestro primario con scsi.device)
+    SYSSIZE -- El tamaño de la partición System (de arranque) en
+        megabytes.
+    SYSTYPE -- El sistema de archivos de la partición System: "SFS" (el
+        predeterminado) o "FFSIntl".
+    SYSNAME -- El nombre de la partición System (por defecto DH0).
+    WORKSIZE -- El tamaño de la partición Work (secundaria) en megabytes.
+        Para usar esta opción también hay que indicar SYSSIZE.
+    MAXWORK -- Hace la partición Work lo más grande posible. Para usar
+        esta opción también hay que indicar SYSSIZE.
+    WORKTYPE -- El sistema de archivos de la partición Work: "SFS" (el
+        predeterminado) o "FFSIntl".
+    WORKNAME -- El nombre de la partición Work (por defecto DH1).
+    WIPE -- Destruye todas las demás particiones de la unidad, incluidas
+        las de otros sistemas operativos (¡CUIDADO!).
+    FORCE -- No pide confirmación antes de particionar la unidad.
+    QUIET -- No muestra ninguna salida. Esta opción solo se puede usar
+        si también se indica FORCE.
+    RDB -- Crea solo particiones RDB; no se crean particiones MBR ni
+        EBR.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de error estándar de DOS.
+
+
+@{B}Ejemplo@{UB}
+
+    Partition scsi.device 1 SYSSIZE 200 MAXWORK
+
+
+@{B}Notas@{UB}
+
+    A veces puede ser más seguro usar HDToolBox en lugar de este
+    comando, ya que muestra dónde se crearán las particiones en la
+    unidad antes de escribir los cambios en el disco. Sin embargo,
+    HDToolBox puede no ser fiable.
+
+
+@{B}Véase también@{UB}
+    
+    Sys:System/Format, SFSFormat
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,41 @@
+@DATABASE PathPart.guide
+
+@$VER: PathPart.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "PathPart"
+
+@{B}Nazwa@{UB}
+
+    PathPart
+
+
+@{B}Format@{UB}
+
+    PATHPART [DIR <path name>] [FILE <path name>] [ADD {<device name | directory name | file name>}]
+
+
+@{B}Szablon@{UB}
+
+    DIR/K,FILE/K,ADD/K/M
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyodrëbnia ze ôcieûki nazwë katalogu lub pliku albo skîada ôcieûkë
+    z czëôci.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

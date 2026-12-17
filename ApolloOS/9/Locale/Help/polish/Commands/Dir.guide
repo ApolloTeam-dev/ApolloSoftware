@@ -1,0 +1,62 @@
+@DATABASE Dir.guide
+
+@$VER: Dir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Dir"
+
+@{B}Nazwa@{UB}
+
+Dir [(dir | pattern)] [OPT A | I | D | F] [ALL] [DIRS] [FILES] [INTER]
+
+
+
+@{B}Skîadnia@{UB}
+
+DIR,OPT/K,ALL/S,DIRS/S,FILES/S,INTER/S
+
+
+@{B}Poîoûenie@{UB}
+
+C:
+
+
+@{B}Dziaîanie@{UB}
+
+DIR wyôwietla pliki i katalogi zawarte w katalogu bieûâcym lub
+podanym. Najpierw wyôwietlane sâ katalogi, a nastëpnie, w kolejnoôci
+alfabetycznej, pliki w dwóch kolumnach. Naciôniëcie CTRL-C przerywa
+wyôwietlanie zawartoôci katalogu.
+
+
+
+@{B}Argumenty@{UB}
+
+ALL    --  Wyôwietla rekurencyjnie wszystkie podkatalogi i ich pliki.
+DIRS   --  Wyôwietla tylko katalogi.
+FILES  --  Wyôwietla tylko pliki.
+INTER  --  Wîâcza tryb interaktywny.
+
+           W interaktywnym trybie wyôwietlania zatrzymuje sië po kaûdej
+           nazwie i wyôwietla znak zapytania, po którym moûna wpisaê
+           polecenie. Dostëpne polecenia:
+
+           Return      --  Przejôcie do nastëpnego pliku lub katalogu.
+           E/ENTER     --  Wejôcie do katalogu.
+           B/BACK      --  Powrót o jeden poziom katalogów wyûej.
+           DEL/DELETE  --  Usuniëcie pliku lub pustego katalogu.
+           T/TYPE      --  Wyôwietlenie zawartoôci pliku.
+           C/COM       --  Przekazanie pliku lub katalogu jako wejôcia
+                           polecenia DOS (podanego po C lub COM albo
+                           podanego osobno póúniej).
+           Q/QUIT      --  Wyjôcie z trybu interaktywnego.
+
+
+@{B}Bîëdy@{UB}
+
+Tryb interaktywny nie dziaîa w peîni. Jedynie przechodzi krok po kroku
+przez katalog.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

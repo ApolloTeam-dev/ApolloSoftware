@@ -1,0 +1,69 @@
+@DATABASE Protect.guide
+
+@$VER: Protect.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Protect"
+
+@{B}Nazwa@{UB}
+
+    Protect
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A,FLAGS,ADD/S,SUB/S,ALL/S,QUIET/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustawia lub usuwa bity ochrony pliku lub katalogu.
+
+    Protect pozwala uûywaê wzorców i rekurencyjnego przeszukiwania
+    katalogów, aby jednoczeônie zmieniê ochronë wielu plików/katalogów.
+
+
+@{B}Argumenty@{UB}
+
+    FILE   --  Plik, katalog lub wzorzec do dopasowania.
+    FLAGS  --  Jeden lub wiëcej z nastëpujâcych znaczników:
+
+                S - Script (skrypt)
+                P - Pure (czysty)
+                A - Archive (zarchiwizowany)
+                R - Read (odczyt)
+                W - Write (zapis)
+                E - Execute (wykonywanie)
+                D - Delete (usuwanie)
+
+    ADD    --  Ustawia bity, a wiëc zezwala na danâ czynnoôê.
+    SUB    --  Kasuje bity, a wiëc zabrania danej czynnoôci.
+    ALL    --  Przeszukuje wolumin/katalog rekurencyjnie.
+    QUIET  --  Pomija wszelkie komunikaty w Shellu.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody powrotu DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Protect ram: e add all
+
+        Przechodzi rekurencyjnie przez wolumin ram: i ustawia bit
+        wykonywania.
+
+
+@{B}Zobacz takûe@{UB}
+
+    dos.library/SetProtection()
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,88 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Naam@{UB}
+
+    Cut
+
+
+@{B}Formaat@{UB}
+
+    CUT <string> [CHAR <range> | WORD <range> [SEPARATOR <string>] ]
+
+
+@{B}Sjabloon@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Locatie@{UB}
+
+    SYS:C
+
+
+@{B}Functie@{UB}
+
+    Haalt enkele tekens of woorden uit een string.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@{B}Opmerkingen@{UB}
+
+    Met zowel CHAR (teken) als WORD kunt u een begin- en een eindpositie in
+    de oorspronkelijke string opgeven. Woorden zijn strings die worden
+    gescheiden door een SEPARATOR (standaard een spatie (" ")), die ook een
+    string mag zijn.
+
+    Het positiebereik geeft u op met getallen in de vorm "P1-P2", waarbij
+    "P1" de positie is van het eerste teken (resp. woord) dat uit de
+    oorspronkelijke string moet worden gehaald, "-" het koppelteken-min is,
+    en "P2" de positie van het laatste teken (resp. woord) dat moet worden
+    uitgehaald.
+
+    Als maar één positie is opgegeven, wordt maar één teken (resp. woord)
+    uitgehaald, tenzij ook het koppelteken-min is opgegeven: P- haalt een
+    string uit die begint bij het teken (resp. woord) op positie P in de
+    oorspronkelijke string en tot het einde loopt, en -P haalt een string
+    uit die begint aan het begin van de oorspronkelijke string en eindigt
+    bij het teken (resp. woord) op positie P in de oorspronkelijke string.
+
+VOORBEELDEN
+
+    Voorbeeld 1:
+    > Cut "A dummy sentence" CHAR 7
+    y
+    haalt één teken uit.
+
+    Voorbeeld 2:
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    haalt teken 6 tot en met 12 uit.
+
+    Voorbeeld 3:
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    haalt teken 1 tot en met 7 uit zonder de beginpositie op te geven.
+
+    Voorbeeld 4:
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    haalt de string uit vanaf teken 12 tot het einde.
+
+    Voorbeeld 5:
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    haalt het tweede woord uit (met een zelfgekozen scheidingsteken).
+
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

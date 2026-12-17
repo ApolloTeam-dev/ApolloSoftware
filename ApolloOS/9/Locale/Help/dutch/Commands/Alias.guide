@@ -1,0 +1,65 @@
+@DATABASE Alias.guide
+
+@$VER: Alias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Alias"
+
+@{B}Naam@{UB}
+
+    Alias
+
+
+@{B}Syntaxis@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Met Alias kunt u een alternatieve naam maken voor andere
+    DOS-commando's. Wordt Alias zonder parameters gebruikt, dan toont
+    het de huidige lijst van aliassen die in de huidige Shell zijn
+    gedefinieerd.
+
+    Met een paar vierkante haken binnen een alias kunt u het 'nieuwe'
+    DOS-commando van parameters voorzien.
+
+    Als er geen parameters zijn opgegeven, wordt de huidige lijst van
+    aliassen getoond.
+
+
+@{B}Invoer@{UB}
+
+    NAME    - De naam van de in te stellen alias.
+
+    STRING  - De waarde van de alias NAME.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Alias DF "Type [] number"
+
+        Als u in de Shell "DF S:Shell-Startup" typt, voert u in
+        werkelijkheid het commando "Type S:Shell-Startup number" uit.
+        Dit toont de inhoud van het bestand S:Shell-Startup in de Shell,
+        met regelnummers aan de linkerkant.
+
+
+@{B}Zie ook@{UB}
+
+    Unalias
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

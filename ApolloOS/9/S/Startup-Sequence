@@ -1,0 +1,203 @@
+; ApolloOS R10 Startup-Sequence
+; Boots the Workbench on the SAGA RTG screen: IPrefs with
+; ENV:Sys/screenmode.prefs, first thing, before any window is open (the ROM
+; adds the SAGA monitor itself). S:PAL-Mode keeps the PAL screen: IPrefs then
+; starts without screenmode.prefs. SYS:RTG-Tried guards against a hang: it
+; stays when the RTG switch did not finish; the next boot tries once more (as
+; RTG-Tried2) and only after two failed boots RTG is skipped (delete
+; SYS:RTG-Tried2 to try again).
+; Your own lines belong in S:User-Startup (ApolloUpdate adds its blocks there).
+FailAt 21
+; IDE timing for CF cards on the IDE port. ID=3 (fastest) corrupted writes on
+; a tested CF card; ID=2 is safe.
+C:ApolloControl >NIL: ID=2
+;BEGIN romkick
+; This release needs its own ROM. A V4 whose flash holds another ROM is
+; soft-kicked into SYS:ApolloUpdate/ROM/ROM once per cold boot; ApolloMap
+; does nothing when that ROM already runs. ApolloUpdate keeps the file equal
+; to the ROM it flashes. Delete the file to stop the kick; boot without the
+; Startup-Sequence (early startup) when a ROM hangs. Development and test
+; cards replace this block (makefiles/release.mk, release/dev/startup-romkick).
+If EXISTS SYS:ApolloUpdate/ROM/ROM
+  C:ApolloMap >NIL: SYS:ApolloUpdate/ROM/ROM
+EndIf
+;END romkick
+; ENV:, T:, CLIPS: first: IPrefs reads ENV:
+C:MakeDir >NIL: RAM:T RAM:ENV RAM:Clipboards
+C:Assign >NIL: ENV: RAM:ENV
+C:Assign >NIL: T: RAM:T
+C:Assign >NIL: CLIPS: RAM:Clipboards
+C:Copy >NIL: ENVARC: RAM:ENV ALL QUIET
+; Assigns, before IPrefs: it applies locale.prefs (LOCALE:) and the keymap of
+; input.prefs (KEYMAPS:) when it starts; the ROM only assigns C: LIBS: DEVS:
+; L: S: FONTS:.
+C:Assign >NIL: KEYMAPS: DEVS:Keymaps
+C:Assign >NIL: LOCALE: SYS:Locale
+C:Assign >NIL: LIBS: SYS:Classes ADD
+; MUI (D24: Zune for Apollo, part of the system): muimaster.library and its
+; classes are in MUI:Libs (as MUI 5's were, so programs find them the same way)
+C:Assign >NIL: MUI: SYS:System/MUI
+C:Assign >NIL: LIBS: MUI:Libs ADD
+C:Assign >NIL: FONTS: SYS:Fonts
+C:Assign >NIL: HELP: SYS:Locale/Help
+C:Assign >NIL: IMAGES: SYS:System/Images DEFER
+; Themes (Prefs/Appearance): THEME: is the chosen theme (ENV:SYS/theme.var),
+; ApolloOS without one: Intuition's own frames, no images (a missing
+; THEME:Images/Gadgets/Save is not found instead of a requester, D23)
+C:Assign >NIL: THEMES: SYS:Prefs/Presets/Themes
+; (a theme that is gone: ApolloOS too)
+If EXISTS ENV:SYS/theme.var
+  C:Assign >NIL: THEME: ${SYS/theme.var}
+  If WARN
+    C:Assign >NIL: THEME: THEMES:ApolloOS
+  EndIf
+Else
+  C:Assign >NIL: THEME: THEMES:ApolloOS
+EndIf
+; The theme's images (AROS upstream's boot script): IMAGES: looks in
+; THEME:Images first; THEMEIMAGES: (Zune's theme images, muimaster) is the
+; chosen size, THEME:Images/<size>pt (ENV:SYS/themesize.var, Prefs/Appearance;
+; 16 without one), then the theme's other sizes. ApolloOS has no images: no
+; THEMEIMAGES:, Zune keeps its own (muimaster asks for no volume).
+If EXISTS THEME:Images
+  C:Assign >NIL: IMAGES: THEME:Images PREPEND
+  Set themesize 16
+  If EXISTS ENV:SYS/themesize.var
+    Set themesize ${SYS/themesize.var}
+  EndIf
+  If EXISTS THEME:Images/${themesize}pt
+    C:Assign >NIL: THEMEIMAGES: THEME:Images/${themesize}pt
+  Else
+    C:Assign >NIL: THEMEIMAGES: THEME:Images
+  EndIf
+  C:List THEME:Images DIRS PAT #?pt NOHEAD TO T:themeimages LFORMAT "If NOT %N EQ ${themesize}pt*NC:Assign >NIL: THEMEIMAGES: *"%P%N*" ADD*NEndIf"
+  Execute T:themeimages
+  C:Delete >NIL: T:themeimages QUIET
+  Unset themesize
+EndIf
+C:Assign >NIL: REXX: S:
+; Your own files (Willem, 2026-12-13): PERSONAL: and one assign per kind,
+; the defaults of R10's programs (iGame scans A-GAMES:). Assign them
+; elsewhere in S:User-Startup; a drawer you deleted is just not assigned.
+C:Assign >NIL: PERSONAL: SYS:Personal
+C:Assign >NIL: A-GAMES: SYS:Personal/Games
+C:Assign >NIL: A-VIDEO: SYS:Personal/Video
+C:Assign >NIL: A-AUDIO: SYS:Personal/Audio
+C:Assign >NIL: A-DEMOS: SYS:Personal/Demos
+C:Assign >NIL: A-DOWNLOADS: SYS:Personal/Downloads
+C:Assign >NIL: A-PICTURES: SYS:Personal/Pictures
+C:Assign >NIL: A-OFFICE: SYS:Personal/Office
+; Command path of every Shell (as R9.6, without C:Bin): programs in these
+; drawers start by name
+C:Path >NIL: RAM: C: S: SYS:System SYS:Tools SYS:Utilities SYS:Prefs SYS:Rexxc ADD
+; DataTypes descriptors, before IPrefs: it loads the backdrop picture (PNG)
+C:AddDataTypes REFRESH QUIET
+; The theme's window decorator (a theme with System/Config: C:Decoration on
+; Libs/decorator.library and Libs/decortheme.library), after the DataTypes
+; (its images are PNG) and before IPrefs opens the Workbench screen: a screen
+; opened earlier keeps Intuition's frames. Loaded once a boot (a second
+; C:Decoration crashes). With
+; "Override Zune configuration" (ENV:Zune/usethemeprefs, off by default) the
+; theme's Zune prefs replace ENV:'s, ENVARC: keeps yours.
+If EXISTS THEME:System/Config
+  C:Decoration >NIL:
+EndIf
+If EXISTS ENV:Zune/usethemeprefs
+  If EXISTS THEME:Env-Archive/Zune/global.prefs
+    C:Copy >NIL: THEME:Env-Archive/Zune/global.prefs ENV:Zune/ QUIET
+  EndIf
+EndIf
+; RTG screen: IPrefs (two-strike guard, see the top); the ROM adds the SAGA
+; monitor itself (ApolloOS R10, no Devs/Monitors/SAGA). IPrefs also starts
+; without RTG (S:PAL-Mode, or RTG skipped), once: then without
+; screenmode.prefs (deleted from ENV: only), so the Workbench stays on PAL.
+; IPrefs also gives
+; the Workbench its icon font and backdrop (font.prefs, WBPattern.prefs).
+If NOT EXISTS SYS:S/PAL-Mode
+  If NOT EXISTS SYS:RTG-Tried2
+    If EXISTS SYS:RTG-Tried
+      C:Rename >NIL: SYS:RTG-Tried SYS:RTG-Tried2
+    Else
+      C:Echo >SYS:RTG-Tried "rtg"
+    EndIf
+    C:IPrefs >NIL:
+    Set IPrefsRunning 1
+    C:Delete >NIL: SYS:RTG-Tried SYS:RTG-Tried2 QUIET
+  EndIf
+EndIf
+If NOT "$IPrefsRunning" EQ "1"
+  C:Delete >NIL: ENV:Sys/screenmode.prefs QUIET
+  C:IPrefs >NIL:
+EndIf
+; Real-time clock (DS3231 on I2C)
+C:I2Clock >NIL: LOAD CHIP=DS3231
+; DOS drivers (PIPE:, SER:, PAR:, PRT:)
+C:Mount >NIL: DEVS:DOSDrivers/~(#?.info|RAD#?)
+; (never a RAD mountlist left from an older install: with an older ROM's
+; ramdrive.device its read error requester stops the boot)
+; RAD: disks (recoverable RAM drives, units 0-3 of the ROM's ramdrive.device):
+; C:RADMount mounts those of ENV:Sys/rad.prefs (Prefs/RAD; no file: one disk
+; RAD of 10 MB), each with its name and, when it has none, the RAD icon. A
+; disk kept over a warm reset at the same size keeps its files. Only with
+; ramdrive.device 41.3 or newer: an older ROM (a V4 whose flash ROM is not
+; this release's and that was not kicked) cannot make them.
+C:Version >NIL: ramdrive.device 41 3
+If NOT WARN
+  C:RADMount QUIET
+EndIf
+; Network: AROSTCP as an AROS package (ENVARC:SYS/Packages/AROSTCP). Its
+; settings are in ENVARC:AROSTCP, edited by Prefs/Network: AutoRun starts it
+; (S/Package-Startup, which waits for the AROSTCP port), the interfaces
+; (net0 = v4net.device, DHCP) are in ENV:AROSTCP/db (AROSTCP/Config).
+If EXISTS ENV:SYS/Packages/AROSTCP
+  CD ${SYS/Packages/AROSTCP}
+  Execute S/Package-Startup
+  CD SYS:
+Else
+  Run >NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
+EndIf
+; ARexx: RexxMast (Regina) opens the REXX port
+If EXISTS C:RexxMast
+  Run >NIL: QUIET C:RexxMast
+  C:WaitForPort REXX
+EndIf
+; Prefs/Appearance: ClickToFront and AutoPoint (ENV:SYS/<name> = on)
+If EXISTS ENV:SYS/ClickToFront
+  Run >NIL: QUIET SYS:System/Commodities/ClickToFront
+EndIf
+If EXISTS ENV:SYS/AutoPoint
+  Run >NIL: QUIET SYS:System/Commodities/AutoPoint
+EndIf
+; Prefs/Commodities: the ticked commodities (ENV:SYS/<name> = on)
+If EXISTS ENV:SYS/AltKeyQ
+  Run >NIL: QUIET SYS:System/Commodities/AltKeyQ
+EndIf
+If EXISTS ENV:SYS/ASCIITable
+  Run >NIL: QUIET SYS:System/Commodities/ASCIITable
+EndIf
+If EXISTS ENV:SYS/Blanker
+  Run >NIL: QUIET SYS:System/Commodities/Blanker
+EndIf
+If EXISTS ENV:SYS/DepthMenu
+  Run >NIL: QUIET SYS:System/Commodities/DepthMenu
+EndIf
+If EXISTS ENV:SYS/Exchange
+  Run >NIL: QUIET SYS:System/Commodities/Exchange
+EndIf
+If EXISTS ENV:SYS/FKey
+  Run >NIL: QUIET SYS:System/Commodities/FKey
+EndIf
+If EXISTS ENV:SYS/NoCapsLock
+  Run >NIL: QUIET SYS:System/Commodities/NoCapsLock
+EndIf
+; Script bit on S: once (an archive install does not keep it)
+If NOT EXISTS SYS:S/.protected
+  C:Protect >NIL: S:#? +s
+  C:Echo >SYS:S/.protected "done"
+EndIf
+; Software installed by ApolloUpdate (MUI and others) and your own lines
+If EXISTS S:User-Startup
+  Execute S:User-Startup
+EndIf
+C:LoadWB
+EndCLI >NIL:

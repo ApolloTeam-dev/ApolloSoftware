@@ -1,0 +1,53 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Nome@{UB}
+
+    Conclip
+
+
+@{B}Formato@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <número da unidade>] [OFF]
+
+
+@{B}Sinopse@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+      Activa as funções cortar/copiar/colar da área de transferência nas
+  janelas de consola e nos campos de texto. Isto permite usar uma área
+  de transferência global do sistema.
+
+
+@{B}Entradas@{UB}
+
+    CLIPUNIT=UNIT -- o número associado à unidade de troca da área de
+                     transferência
+    ON/S    --  Activa o Conclip (a unidade predefinida será a 1)
+    OFF/S   --  Desactiva o Conclip
+
+
+@{B}Exemplo@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Isto define a unidade global da área de transferência como 1. As áreas
+    de transferência disponíveis podem ser verificadas em clips: com
+    Dir Clips:
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

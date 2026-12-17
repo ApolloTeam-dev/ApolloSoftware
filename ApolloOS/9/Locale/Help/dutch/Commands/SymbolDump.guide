@@ -1,0 +1,30 @@
+@DATABASE SymbolDump.guide
+
+@$VER: SymbolDump.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SymbolDump"
+
+@{B}Naam@{UB}
+
+    SymbolDump
+
+
+@{B}Syntaxis@{UB}
+
+    (N/A)
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+     Schrijft debugsymbolen naar het bestand "SYS:symbols.out" voor
+     gebruik met Callgrind. Zie de "Debugging manual" op www.aros.org.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

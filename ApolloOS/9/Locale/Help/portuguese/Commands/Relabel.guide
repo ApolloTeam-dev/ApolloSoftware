@@ -1,0 +1,35 @@
+@DATABASE Relabel.guide
+
+@$VER: Relabel.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Relabel"
+
+@{B}Nome@{UB}
+
+    Relabel
+
+
+@{B}Sinopse@{UB}
+
+    DRIVE/A, NAME/A
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Muda o nome de um volume
+
+
+@{B}Entradas@{UB}
+
+    DRIVE   --  O volume cujo nome deve ser mudado
+    NAME    --  O novo nome
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

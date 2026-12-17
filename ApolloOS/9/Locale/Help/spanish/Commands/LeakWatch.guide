@@ -1,0 +1,33 @@
+@DATABASE LeakWatch.guide
+
+@$VER: LeakWatch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LeakWatch"
+
+@{B}Nombre@{UB}
+
+    LeakWatch
+
+
+@{B}Sinopsis@{UB}
+
+    (N/A)
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Es como hacer avail flush antes y después de ejecutar un programa
+    para detectar fugas de memoria, salvo que este programa intenta
+    detectar muchas más fugas.
+
+    Pulse CTRL-F cada vez que quiera comprobar si hay fugas.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

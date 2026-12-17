@@ -1,0 +1,41 @@
+@DATABASE AddBuffers.guide
+
+@$VER: AddBuffers.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AddBuffers"
+
+@{B}Nome@{UB}
+
+    AddBuffers (unità) [(N)]
+
+
+@{B}Sinossi@{UB}
+
+    DRIVE/A, BUFFERS/N
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Aggiunge buffer all'elenco dei buffer disponibili per una determinata
+    unità. L'aggiunta di buffer velocizza l'accesso al disco, ma ha lo
+    svantaggio di consumare memoria di sistema (di solito 512 byte per
+    buffer). Specificando un numero negativo si tolgono buffer all'unità.
+        Se viene specificato solo l'argomento DRIVE, viene visualizzato il
+    numero di buffer di quell'unità senza modificarne l'allocazione.
+
+
+@{B}Parametri@{UB}
+
+    DRIVE    --  l'unità di cui modificare l'allocazione dei buffer
+    BUFFERS  --  il numero di buffer da aggiungere a un'unità (o da
+                 togliere, nel caso di un numero negativo).
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

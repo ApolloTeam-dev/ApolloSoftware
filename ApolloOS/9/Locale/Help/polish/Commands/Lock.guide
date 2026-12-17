@@ -1,0 +1,62 @@
+@DATABASE Lock.guide
+
+@$VER: Lock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lock"
+
+@{B}Nazwa@{UB}
+    Lock
+
+
+@{B}Format@{UB}
+    Lock <drive> [ON|OFF] [<passkey>]
+
+
+@{B}Skîadnia@{UB}
+    DRIVE/A,ON/S,OFF/S,PASSKEY
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    Lock wîâcza lub wyîâcza ochronë przed zapisem podanego urzâdzenia
+    lub partycji. Jest to programowa ochrona przed zapisem, obsîugiwana
+    przez system plików woluminu. Dlatego ochrona zostaje zniesiona
+    (wolumin znów jest zapisywalny) przy nastëpnym uruchomieniu systemu.
+
+    Moûna podaê opcjonalne hasîo, które zabezpiecza blokadë. Do
+    odblokowania woluminu trzeba uûyê tego samego hasîa, którym go
+    zablokowano. Hasîo moûe mieê dowolnâ liczbë znaków.
+
+    Podany wolumin MUSI byê nazwâ urzâdzenia lub woluminu gîównego,
+    a nie przypisaniem (assign).
+
+
+@{B}Przykîad@{UB}
+
+    1.SYS:> Lock Work:
+
+        Blokuje wolumin o nazwie Work: bez hasîa.
+
+    1.SYS:> Lock Work:
+    1.SYS:> MakeDir Work:SomeDir
+    Can't create directory Work:Test
+    MakeDir: Disk is write-protected
+
+        Wolumin Work: jest zablokowany, wiëc nie moûna utworzyê
+        katalogu.
+
+    1.SYS:> Lock Work: OFF
+
+        Odblokowuje wolumin Work:.
+
+    1.SYS:> Lock Work: MyPassword
+
+        Blokuje Work: hasîem "MyPassword".
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

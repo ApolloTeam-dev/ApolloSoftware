@@ -1,0 +1,134 @@
+@DATABASE List.guide
+
+@$VER: List.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "List"
+
+@{B}Nome@{UB}
+
+    List
+
+
+@{B}Formato@{UB}
+
+    List [(dir | pattern | filename)] [ PAT (pattern)] [KEYS] [DATES]
+         [NODATES] [TO (name)] [SUB (string)] [SINCE (date)] [UPTO (date)]
+         [QUICK] [BLOCK] [NOHEAD] [FILES] [DIRS] [LFORMAT (string)] [ALL]
+
+
+@{B}Modelo@{UB}
+
+    DIR/M,P=PAT/K,KEYS/S,DATES/S,NODATES/S,TO/K,SUB/K,SINCE/K,UPTO/K,QUICK/S,BLOCK/S,NOHEAD/S,FILES/S,DIRS/S,LFORMAT/K,ALL/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Lista informação detalhada sobre os ficheiros e directórios do
+    directório actual ou do directório indicado por DIR.
+
+    A informação de cada ficheiro ou directório é apresentada numa linha
+    separada, com os seguintes dados:
+
+    nome
+    tamanho (em bytes)
+    bits de protecção
+    data e hora
+
+
+@{B}Entradas@{UB}
+
+    DIR           --  O directório a listar. Se for omitido, é listado o
+                      directório actual.
+    PAT           --  Mostrar apenas os ficheiros que correspondem a
+                      'string'
+    KEYS          --  Mostrar o número de bloco de cada ficheiro ou
+                      directório
+    DATES         --  Mostrar sempre a data de modificação completa dos
+                      ficheiros e directórios em vez do nome do dia.
+    NODATES       --  Não mostrar datas
+    TO (name)     --  Escrever a listagem num ficheiro em vez de stdout
+    SUB (string)  --  Mostrar apenas os ficheiros com uma parte do nome
+                      que corresponda ao texto 'string'
+    SINCE (date)  --  Mostrar apenas ficheiros mais recentes do que 'date'
+    UPTO (date)   --  Mostrar apenas ficheiros mais antigos do que 'date'
+    QUICK         --  Mostrar apenas os nomes dos ficheiros
+    BLOCK         --  Os tamanhos dos ficheiros são indicados em blocos de
+                      512 bytes
+    NOHEAD        --  Não mostrar nenhuma informação de cabeçalho
+    FILES         --  Mostrar apenas ficheiros
+    DIRS          --  Mostrar apenas directórios
+    LFORMAT       --  Definir a saída da listagem ao estilo de printf
+    ALL           --  Listar recursivamente o conteúdo dos directórios
+
+
+    Estão disponíveis os seguintes atributos nas cadeias LFORMAT
+
+    %A  --  atributos do ficheiro
+    %B  --  tamanho do ficheiro em blocos em vez de bytes
+    %C  --  comentário do ficheiro
+    %D  --  data de modificação
+    %E  --  extensão do ficheiro
+    %F  --  caminho absoluto do ficheiro, com o nome do volume
+    %K  --  número do bloco-chave do ficheiro
+    %L  --  tamanho do ficheiro em bytes
+    %M  --  nome do ficheiro sem extensão
+    %N  --  nome do ficheiro
+    %P  --  caminho do ficheiro
+    %S  --  substituído por %N e %P; obsoleto
+    %T  --  hora de modificação
+
+
+    Além disso, podem ser usados os seguintes modificadores, todos
+    opcionais, por esta ordem, a seguir ao carácter %:
+
+    alinhar à esquerda   --  sinal de menos
+    largura mínima       --  valor
+    largura máxima       --  ponto e valor
+
+    A largura máxima não está disponível em todos os campos numéricos.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno DOS padrão.
+
+
+@{B}Exemplo@{UB}
+
+    1> List C:
+    Directory "c:" on Wednesday 12/18/14:
+    Assign                      6548 ---rwed Saturday    01:12:16
+    Copy                       17772 ---rwed Saturday    01:12:24
+    AddBuffers                  5268 ---rwed Saturday    01:14:46
+    Avail                       8980 ---rwed Saturday    01:14:51
+    Delete                      8756 ---rwed Saturday    01:14:59
+    Install                    13024 ---rwed Saturday    01:15:09
+    List                       20228 ---rwed Today       12:06:38
+    Which                       7840 ---rwed Saturday    01:16:09
+    8 file - 167 blocks used
+    1>
+    1> List C: lformat "[%10.5M] -- >%-4b<"
+    [     Assig] -- >13  <
+    [      Copy] -- >35  <
+    [     AddBu] -- >11  <
+    [     Avail] -- >18  <
+    [     Delet] -- >18  <
+    [     Insta] -- >26  <
+    [      List] -- >40  <
+    [     Which] -- >16  <
+    1>
+
+
+@{B}Ver também@{UB}
+
+    Dir
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

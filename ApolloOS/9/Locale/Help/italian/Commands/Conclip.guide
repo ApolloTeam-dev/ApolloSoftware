@@ -1,0 +1,51 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Nome@{UB}
+
+    Conclip
+
+
+@{B}Formato@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <numerounità>] [OFF]
+
+
+@{B}Sinossi@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+      Abilita le funzioni taglia/copia/incolla della clipboard nelle
+  finestre console e nei gadget di stringa. Ciò permette di usare una
+  clipboard globale di sistema.
+
+
+@{B}Parametri@{UB}
+
+    CLIPUNIT=UNIT -- il numero dell'unità di scambio della clipboard
+    ON/S    --  Attiva Conclip (l'unità predefinita viene impostata a 1)
+    OFF/S   --  Disattiva Conclip
+
+
+@{B}Esempio@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Imposta a 1 l'unità della clipboard globale. Le clipboard disponibili
+    si possono controllare in CLIPS: con Dir Clips:
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

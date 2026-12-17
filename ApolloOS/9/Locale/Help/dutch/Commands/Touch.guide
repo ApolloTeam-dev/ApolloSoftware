@@ -1,0 +1,36 @@
+@DATABASE Touch.guide
+
+@$VER: Touch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Touch"
+
+@{B}Naam@{UB}
+
+    Touch
+
+
+@{B}Syntaxis@{UB}
+
+    NAME/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Zet het tijdstempel van het bestand op de huidige tijd. Als het
+    bestand niet bestaat, wordt het aangemaakt.
+
+
+@{B}Invoer@{UB}
+
+    NAME -- De naam van het bestand waarvan het tijdstempel wordt
+            bijgewerkt.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

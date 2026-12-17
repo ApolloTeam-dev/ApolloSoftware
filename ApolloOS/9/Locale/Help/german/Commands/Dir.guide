@@ -1,0 +1,61 @@
+@DATABASE Dir.guide
+
+@$VER: Dir.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Dir"
+
+@{B}Name@{UB}
+
+Dir [(dir | pattern)] [OPT A | I | D | F] [ALL] [DIRS] [FILES] [INTER]
+
+
+@{B}Übersicht@{UB}
+
+DIR,OPT/K,ALL/S,DIRS/S,FILES/S,INTER/S
+
+
+@{B}Speicherort@{UB}
+
+C:
+
+
+@{B}Funktion@{UB}
+
+DIR zeigt die Dateien und Verzeichnisse im aktuellen oder angegebenen
+Verzeichnis an. Zuerst werden die Verzeichnisse aufgelistet, danach in
+alphabetischer Reihenfolge die Dateien in zwei Spalten. CTRL-C bricht
+die Auflistung ab.
+
+
+@{B}Eingaben@{UB}
+
+ALL    --  Alle Unterverzeichnisse und ihre Dateien rekursiv anzeigen.
+DIRS   --  Nur Verzeichnisse anzeigen.
+FILES  --  Nur Dateien anzeigen.
+INTER  --  Den interaktiven Modus starten.
+
+           Im interaktiven Modus hält die Auflistung nach jedem Namen an
+           und zeigt ein Fragezeichen, an dem Sie Befehle eingeben
+           können. Diese Befehle sind:
+
+           Return      --  Zur nächsten Datei bzw. zum nächsten
+                           Verzeichnis gehen.
+           E/ENTER     --  Ein Verzeichnis betreten.
+           B/BACK      --  Eine Verzeichnisebene zurückgehen.
+           DEL/DELETE  --  Eine Datei oder ein leeres Verzeichnis löschen.
+           T/TYPE      --  Den Inhalt einer Datei anzeigen.
+           C/COM       --  Die Datei bzw. das Verzeichnis als Eingabe
+                           eines DOS-Befehls verwenden (der nach C bzw.
+                           COM oder später separat angegeben wird).
+           Q/QUIT      --  Den interaktiven Modus beenden.
+
+
+@{B}Fehler@{UB}
+
+Der interaktive Modus funktioniert nicht vollständig. Er geht nur
+schrittweise durch das Verzeichnis.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

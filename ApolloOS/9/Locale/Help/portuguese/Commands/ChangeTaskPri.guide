@@ -1,0 +1,55 @@
+@DATABASE ChangeTaskPri.guide
+
+@$VER: ChangeTaskPri.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ChangeTaskPri"
+
+@{B}Nome@{UB}
+    ChangeTaskPri
+
+
+@{B}Formato@{UB}
+    ChangeTaskPri <prioridade> [ PROCESS <número do processo> ]
+
+
+@{B}Sinopse@{UB}
+    PRI=PRIORITY/A/N,PROCESS/K/N
+
+
+@{B}Localização@{UB}
+    C:
+
+
+@{B}Função@{UB}
+    O comando ChangeTaskPri serve para alterar a prioridade de execução
+    actual de uma tarefa. Como o AROS é um sistema operativo multitarefa,
+    é possível determinar que tarefas recebem mais tempo de CPU alterando
+    as suas prioridades.
+
+    O valor de |prioridade| pode ir de -128 a 127, mas não se recomendam
+    valores superiores a 4, pois podem interferir com processos vitais do
+    sistema. Valores mais altos dão às tarefas uma prioridade de CPU mais
+    alta.
+
+    Pode usar o comando Status para examinar a lista das tarefas em
+    execução e os respectivos números de processo.
+
+
+@{B}Exemplo@{UB}
+
+    1.SYS:> ChangeTaskPri 1 Process 1
+
+        Define a prioridade do processo actual como 1.
+
+    1.SYS:> ChangeTaskPri 1
+
+        Também define a prioridade do processo actual como 1.
+
+
+@{B}Ver também@{UB}
+    Status
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

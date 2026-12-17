@@ -1,0 +1,87 @@
+@DATABASE Cut.guide
+
+@$VER: Cut.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Cut"
+
+@{B}Nome@{UB}
+
+    Cut
+
+
+@{B}Formato@{UB}
+
+    CUT <stringa> [CHAR <intervallo> | WORD <intervallo> [SEPARATOR <stringa>] ]
+
+
+@{B}Modello@{UB}
+
+    STRING/A,C=CHAR/K,W=WORD/K,S=SEPARATOR/K
+
+
+@{B}Posizione@{UB}
+
+    SYS:C
+
+
+@{B}Funzione@{UB}
+
+    Estrae alcuni caratteri o parole da una stringa.
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+@{B}Note@{UB}
+
+    Gli argomenti CHAR (carattere) e WORD (parola) permettono entrambi di
+    definire una posizione iniziale e una finale nella stringa originale. Le
+    parole sono stringhe separate da un SEPARATOR (per impostazione
+    predefinita uno spazio (" ")), che può essere anche una stringa.
+
+    L'intervallo di posizioni si indica con numeri nella forma "P1-P2", dove
+    "P1" è la posizione del primo carattere (o parola) da estrarre dalla
+    stringa originale, "-" è il carattere trattino, e "P2" è la posizione
+    dell'ultimo carattere (o parola) da estrarre.
+
+    Se viene indicata una sola posizione, viene estratto un solo carattere
+    (o parola), a meno che non venga indicato anche il trattino: P- estrae
+    una stringa che inizia dal carattere (o parola) in posizione P della
+    stringa originale e arriva fino alla fine, mentre -P estrae una stringa
+    che parte dall'inizio della stringa originale e termina con il carattere
+    (o parola) in posizione P della stringa originale.
+
+ESEMPI
+
+    Esempio 1:
+    > Cut "A dummy sentence" CHAR 7
+    y
+    estrae un carattere.
+
+    Esempio 2:
+    > Cut "A dummy sentence" CHAR 6-12
+    my sent
+    estrae dal carattere 6 al 12.
+
+    Esempio 3:
+    > Cut "A dummy sentence" CHAR -7
+    A dummy
+    estrae dal carattere 1 al 7 senza indicare la posizione iniziale.
+
+    Esempio 4:
+    > Cut "A dummy sentence" CHAR 12-
+    tence
+    estrae dal carattere 12 della stringa fino alla fine.
+
+    Esempio 5:
+    > Cut "A dummy sentence" WORD 2 SEPARATOR "en"
+    t
+    estrae la seconda parola (usando un separatore definito dall'utente).
+
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

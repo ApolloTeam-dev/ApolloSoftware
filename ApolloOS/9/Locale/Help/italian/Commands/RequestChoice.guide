@@ -1,0 +1,79 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Nome@{UB}
+
+    RequestChoice
+
+
+@{B}Sinossi@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Permette agli script AmigaDOS di usare la funzione EasyRequest()
+    per l'input.
+
+
+@{B}Parametri@{UB}
+
+    TITLE       - Il testo da visualizzare nella barra del titolo del
+                  requester.
+
+    BODY        - Il testo da visualizzare nel corpo del requester.
+
+    GADGETS     - Il testo di ciascun pulsante.
+
+    PUBSCREEN   - Il nome dello schermo pubblico su cui aprire il
+                  requester.
+
+
+@{B}Risultato@{UB}
+
+    Codici di ritorno DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        L'esempio si spiega da sé, tranne che per "*N". Equivale a usare
+        '\n' in C per ottenere un ritorno a capo nel corpo del
+        requester. Questo requester si apre sullo schermo del Workbench.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Fa esattamente la stessa cosa dell'esempio precedente, ma si
+        apre sullo schermo pubblico di Directory Opus.
+
+
+@{B}Note@{UB}
+
+    Per inserire un ritorno a capo nel corpo del requester usare *n o *N.
+
+    Per inserire una virgoletta nel corpo del requester usare *".
+
+    Il modello CLI tratta l'opzione GADGETS come SEMPRE indicata; ciò è
+    diverso dal programma originale. In questo modo non è necessario
+    controllare se i gadget sono stati indicati.
+
+
+@{B}Vedere anche@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

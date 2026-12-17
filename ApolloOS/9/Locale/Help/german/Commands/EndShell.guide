@@ -1,0 +1,24 @@
+@DATABASE EndShell.guide
+
+@$VER: EndShell.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "EndShell"
+
+@{B}Name@{UB}
+
+    EndShell
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Beendet eine Shell bzw. ein CLI.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

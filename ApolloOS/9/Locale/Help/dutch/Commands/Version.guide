@@ -1,0 +1,52 @@
+@DATABASE Version.guide
+
+@$VER: Version.guide 1.0 (14.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Version"
+
+@{B}Naam@{UB}
+
+    Version [<library|device|file>] [<version #>] [<revision #>] [FILE] [FULL] [RES]
+
+
+@{B}Syntaxis@{UB}
+
+    NAME/M,MD5SUM/S,VERSION/N,REVISION/N,FILE/S,FULL/S,RES/S,ARCH/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+Toont of controleert de versie- en revisie-informatie van een bestand,
+library of device.
+
+
+@{B}Invoer@{UB}
+
+NAME      -- naam van het te controleren bestand, library of device. Als
+             deze niet is opgegeven, worden versie en revisie van
+             Kickstart getoond.
+MD5SUM    -- berekent een MD5-controlesom (message digest)
+VERSION   -- controleert de versie en geeft foutcode 5 (WARN) terug als
+             de versie van het bestand lager is.
+REVISION  -- controleert de revisie en geeft foutcode 5 (WARN) terug als
+             de revisie van het bestand lager is.
+FILE      -- leest uit het bestand en negeert libraries en devices die
+             op dat moment geladen zijn
+FULL      -- toont extra informatie
+RES       -- haalt de versie van residente commando's op
+ARCH      -- toont informatie over de architectuur van een bestand
+
+
+@{B}Opmerkingen@{UB}
+Als de tag eindigt op een spatie en een dollarteken, kunt u het
+Unix-commando ident gebruiken.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,57 @@
+@DATABASE SetClock.guide
+
+@$VER: SetClock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetClock"
+
+@{B}Nazwa@{UB}
+    SetClock
+
+
+@{B}Format@{UB}
+    SetClock {LOAD|SAVE|RESET}
+
+
+@{B}Skîadnia@{UB}
+    LOAD/S,SAVE/S,RESET/S
+
+
+@{B}Poîoûenie@{UB}
+    C:
+
+
+@{B}Dziaîanie@{UB}
+    SetClock sîuûy do:
+        o wczytania czasu z zegara podtrzymywanego bateryjnie,
+        o zapisania czasu w zegarze podtrzymywanym bateryjnie,
+        o wyzerowania zegara podtrzymywanego bateryjnie.
+
+
+@{B}Przykîad@{UB}
+
+    SetClock LOAD
+
+        ustawia czas systemowy wedîug zegara podtrzymywanego
+        bateryjnie. W wiëkszoôci systemów dzieje sië to automatycznie
+        podczas uruchamiania systemu.
+
+    SetClock SAVE
+
+        ustawia czas zegara podtrzymywanego bateryjnie wedîug
+        bieûâcego czasu zegara systemowego.
+
+    SetClock RESET
+
+        zeruje zegar podtrzymywany bateryjnie, ustawiajâc go na
+        1 stycznia 1978 00:00:00. Uûywa sië tego gîównie wtedy, gdy
+        zegar podtrzymywany bateryjnie ma bîâd i nie reaguje na
+        zwykîe polecenia wczytania i zapisu.
+
+
+@{B}Zobacz takûe@{UB}
+    Date, Sys:Prefs/Time
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,196 @@
+@DATABASE Copy.guide
+
+@$VER: Copy.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Copy"
+
+@{B}Name@{UB}
+
+    Copy
+
+
+@{B}Übersicht@{UB}
+
+    FROM/M, TO, ALL/S, QUIET/S, BUF=BUFFER/K/N, CLONE/S, DATES/S, NOPRO/S,
+    COM=COMMENT/S, NOREQ/S,
+
+    PAT=PATTERN/K, DIRECT/S,SILENT/S, ERRWARN/S, MAKEDIR/S, MOVE/S,
+    DELETE/S, HARD=HARDLINK/S, SOFT=SOFTLINK/S, FOLNK=FORCELINK/S,
+    FODEL=FORCEDELETE/S, FOOVR=FORCEOVERWRITE/S, DONTOVR=DONTOVERWRITE/S,
+    FORCE/S,NEWER/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Erzeugt identische Kopien einer oder mehrerer Dateien.
+
+
+@{B}Eingaben@{UB}
+
+    FROM      --  mehrere Quelldateien
+    TO        --  Zieldatei oder Zielverzeichnis
+    ALL       --  Unterverzeichnisse vollständig durchsuchen
+    QUIET     --  alle Ausgaben und Requester unterdrücken
+    BUFFER    --  Größe des Kopierpuffers in Blöcken zu 512 Bytes
+                  (Standard 1024 (= 512K))
+    CLONE     --  auch Kommentar, Schutzbits und Datum kopieren
+    DATES     --  Datum kopieren
+    NOPRO     --  Schutzbits nicht kopieren
+    COMMENT   --  Dateikommentar kopieren
+    NOREQ     --  Requester unterdrücken
+
+    PATTERN   --  ein Muster, dem die Dateinamen entsprechen müssen
+    DIRECT    --  nur Kopiermodus: Datei ohne jede Prüfung oder Option
+                  kopieren
+    VERBOSE   --  ausführlichere Ausgabe
+    ERRWARN   --  nicht fortfahren, wenn eine Datei fehlschlägt
+    MAKEDIR   --  Verzeichnisse anlegen
+    MOVE      --  Quelldateien nach erfolgreichem Kopieren löschen
+    DELETE    --  nicht kopieren, sondern die Quelldateien löschen
+    HARDLINK  --  statt zu kopieren einen Hardlink auf die Quelle anlegen
+    SOFTLINK  --  statt zu kopieren einen Softlink auf die Quelle anlegen
+    FOLNK     --  auch Links auf Verzeichnisse anlegen
+    FODEL     --  auch geschützte Dateien löschen
+    FOOVR     --  auch geschützte Dateien überschreiben
+    DONTOVR   --  das Ziel nie überschreiben
+    FORCE     --  NICHT VERWENDEN. Nur zur Aufrufkompatibilität.
+    NEWER     --  Versionsstrings vergleichen und nur ältere Dateien
+                  überschreiben.
+
+
+Ausführlichere Beschreibungen:
+
+FROM:
+Quelldatei(en). Bei Verzeichnissen sind alle enthaltenen Dateien
+Quelldateien. Standardmuster sind erlaubt.
+
+TO:
+Zieldatei oder, bei mehreren Quellen, Zielverzeichnis. Zielverzeichnisse
+werden angelegt (einschließlich aller nötigen übergeordneten
+Verzeichnisse).
+
+ALL:
+Verzeichnisse rekursiv durchsuchen
+
+QUIET:
+Copy arbeitet hier völlig still. Es erfolgt wirklich keine Ausgabe, auch
+keine Aufforderungen bei fehlenden Disketten oder anderen Problemen!
+
+BUF=BUFFER:
+Gibt die Anzahl der Puffer zu 512 Bytes für das Kopieren an. Standard
+sind 200 Puffer [100 KB Speicher]. Ein Puffer ist die Mindestgröße,
+sollte aber nie verwendet werden.
+
+PAT=PATTERN:
+Mit PATTERN können Sie ein Standard-DOS-Muster angeben, dem alle Dateien
+entsprechen müssen. Das ist zusammen mit der Option ALL nützlich.
+
+Beispiel:
+Um alle .info-Dateien in einem Verzeichnisbaum zu löschen, brauchen Sie
+diese Option: Copy DELETE #? ALL PAT #?.info
+
+CLONE:
+Dateikommentar, Datum und Schutzbits der Quelldateien werden auf die
+Zieldatei bzw. das Zielverzeichnis übertragen.
+
+DATES:
+Das Datum der Quelle wird auf das Ziel übertragen.
+
+NOPRO:
+Die Schutzbits der Quellen werden NICHT kopiert. Das Ziel erhält also
+die Standardbits [rwed].
+
+COM=COMMENT:
+Der Dateikommentar wird auf das Ziel übertragen.
+
+NOREQ:
+Bei einem Fehler werden keine Standard-DOS-Requester angezeigt.
+
+
+DIRECT:
+Manche Geräte erlauben einige der verwendeten DOS-Paketarten nicht.
+Diese Option ist ein ganz einfacher Kopierbefehl, der nur Quelle und Ziel
+direkt öffnet, ohne Tests und Prüfungen.
+Die Optionen ALL, PAT, CLONE, DATES, NOPRO, COM, MAKEDIR, MOVE, DELETE,
+HARD, SOFT, FOLNK, FODEL, FOOVR, DONTOVR sowie mehrere Quelldateien
+können nicht zusammen mit DIRECT angegeben werden. Diese Option benötigt
+genau eine Quell- und eine Zieldatei.
+Wenn Sie einen Softlink löschen wollen, der nicht mehr auf eine gültige
+Datei zeigt, brauchen Sie diese Option ebenfalls.
+Anwendungsbeispiel: 'Copy DIRECT text PRT:' druckt eine Datei namens text.
+- Copy behandelt viele solcher Fälle automatisch, aber manchmal wird
+diese Option vielleicht doch gebraucht.
+
+VERBOSE:
+Copy gibt zusätzliche Informationen aus.
+
+ERRWARN:
+Copy kennt die 3 Fehlerarten der dos.library und gibt sie zurück:
+5   WARN    Die Bearbeitung einer Datei ist fehlgeschlagen; Copy
+            überspringt diese Datei und macht mit der nächsten weiter.
+10  ERROR   Das Anlegen eines Verzeichnisses oder ein anderer schwerer
+            Fehler ist aufgetreten. Copy bricht danach ab.
+20  FAIL    Ein wirklich schwerer Fehler ist aufgetreten (kein Speicher,
+            Examine fehlgeschlagen, ...). Copy bricht danach ab.
+Mit der Option ERRWARN wird aus dem Ergebnis 5 (WARN) das Ergebnis 10
+(ERROR). Copy bricht also bei jedem Fehler ab.
+
+MAKEDIR:
+Alle im Feld FROM angegebenen Namen werden als Verzeichnisse betrachtet,
+die angelegt werden müssen.
+
+MOVE:
+Die Dateien werden nicht kopiert, sondern verschoben (bzw. umbenannt).
+Nach dem Verschieben existiert die Quelle also nicht mehr.
+
+DELETE:
+Hier wird nichts kopiert, sondern die Quelldateien werden gelöscht!
+
+HARD=HARDLINK:
+Statt die Dateien zu kopieren, wird ein Hardlink angelegt. Das
+funktioniert nur, wenn das Ziel auf demselben Gerät liegt wie die Quelle.
+Mit der Option ALL werden die Verzeichnisse rekursiv durchsucht, sonst
+legt Copy Links auf die Verzeichnisse an.
+
+SOFT=SOFTLINK:
+Statt Verzeichnisse zu kopieren, wird ein Softlink angelegt. Diese Links
+funktionieren auch zwischen verschiedenen Geräten. Softlinks werden nur
+für Verzeichnisse angelegt; Dateien werden hier übersprungen. Die Option
+FORCELINK ist daher immer gesetzt.
+HINWEIS: Softlinks werden vom Betriebssystem nicht offiziell unterstützt
+und können gefährlich sein. Ich rate von dieser Option ab! Siehe die
+Beschreibung unten.
+
+FOLNK=FORCELINK:
+Diese Option ist nötig, wenn das Verlinken von Verzeichnissen möglich
+sein soll. Mögliche Probleme beschreibt der Abschnitt "About links".
+
+FODEL=FORCEDELETE:
+Ist diese Option aktiv, werden Dateien auch dann gelöscht, wenn sie
+gegen Löschen geschützt sind.
+
+FOOVR=FORCEOVERWRITE:
+Ist diese Option aktiv, werden Dateien auch dann überschrieben, wenn
+sie geschützt sind.
+
+DONTOVR=DONTOVERWRITE:
+Diese Option verhindert das Überschreiben von Zieldateien.
+
+NEWER:
+Diese Option liest die Versionsstrings der Quell- und Zieldateien und
+überschreibt nur, wenn die Quelldatei neuer ist als die Zieldatei.
+
+
+@{B}Siehe auch@{UB}
+
+    Delete, Rename, MakeDir, MakeLink
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

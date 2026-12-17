@@ -1,0 +1,149 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Botones " link HELP_BUTTONS}
+   2) @{" Menús " link HELP_MENUS}
+   3) @{" Teclas " link HELP_KEYSTROKES}
+   4) @{" Ratón " link HELP_MOUSE}
+   5) @{" Teclas del cursor " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Botones"
+@{b}Contenido (Contents)@{ub}
+Muestra el documento de contenido de la base de datos actual.
+
+@{b}Índice (Index)@{ub}
+Muestra el documento de índice de la base de datos actual.
+
+@{b}Ayuda (Help)@{ub}
+Muestra el documento de ayuda de la base de datos actual. Si la base de
+datos no tiene documento propio, se muestra una base de datos de ayuda
+global.
+
+@{b}Retroceder (Retrace)@{ub}
+Vuelve al documento mostrado anteriormente.
+
+@{b}Explorar (Browse)@{ub}
+Recorre los documentos en el orden en que están colocados en la base de
+datos.
+@endnode
+
+
+@node HELP_MENUS "Menús"
+@{b}Proyecto@{ub}
+
+ Abrir
+ Abre un requester de selección de archivos.
+
+ Guardar como
+ Guarda el objeto actual en un archivo.
+
+ Imprimir
+ Imprime el documento actual.
+
+ Acerca de
+ Muestra información sobre el documento actual.
+
+ Salir
+ Termina el programa.
+
+@{b}Editar@{ub}
+
+ Marcar
+ Marca un bloque de texto para guardarlo en el portapapeles.
+
+ Copiar
+ Copia el documento actual al portapapeles.
+
+ Elegir a Todos
+ Selecciona todas las líneas del documento actual.
+
+ Quitar la selección
+ Anula la selección actual.
+
+@{b}Ventana@{ub}
+
+ Minimizar
+ Hace la ventana lo más pequeña posible.
+
+ Normal
+ Ajusta el tamaño de la ventana al contenido actual.
+
+ Maximizar
+ Hace la ventana lo más grande posible.
+
+@{b}Configuraciones@{ub}
+
+ Guardar como Predet.
+ Guarda la posición actual de la ventana.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Teclas"
+@{b}HELP@{ub}
+Muestra este documento.
+
+@{b}ESC@{ub}
+Cierra la ventana actual.
+
+@{b}Retroceso (Backspace)@{ub}
+Desplaza una página hacia atrás.
+
+@{b}Espacio@{ub}
+Desplaza una página hacia delante.
+
+@{b}>@{ub}
+Salta al final del documento actual.
+
+@{b}<@{ub}
+Salta al principio del documento actual.
+@endnode
+
+
+@node HELP_ARROWS "Teclas del cursor"
+@{b}Arriba@{ub}
+Desplaza el documento hacia arriba.
+
+@{b}Abajo@{ub}
+Desplaza el documento hacia abajo.
+
+@{b}Mayús-Arriba@{ub}
+Desplaza el documento una página hacia arriba.
+
+@{b}Mayús-Abajo@{ub}
+Desplaza el documento una página hacia abajo.
+
+@{b}Alt-Arriba@{ub}
+Salta al principio del documento.
+
+@{b}Alt-Abajo@{ub}
+Salta al final del documento.
+
+@{b}Izquierda@{ub}
+Desplaza el documento hacia la izquierda.
+
+@{b}Derecha@{ub}
+Desplaza el documento hacia la derecha.
+
+@{b}Mayús-Izquierda@{ub}
+Desplaza el documento hacia la izquierda el ancho de una ventana.
+
+@{b}Mayús-Derecha@{ub}
+Desplaza el documento hacia la derecha el ancho de una ventana.
+
+@{b}Alt-Izquierda@{ub}
+Salta al borde izquierdo del documento.
+
+@{b}Alt-Derecha@{ub}
+Salta al borde derecho del documento.
+@endnode
+
+
+@node HELP_MOUSE "Ratón"
+@{b}Botón de selección@{ub}
+Activa el elemento que hay bajo el puntero del ratón.
+@endnode

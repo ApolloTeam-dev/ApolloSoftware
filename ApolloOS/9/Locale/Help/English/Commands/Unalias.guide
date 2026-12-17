@@ -1,0 +1,53 @@
+@DATABASE Unalias.guide
+
+@$VER: Unalias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER rom/shellcommands/Unalias.c
+
+@NODE MAIN "Unalias"
+
+@{B}Name@{UB}
+
+    Unalias
+
+
+@{B}Synopsis@{UB}
+
+    NAME
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Removes a previously defined shell alias.
+
+    If no parameters are specified, the current list of aliases are
+    displayed.
+
+
+@{B}Inputs@{UB}
+
+    NAME    - The name of the alias to unset.
+
+
+@{B}Result@{UB}
+
+    Standard DOS error codes.
+
+
+@{B}Example@{UB}
+
+    Unalias DF
+
+
+@{B}See also@{UB}
+
+    Alias
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

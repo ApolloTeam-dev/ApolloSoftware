@@ -1,0 +1,32 @@
+@DATABASE Stack.guide
+
+@$VER: Stack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Stack"
+
+@{B}Naam@{UB}
+    Stack
+
+
+@{B}Formaat@{UB}
+    Stack [[SIZE] (stack size)]
+
+
+@{B}Syntaxis@{UB}
+    SIZE/N
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    Stack stelt de standaard stackgrootte van de huidige Shell in. Dit is
+    de stackgrootte van de commando's die vanuit de Shell worden
+    uitgevoerd. Gebruikt u Stack zonder argumenten, dan wordt de huidige
+    stackgrootte getoond.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

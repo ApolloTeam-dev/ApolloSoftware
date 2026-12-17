@@ -1,0 +1,44 @@
+@DATABASE CopyToPAR.guide
+
+@$VER: CopyToPAR.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CopyToPAR"
+
+@{B}Naam@{UB}
+
+    CopyToPAR
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A,USB/S,QUIET/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Kopieert (of stuurt) een bestand naar parallel.device of
+    usbparallel.device.
+    
+
+@{B}Invoer@{UB}
+
+    FILE   --  Een bestand, een directory of een patroon.
+
+    USB    --  Gebruikt usbparallel.device.
+
+    QUIET  --  Onderdrukt alle uitvoer naar de Shell.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

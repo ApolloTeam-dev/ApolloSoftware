@@ -1,0 +1,58 @@
+@DATABASE RequestFile.guide
+
+@$VER: RequestFile.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestFile"
+
+@{B}Naam@{UB}
+
+    RequestFile
+
+
+@{B}Syntaxis@{UB}
+
+    DRAWER,FILE/K,PATTERN/K,TITLE/K,POSITIVE/K,NEGATIVE/K,
+    ACCEPTPATTERN/K,REJECTPATTERN/K,SAVEMODE/S,MULTISELECT/S,
+    DRAWERSONLY/S,NOICONS/S,PUBSCREEN/K,INITIALVOLUMES/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Opent een bestandsrequester. De geselecteerde bestanden worden door
+    spaties gescheiden getoond. Als er geen bestand is geselecteerd, is
+    de returncode 5 (WARN).
+
+
+@{B}Invoer@{UB}
+    DRAWER          -- beginwaarde van het ladeveld
+    FILE            -- beginwaarde van het bestandsveld
+    PATTERN         -- inhoud van het patroonveld (bijv. #?.c)
+    TITLE           -- titel van het dialoogvenster
+    POSITIVE        -- tekst voor de linkerknop
+    NEGATIVE        -- tekst voor de rechterknop
+    ACCEPTPATTERN   -- alleen bestanden die aan het patroon voldoen
+                       worden getoond
+    REJECTPATTERN   -- bestanden die aan het patroon voldoen worden niet
+                       getoond
+    SAVEMODE        -- de requester wordt als opslagrequester getoond
+    MULTISELECT     -- er kan meer dan één bestand worden geselecteerd
+    DRAWERSONLY     -- alleen laden worden getoond
+    NOICONS         -- pictogrambestanden (#?.info) worden niet getoond
+    PUBSCREEN       -- de requester wordt op het opgegeven publieke
+                       scherm geopend
+    INITIALVOLUMES  -- toont de volumes
+    
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

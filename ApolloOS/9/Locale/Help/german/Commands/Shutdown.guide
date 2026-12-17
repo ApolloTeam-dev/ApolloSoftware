@@ -1,0 +1,25 @@
+@DATABASE Shutdown.guide
+
+@$VER: Shutdown.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Shutdown"
+
+@{B}Name@{UB}
+    Shutdown
+
+
+@{B}Übersicht@{UB}
+    (N/A)
+
+
+@{B}Speicherort@{UB}
+    C:
+
+
+@{B}Funktion@{UB}
+       Fährt AROS herunter und schaltet den Rechner aus.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

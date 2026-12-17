@@ -1,0 +1,48 @@
+@DATABASE SetDefaultFont.guide
+
+@$VER: SetDefaultFont.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDefaultFont"
+
+@{B}Nome@{UB}
+
+    SetDefaultFont
+
+
+@{B}Sinossi@{UB}
+
+    FONTNAME/A,FONTSIZE/N/A,SCREEN/S
+
+
+@{B}Posizione@{UB}
+
+   C:
+
+
+@{B}Funzione@{UB}
+
+    Imposta il font predefinito di sistema o dello schermo
+    
+
+@{B}Parametri@{UB}
+
+    FONTNAME  --  il nome del font
+    FONTSIZE  --  la dimensione del font
+    SCREEN    --  se specificato, imposta il font predefinito dello
+                  schermo, altrimenti imposta il font predefinito di
+                  sistema.
+
+
+@{B}Esempio@{UB}
+
+    SetDefaultFont ttcourier 12
+
+
+@{B}Note@{UB}
+    Il font predefinito di sistema deve essere a spaziatura fissa (non
+    proporzionale)
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,57 @@
+@DATABASE RequestFile.guide
+
+@$VER: RequestFile.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestFile"
+
+@{B}Nome@{UB}
+
+    RequestFile
+
+
+@{B}Sinopse@{UB}
+
+    DRAWER,FILE/K,PATTERN/K,TITLE/K,POSITIVE/K,NEGATIVE/K,
+    ACCEPTPATTERN/K,REJECTPATTERN/K,SAVEMODE/S,MULTISELECT/S,
+    DRAWERSONLY/S,NOICONS/S,PUBSCREEN/K,INITIALVOLUMES/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Cria um requisitor de ficheiros. Os ficheiros seleccionados são
+    mostrados separados por espaços. Se não for seleccionado nenhum
+    ficheiro, o código de retorno é 5 (aviso).
+
+
+@{B}Entradas@{UB}
+    DRAWER          -- conteúdo inicial do campo da gaveta
+    FILE            -- conteúdo inicial do campo do ficheiro
+    PATTERN         -- conteúdo do campo do padrão (p. ex. #?.c)
+    TITLE           -- título da caixa de diálogo
+    POSITIVE        -- texto do botão esquerdo
+    NEGATIVE        -- texto do botão direito
+    ACCEPTPATTERN   -- só são mostrados os ficheiros que correspondem ao
+                       padrão
+    REJECTPATTERN   -- os ficheiros que correspondem ao padrão não são
+                       mostrados
+    SAVEMODE        -- o requisitor é mostrado como requisitor de gravação
+    MULTISELECT     -- pode ser seleccionado mais de um ficheiro
+    DRAWERSONLY     -- só são mostradas gavetas
+    NOICONS         -- não são mostrados ficheiros de ícone (#?.info)
+    PUBSCREEN       -- o requisitor é aberto no écran público indicado
+    INITIALVOLUMES  -- mostra os volumes
+
+
+@{B}Resultado@{UB}
+
+    Códigos de erro DOS padrão.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

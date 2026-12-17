@@ -1,0 +1,54 @@
+@DATABASE Skip.guide
+
+@$VER: Skip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Skip"
+
+@{B}Name@{UB}
+
+    Skip
+
+
+@{B}Übersicht@{UB}
+
+    LABEL, BACK/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Springt an eine andere Stelle in einem Skript. Ist eine Sprungmarke
+    angegeben, geht die Ausführung zum ersten Lab-Befehl mit derselben
+    Marke. Ist keine Marke angegeben, geht die Ausführung zum ersten
+    EndSkip-Befehl.
+
+    Ist der Schalter BACK angegeben, beginnt die Suche nach dem passenden
+    Lab- oder EndSkip-Befehl am Anfang des Skripts, sonst beim
+    Skip-Befehl. Wird kein passendes Lab/EndSkip gefunden, wird ein
+    Fehler zurückgegeben.
+
+
+@{B}Eingaben@{UB}
+
+    LABEL  --  Die Sprungmarke, zu der gesprungen werden soll.
+
+    BACK   --  Geben Sie dies an, wenn die Sprungmarke in der Skriptdatei
+               vor der Skip-Anweisung steht.
+
+
+@{B}Hinweise@{UB}
+    Dieser Befehl kann nur in Skripten verwendet werden.
+
+
+@{B}Siehe auch@{UB}
+
+   Lab, EndSkip
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

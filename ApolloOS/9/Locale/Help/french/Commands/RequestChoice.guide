@@ -1,0 +1,81 @@
+@DATABASE RequestChoice.guide
+
+@$VER: RequestChoice.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestChoice"
+
+@{B}Nom@{UB}
+
+    RequestChoice
+
+
+@{B}Synopsis@{UB}
+
+    TITLE/A,BODY/A,GADGETS/A/M,PUBSCREEN/K
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Permet aux scripts AmigaDOS d'utiliser la fonction EasyRequest()
+    pour obtenir une saisie.
+
+
+@{B}Paramètres@{UB}
+
+    TITLE       - Le texte à afficher dans la barre de titre de la requête.
+
+    BODY        - Le texte à afficher dans le corps de la requête.
+
+    GADGETS     - Le texte de chacun des boutons.
+
+    PUBSCREEN   - Le nom de l'écran public sur lequel ouvrir la
+                  requête.
+
+
+@{B}Résultat@{UB}
+
+    Codes de retour DOS standard.
+
+
+@{B}Exemple@{UB}
+
+    RequestChoice "This is a title" "This is*Na body" Okay|Cancel
+
+        Cet exemple se passe d'explication, à part le « *N ». C'est
+        l'équivalent de '\n' en C pour obtenir un saut de ligne dans
+        le corps de la requête. Cette requête s'ouvrira sur l'écran
+        du Workbench.
+
+    RequestChoice Title="This is a title" Body="This is*Na body"
+                  Gadgets=Okay|Cancel PubScreen=DOPUS.1
+
+        Ceci fait exactement la même chose que l'exemple précédent,
+        sauf que la requête s'ouvrira sur l'écran public de
+        Directory Opus.
+
+
+@{B}Remarques@{UB}
+
+    Pour insérer un saut de ligne dans le corps de la requête, utilisez
+    *n ou *N.
+
+    Pour insérer un guillemet dans le corps de la requête, utilisez *".
+
+    Le modèle CLI considère l'option GADGETS comme TOUJOURS fournie ;
+    c'est une différence par rapport au programme original. Ainsi, il
+    n'est pas nécessaire de vérifier si les boutons ont été indiqués.
+
+
+@{B}Voir aussi@{UB}
+
+    intuition.library/EasyRequestArgs()
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,57 @@
+@DATABASE RequestFile.guide
+
+@$VER: RequestFile.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestFile"
+
+@{B}Nombre@{UB}
+
+    RequestFile
+
+
+@{B}Sinopsis@{UB}
+
+    DRAWER,FILE/K,PATTERN/K,TITLE/K,POSITIVE/K,NEGATIVE/K,
+    ACCEPTPATTERN/K,REJECTPATTERN/K,SAVEMODE/S,MULTISELECT/S,
+    DRAWERSONLY/S,NOICONS/S,PUBSCREEN/K,INITIALVOLUMES/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Crea un requester de archivos. Los archivos seleccionados se
+    muestran separados por espacios. Si no se selecciona ningún archivo,
+    el código de retorno es 5 (WARN).
+
+
+@{B}Entradas@{UB}
+    DRAWER          -- contenido inicial del campo de cajón
+    FILE            -- contenido inicial del campo de archivo
+    PATTERN         -- contenido del campo de patrón (p. ej. #?.c)
+    TITLE           -- título del cuadro de diálogo
+    POSITIVE        -- texto del botón izquierdo
+    NEGATIVE        -- texto del botón derecho
+    ACCEPTPATTERN   -- solo se muestran los archivos que cumplen el
+                       patrón
+    REJECTPATTERN   -- no se muestran los archivos que cumplen el patrón
+    SAVEMODE        -- el requester se muestra como requester de guardado
+    MULTISELECT     -- se puede seleccionar más de un archivo
+    DRAWERSONLY     -- solo se muestran los cajones
+    NOICONS         -- no se muestran los archivos de icono (#?.info)
+    PUBSCREEN       -- el requester se abre en la pantalla pública
+                       indicada
+    INITIALVOLUMES  -- muestra los volúmenes
+    
+
+@{B}Resultado@{UB}
+
+    Códigos de error estándar de DOS.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

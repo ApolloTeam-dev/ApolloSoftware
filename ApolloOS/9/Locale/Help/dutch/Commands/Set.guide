@@ -1,0 +1,61 @@
+@DATABASE Set.guide
+
+@$VER: Set.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Set"
+
+@{B}Naam@{UB}
+
+    Set
+
+
+@{B}Syntaxis@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Zet een lokale omgevingsvariabele in de huidige Shell. Als er
+    globale variabelen met dezelfde naam bestaan, wordt in plaats daarvan
+    de lokale variabele gebruikt.
+
+    Deze variabele is alleen toegankelijk binnen de Shell waarin hij is
+    gedefinieerd.
+
+    Als er geen parameters zijn opgegeven, wordt de huidige lijst van
+    lokale variabelen getoond.
+
+
+@{B}Invoer@{UB}
+
+    NAME    - De naam van de in te stellen lokale variabele.
+
+    STRING  - De waarde van de lokale variabele NAME.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Set Jump 5
+
+        Zet een lokale variabele met de naam "Jump" op de waarde "5".
+
+
+@{B}Zie ook@{UB}
+
+    Get, Unset
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

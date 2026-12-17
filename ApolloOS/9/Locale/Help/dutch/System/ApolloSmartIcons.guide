@@ -1,0 +1,74 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Naam@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Syntaxis@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Locatie@{UB}
+
+    SYS:Tools
+
+
+@{B}Functie@{UB}
+
+    Zoekt TrueColor-pictogrammen (PNG- en OS4-pictogrammen) in een lade
+    en de onderliggende laden en zet ze om in SmartIcons. SmartIcons zijn
+    paletpictogrammen met twee niveaus van transparantie (het formaat van
+    PeterK): de Workbench laadt en tekent ze ongeveer drie keer zo snel
+    als TrueColor-pictogrammen, en ze nemen minder dan de helft van de
+    ruimte in. Alle pictogrammen van ApolloOS zijn SmartIcons.
+
+    Kies een lade (of een heel volume) en druk op Zoeken. De lijst toont
+    alle gevonden TrueColor-pictogrammen, allemaal geselecteerd. Omzetten
+    zet de geselecteerde om. Voordat icon.library het eerste pictogram
+    bewaart, vraagt het één keer of TrueColor-pictogrammen mogen worden
+    omgezet: antwoord ALWAYS.
+
+    Met "Originelen bewaren" (standaard aan) blijft elk origineel
+    bewaard in SYS:Backup/ApolloSmartIcons onder zijn volume en pad.
+    Herstellen toont ze en zet de geselecteerde terug op hun plaats.
+
+
+@{B}Invoer@{UB}
+
+    DRAWER    - de lade die doorzocht wordt (standaard SYS:).
+                Ook als tooltype.
+    PUBSCREEN - het venster openen op dit openbare scherm.
+                Ook als tooltype.
+
+
+@{B}Resultaat@{UB}
+
+    Pictogrammen behouden hun positie, type, standaardprogramma,
+    tooltypes en ladevenster; alleen het beeldformaat verandert.
+
+
+@{B}Opmerkingen@{UB}
+
+    Het omzetten kost wat kwaliteit: zachte gloed en schaduwen krijgen
+    een iets hardere rand. Bewaar de originelen als u twijfelt.
+
+    Vereist de icon.library van PeterK (die ApolloOS installeert).
+    Andere icon.libraries tonen SmartIcons als gewone kleurpictogrammen.
+
+    Laden die open zijn tijdens het omzetten tonen de nieuwe
+    pictogrammen na Venster > Bijwerken.
+
+
+@{B}Zie ook@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

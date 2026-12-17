@@ -1,0 +1,39 @@
+@DATABASE Sort.guide
+
+@$VER: Sort.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Sort"
+
+@{B}Nome@{UB}
+
+    Sort
+
+
+@{B}Sinossi@{UB}
+
+    FROM/A,TO/A,COLSTART/K,CASE/S,NUMERIC/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+       
+
+@{B}Funzione@{UB}
+
+    Ordina il contenuto di un file di testo
+    
+
+@{B}Parametri@{UB}
+
+    FROM      -- file da leggere
+    TO        -- file in cui scrivere l'output
+    COLSTART  -- colonna da cui inizia il confronto
+    CASE      -- l'ordinamento distingue maiuscole e minuscole. Le voci
+                 in maiuscolo vengono scritte per prime
+    NUMERIC   -- le righe vengono interpretate come numeri
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

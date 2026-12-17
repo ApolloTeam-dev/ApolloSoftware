@@ -1,0 +1,35 @@
+@DATABASE WaitForPort.guide
+
+@$VER: WaitForPort.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "WaitForPort"
+
+@{B}Nome@{UB}
+
+    WaitForPort
+
+
+@{B}Sinossi@{UB}
+
+    P=PORT/A
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Attende fino a 10 secondi che una porta indicata dall'utente
+    diventi disponibile.
+
+
+@{B}Parametri@{UB}
+
+    PORT -- Nome della porta da attendere.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

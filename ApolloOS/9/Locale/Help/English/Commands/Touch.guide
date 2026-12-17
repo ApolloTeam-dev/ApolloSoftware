@@ -1,0 +1,36 @@
+@DATABASE Touch.guide
+
+@$VER: Touch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/Touch/Touch.c
+
+@NODE MAIN "Touch"
+
+@{B}Name@{UB}
+
+    Touch
+
+
+@{B}Synopsis@{UB}
+
+    NAME/A
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Sets the time stamp of the file to the current time. If the file doesn't
+    exist it will be created.
+
+
+@{B}Inputs@{UB}
+
+    NAME -- The name of the file to be touched.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

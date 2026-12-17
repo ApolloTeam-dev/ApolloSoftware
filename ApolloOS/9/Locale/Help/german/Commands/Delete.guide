@@ -1,0 +1,56 @@
+@DATABASE Delete.guide
+
+@$VER: Delete.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Delete"
+
+@{B}Name@{UB}
+
+Delete
+
+
+@{B}Übersicht@{UB}
+
+Delete { (name | pattern) } [ALL] [QUIET] [FORCE]
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+Löscht Dateien und Verzeichnisse. Mehrere Dateien und Verzeichnisse
+können Sie löschen, indem Sie sie einzeln aufführen oder Jokerzeichen
+verwenden. Um einen Löschvorgang mit mehreren Objekten abzubrechen,
+drücken Sie CTRL-C. Delete meldet, welche Dateien es nicht löschen
+konnte.
+    Delete kann Verzeichnisse, die nicht leer sind, nur mit der Option
+ALL löschen. Um die Ausgabe der Datei- und Verzeichnisnamen beim
+Löschen zu unterdrücken, verwenden Sie die Option QUIET. Ist das
+Schutzbit 'd' einer Datei oder eines Verzeichnisses gelöscht, kann sie
+bzw. es nur mit der Option FORCE gelöscht werden.
+
+
+@{B}Eingaben@{UB}
+
+FILE/M/A  --  zu löschende Dateien oder Verzeichnisse (Muster erlaubt)
+ALL/S     --  Verzeichnisse rekursiv löschen
+QUIET/S   --  nicht ausgeben, welche Dateien/Verzeichnisse gelöscht wurden
+FORCE/S   --  Dateien/Verzeichnisse auch dann löschen, wenn sie gegen
+              Löschen geschützt sind
+
+
+@{B}Beispiel@{UB}
+
+Delete RAM:T/#? ALL FORCE
+
+Löscht rekursiv alle Verzeichnisse und Dateien im Verzeichnis RAM:T,
+auch wenn sie gegen Löschen geschützt sind.
+
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

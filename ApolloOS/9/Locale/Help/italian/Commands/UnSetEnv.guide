@@ -1,0 +1,69 @@
+@DATABASE UnSetEnv.guide
+
+@$VER: UnSetEnv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "UnSetEnv"
+
+@{B}Nome@{UB}
+
+    UnSetEnv
+
+
+@{B}Sinossi@{UB}
+
+    NAME,SAVE/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Elimina una variabile globale dalla Shell corrente. Queste variabili
+    sono accessibili in qualsiasi momento da qualsiasi programma in
+    esecuzione.
+
+    Di solito queste variabili non vengono salvate nella directory
+    ENVARC:, quindi i programmi possono usarle solo durante la sessione
+    corrente del sistema operativo. Se è stata impostata con l'argomento
+    SAVE, la variabile viene salvata anche in ENVARC: e può quindi essere
+    eliminata da lì con UnSetEnv e l'argomento SAVE.
+
+    Se non viene indicato alcun parametro, viene visualizzato l'elenco
+    attuale delle variabili globali.
+
+
+@{B}Parametri@{UB}
+
+    NAME    - Il nome della variabile globale da eliminare.
+
+    SAVE    - Elimina la variabile anche in ENVARC:
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    UnSetEnv EDITOR SAVE
+
+        Qualsiasi programma che accede alla variabile "EDITOR" (come More
+        e MultiView) può conoscere il nome dell'editor di testo che
+        l'utente desidera usare, esaminando il contenuto della variabile.
+        Questo comando elimina la variabile sia in RAM (in ENV:) _sia_ in
+        ENVARC: (supponendo che vi fosse già impostata, per esempio con
+        l'argomento SAVE di SetEnv).
+
+
+@{B}Vedere anche@{UB}
+
+    GetEnv, SetEnv
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

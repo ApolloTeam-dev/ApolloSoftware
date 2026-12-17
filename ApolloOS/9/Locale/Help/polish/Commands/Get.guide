@@ -1,0 +1,51 @@
+@DATABASE Get.guide
+
+@$VER: Get.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Get"
+
+@{B}Nazwa@{UB}
+
+    Get
+
+
+@{B}Skîadnia@{UB}
+
+    NAME/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Pobiera informacjë zapisanâ w podanej zmiennej lokalnej.
+
+
+@{B}Argumenty@{UB}
+
+    NAME - Nazwa zmiennej lokalnej.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Get Result2
+
+        Pobiera drugorzëdny kod powrotu ostatnio wykonanego polecenia.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Set, Unset
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

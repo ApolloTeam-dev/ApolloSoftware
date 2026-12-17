@@ -1,0 +1,46 @@
+@DATABASE AltKeyQ.guide
+
+@$VER: AltKeyQ.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AltKeyQ"
+
+@{B}Nome@{UB}
+
+    AltKeyQ
+
+
+@{B}Sinossi@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Posizione@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funzione@{UB}
+
+    Permette di inserire caratteri premendo il tasto ALT e il numero ANSI
+    del carattere. È un clone di una Commodity con lo stesso nome che si
+    trova su Aminet.
+
+
+@{B}Parametri@{UB}
+
+    CX_PRIORITY  --  La priorità della Commodity
+
+
+@{B}Esempio@{UB}
+
+    <Alt> 1 2 0 inserisce 'x' nel flusso di input.
+
+
+@{B}Bug@{UB}
+
+    Si possono inserire solo i caratteri definiti nella mappa
+    della propria tastiera.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

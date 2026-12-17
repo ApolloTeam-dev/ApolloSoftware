@@ -1,0 +1,48 @@
+@DATABASE Reboot.guide
+
+@$VER: Reboot.guide 1.0 (16.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Reboot"
+
+@{B}Nome@{UB}
+
+    Reboot
+
+
+@{B}Sinossi@{UB}
+
+    COLD/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Riavvia la macchina
+
+
+@{B}Parametri@{UB}
+
+    COLD --  esegue un riavvio a freddo (completo) della macchina.
+             Altrimenti viene riavviato solo AROS.
+
+
+@{B}Note@{UB}
+
+    Tutti i programmi e i dati in memoria andranno persi e ogni attività
+    del disco verrà interrotta. Assicurarsi che il computer non stia
+    accedendo al disco.
+
+
+
+@{B}Vedere anche@{UB}
+
+    Shutdown
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

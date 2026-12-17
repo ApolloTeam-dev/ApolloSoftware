@@ -1,0 +1,35 @@
+@DATABASE Relabel.guide
+
+@$VER: Relabel.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Relabel"
+
+@{B}Naam@{UB}
+
+    Relabel
+
+
+@{B}Syntaxis@{UB}
+
+    DRIVE/A, NAME/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Hernoemt een volume
+
+
+@{B}Invoer@{UB}
+
+    DRIVE   --  Het te hernoemen volume
+    NAME    --  De nieuwe naam
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

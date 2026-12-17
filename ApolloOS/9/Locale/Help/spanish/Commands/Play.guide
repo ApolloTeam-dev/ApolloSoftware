@@ -1,0 +1,39 @@
+@DATABASE Play.guide
+
+@$VER: Play.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Play"
+
+@{B}Nombre@{UB}
+
+    Play
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/A
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Reproduce un archivo de sonido mediante datatypes.library
+
+
+@{B}Entradas@{UB}
+
+    FILE f   --  Nombre del archivo que se reproduce
+
+
+@{B}Resultado@{UB}
+
+    El sonido debería oírse por el dispositivo de audio predeterminado
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

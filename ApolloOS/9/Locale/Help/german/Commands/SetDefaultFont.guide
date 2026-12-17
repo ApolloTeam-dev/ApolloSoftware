@@ -1,0 +1,47 @@
+@DATABASE SetDefaultFont.guide
+
+@$VER: SetDefaultFont.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDefaultFont"
+
+@{B}Name@{UB}
+
+    SetDefaultFont
+
+
+@{B}Übersicht@{UB}
+
+    FONTNAME/A,FONTSIZE/N/A,SCREEN/S
+
+
+@{B}Speicherort@{UB}
+
+   C:
+
+
+@{B}Funktion@{UB}
+
+    Legt den Standard-Zeichensatz für das System bzw. den Bildschirm fest
+
+
+@{B}Eingaben@{UB}
+
+    FONTNAME  --  der Name des Zeichensatzes
+    FONTSIZE  --  die Größe des Zeichensatzes
+    SCREEN    --  ist dies angegeben, wird der Standard-Bildschirmzeichen-
+                  satz gesetzt, sonst der Standard-Systemzeichensatz.
+
+
+@{B}Beispiel@{UB}
+
+    SetDefaultFont ttcourier 12
+
+
+@{B}Hinweise@{UB}
+    Der Standard-Systemzeichensatz muss eine feste Zeichenbreite haben
+    (nicht proportional)
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,35 @@
+@DATABASE Touch.guide
+
+@$VER: Touch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Touch"
+
+@{B}Nazwa@{UB}
+
+    Touch
+
+
+@{B}Skîadnia@{UB}
+
+    NAME/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Ustawia znacznik czasu pliku na bieûâcy czas. Jeôli plik nie
+    istnieje, zostanie utworzony.
+
+
+@{B}Argumenty@{UB}
+
+    NAME -- Nazwa pliku, którego znacznik czasu ma zostaê zmieniony.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

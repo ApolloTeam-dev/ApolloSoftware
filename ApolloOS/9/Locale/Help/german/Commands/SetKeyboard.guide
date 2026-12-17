@@ -1,0 +1,47 @@
+@DATABASE SetKeyboard.guide
+
+@$VER: SetKeyboard.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetKeyboard"
+
+@{B}Name@{UB}
+
+    SetKeyboard
+
+
+@{B}Übersicht@{UB}
+
+    KEYMAP/A
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Legt die Tastaturbelegung für die aktuelle Shell fest.
+
+
+@{B}Eingaben@{UB}
+
+    KEYMAP  --  die Tastaturbelegung für die aktuelle Shell
+
+
+@{B}Beispiel@{UB}
+
+    SetKeyboard s
+
+    Die aktuelle Shell verwendet danach die schwedische Tastaturbelegung.
+
+
+@{B}Hinweise@{UB}
+
+    Um eine bestimmte Tastaturbelegung zum Standard für alle Shells zu
+    machen, legen Sie Ihre Wahl im Voreinsteller Input fest.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

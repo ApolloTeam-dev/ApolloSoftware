@@ -1,0 +1,54 @@
+@DATABASE Unpack.guide
+
+@$VER: Unpack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unpack"
+
+@{B}Nazwa@{UB}
+
+    Unpack
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A, TO/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Polecenie do rozpakowywania plików pakietów AROS .pkg.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    - Nazwa pliku do rozpakowania.
+    TO      - Napëd lub ôcieûka, do której pakiet ma zostaê rozpakowany.
+
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+    
+
+@{B}Przykîad@{UB}
+
+    Unpack AROS.pkg TO Ram:
+    
+
+@{B}Uwagi@{UB}
+
+    To polecenie nie jest narzëdziem takim jak lha, lzx czy unzip.
+    Pliki .pkg moûna tworzyê programem w Pythonie z katalogu
+    tools/package/pkg, a nastëpnie skompresowaê programem bzip2.
+
+    
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

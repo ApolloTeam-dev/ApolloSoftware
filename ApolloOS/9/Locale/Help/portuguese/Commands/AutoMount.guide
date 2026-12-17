@@ -1,0 +1,29 @@
+@DATABASE AutoMount.guide
+
+@$VER: AutoMount.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "AutoMount"
+
+@{B}Nome@{UB}
+
+    AutoMount
+
+
+@{B}Sinopse@{UB}
+
+    (N/A)
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Notas@{UB}
+
+    O comando é chamado na Startup-Sequence.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

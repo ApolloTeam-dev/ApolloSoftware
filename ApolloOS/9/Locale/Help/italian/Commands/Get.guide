@@ -1,0 +1,52 @@
+@DATABASE Get.guide
+
+@$VER: Get.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Get"
+
+@{B}Nome@{UB}
+
+    Get
+
+
+@{B}Sinossi@{UB}
+
+    NAME/A
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Legge le informazioni memorizzate nella variabile locale indicata.
+
+
+@{B}Parametri@{UB}
+
+    NAME - Il nome della variabile locale.
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Get Result2
+
+        Legge il codice di ritorno secondario dell'ultimo comando
+        eseguito.
+
+
+@{B}Vedere anche@{UB}
+
+    Set, Unset
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,61 @@
+@DATABASE WaitX.guide
+
+@$VER: WaitX.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "WaitX"
+
+@{B}Naam@{UB}
+
+    WaitX
+
+
+@{B}Syntaxis@{UB}
+
+    D=DATE/K,T=TIME/K,YR=YEARS/K/N,MN=MONTHS/K/N,DY=DAYS/K/N,H=HOURS/K/N,
+    M=MINS/K/N,S=SECS/K/N,L=LOOP/K/N,A=ALWAYS/S,V=VERBOSE/S,HELP/S,CMDLINE/F
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    WaitX wacht een opgegeven tijd en voert daarna het opgegeven
+    commando uit.
+
+
+@{B}Invoer@{UB}
+
+    D=DATE     -- Wacht tot DATE is bereikt
+    T=TIME     -- Wacht tot TIME is bereikt
+    YR=YEARS   -- Hoeveel jaren wordt gewacht
+    MN=MONTHS  -- Hoeveel maanden wordt gewacht
+    DY=DAYS    -- Hoeveel dagen wordt gewacht
+    H=HOURS    -- Hoeveel uren wordt gewacht
+    M=MINS     -- Hoeveel minuten wordt gewacht
+    S=SECS     -- Hoeveel seconden wordt gewacht
+    L=LOOP     -- Hoe vaak CMDLINE wordt uitgevoerd
+    A=ALWAYS   -- Voert CMDLINE uit bij elk ingesteld interval/tijdstip/
+                  elke ingestelde datum
+    V=VERBOSE  -- Toont extra informatie over wat WaitX doet
+
+
+@{B}Opmerkingen@{UB}
+
+    Gebaseerd op de Public Domain-versie van WaitX:
+        http://aminet.net/package/util/cli/waitx
+        Programmering: Sigbjørn Skjæret <cisc@c2i.net>
+        Idee & documentatie: Nicholas Stallard <snowy@netphile.de>
+
+
+@{B}Bekende fouten@{UB}
+
+    Keert tijdens het wachten niet terug naar de prompt. Dit is zo
+    bedoeld.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

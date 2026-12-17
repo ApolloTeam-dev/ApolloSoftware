@@ -1,0 +1,69 @@
+@DATABASE Protect.guide
+
+@$VER: Protect.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Protect"
+
+@{B}Naam@{UB}
+
+    Protect
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A,FLAGS,ADD/S,SUB/S,ALL/S,QUIET/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Zet of wist beveiligingsbits van een bestand of directory.
+    
+    Met Protect kunt u patronen en recursief doorzoeken van directory's
+    gebruiken om veel bestanden/directory's tegelijk te beveiligen.
+
+
+@{B}Invoer@{UB}
+
+    FILE   --  Een bestand, een directory of een patroon.
+    FLAGS  --  Een of meer van de volgende vlaggen:
+
+                S - Script
+                P - Pure
+                A - Archief
+                R - Lezen
+                W - Schrijven
+                E - Uitvoeren
+                D - Verwijderen
+
+    ADD    --  Zet de bits, zodat de handeling is toegestaan.
+    SUB    --  Wist de bits, zodat de handeling niet is toegestaan.
+    ALL    --  Doorzoekt het volume/de directory recursief.
+    QUIET  --  Onderdrukt alle uitvoer naar de Shell.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Protect ram: e add all
+
+        Doorloopt het volume ram: recursief en zet overal de bit voor
+        uitvoerbaar.
+
+
+@{B}Zie ook@{UB}
+
+    dos.library/SetProtection()
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

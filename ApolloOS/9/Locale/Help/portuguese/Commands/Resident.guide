@@ -1,0 +1,57 @@
+@DATABASE Resident.guide
+
+@$VER: Resident.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Resident"
+
+@{B}Nome@{UB}
+
+    Resident
+
+
+@{B}Sinopse@{UB}
+
+    NAME,FILE,REMOVE/S,ADD/S,REPLACE/S,PURE=FORCE/S,SYSTEM/S
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Gere a lista de comandos residentes. Estes comandos são carregados
+    uma vez e depois executados a partir da memória.
+
+    Só os comandos puros podem ser tornados residentes, ou seja, têm de
+    ser reentrantes e reexecutáveis. Estes comandos têm o bit de
+    protecção "P" ligado.
+
+    Se for chamado sem argumentos, lista os comandos residentes.
+
+
+@{B}Entradas@{UB}
+
+    NAME    -- O nome de referência do comando residente. Se não for
+               indicado nenhum nome, é usada a parte do nome de ficheiro
+               do argumento FILE.
+    FILE    -- O nome do ficheiro do comando. Tem de ser um caminho
+               absoluto.
+    REMOVE  -- Desactiva um comando residente.
+    ADD     -- Acrescenta várias versões do mesmo comando.
+    REPLACE -- Se já existir um comando residente, é substituído. É a
+               opção predefinida.
+    FORCE   -- Acrescenta comandos que não têm o bit "P" ligado.
+    SYSTEM  -- Acrescenta um comando à lista residente do sistema. Estes
+               comandos não podem ser removidos.
+
+
+@{B}Exemplo@{UB}
+
+    RESIDENT C:COPY
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

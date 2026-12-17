@@ -1,0 +1,65 @@
+@DATABASE FailAt.guide
+
+@$VER: FailAt.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "FailAt"
+
+@{B}Name@{UB}
+    FailAt
+
+
+@{B}Format@{UB}
+    FailAt <limit>
+
+
+@{B}Übersicht@{UB}
+    RCLIM/N
+
+
+@{B}Speicherort@{UB}
+    C:
+
+
+@{B}Funktion@{UB}
+    FailAt setzt die Fehlergrenze für Rückgabewerte im aktuellen
+    Shell-Skript. Liefert ein Befehl einen Fehlercode, der diesen Wert
+    erreicht oder überschreitet, wird das Skript abgebrochen.
+
+    Übliche Fehlercodes sind:
+        0   - Kein Fehler
+        5   - Warnung
+        10  - Fehler
+        20  - Schwerer Fehler
+
+    Der übliche Wert für die Fehlergrenze ist 10.
+
+
+@{B}Beispiel@{UB}
+    Angenommen, ein Skript enthält die Befehle
+
+        Copy RAM:SomeFile DF0:
+        Echo "Done!"
+
+    und die Datei RAM:SomeFile existiert nicht, dann meldet der Befehl
+    Copy:
+
+        Copy: object not found
+        Copy: returned with error code 20
+
+    und das Skript wird abgebrochen. Fügen Sie dagegen den Befehl
+
+        FailAt 21
+
+    ein, läuft das Skript bis zum Ende, da der Rückgabewert von Copy
+    unter der Fehlergrenze liegt.
+
+
+@{B}Hinweise@{UB}
+    Wird dieser Befehl in einem Skript aufgerufen, das von einem anderen
+    Skript ausgeführt wird, übernimmt das aufrufende Skript die neue
+    Fehlergrenze.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

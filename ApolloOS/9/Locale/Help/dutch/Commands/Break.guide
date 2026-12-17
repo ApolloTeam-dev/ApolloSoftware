@@ -1,0 +1,67 @@
+@DATABASE Break.guide
+
+@$VER: Break.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Break"
+
+@{B}Naam@{UB}
+    Break
+
+
+@{B}Formaat@{UB}
+    Break <process> [ALL|C|D|E|F]
+
+
+@{B}Syntaxis@{UB}
+    PROCESS/N,PORT,NAME/K,ALL/S,C/S,D/S,E/S,F/S
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    BREAK stuurt een of meer signalen naar een CLI-proces.
+    Het argument PROCESS geeft het numerieke ID op van het CLI-proces
+    waarnaar u het signaal wilt sturen. Het commando STATUS toont alle
+    CLI-processen die op dat moment draaien, met hun ID.
+    U kunt ook de naam van een publieke poort opgeven en signalen naar de
+    taak van die poort sturen.
+
+    U kunt met de optie ALL alle signalen tegelijk sturen, of met de
+    bijbehorende opties elke combinatie van de vlaggen CTRL-C, CTRL-D,
+    CTRL-E en CTRL-F. Als alleen het ID van het CLI-proces is opgegeven,
+    wordt het signaal CTRL-C gestuurd.
+
+    Het commando BREAK heeft hetzelfde effect als het consolevenster van
+    een proces selecteren en de betreffende toetscombinatie indrukken.
+
+    De gebruikelijke betekenis van de toetsen is:
+        CTRL-C      -       Een proces stoppen
+        CTRL-D      -       Een Shell-script stoppen
+        CTRL-E      -       Het venster van een proces sluiten
+        CTRL-F      -       Het venster van het proces activeren
+
+    Niet alle programma's reageren op deze signalen, maar de meeste
+    zouden op CTRL-C moeten reageren.
+
+
+@{B}Voorbeeld@{UB}
+
+    1.SYS:> BREAK 1
+
+        Stuurt het signaal CTRL-C naar het proces met nummer 1.
+
+    1.SYS:> BREAK 4 E
+
+        Stuurt het signaal CTRL-E naar het proces met nummer 4.
+
+    1.SYS:> BREAK NAME c:dhcpclient
+
+        Stuurt het signaal CTRL-C naar het proces met de naam
+        "c:dhcpclient".
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

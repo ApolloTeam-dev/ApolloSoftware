@@ -1,0 +1,34 @@
+@DATABASE Execute.guide
+
+@$VER: Execute.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Execute"
+
+@{B}Nombre@{UB}
+
+    Execute <script> [{<argumentos>}]
+
+
+@{B}Sinopsis@{UB}
+
+    FILE/A
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Ejecuta un script con comandos DOS.
+
+
+@{B}Entradas@{UB}
+
+    FILE -- archivo que se ejecuta
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

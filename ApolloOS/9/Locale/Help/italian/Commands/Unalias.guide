@@ -1,0 +1,52 @@
+@DATABASE Unalias.guide
+
+@$VER: Unalias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unalias"
+
+@{B}Nome@{UB}
+
+    Unalias
+
+
+@{B}Sinossi@{UB}
+
+    NAME
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Rimuove un alias della Shell definito in precedenza.
+
+    Se non viene indicato alcun parametro, viene visualizzato l'elenco
+    attuale degli alias.
+
+
+@{B}Parametri@{UB}
+
+    NAME    - Il nome dell'alias da eliminare.
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Unalias DF
+
+
+@{B}Vedere anche@{UB}
+
+    Alias
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

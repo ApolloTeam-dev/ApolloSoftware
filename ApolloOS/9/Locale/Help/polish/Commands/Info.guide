@@ -1,0 +1,51 @@
+@DATABASE Info.guide
+
+@$VER: Info.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Info"
+
+@{B}Nazwa@{UB}
+
+    Info
+
+
+@{B}Skîadnia@{UB}
+
+    DISKS/S, VOLS=VOLUMES/S, ALL/S, BLOCKS/S, DEVICES/M
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+Wyôwietla informacje o urzâdzeniach systemu plików i woluminach. Wywoîane
+bez argumentów wyôwietla informacje o wszystkich urzâdzeniach i
+woluminach znalezionych w systemie. Jeôli potrzebne sâ informacje tylko
+o niektórych urzâdzeniach, ich nazwy moûna podaê jako argumenty.
+
+
+@{B}Argumenty@{UB}
+
+DISKS     --  pokazuje informacje o urzâdzeniach systemu plików
+VOLS      --  pokazuje informacje o woluminach
+ALL       --  pokazuje informacje o uszkodzonych urzâdzeniach lub
+              woluminach
+BLOCKS    --  pokazuje dodatkowo rozmiar bloku i informacje o zajëtoôci
+DEVICES   --  nazwy urzâdzeï, o których majâ zostaê pokazane informacje
+
+
+@{B}Przykîad@{UB}
+
+Info
+
+Unit                 Size    Used    Free Full Errs   State    Type Name
+Harddisk:         964.1M  776.7M  187.4M  81%    0 read/write  OFS AROS
+RAM:                8.0M    7.1M    7.1M  12%    0 read/write  OFS Ram Disk
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

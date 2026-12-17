@@ -1,0 +1,44 @@
+@DATABASE Lab.guide
+
+@$VER: Lab.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lab"
+
+@{B}Nome@{UB}
+
+    Lab
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Declara uma etiqueta num ficheiro de script. Esta etiqueta pode ser
+    referida num comando Skip.
+
+
+@{B}Exemplo@{UB}
+
+   If NOT EXISTS S:User-Startup
+       Skip NoUserSeq
+   EndIf
+
+   FailAt 20
+   Execute S:User-Startup
+   Quit
+
+   Lab NoUserSeq
+   Echo "No User-Startup found"
+
+
+@{B}Ver também@{UB}
+
+   Skip
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

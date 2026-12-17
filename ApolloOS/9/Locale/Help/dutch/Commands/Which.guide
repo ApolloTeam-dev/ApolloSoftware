@@ -1,0 +1,58 @@
+@DATABASE Which.guide
+
+@$VER: Which.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Which"
+
+@{B}Naam@{UB}
+
+    Which
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A, NORES/S, RES/S, ALL/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Zoekt de locatie van een bepaald programma en toont die.
+    Residente programma's worden gemarkeerd als RES, tenzij ze intern
+    resident zijn; dan worden ze gemarkeerd als INTERNAL.
+
+    Which doorzoekt de residente lijst, de huidige directory, de
+    commandopaden en de assign C:. Als het item niet is gevonden, wordt
+    de conditievlag op WARN gezet, maar wordt er geen fout getoond.
+
+
+@{B}Invoer@{UB}
+
+    FILE   --  het te zoeken commando
+    NORES  --  neemt residente programma's niet mee in de zoektocht
+    RES    --  zoekt alleen naar residente programma's
+    ALL    --  vindt alle locaties van FILE. Hierdoor kan dezelfde
+               locatie meerdere keren worden getoond, bijvoorbeeld als
+               de huidige directory C: is en FILE in C: is gevonden
+
+
+@{B}Opmerkingen@{UB}
+
+    Om compatibiliteitsredenen worden deze gevallen apart behandeld:
+    
+    Absoluut pad:
+        Toont het uitgebreide pad als het bestaat en een bestand is,
+        en er geen argument RES is opgegeven.
+        
+    Pad dat eindigt op een ':':
+        Toont het uitgebreide pad als het bestaat en er geen argument
+        RES is opgegeven.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,38 @@
+@DATABASE Echo.guide
+
+@$VER: Echo.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Echo"
+
+@{B}Nome@{UB}
+
+    Echo [<texto>] [NOLINE] [FIRST <n>] [LEN <n>] [TO <nome do ficheiro>]
+
+
+@{B}Sinopse@{UB}
+
+    STRING/M,NOLINE/S,FIRST/K/N,LEN/K/N,TO/K
+
+
+@{B}Localização@{UB}
+
+   C:
+
+
+@{B}Função@{UB}
+
+    Mostra um texto.
+
+
+@{B}Entradas@{UB}
+
+    STRING -- os textos a mostrar
+    NOLINE -- sem mudança de linha no fim do texto
+    FIRST  -- primeiro carácter mostrado
+    LEN    -- número de caracteres a mostrar
+    TO     -- ficheiro ou dispositivo de saída
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

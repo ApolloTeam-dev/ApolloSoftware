@@ -1,0 +1,36 @@
+@DATABASE Eject.guide
+
+@$VER: Eject.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Eject"
+
+@{B}Naam@{UB}
+    Eject <device>
+
+
+@{B}Syntaxis@{UB}
+    DEVICE/A
+
+
+@{B}Locatie@{UB}
+   C:
+
+
+@{B}Functie@{UB}
+    Werpt het medium uit een apparaat uit. Niet alle soorten apparaten
+    ondersteunen deze functie.
+
+
+@{B}Invoer@{UB}
+    DEVICE  --  Naam van het apparaat waaruit het medium wordt
+                uitgeworpen.
+
+
+@{B}Zie ook@{UB}
+
+    Load
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

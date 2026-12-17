@@ -1,0 +1,64 @@
+@DATABASE Lock.guide
+
+@$VER: Lock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Lock"
+
+@{B}Naam@{UB}
+    Lock
+
+
+@{B}Formaat@{UB}
+    Lock <drive> [ON|OFF] [<passkey>]
+
+
+@{B}Syntaxis@{UB}
+    DRIVE/A,ON/S,OFF/S,PASSKEY
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    Lock maakt het opgegeven apparaat of de opgegeven partitie tegen
+    schrijven beveiligd of weer beschrijfbaar. Deze schrijfbeveiliging is
+    een softwarematige beveiliging die door het bestandssysteem van het
+    volume wordt afgehandeld. De beveiliging wordt daarom bij de volgende
+    herstart van het systeem opgeheven (weer beschrijfbaar).
+
+    U kunt optioneel een wachtwoord opgeven om de vergrendeling te
+    beveiligen. Met hetzelfde wachtwoord waarmee het volume is
+    vergrendeld, moet het ook worden ontgrendeld. Het wachtwoord mag
+    willekeurig veel tekens lang zijn.
+
+    Het opgegeven volume MOET de naam van het apparaat of het rootvolume
+    zijn, geen assign.
+
+
+@{B}Voorbeeld@{UB}
+    
+    1.SYS:> Lock Work:
+
+        Dit vergrendelt het volume Work: zonder wachtwoord.
+
+    1.SYS:> Lock Work:
+    1.SYS:> MakeDir Work:SomeDir
+    Can't create directory Work:Test
+    MakeDir: Disk is write-protected
+
+        Het volume Work: is vergrendeld, dus er kan geen directory
+        worden aangemaakt.
+
+    1.SYS:> Lock Work: OFF
+
+        Dit ontgrendelt het volume Work.
+
+    1.SYS:> Lock Work: MyPassword
+
+        Dit vergrendelt Work: met het wachtwoord "MyPassword"
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

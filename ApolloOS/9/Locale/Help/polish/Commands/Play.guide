@@ -1,0 +1,39 @@
+@DATABASE Play.guide
+
+@$VER: Play.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Play"
+
+@{B}Nazwa@{UB}
+
+    Play
+
+
+@{B}Skîadnia@{UB}
+
+    FILE/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Odtwarza plik dúwiëkowy przy uûyciu datatypes.library
+
+
+@{B}Argumenty@{UB}
+
+    FILE f   --  Nazwa pliku do odtworzenia
+
+
+@{B}Wynik@{UB}
+
+    Dúwiëk powinien zostaê odtworzony na domyôlnym urzâdzeniu audio
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

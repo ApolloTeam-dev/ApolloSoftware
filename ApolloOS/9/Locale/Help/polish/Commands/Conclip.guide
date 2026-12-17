@@ -1,0 +1,52 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Nazwa@{UB}
+
+    Conclip
+
+
+@{B}Format@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <unitnumber>] [OFF]
+
+
+@{B}Skîadnia@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+      Wîâcza wycinanie, kopiowanie i wklejanie przez schowek w oknach
+  konsoli i polach tekstowych. Umoûliwia to korzystanie z globalnego,
+  systemowego schowka.
+
+
+@{B}Argumenty@{UB}
+
+    CLIPUNIT=UNIT -- numer jednostki schowka uûywanej do wymiany danych
+    ON/S    --  Wîâcza Conclip (domyôlna jednostka zostanie ustawiona
+                na 1)
+    OFF/S   --  Wyîâcza Conclip
+
+
+@{B}Przykîad@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Ustawia globalnâ jednostkë schowka na 1. Dostëpne schowki moûna
+    sprawdziê w CLIPS: poleceniem Dir Clips:
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

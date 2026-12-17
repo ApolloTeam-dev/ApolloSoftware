@@ -1,0 +1,79 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Nom@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Synopsis@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Emplacement@{UB}
+
+    SYS:Tools
+
+
+@{B}Fonction@{UB}
+
+    Trouve les icônes TrueColor (icônes PNG et OS4) dans un répertoire
+    et ses sous-répertoires et les convertit en SmartIcons. Les SmartIcons
+    sont des icônes à palette avec deux niveaux de transparence (le
+    format de PeterK) : le Workbench les charge et les affiche environ
+    trois fois plus vite que les icônes TrueColor, et elles prennent
+    moins de la moitié de la place. Toutes les icônes d'ApolloOS sont des
+    SmartIcons.
+
+    Choisissez un répertoire (ou un volume entier) et appuyez sur
+    Analyser. La liste montre toutes les icônes TrueColor trouvées, toutes
+    sélectionnées. Convertir convertit celles qui sont sélectionnées.
+    Avant d'enregistrer la première icône, icon.library demande une fois
+    si les icônes TrueColor peuvent être converties : répondez ALWAYS.
+
+    Avec "Garder les originaux" (activé par défaut), chaque icône
+    originale est gardée dans SYS:Backup/ApolloSmartIcons
+    sous son volume et son chemin. Restaurer les liste et remet les
+    icônes sélectionnées à leur place.
+
+
+@{B}Paramètres@{UB}
+
+    DRAWER    - le répertoire à analyser (SYS: par défaut).
+                Aussi comme type d'outil (tool type).
+    PUBSCREEN - ouvre la fenêtre sur cet écran public.
+                Aussi comme type d'outil (tool type).
+
+
+@{B}Résultat@{UB}
+
+    Les icônes gardent leur position, leur type, leur outil par défaut,
+    leurs types d'outil et leur fenêtre de répertoire ; seul le format
+    de l'image change.
+
+
+@{B}Remarques@{UB}
+
+    La conversion fait perdre un peu de qualité : les halos doux et les
+    ombres prennent un bord un peu plus dur. Gardez les originaux en cas
+    de doute.
+
+    Nécessite l'icon.library de PeterK (celle qu'installe ApolloOS).
+    D'autres icon.library affichent les SmartIcons comme des icônes
+    couleur normales.
+
+    Les répertoires ouverts pendant la conversion montrent les nouvelles
+    icônes après Fenêtre > Mettre à jour.
+
+
+@{B}Voir aussi@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

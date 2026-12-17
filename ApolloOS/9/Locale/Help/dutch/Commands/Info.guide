@@ -1,0 +1,50 @@
+@DATABASE Info.guide
+
+@$VER: Info.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Info"
+
+@{B}Naam@{UB}
+
+    Info
+
+
+@{B}Syntaxis@{UB}
+
+    DISKS/S, VOLS=VOLUMES/S, ALL/S, BLOCKS/S, DEVICES/M
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+Toont informatie over bestandssysteemapparaten en volumes. Zonder
+argumenten wordt informatie getoond over alle apparaten en volumes die in
+het systeem worden gevonden. Wilt u alleen informatie over bepaalde
+apparaten, dan kunt u hun namen als argumenten opgeven.
+
+
+@{B}Invoer@{UB}
+
+DISKS     --  toont informatie over bestandssysteemapparaten
+VOLS      --  toont informatie over volumes
+ALL       --  toont informatie over defecte apparaten of volumes
+BLOCKS    --  toont extra informatie over blokgrootte en gebruik
+DEVICES   --  namen van de apparaten waarover informatie wordt getoond
+
+
+@{B}Voorbeeld@{UB}
+
+Info
+
+Unit                 Size    Used    Free Full Errs   State    Type Name
+Harddisk:         964.1M  776.7M  187.4M  81%    0 read/write  OFS AROS
+RAM:                8.0M    7.1M    7.1M  12%    0 read/write  OFS Ram Disk
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

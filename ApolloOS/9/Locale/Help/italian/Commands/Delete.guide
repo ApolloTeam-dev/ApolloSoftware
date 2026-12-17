@@ -1,0 +1,55 @@
+@DATABASE Delete.guide
+
+@$VER: Delete.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Delete"
+
+@{B}Nome@{UB}
+
+Delete
+
+
+@{B}Sinossi@{UB}
+
+Delete { (name | pattern) } [ALL] [QUIET] [FORCE]
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+Elimina file e directory. È possibile eliminare più file e directory
+elencandoli separatamente oppure usando i caratteri jolly. Per interrompere
+un'eliminazione multipla, premere CTRL-C. Delete segnala all'utente quali
+file non è riuscito a eliminare.
+    Delete non può eliminare directory non vuote, a meno che non venga
+usata l'opzione ALL. Per non visualizzare i nomi dei file e delle
+directory durante l'eliminazione, usare l'opzione QUIET. Se il bit di
+protezione 'd' di un file o di una directory è disattivato, l'oggetto non
+può essere eliminato, a meno che non venga usata l'opzione FORCE.
+
+
+@{B}Parametri@{UB}
+
+FILE/M/A  --  file o directory da eliminare (può contenere pattern)
+ALL/S     --  elimina le directory in modo ricorsivo
+QUIET/S   --  non visualizza quali file/directory sono stati eliminati
+FORCE/S   --  elimina file/directory anche se sono protetti contro
+              l'eliminazione
+
+
+@{B}Esempio@{UB}
+
+Delete RAM:T/#? ALL FORCE
+
+Elimina in modo ricorsivo tutte le directory e i file nella directory
+RAM:T, anche se sono protetti contro l'eliminazione.
+
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

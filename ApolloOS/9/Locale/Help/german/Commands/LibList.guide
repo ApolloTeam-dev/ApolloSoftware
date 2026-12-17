@@ -1,0 +1,29 @@
+@DATABASE LibList.guide
+
+@$VER: LibList.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LibList"
+
+@{B}Name@{UB}
+
+    LibList
+
+
+@{B}Übersicht@{UB}
+
+    (N/A)
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Gibt eine Liste aller Libraries aus.
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

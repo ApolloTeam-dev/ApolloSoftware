@@ -1,0 +1,55 @@
+@DATABASE Install.guide
+
+@$VER: Install.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Install"
+
+@{B}Nombre@{UB}
+
+    Install
+
+
+@{B}Sinopsis@{UB}
+
+    DRIVE/A, NOBOOT/S, CHECK/S, FFS/S
+
+
+@{B}Ubicación@{UB}
+
+    C:
+
+
+@{B}Función@{UB}
+
+    Escribe un bloque de arranque en un disquete. Si se indica NOBOOT,
+    no se podrá arrancar desde él al encender el ordenador (solo Amiga)
+
+
+@{B}Entradas@{UB}
+
+    DRIVE     --  La unidad en la que se escribe el bloque de arranque
+    NOBOOT    --  Debe indicarse en las disqueteras de PC
+    CHECK     --  Comprueba el bloque de arranque existente
+    FFS       --  Para disquetes formateados con FFS
+
+
+@{B}Ejemplo@{UB}
+
+    Install df0: NOBOOT FFS
+
+
+@{B}Notas@{UB}
+
+    Este comando es bastante inútil para unidades de PC, ya que la
+    mayoría de los sistemas necesitan que grub esté en el disco para
+    arrancar AROS.
+
+
+@{B}Véase también@{UB}
+
+    Install-i386-pc, Sys:System/Format
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

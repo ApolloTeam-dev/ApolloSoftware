@@ -1,0 +1,29 @@
+@DATABASE LibList.guide
+
+@$VER: LibList.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LibList"
+
+@{B}Nazwa@{UB}
+
+    LibList
+
+
+@{B}Skîadnia@{UB}
+
+    (N/A)
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wyôwietla listë wszystkich bibliotek.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

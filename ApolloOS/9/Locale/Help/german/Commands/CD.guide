@@ -1,0 +1,35 @@
+@DATABASE CD.guide
+
+@$VER: CD.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CD"
+
+@{B}Name@{UB}
+
+    CD
+
+
+@{B}Übersicht@{UB}
+
+    DIR
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Ohne Argument zeigt der Befehl den Namen des aktuellen Verzeichnisses
+    an. Mit Argument wechselt er das aktuelle Verzeichnis.
+
+
+@{B}Eingaben@{UB}
+
+    DIR -- Pfad, der zum aktuellen Verzeichnis werden soll
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

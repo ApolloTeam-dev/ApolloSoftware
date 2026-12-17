@@ -1,0 +1,73 @@
+@DATABASE Assign.guide
+
+@$VER: Assign.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Assign"
+
+@{B}Nome@{UB}
+
+    Assign [(nome):] [{(destinazione)}] [LIST] [EXISTS] [DISMOUNT] [DEFER]
+           [PATH] [ADD] [PREPEND] [REMOVE] [VOLS] [DIRS] [DEVICES]
+
+
+@{B}Sinossi@{UB}
+
+    NAME, TARGET/M, LIST/S, EXISTS/S, DISMOUNT/S, DEFER/S, PATH/S, ADD/S,
+    PREPEND/S, REMOVE/S, VOLS/S, DIRS/S, DEVICES/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    ASSIGN crea un riferimento a un file o a una directory. Il
+    riferimento è un nome di dispositivo logico, che rende molto comodo
+    indicare gli oggetti assegnati tramite il riferimento invece che
+    tramite il loro percorso.
+
+    Se vengono forniti gli argomenti NAME e TARGET, ASSIGN assegna il
+    nome logico indicato alla destinazione specificata. Se il NAME
+    indicato è già assegnato a un file o a una directory, la nuova
+    destinazione sostituisce quella precedente. Dopo l'argomento NAME
+    occorre inserire i due punti.
+
+    Se viene fornito solo l'argomento NAME, tutte le assegnazioni a quel
+    NAME vengono rimosse. Se non viene fornito alcun argomento, vengono
+    elencate tutte le assegnazioni logiche.
+
+
+@{B}Parametri@{UB}
+
+    NAME      --  il nome da assegnare a un file o a una directory
+    TARGET    --  uno o più file o directory a cui assegnare il NAME
+    LIST      --  elenca tutte le assegnazioni effettuate
+    EXISTS    --  visualizza la destinazione dell'assegnazione indicata.
+                  Se NAME non è assegnato, imposta il flag di condizione
+                  a WARN
+    DISMOUNT  --  rimuove il volume o il dispositivo NAME dalla lista DOS
+    DEFER     --  crea un ASSIGN a un percorso o a una directory che non
+                  deve necessariamente esistere al momento
+                  dell'assegnazione. La prima volta che si fa riferimento
+                  a NAME, il NAME viene legato all'oggetto
+    PATH      --  il percorso viene assegnato con un'assegnazione non
+                  vincolante. Ciò significa che l'assegnazione viene
+                  rivalutata ogni volta che si fa riferimento a NAME.
+                  Come per DEFER, il percorso non deve necessariamente
+                  esistere quando viene eseguito il comando ASSIGN
+    ADD       --  non sostituisce un'assegnazione, ma aggiunge un altro
+                  oggetto a un NAME (assegnazioni multiple)
+    PREPEND   --  come ADD, ma inserisce l'assegnazione all'inizio
+                  dell'elenco
+    REMOVE    --  rimuove un ASSIGN
+    VOLS      --  mostra i volumi assegnati, se in modalità LIST
+    DIRS      --  mostra le directory assegnate, se in modalità LIST
+    DEVICES   --  mostra i dispositivi assegnati, se in modalità LIST
+
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

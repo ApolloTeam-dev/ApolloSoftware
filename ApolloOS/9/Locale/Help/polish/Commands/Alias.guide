@@ -1,0 +1,64 @@
+@DATABASE Alias.guide
+
+@$VER: Alias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Alias"
+
+@{B}Nazwa@{UB}
+
+    Alias
+
+
+@{B}Skîadnia@{UB}
+
+    NAME,STRING/F
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Alias pozwala utworzyê alternatywnâ nazwë dla innych poleceï DOS.
+    Jeôli Alias zostanie uûyty bez parametrów, wyôwietla bieûâcâ listë
+    aliasów zdefiniowanych w bieûâcym Shellu.
+
+    Para nawiasów kwadratowych w aliasie pozwala przekazaê parametry
+    do "nowego" polecenia DOS.
+
+    Jeôli nie podano ûadnych parametrów, wyôwietlana jest bieûâca
+    lista aliasów.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    - Nazwa ustawianego aliasu.
+
+    STRING  - Wartoôê aliasu NAME.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Alias DF "Type [] number"
+
+        Wpisanie w Shellu "DF S:Shell-Startup" w rzeczywistoôci wykonuje
+        polecenie "Type S:Shell-Startup number". Wyôwietla ono w Shellu
+        zawartoôê pliku S:Shell-Startup z numerami wierszy po lewej
+        stronie.
+
+
+@{B}Zobacz takûe@{UB}
+
+    Unalias
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

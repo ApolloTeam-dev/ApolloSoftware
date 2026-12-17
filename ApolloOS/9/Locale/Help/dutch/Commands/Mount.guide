@@ -1,0 +1,51 @@
+@DATABASE Mount.guide
+
+@$VER: Mount.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Mount"
+
+@{B}Naam@{UB}
+
+    Mount
+
+
+@{B}Formaat@{UB}
+
+    Mount <Device> <From>
+            
+
+@{B}Syntaxis@{UB}
+
+    DEVICE/M, FROM/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Laadt en mount een apparaat
+
+
+@{B}Invoer@{UB}
+
+    DEVICE -- Het type apparaat dat moet worden gemount
+    FROM   -- Zoekt het apparaat in deze mountlist
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+    
+
+@{B}Voorbeeld@{UB}
+
+    Mount DEVS:FAT0    
+    (Mount een FAT-apparaat dat in het bestand DEVS:FAT0 is gedefinieerd)
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,54 @@
+@DATABASE Delete.guide
+
+@$VER: Delete.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Delete"
+
+@{B}Nazwa@{UB}
+
+Delete
+
+
+@{B}Skîadnia@{UB}
+
+Delete { (name | pattern) } [ALL] [QUIET] [FORCE]
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+Usuwa pliki i katalogi. Moûna usunâê kilka plików i katalogów naraz,
+podajâc je kolejno lub uûywajâc symboli wieloznacznych. Aby przerwaê
+usuwanie wielu plików, naciônij CTRL-C. Delete informuje uûytkownika,
+których plików nie udaîo sië usunâê.
+    Delete nie usuwa niepustych katalogów, chyba ûe uûyto opcji ALL.
+Aby nie wyôwietlaê nazw usuwanych plików i katalogów, uûyj opcji QUIET.
+Jeôli plik lub katalog ma wyzerowany bit ochrony 'd', nie moûna go
+usunâê bez opcji FORCE.
+
+
+@{B}Argumenty@{UB}
+
+FILE/M/A  --  pliki lub katalogi do usuniëcia (mogâ zawieraê wzorce)
+ALL/S     --  usuwa katalogi rekurencyjnie
+QUIET/S   --  nie wyôwietla, które pliki/katalogi zostaîy usuniëte
+FORCE/S   --  usuwa pliki/katalogi nawet wtedy, gdy sâ chronione przed
+              usuniëciem
+
+
+@{B}Przykîad@{UB}
+
+Delete RAM:T/#? ALL FORCE
+
+Usuwa rekurencyjnie wszystkie katalogi i pliki w katalogu RAM:T, nawet
+jeôli sâ chronione przed usuniëciem.
+
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

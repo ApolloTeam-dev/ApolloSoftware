@@ -1,0 +1,45 @@
+@DATABASE Join.guide
+
+@$VER: Join.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Join"
+
+@{B}Naam@{UB}
+
+Join [FILE] {(file | pattern)} AS|TO (filename)
+
+
+@{B}Syntaxis@{UB}
+
+FILE/M/A,AS=TO/K/A
+
+
+@{B}Locatie@{UB}
+
+C:
+
+
+@{B}Functie@{UB}
+
+Join maakt van alle opgegeven bestanden één groot bestand door ze in de
+opgegeven volgorde samen te voegen. Het doelbestand mag niet dezelfde naam
+hebben als een van de invoerbestanden. U moet een naam voor het
+doelbestand opgeven. De oorspronkelijke bestanden blijven ongewijzigd. In
+één handeling kan een willekeurig aantal bestanden worden samengevoegd.
+
+
+@{B}Invoer@{UB}
+
+FILE   --  samen te voegen bestanden
+TO=AS  --  de naam van het samengevoegde bestand
+
+
+@{B}Voorbeeld@{UB}
+
+Join Text1.doc Text2.doc AS Text.doc    
+(Dit voegt de twee tekstbestanden samen tot één.)
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

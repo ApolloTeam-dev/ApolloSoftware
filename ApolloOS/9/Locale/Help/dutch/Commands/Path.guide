@@ -1,0 +1,47 @@
+@DATABASE Path.guide
+
+@$VER: Path.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Path"
+
+@{B}Naam@{UB}
+
+    Path [{<dir>}] [ADD] [SHOW] [RESET] [REMOVE] [QUIET] [HEAD]
+
+
+@{B}Syntaxis@{UB}
+
+    PATH/M,ADD/S,SHOW/S,RESET/S,REMOVE/S,QUIET/S,HEAD/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+    
+    Wijzigt het zoekpad voor commando's. Zonder argumenten toont het het
+    pad.
+    
+
+@{B}Invoer@{UB}
+
+    PATH    -- pad
+    ADD     -- voegt een pad toe
+    SHOW    -- toont het pad
+    RESET   -- verwijdert het bestaande pad en vervangt het door het
+               nieuwe pad
+    REMOVE  -- verwijdert het opgegeven pad
+    QUIET   -- onderdrukt de melding als een pad niet wordt gevonden
+    HEAD    -- voegt het pad vooraan in de padlijst in
+    
+
+@{B}Voorbeeld@{UB}
+
+    path dh0:work add
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

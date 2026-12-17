@@ -1,0 +1,52 @@
+@DATABASE Mount.guide
+
+@$VER: Mount.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/Mount/Mount.c
+
+@NODE MAIN "Mount"
+
+@{B}Name@{UB}
+
+    Mount
+
+
+@{B}Format@{UB}
+
+    Mount <Device> <From>
+            
+
+@{B}Synopsis@{UB}
+
+    DEVICE/M, FROM/K
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Loads and mounts a device
+
+
+@{B}Inputs@{UB}
+
+    DEVICE -- The device type to be mounted
+    FROM   -- Search device in this mountlist
+
+
+@{B}Result@{UB}
+
+    Standard DOS error codes.
+    
+
+@{B}Example@{UB}
+
+    Mount DEVS:FAT0    
+    (Mounts a FAT device defined in the DEVS:FAT0 file)
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,33 @@
+@DATABASE NoCapsLock.guide
+
+@$VER: NoCapsLock.guide 1.0 (24.11.2026)
+
+@NODE MAIN "NoCapsLock"
+
+@{B}Name@{UB}
+
+    NoCapsLock
+
+
+@{B}Übersicht@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Speicherort@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funktion@{UB}
+
+    Macht die Feststelltaste (CAPS LOCK) wirkungslos.
+
+
+@{B}Eingaben@{UB}
+
+    CX_PRIORITY  --  Die Priorität des Commodities
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

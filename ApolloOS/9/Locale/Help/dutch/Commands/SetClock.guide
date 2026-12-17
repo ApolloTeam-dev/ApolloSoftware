@@ -1,0 +1,57 @@
+@DATABASE SetClock.guide
+
+@$VER: SetClock.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetClock"
+
+@{B}Naam@{UB}
+    SetClock
+
+
+@{B}Formaat@{UB}
+    SetClock {LOAD|SAVE|RESET}
+
+
+@{B}Syntaxis@{UB}
+    LOAD/S,SAVE/S,RESET/S
+
+
+@{B}Locatie@{UB}
+    C:
+
+
+@{B}Functie@{UB}
+    Met SetClock kunt u:
+        o de tijd laden uit de klok met batterijvoeding,
+        o de tijd opslaan in de klok met batterijvoeding,
+        o de klok met batterijvoeding resetten.
+
+
+@{B}Voorbeeld@{UB}
+
+    SetClock LOAD
+
+        zet de systeemtijd volgens de klok met batterijvoeding. Op de
+        meeste systemen gebeurt dit automatisch tijdens het opstarten
+        van het systeem.
+
+    SetClock SAVE
+
+        zet de tijd van de klok met batterijvoeding volgens de huidige
+        systeemtijd.
+
+    SetClock RESET
+
+        zet de klok met batterijvoeding terug op 1 januari 1978
+        00:00:00. Dit wordt vooral gebruikt als de klok met
+        batterijvoeding een fout heeft en niet op de normale
+        commando's LOAD en SAVE reageert.
+
+
+@{B}Zie ook@{UB}
+    Date, Sys:Prefs/Time
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

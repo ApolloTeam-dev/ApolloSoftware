@@ -1,0 +1,35 @@
+@DATABASE Touch.guide
+
+@$VER: Touch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Touch"
+
+@{B}Nom@{UB}
+
+    Touch
+
+
+@{B}Synopsis@{UB}
+
+    NAME/A
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Règle la date et l'heure du fichier sur l'heure actuelle. Si le fichier
+    n'existe pas, il est créé.
+
+
+@{B}Paramètres@{UB}
+
+    NAME -- Le nom du fichier à traiter.
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

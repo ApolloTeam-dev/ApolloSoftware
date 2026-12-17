@@ -1,0 +1,35 @@
+@DATABASE DepthMenu.guide
+
+@$VER: DepthMenu.guide 1.0 (24.11.2026)
+
+@NODE MAIN "DepthMenu"
+
+@{B}Name@{UB}
+
+    DepthMenu
+
+
+@{B}Übersicht@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Speicherort@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funktion@{UB}
+
+    Zeigt ein Popup-Menü mit einer Liste der Bildschirme und Fenster an,
+    wenn der Benutzer auf das Tiefen-Gadget eines Bildschirms oder
+    Fensters klickt.
+
+
+@{B}Eingaben@{UB}
+
+    CX_PRIORITY  --  Die Priorität des Commodities
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

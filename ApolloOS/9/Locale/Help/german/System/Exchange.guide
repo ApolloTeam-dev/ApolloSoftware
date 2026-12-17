@@ -1,0 +1,35 @@
+@DATABASE Exchange.guide
+
+@$VER: Exchange.guide 1.0 (24.11.2026)
+
+@NODE MAIN "Exchange"
+
+@{B}Name@{UB}
+
+    Exchange
+
+
+@{B}Übersicht@{UB}
+
+    CX_PRIORITY/N/K,CX_POPKEY/K,CX_POPUP/S
+
+
+@{B}Speicherort@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Funktion@{UB}
+
+    Verwaltet die Commodities im System
+
+
+@{B}Eingaben@{UB}
+
+    CX_PRIORITY  --  Priorität des Exchange-Brokers
+    CX_POPKEY    --  Tastenkombination für Exchange
+    CX_POPUP     --  Beim Start erscheinen
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE

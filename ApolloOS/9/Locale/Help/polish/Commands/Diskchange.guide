@@ -1,0 +1,47 @@
+@DATABASE Diskchange.guide
+
+@$VER: Diskchange.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Diskchange"
+
+@{B}Nazwa@{UB}
+
+    Diskchange
+
+
+@{B}Format@{UB}
+
+    Diskchange DEVICE
+
+
+@{B}Skîadnia@{UB}
+
+    DEVICE/A
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+      Diskchange jest przeznaczony wyîâcznie dla noôników wymiennych.
+  Jeôli na przykîad wewnëtrzna stacja dyskietek jest ustawiona na
+  noclick, AROS nie sprawdza obecnoôci dyskietki. Wtedy kaûdâ zmianë
+  dyskietki trzeba zgîosiê rëcznie.
+
+
+@{B}Argumenty@{UB}
+
+    DEVICE    --  Jednostka urzâdzenia dyskowego.
+
+
+@{B}Przykîad@{UB}
+
+    Diskchange df0:
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

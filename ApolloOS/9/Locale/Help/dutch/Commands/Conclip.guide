@@ -1,0 +1,51 @@
+@DATABASE Conclip.guide
+
+@$VER: Conclip.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Conclip"
+
+@{B}Naam@{UB}
+
+    Conclip
+
+
+@{B}Formaat@{UB}
+
+    CONCLIP [ [UNIT | CLIPUNIT] <unitnumber>] [OFF]
+
+
+@{B}Syntaxis@{UB}
+
+    CLIPUNIT=UNIT/N, ON/S, OFF/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+      Schakelt knippen/kopiëren/plakken via het klembord in voor
+  consolevensters en tekstgadgets. Zo kan een systeembreed klembord
+  worden gebruikt.
+
+
+@{B}Invoer@{UB}
+
+    CLIPUNIT=UNIT -- het nummer van de klembord-unit voor de uitwisseling
+    ON/S    --  Activeert Conclip (de standaardunit wordt 1)
+    OFF/S   --  Deactiveert Conclip
+
+
+@{B}Voorbeeld@{UB}
+
+    Conclip CLIPUNIT=1
+
+    Dit zet de globale klembord-unit op 1. De beschikbare klemborden
+    kunt u bekijken in CLIPS: met Dir Clips:
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,134 @@
+@DATABASE List.guide
+
+@$VER: List.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "List"
+
+@{B}Naam@{UB}
+
+    List
+
+
+@{B}Formaat@{UB}
+
+    List [(dir | pattern | filename)] [ PAT (pattern)] [KEYS] [DATES]
+         [NODATES] [TO (name)] [SUB (string)] [SINCE (date)] [UPTO (date)]
+         [QUICK] [BLOCK] [NOHEAD] [FILES] [DIRS] [LFORMAT (string)] [ALL]
+
+
+@{B}Sjabloon@{UB}
+
+    DIR/M,P=PAT/K,KEYS/S,DATES/S,NODATES/S,TO/K,SUB/K,SINCE/K,UPTO/K,QUICK/S,BLOCK/S,NOHEAD/S,FILES/S,DIRS/S,LFORMAT/K,ALL/S
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Toont uitgebreide informatie over de bestanden en directory's in de
+    huidige directory of in de directory die met DIR is opgegeven.
+
+    De informatie voor elk bestand of elke directory staat op een eigen
+    regel en bevat het volgende:
+
+    naam
+    grootte (in bytes)
+    beveiligingsbits
+    datum en tijd
+
+
+@{B}Invoer@{UB}
+
+    DIR           --  De te tonen directory. Als deze wordt weggelaten,
+                      wordt de huidige directory getoond.
+    PAT           --  Toont alleen bestanden die aan 'string' voldoen
+    KEYS          --  Toont het bloknummer van elk bestand of elke
+                      directory
+    DATES         --  Toont altijd de volledige wijzigingsdatum van
+                      bestanden en directory's in plaats van een dagnaam.
+    NODATES       --  Toont geen datums
+    TO (name)     --  Schrijft de lijst naar een bestand in plaats van
+                      naar stdout
+    SUB (string)  --  Toont alleen bestanden waarvan een deel overeenkomt
+                      met de deelstring 'string'
+    SINCE (date)  --  Toont alleen bestanden die nieuwer zijn dan 'date'
+    UPTO (date)   --  Toont alleen bestanden die ouder zijn dan 'date'
+    QUICK         --  Toont alleen de namen van bestanden
+    BLOCK         --  Bestandsgrootten in blokken van 512 bytes
+    NOHEAD        --  Toont geen kopinformatie
+    FILES         --  Toont alleen bestanden
+    DIRS          --  Toont alleen directory's
+    LFORMAT       --  Bepaalt de uitvoer van de lijst in printf-stijl
+    ALL           --  Toont de inhoud van directory's recursief
+
+
+    De volgende attributen zijn beschikbaar in LFORMAT-strings
+
+    %A  --  bestandsattributen
+    %B  --  bestandsgrootte in blokken in plaats van bytes
+    %C  --  bestandscommentaar
+    %D  --  wijzigingsdatum
+    %E  --  bestandsextensie
+    %F  --  absoluut bestandspad, met volumenaam
+    %K  --  nummer van het sleutelblok van het bestand
+    %L  --  bestandsgrootte in bytes
+    %M  --  bestandsnaam zonder extensie
+    %N  --  bestandsnaam
+    %P  --  bestandspad
+    %S  --  vervangen door %N en %P; verouderd
+    %T  --  wijzigingstijd
+
+
+    Daarnaast kunnen de volgende modifiers, elk optioneel, in deze
+    volgorde na het teken % worden gebruikt:
+
+    links uitlijnen          --  minteken
+    minimale veldbreedte     --  waarde
+    maximale waardebreedte   --  punt waarde
+
+    De maximale waardebreedte is niet voor alle numerieke velden
+    beschikbaar.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    1> List C:
+    Directory "c:" on Wednesday 12/18/14:
+    Assign                      6548 ---rwed Saturday    01:12:16
+    Copy                       17772 ---rwed Saturday    01:12:24
+    AddBuffers                  5268 ---rwed Saturday    01:14:46
+    Avail                       8980 ---rwed Saturday    01:14:51
+    Delete                      8756 ---rwed Saturday    01:14:59
+    Install                    13024 ---rwed Saturday    01:15:09
+    List                       20228 ---rwed Today       12:06:38
+    Which                       7840 ---rwed Saturday    01:16:09
+    8 file - 167 blocks used
+    1>
+    1> List C: lformat "[%10.5M] -- >%-4b<"
+    [     Assig] -- >13  <
+    [      Copy] -- >35  <
+    [     AddBu] -- >11  <
+    [     Avail] -- >18  <
+    [     Delet] -- >18  <
+    [     Insta] -- >26  <
+    [      List] -- >40  <
+    [     Which] -- >16  <
+    1> 
+
+
+@{B}Zie ook@{UB}
+
+    Dir
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

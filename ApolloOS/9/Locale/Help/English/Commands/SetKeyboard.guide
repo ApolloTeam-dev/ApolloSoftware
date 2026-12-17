@@ -1,0 +1,48 @@
+@DATABASE SetKeyboard.guide
+
+@$VER: SetKeyboard.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/SetKeyboard/SetKeyboard.c
+
+@NODE MAIN "SetKeyboard"
+
+@{B}Name@{UB}
+
+    SetKeyboard
+
+
+@{B}Synopsis@{UB}
+
+    KEYMAP/A
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Set the keymap for the current shell.
+
+
+@{B}Inputs@{UB}
+
+    KEYMAP  --  the keymap to use with the current shell
+
+
+@{B}Example@{UB}
+
+    SetKeyboard s
+
+    Makes the current shell use the Swedish keymap.
+
+
+@{B}Notes@{UB}
+
+    To make a certain keymap be the default for all shells, use the
+    preferences input program so specify your default choice.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

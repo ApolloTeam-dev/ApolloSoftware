@@ -1,0 +1,39 @@
+@DATABASE Play.guide
+
+@$VER: Play.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Play"
+
+@{B}Naam@{UB}
+
+    Play
+
+
+@{B}Syntaxis@{UB}
+
+    FILE/A
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Speelt een geluidsbestand af via datatypes.library
+
+
+@{B}Invoer@{UB}
+
+    FILE f   --  Naam van het af te spelen bestand
+
+
+@{B}Resultaat@{UB}
+
+    Het geluid wordt afgespeeld via het standaard audioapparaat
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

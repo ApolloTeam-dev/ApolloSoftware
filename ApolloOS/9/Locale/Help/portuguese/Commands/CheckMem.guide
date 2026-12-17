@@ -1,0 +1,29 @@
+@DATABASE CheckMem.guide
+
+@$VER: CheckMem.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CheckMem"
+
+@{B}Nome@{UB}
+
+    CheckMem
+
+
+@{B}Sinopse@{UB}
+
+    (N/A)
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Desencadeia uma verificação da memória.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

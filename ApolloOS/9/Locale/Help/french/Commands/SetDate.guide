@@ -1,0 +1,74 @@
+@DATABASE SetDate.guide
+
+@$VER: SetDate.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "SetDate"
+
+@{B}Nom@{UB}
+
+    SetDate
+
+
+@{B}Format@{UB}
+
+    SetDate (file | pattern) [(weekday)] [(date)] [(time)] [ALL]
+
+
+@{B}Synopsis@{UB}
+
+    FILE/A,WEEKDAY,DATE,TIME,ALL/S
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Modifie la date et l'heure de création ou de dernière modification
+    d'un fichier ou d'un répertoire. Avec l'option ALL, modifie aussi la
+    date et l'heure de tous les fichiers et sous-répertoires contenus dans
+    les répertoires correspondant au motif indiqué. Si la date ou l'heure
+    n'est pas précisée, la date ou l'heure actuelle est utilisée.
+
+
+@{B}Paramètres@{UB}
+
+    FILE     --  Fichier (ou motif) dont la date doit être modifiée.
+
+WEEKDAY  --  Indication du jour de la date. Ce paramètre dépend de la
+             langue, et vous pouvez utiliser des mots-clés standard
+         comme « Tomorrow » et « Yesterday » (dans la langue utilisée,
+         bien sûr).
+
+DATE     --  Une date au format JJ-MMM-AA.
+             MMM est soit le numéro, soit les 3 premières lettres du
+             nom anglais du mois.
+
+TIME     --  Heure au format HH:MM:SS ou HH:MM.
+
+ALL      --  Parcourt aussi les sous-répertoires.
+
+
+@{B}Résultat@{UB}
+
+    Codes de retour DOS standard
+
+
+@{B}Exemple@{UB}
+
+    SetDate #? ALL
+
+Règle à la date actuelle la date de tous les fichiers et répertoires du
+répertoire actuel et de ses sous-répertoires.
+
+
+@{B}Voir aussi@{UB}
+
+    Date
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE

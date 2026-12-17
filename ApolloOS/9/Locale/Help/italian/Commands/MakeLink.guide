@@ -1,0 +1,54 @@
+@DATABASE MakeLink.guide
+
+@$VER: MakeLink.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "MakeLink"
+
+@{B}Nome@{UB}
+
+    MakeLink
+
+
+@{B}Sinossi@{UB}
+
+    FROM/A, TO/A, HARD/S, FORCE/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Crea un link a un file.
+
+
+@{B}Parametri@{UB}
+
+    FROM   --  Il nome del link
+    TO     --  Il nome del file o della directory a cui punta il link
+    HARD   --  Se specificato, il link sarà un hard link; per
+               impostazione predefinita viene creato un soft link
+    FORCE  --  Permette a un hard link di puntare a una directory
+
+
+@{B}Risultato@{UB}
+
+    Codici di errore DOS standard.
+
+
+@{B}Esempio@{UB}
+
+    Makelink ls C:List
+     Crea un file 'ls' con un soft link al comando 'List' in C:.
+
+
+@{B}Note@{UB}
+
+    Non tutti i file system supportano i link.
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

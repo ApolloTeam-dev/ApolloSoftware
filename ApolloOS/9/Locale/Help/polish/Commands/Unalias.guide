@@ -1,0 +1,52 @@
+@DATABASE Unalias.guide
+
+@$VER: Unalias.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Unalias"
+
+@{B}Nazwa@{UB}
+
+    Unalias
+
+
+@{B}Skîadnia@{UB}
+
+    NAME
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Usuwa wczeôniej zdefiniowany alias Shella.
+
+    Jeôli nie podano ûadnych parametrów, wyôwietlana jest bieûâca lista
+    aliasów.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    - Nazwa usuwanego aliasu.
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    Unalias DF
+
+
+@{B}Zobacz takûe@{UB}
+
+    Alias
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

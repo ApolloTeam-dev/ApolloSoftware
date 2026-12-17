@@ -1,0 +1,29 @@
+@DATABASE StackSnoop.guide
+
+@$VER: StackSnoop.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "StackSnoop"
+
+@{B}Nome@{UB}
+
+    StackSnoop
+
+
+@{B}Sinopse@{UB}
+
+    (N/A)
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Mostra uma lista das tarefas com a respectiva utilização da pilha.
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

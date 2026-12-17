@@ -1,0 +1,148 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Botões " link HELP_BUTTONS}
+   2) @{" Menus " link HELP_MENUS}
+   3) @{" Teclas " link HELP_KEYSTROKES}
+   4) @{" Rato " link HELP_MOUSE}
+   5) @{" Teclas de cursor " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Botões"
+@{b}Contents@{ub}
+Mostra o documento de conteúdo da base de dados actual.
+
+@{b}Index@{ub}
+Mostra o documento de índice da base de dados actual.
+
+@{b}Help@{ub}
+Mostra o documento de ajuda da base de dados actual. Se a base de dados
+não tiver um documento próprio, é mostrada uma base de dados de ajuda
+global.
+
+@{b}Retrace@{ub}
+Volta ao documento mostrado anteriormente.
+
+@{b}Browse@{ub}
+Percorre os documentos pela ordem em que estão colocados na base de dados.
+@endnode
+
+
+@node HELP_MENUS "Menus"
+@{b}Projecto@{ub}
+
+ Abrir
+ Abre um requisitor de selecção de ficheiros.
+
+ Guardar como
+ Guarda o objecto actual num ficheiro.
+
+ Imprimir
+ Imprime o documento actual.
+
+ Sobre
+ Mostra informação sobre o documento actual.
+
+ Sair
+ Termina o programa.
+
+@{b}Editar@{ub}
+
+ Marcar
+ Marca um bloco de texto para ser guardado na área de transferência.
+
+ Copiar
+ Copia o documento actual para a área de transferência.
+
+ Selecionar todos
+ Selecciona todas as linhas do documento actual.
+
+ Limpar a selecção
+ Anula a selecção actual.
+
+@{b}Janela@{ub}
+
+ Minimizar
+ Torna a janela tão pequena quanto possível.
+
+ Normal
+ Ajusta o tamanho da janela ao conteúdo actual.
+
+ Maximizar
+ Torna a janela tão grande quanto possível.
+
+@{b}Configurações@{ub}
+
+ Guardar como defeito
+ Guarda a posição actual da janela.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Teclas"
+@{b}HELP@{ub}
+Mostra este documento.
+
+@{b}ESC@{ub}
+Fecha a janela actual.
+
+@{b}Backspace@{ub}
+Recua uma página.
+
+@{b}Espaço@{ub}
+Avança uma página.
+
+@{b}>@{ub}
+Salta para o fim do documento actual.
+
+@{b}<@{ub}
+Salta para o início do documento actual.
+@endnode
+
+
+@node HELP_ARROWS "Teclas de cursor"
+@{b}Cima@{ub}
+Desloca o documento para cima.
+
+@{b}Baixo@{ub}
+Desloca o documento para baixo.
+
+@{b}Shift-Cima@{ub}
+Desloca o documento uma página para cima.
+
+@{b}Shift-Baixo@{ub}
+Desloca o documento uma página para baixo.
+
+@{b}Alt-Cima@{ub}
+Salta para o início do documento.
+
+@{b}Alt-Baixo@{ub}
+Salta para o fim do documento.
+
+@{b}Esquerda@{ub}
+Desloca o documento para a esquerda.
+
+@{b}Direita@{ub}
+Desloca o documento para a direita.
+
+@{b}Shift-Esquerda@{ub}
+Desloca o documento para a esquerda a largura de uma janela.
+
+@{b}Shift-Direita@{ub}
+Desloca o documento para a direita a largura de uma janela.
+
+@{b}Alt-Esquerda@{ub}
+Salta para a margem esquerda do documento.
+
+@{b}Alt-Direita@{ub}
+Salta para a margem direita do documento.
+@endnode
+
+
+@node HELP_MOUSE "Rato"
+@{b}Botão de selecção@{ub}
+Activa o elemento que está sob o ponteiro do rato.
+@endnode

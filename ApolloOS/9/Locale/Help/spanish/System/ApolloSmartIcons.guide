@@ -1,0 +1,77 @@
+@DATABASE ApolloSmartIcons.guide
+
+@$VER: ApolloSmartIcons.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloSmartIcons"
+
+@{B}Nombre@{UB}
+
+    ApolloSmartIcons
+
+
+@{B}Sinopsis@{UB}
+
+    DRAWER, PUBSCREEN/K
+
+
+@{B}Ubicación@{UB}
+
+    SYS:Tools
+
+
+@{B}Función@{UB}
+
+    Busca iconos TrueColor (iconos PNG y OS4) en un cajón y sus
+    subcajones y los convierte en SmartIcons. Los SmartIcons son iconos de
+    paleta con dos niveles de transparencia (el formato de PeterK): el
+    Workbench los carga y los dibuja unas tres veces más rápido que los
+    iconos TrueColor, y ocupan menos de la mitad del espacio. Todos los
+    iconos de ApolloOS son SmartIcons.
+
+    Elija un cajón (o un volumen entero) y pulse Buscar. La lista muestra
+    todos los iconos TrueColor encontrados, todos seleccionados. Convertir
+    convierte los seleccionados. Antes de guardar el primer icono,
+    icon.library pregunta una vez si se pueden convertir los iconos
+    TrueColor: responda ALWAYS.
+
+    Con "Guardar los originales" (activado por omisión) cada icono
+    original se guarda en SYS:Backup/ApolloSmartIcons bajo su
+    volumen y su ruta. Restaurar los muestra y devuelve los seleccionados
+    a su sitio.
+
+
+@{B}Entradas@{UB}
+
+    DRAWER    - el cajón que se busca (por omisión SYS:).
+                También como tipo de herramienta (tool type).
+    PUBSCREEN - abre la ventana en esta pantalla pública.
+                También como tipo de herramienta (tool type).
+
+
+@{B}Resultado@{UB}
+
+    Los iconos conservan su posición, tipo, herramienta por omisión,
+    tipos de herramienta y ventana de cajón; solo cambia el formato de
+    la imagen.
+
+
+@{B}Notas@{UB}
+
+    La conversión pierde algo de calidad: los brillos y las sombras
+    suaves tienen un borde algo más duro. Guarde los originales si no
+    está seguro.
+
+    Necesita la icon.library de PeterK (la que instala ApolloOS). Otras
+    icon.library muestran los SmartIcons como iconos de color normales.
+
+    Los cajones abiertos durante la conversión muestran los iconos
+    nuevos tras Ventana > Actualizar.
+
+
+@{B}Véase también@{UB}
+
+    SYS:Prefs/Appearance
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

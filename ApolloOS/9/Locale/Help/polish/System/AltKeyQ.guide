@@ -1,0 +1,47 @@
+@DATABASE AltKeyQ.guide
+
+@$VER: AltKeyQ.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AltKeyQ"
+
+
+@{B}Nazwa@{UB}
+
+    AltKeyQ
+
+
+@{B}Skîadnia@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Dziaîanie@{UB}
+
+    Umoûliwia wprowadzanie znaków przez naciôniëcie klawisza ALT i wpisanie
+    numeru ANSI znaku. Jest to klon programu typu commodity o tej samej
+    nazwie, dostëpnego w Aminecie.
+
+
+@{B}Argumenty@{UB}
+
+    CX_PRIORITY  --  Priorytet programu typu commodity
+
+
+@{B}Przykîad@{UB}
+
+    <Alt> 1 2 0 wstawia 'x' do strumienia wejôciowego.
+
+
+@{B}Bîëdy@{UB}
+
+    Moûna wprowadzaê tylko znaki zdefiniowane w mapie klawiszy
+    (keymap) twojej klawiatury.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

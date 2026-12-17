@@ -1,0 +1,26 @@
+@DATABASE Debug.guide
+
+@$VER: Debug.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/Debug/Debug.c
+
+@NODE MAIN "Debug"
+
+@{B}Name@{UB}
+    Debug
+
+
+@{B}Format@{UB}
+    Debug
+
+
+@{B}Location@{UB}
+    C:
+
+
+@{B}Function@{UB}
+    Activates built-in AROS debugger (SAD)
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

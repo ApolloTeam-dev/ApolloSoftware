@@ -1,0 +1,33 @@
+@DATABASE NoCapsLock.guide
+
+@$VER: NoCapsLock.guide 1.0 (24.11.2026)
+
+@NODE MAIN "NoCapsLock"
+
+@{B}Naam@{UB}
+
+    NoCapsLock
+
+
+@{B}Syntaxis@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Locatie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Functie@{UB}
+
+    Schakelt de CAPS LOCK-toets uit.
+
+
+@{B}Invoer@{UB}
+
+    CX_PRIORITY  --  De prioriteit van de Commodity
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

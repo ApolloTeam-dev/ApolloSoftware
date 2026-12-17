@@ -1,0 +1,200 @@
+@DATABASE Copy.guide
+
+@$VER: Copy.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Copy"
+
+@{B}Nome@{UB}
+
+    Copy
+
+
+@{B}Sinossi@{UB}
+
+    FROM/M, TO, ALL/S, QUIET/S, BUF=BUFFER/K/N, CLONE/S, DATES/S, NOPRO/S,
+    COM=COMMENT/S, NOREQ/S,
+
+    PAT=PATTERN/K, DIRECT/S,SILENT/S, ERRWARN/S, MAKEDIR/S, MOVE/S,
+    DELETE/S, HARD=HARDLINK/S, SOFT=SOFTLINK/S, FOLNK=FORCELINK/S,
+    FODEL=FORCEDELETE/S, FOOVR=FORCEOVERWRITE/S, DONTOVR=DONTOVERWRITE/S,
+    FORCE/S,NEWER/S
+
+
+@{B}Posizione@{UB}
+
+    C:
+
+
+@{B}Funzione@{UB}
+
+    Crea copie identiche di uno o più file.
+
+
+@{B}Parametri@{UB}
+
+    FROM      --  più file di origine
+    TO        --  file o directory di destinazione
+    ALL       --  scansione completa delle sottodirectory
+    QUIET     --  sopprime ogni output e ogni requester
+    BUFFER    --  dimensione del buffer di copia in blocchi da 512 byte
+                  (predefinito 1024 (= 512K))
+    CLONE     --  copia anche commento, bit di protezione e data
+    DATES     --  copia le date
+    NOPRO     --  non copia i bit di protezione
+    COMMENT   --  copia il commento del file
+    NOREQ     --  sopprime i requester
+
+    PATTERN   --  un pattern a cui devono corrispondere i nomi dei file
+    DIRECT    --  solo modalità copia: copia il file senza alcun
+                  controllo né opzione
+    VERBOSE   --  fornisce più output
+    ERRWARN   --  non prosegue quando un file non è riuscito
+    MAKEDIR   --  crea directory
+    MOVE      --  elimina i file di origine dopo una copia riuscita
+    DELETE    --  non copia, ma elimina i file di origine
+    HARDLINK  --  crea un hardlink all'origine invece di copiare
+    SOFTLINK  --  crea un softlink all'origine invece di copiare
+    FOLNK     --  crea link anche alle directory
+    FODEL     --  elimina anche i file protetti
+    FOOVR     --  sovrascrive anche i file protetti
+    DONTOVR   --  non sovrascrive mai la destinazione
+    FORCE     --  NON USARE. Solo per compatibilità di chiamata.
+    NEWER     --  confronta le stringhe di versione e sovrascrive solo i
+                  file più vecchi.
+
+
+Descrizioni più dettagliate:
+
+FROM:
+File di origine. Per le directory, tutti i file contenuti sono file di
+origine. Può contenere pattern standard.
+
+TO:
+File di destinazione oppure, con più origini, directory di destinazione. Le
+directory di destinazione vengono create (incluse tutte le directory
+superiori necessarie).
+
+ALL:
+Esamina le directory in modo ricorsivo.
+
+QUIET:
+In questo caso Copy è completamente silenzioso. Non viene dato davvero
+alcun output, nemmeno richieste per dischi mancanti o altri problemi!
+
+BUF=BUFFER:
+Specifica il numero di buffer da 512 byte usati per la copia. Il valore
+predefinito è 200 buffer [100KB di memoria]. Un buffer è la dimensione
+minima, ma non dovrebbe mai essere usata.
+
+PAT=PATTERN:
+PATTERN permette di specificare un pattern DOS standard a cui devono
+corrispondere tutti i file. È utile insieme all'opzione ALL.
+
+Esempio:
+Per eliminare tutti i file .info in un albero di directory serve questa
+opzione: Copy DELETE #? ALL PAT #?.info
+
+CLONE:
+Il commento, la data e i bit di protezione dei file di origine vengono
+copiati sul file o sulla directory di destinazione.
+
+DATES:
+Le informazioni sulla data dell'origine vengono copiate sulla destinazione.
+
+NOPRO:
+I bit di protezione dell'origine NON vengono copiati. La destinazione
+riceve quindi i bit predefiniti [rwed].
+
+COM=COMMENT:
+Il commento del file viene copiato sulla destinazione.
+
+NOREQ:
+Quando si verifica un errore non viene visualizzato alcun requester DOS
+standard.
+
+
+DIRECT:
+Alcuni dispositivi non permettono alcuni dei tipi di richiesta a pacchetti
+DOS usati. Questa opzione è un comando di copia davvero semplice, che apre
+solo l'origine e la destinazione direttamente, senza alcun test o
+controllo.
+Le opzioni ALL, PAT, CLONE, DATES, NOPRO, COM, MAKEDIR, MOVE, DELETE, HARD,
+SOFT, FOLNK, FODEL, FOOVR, DONTOVR e più file di origine non possono essere
+specificati insieme a DIRECT. Questa opzione richiede un file di origine e
+un file di destinazione.
+Questa opzione serve anche quando si vuole eliminare un softlink che non
+punta più a un file valido.
+Esempio d'uso: 'Copy DIRECT text PRT:' per stampare un file chiamato text.
+- Copy gestisce automaticamente molti di questi casi, ma a volte questa
+opzione può essere necessaria.
+
+VERBOSE:
+Copy fornisce output aggiuntivo.
+
+ERRWARN:
+Copy conosce e restituisce i 3 tipi di errore della dos.library:
+5   WARN    L'elaborazione di un file non è riuscita, Copy salta questo
+            file e passa al successivo.
+10  ERROR   Non è stato possibile creare una directory o si è verificato
+            un altro errore grave. Dopo di ciò Copy termina.
+20  FAIL    Si è verificato un errore davvero grave (memoria esaurita,
+            Examine non riuscito, ...). Dopo di ciò Copy termina.
+Con l'opzione ERRWARN, il risultato 5 (WARN) diventa 10 (ERROR). Così Copy
+si interrompe ogni volta che si verifica un errore.
+
+MAKEDIR:
+Tutti i nomi indicati nel campo FROM vengono considerati directory da
+creare.
+
+MOVE:
+I file non vengono copiati, ma spostati (o rinominati). Ciò significa che
+dopo lo spostamento l'origine non esiste più.
+
+DELETE:
+Non copia nulla, ma elimina i file di origine!
+
+HARD=HARDLINK:
+Invece di copiare i file viene creato un hard link. Funziona solo se la
+destinazione si trova sullo stesso dispositivo dell'origine.
+Se è specificata l'opzione ALL, le directory vengono esaminate in modo
+ricorsivo, altrimenti Copy crea dei link alle directory.
+
+SOFT=SOFTLINK:
+Invece di copiare le directory viene creato un soft link. Questi link si
+possono usare anche tra dispositivi diversi. I soft link vengono creati
+solo per le directory; i file vengono saltati. L'opzione FORCELINK è quindi
+sempre attiva.
+NOTA: i softlink non sono ufficialmente supportati dal sistema operativo e
+possono essere pericolosi. Si consiglia di non usare questa opzione! Vedere
+la descrizione più sotto.
+
+FOLNK=FORCELINK:
+Questa opzione è necessaria se deve essere possibile creare link alle
+directory. Per i possibili problemi vedere la sezione "Informazioni sui
+link".
+
+FODEL=FORCEDELETE:
+Con questa opzione attiva, i file vengono eliminati anche se sono protetti
+contro l'eliminazione.
+
+FOOVR=FORCEOVERWRITE:
+Con questa opzione attiva, i file vengono sovrascritti anche se sono
+protetti.
+
+DONTOVR=DONTOVERWRITE:
+Questa opzione impedisce di sovrascrivere i file di destinazione.
+
+NEWER:
+Questa opzione esamina le stringhe di versione dei file di origine e di
+destinazione e sovrascrive solo se il file di origine è più recente del
+file di destinazione.
+
+
+@{B}Vedere anche@{UB}
+
+    Delete, Rename, MakeDir, MakeLink
+
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE

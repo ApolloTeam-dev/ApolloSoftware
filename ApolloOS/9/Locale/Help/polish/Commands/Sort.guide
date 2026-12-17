@@ -1,0 +1,39 @@
+@DATABASE Sort.guide
+
+@$VER: Sort.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Sort"
+
+@{B}Nazwa@{UB}
+
+    Sort
+
+
+@{B}Skîadnia@{UB}
+
+    FROM/A,TO/A,COLSTART/K,CASE/S,NUMERIC/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+       
+
+@{B}Dziaîanie@{UB}
+
+    Sortuje zawartoôê pliku tekstowego.
+    
+
+@{B}Argumenty@{UB}
+
+    FROM      -- plik, z którego dane sâ odczytywane
+    TO        -- plik, do którego zapisywany jest wynik
+    COLSTART  -- kolumna, od której zaczyna sië porównywanie
+    CASE      -- sortowanie z rozróûnianiem wielkoôci liter. Pozycje
+                 zaczynajâce sië wielkâ literâ sâ wypisywane jako pierwsze
+    NUMERIC   -- wiersze sâ interpretowane jako liczby
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,57 @@
+@DATABASE RequestString.guide
+
+@$VER: RequestString.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "RequestString"
+
+@{B}Naam@{UB}
+
+    RequestString [STRING] [TEXT] [TITLE] [NOGADS] [WIDTH] [SAFE] [PERSIST]
+                  [ENCRYPT] [COMPARE] [PUBSCREEN]
+
+
+@{B}Syntaxis@{UB}
+
+    STRING, TEXT/K, TITLE/K, NOGADS/S, WIDTH/N, SAFE/S, PERSIST/S,
+    ENCRYPT/S, COMPARE/K, PUBSCREEN/K
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Toont een requester met een tekstgadget voor invoer door de
+    gebruiker.
+
+
+@{B}Invoer@{UB}
+
+    STRING     -- Beginwaarde van de tekstgadget.
+    TEXT       -- Labeltekst.
+    TITLE      -- Titel van de requester. Voegt ook een sleepbalk, een
+                  sluitgadget en een dieptegadget toe.
+    NOGADS     -- Onderdrukt de gadgets als het argument TITLE is
+                  opgegeven.
+    WIDTH      -- Minimale breedte in aantal tekens.
+    SAFE       -- Verbergt de invoer van de gebruiker met "*".
+    PERSIST    -- Intuition is geblokkeerd totdat de requester is
+                  gesloten.
+    ENCRYPT    -- Versleutelt het resultaat voordat het wordt
+                  teruggegeven. Vereist dat een van deze
+                  omgevingsvariabelen is gezet: USER, USERNAME of LOGIN.
+    COMPARE    -- Geeft WARN terug als de ingevoerde string niet gelijk
+                  is aan het argument van COMPARE.
+    PUBSCREEN  -- Opent de requester op het opgegeven publieke scherm.
+
+
+@{B}Bekende fouten@{UB}
+    PERSIST werkt niet altijd.
+    WIDTH is niet geïmplementeerd.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

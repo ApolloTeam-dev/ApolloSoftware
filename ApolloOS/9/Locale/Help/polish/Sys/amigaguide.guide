@@ -1,0 +1,148 @@
+@database amigaguide.guide
+@$VER: amigaguide.guide 1.0 (03.04.2013)
+
+
+@node MAIN
+   1) @{" Przyciski " link HELP_BUTTONS}
+   2) @{" Menu " link HELP_MENUS}
+   3) @{" Klawisze " link HELP_KEYSTROKES}
+   4) @{" Mysz " link HELP_MOUSE}
+   5) @{" Klawisze kursora " link HELP_ARROWS}
+@endnode
+
+
+@node HELP_BUTTONS "Przyciski"
+@{b}Contents@{ub} (Spis treôci)
+Pokazuje dokument ze spisem treôci bieûâcej bazy danych.
+
+@{b}Index@{ub} (Indeks)
+Pokazuje dokument z indeksem bieûâcej bazy danych.
+
+@{b}Help@{ub} (Pomoc)
+Pokazuje dokument pomocy bieûâcej bazy danych. Jeôli baza danych
+nie ma wîasnego dokumentu pomocy, wyôwietlana jest globalna baza pomocy.
+
+@{b}Retrace@{ub} (Wstecz)
+Wraca do poprzednio wyôwietlanego dokumentu.
+
+@{b}Browse@{ub} (Przeglâdaj)
+Przechodzi kolejno przez dokumenty w takiej kolejnoôci, w jakiej sâ
+umieszczone w bazie danych.
+@endnode
+
+
+@node HELP_MENUS "Menu"
+@{b}Projekt@{ub}
+
+ Otwórz
+ Otwiera okno zapytania wyboru pliku.
+
+ Zapisz jako
+ Zapisuje bieûâcy obiekt do pliku.
+
+ Drukuj
+ Drukuje bieûâcy dokument.
+
+ O programie
+ Pokazuje informacje o bieûâcym dokumencie.
+
+ Skoïcz
+ Koïczy dziaîanie programu.
+
+@{b}Edycja@{ub}
+
+ Zaznacz
+ Zaznacza blok tekstu, który ma zostaê zapisany w schowku.
+
+ Skopiuj
+ Kopiuje bieûâcy dokument do schowka.
+
+ Zaznacz wszystko
+ Zaznacza wszystkie wiersze bieûâcego dokumentu.
+
+ Usuï zaznaczenie
+ Anuluje bieûâce zaznaczenie.
+
+@{b}Okno@{ub}
+
+ Minimalizuj
+ Zmniejsza okno do najmniejszego moûliwego rozmiaru.
+
+ Normalny
+ Dopasowuje rozmiar okna do bieûâcej zawartoôci.
+
+ Maksymalizuj
+ Powiëksza okno do najwiëkszego moûliwego rozmiaru.
+
+@{b}Ustawienia@{ub}
+
+ Zapisz jako domyôlne
+ Zapisuje bieûâce poîoûenie okna.
+
+@endnode
+
+
+@node HELP_KEYSTROKES "Klawisze"
+@{b}HELP@{ub}
+Pokazuje ten dokument.
+
+@{b}ESC@{ub}
+Zamyka bieûâce okno.
+
+@{b}Backspace@{ub}
+Przewija o jednâ stronë wstecz.
+
+@{b}Space@{ub} (Spacja)
+Przewija o jednâ stronë do przodu.
+
+@{b}>@{ub}
+Przechodzi na koniec bieûâcego dokumentu.
+
+@{b}<@{ub}
+Przechodzi na poczâtek bieûâcego dokumentu.
+@endnode
+
+
+@node HELP_ARROWS "Klawisze kursora"
+@{b}Up@{ub} (strzaîka w górë)
+Przewija dokument w górë.
+
+@{b}Down@{ub} (strzaîka w dóî)
+Przewija dokument w dóî.
+
+@{b}Shift-Up@{ub}
+Przewija dokument o jednâ stronë w górë.
+
+@{b}Shift-Down@{ub}
+Przewija dokument o jednâ stronë w dóî.
+
+@{b}Alt-Up@{ub}
+Przechodzi na poczâtek dokumentu.
+
+@{b}Alt-Down@{ub}
+Przechodzi na koniec dokumentu.
+
+@{b}Left@{ub} (strzaîka w lewo)
+Przewija dokument w lewo.
+
+@{b}Right@{ub} (strzaîka w prawo)
+Przewija dokument w prawo.
+
+@{b}Shift-Left@{ub}
+Przewija dokument w lewo o szerokoôê okna.
+
+@{b}Shift-Right@{ub}
+Przewija dokument w prawo o szerokoôê okna.
+
+@{b}Alt-Left@{ub}
+Przechodzi do lewej krawëdzi dokumentu.
+
+@{b}Alt-Right@{ub}
+Przechodzi do prawej krawëdzi dokumentu.
+@endnode
+
+
+@node HELP_MOUSE "Mysz"
+@{b}Lewy przycisk myszy@{ub}
+Aktywuje element znajdujâcy sië pod wskaúnikiem myszy.
+@endnode

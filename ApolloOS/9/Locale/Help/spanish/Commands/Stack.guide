@@ -1,0 +1,31 @@
+@DATABASE Stack.guide
+
+@$VER: Stack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Stack"
+
+@{B}Nombre@{UB}
+    Stack
+
+
+@{B}Formato@{UB}
+    Stack [[SIZE] (tamaño de pila)]
+
+
+@{B}Sinopsis@{UB}
+    SIZE/N
+
+
+@{B}Ubicación@{UB}
+    C:
+
+
+@{B}Función@{UB}
+    Stack fija el tamaño de pila predeterminado del Shell actual. Es el
+    tamaño de pila de los comandos que se ejecutan desde el Shell. Si se
+    usa Stack sin argumentos, se muestra el tamaño de pila actual.
+
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE

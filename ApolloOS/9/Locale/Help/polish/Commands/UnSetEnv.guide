@@ -1,0 +1,68 @@
+@DATABASE UnSetEnv.guide
+
+@$VER: UnSetEnv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "UnSetEnv"
+
+@{B}Nazwa@{UB}
+
+    UnSetEnv
+
+
+@{B}Skîadnia@{UB}
+
+    NAME,SAVE/S
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Usuwa zmiennâ globalnâ z poziomu bieûâcego Shella. Zmienne te sâ
+    dostëpne dla kaûdego programu, uruchomionego w dowolnym momencie.
+
+    Zmienne te zwykle nie sâ zapisywane w katalogu ENVARC:, dlatego
+    programy mogâ z nich korzystaê tylko podczas bieûâcej pracy systemu
+    operacyjnego. Jeôli zmiennâ ustawiono z argumentem SAVE, jest ona
+    zapisana równieû w ENVARC: i moûna jâ tam usunâê poleceniem UnSetEnv
+    z argumentem SAVE.
+
+    Jeôli nie podano ûadnego parametru, wyôwietlana jest bieûâca lista
+    zmiennych globalnych.
+
+
+@{B}Argumenty@{UB}
+
+    NAME    - Nazwa usuwanej zmiennej globalnej.
+
+    SAVE    - Usuwa zmiennâ równieû z ENVARC:
+
+
+@{B}Wynik@{UB}
+
+    Standardowe kody bîëdów DOS.
+
+
+@{B}Przykîad@{UB}
+
+    UnSetEnv EDITOR SAVE
+
+        Kaûdy program, który odczytuje zmiennâ "EDITOR" (np. More
+        i MultiView), moûe poznaê nazwë edytora tekstu, którego
+        uûytkownik chce uûywaê, sprawdzajâc zawartoôê tej zmiennej.
+        To polecenie usuwa të zmiennâ w pamiëci RAM (w ENV:) _oraz_
+        w ENVARC: (o ile byîa tam juû ustawiona, na przykîad przez
+        uûycie argumentu SAVE polecenia SetEnv).
+
+
+@{B}Zobacz takûe@{UB}
+
+    GetEnv, SetEnv
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

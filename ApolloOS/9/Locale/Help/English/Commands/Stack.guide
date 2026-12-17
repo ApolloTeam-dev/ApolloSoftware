@@ -1,0 +1,32 @@
+@DATABASE Stack.guide
+
+@$VER: Stack.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER rom/shellcommands/Stack.c
+
+@NODE MAIN "Stack"
+
+@{B}Name@{UB}
+    Stack
+
+
+@{B}Format@{UB}
+    Stack [[SIZE] (stack size)]
+
+
+@{B}Synopsis@{UB}
+    SIZE/N
+
+
+@{B}Location@{UB}
+    C:
+
+
+@{B}Function@{UB}
+    Stack sets the default stack size of the current Shell. This is the
+    stack size of the commands run from the Shell. If you use Stack
+    without arguments, the current stack size will be written out.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

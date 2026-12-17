@@ -1,0 +1,29 @@
+@DATABASE CheckMem.guide
+
+@$VER: CheckMem.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "CheckMem"
+
+@{B}Naam@{UB}
+
+    CheckMem
+
+
+@{B}Syntaxis@{UB}
+
+    (N/A)
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Start een geheugencontrole.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,33 @@
+@DATABASE NoCapsLock.guide
+
+@$VER: NoCapsLock.guide 1.0 (24.11.2026)
+
+@NODE MAIN "NoCapsLock"
+
+@{B}Nome@{UB}
+
+    NoCapsLock
+
+
+@{B}Sinopse@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Localização@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Função@{UB}
+
+    Desactiva a tecla CAPS LOCK.
+
+
+@{B}Entradas@{UB}
+
+    CX_PRIORITY  --  A prioridade da commodity
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

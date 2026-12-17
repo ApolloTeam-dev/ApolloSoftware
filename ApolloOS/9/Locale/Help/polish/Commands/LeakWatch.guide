@@ -1,0 +1,33 @@
+@DATABASE LeakWatch.guide
+
+@$VER: LeakWatch.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "LeakWatch"
+
+@{B}Nazwa@{UB}
+
+    LeakWatch
+
+
+@{B}Skîadnia@{UB}
+
+    (N/A)
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Dziaîa podobnie jak wykonanie avail flush przed i po uruchomieniu
+    programu w celu wykrycia wycieków pamiëci, z tâ róûnicâ, ûe ten
+    program próbuje wykryê znacznie wiëcej wycieków.
+
+    Naciônij CTRL-f, gdy chcesz sprawdziê, czy wystâpiî wyciek.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

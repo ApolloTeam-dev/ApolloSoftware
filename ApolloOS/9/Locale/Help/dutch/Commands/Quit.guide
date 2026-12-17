@@ -1,0 +1,40 @@
+@DATABASE Quit.guide
+
+@$VER: Quit.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Quit"
+
+@{B}Naam@{UB}
+
+    Quit
+
+
+@{B}Syntaxis@{UB}
+
+    RC/N
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Beëindigt een script met de opgegeven returncode. Het is aan te raden
+    de standaard returncodes 5, 10 en 20 te gebruiken.
+
+
+@{B}Invoer@{UB}
+
+    RC   --  de returncode. Standaard 0.
+
+
+@{B}Opmerkingen@{UB}
+    Als dit commando wordt aangeroepen in een script dat vanuit een ander
+    script wordt uitgevoerd, stopt de hele reeks geneste scripts.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

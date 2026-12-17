@@ -1,0 +1,65 @@
+@DATABASE Setenv.guide
+
+@$VER: Setenv.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Setenv"
+
+@{B}Naam@{UB}
+
+    Setenv
+
+
+@{B}Syntaxis@{UB}
+
+    NAME,SAVE/S,STRING/F
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Zet vanuit de huidige Shell een globale variabele. Deze variabelen
+    zijn op elk moment toegankelijk voor elk programma dat draait.
+
+    Deze variabelen worden gewoonlijk niet in de directory ENVARC:
+    opgeslagen en kunnen dus alleen door programma's worden gebruikt
+    zolang het besturingssysteem draait. Met het argument SAVE wordt de
+    variabele ook in ENVARC: opgeslagen.
+
+    Als er geen parameters zijn opgegeven, wordt de huidige lijst van
+    globale variabelen getoond.
+
+
+@{B}Invoer@{UB}
+
+    NAME    - De naam van de in te stellen globale variabele.
+
+    SAVE    - Slaat de variabele ook in ENVARC: op.
+
+    STRING  - De waarde van de globale variabele NAME.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-foutcodes.
+
+
+@{B}Voorbeeld@{UB}
+
+    Setenv EDITOR Ed
+
+        Elk programma dat de variabele "EDITOR" leest, kan aan de inhoud
+        ervan zien welke teksteditor de gebruiker wil gebruiken.
+
+
+@{B}Zie ook@{UB}
+
+    Getenv, Unsetenv
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

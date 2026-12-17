@@ -1,0 +1,54 @@
+@DATABASE Reboot.guide
+
+@$VER: Reboot.guide 1.0 (16.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/C/Reboot/Reboot.s
+
+@NODE MAIN "Reboot"
+
+@{B}Name@{UB}
+
+    Reboot
+
+
+@{B}Synopsis@{UB}
+
+    COLD/S
+
+
+@{B}Location@{UB}
+
+    C:
+
+
+@{B}Function@{UB}
+
+    Restarts the machine at once with exec ColdReboot(). It works
+    on every ROM (ApolloOS, AmigaOS, Coffin).
+
+
+@{B}Inputs@{UB}
+
+    COLD -- accepted for older scripts; every reboot is a cold reboot.
+
+
+@{B}Result@{UB}
+
+    Does not return. 20 when exec.library is older than V36.
+
+
+@{B}Notes@{UB}
+
+    Any programs and data in memory are lost and all disk activity
+    stops. Make sure no disk is being written to.
+
+    Reboot ? shows the template and does not reboot.
+
+
+@{B}See also@{UB}
+
+    Shutdown
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

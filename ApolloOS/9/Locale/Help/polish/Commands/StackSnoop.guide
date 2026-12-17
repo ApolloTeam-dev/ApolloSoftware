@@ -1,0 +1,29 @@
+@DATABASE StackSnoop.guide
+
+@$VER: StackSnoop.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "StackSnoop"
+
+@{B}Nazwa@{UB}
+
+    StackSnoop
+
+
+@{B}Skîadnia@{UB}
+
+    (N/A)
+
+
+@{B}Poîoûenie@{UB}
+
+    C:
+
+
+@{B}Dziaîanie@{UB}
+
+    Wypisuje listë zadaï wraz z wykorzystaniem ich stosu.
+
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE

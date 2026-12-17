@@ -1,0 +1,46 @@
+@DATABASE AltKeyQ.guide
+
+@$VER: AltKeyQ.guide 1.0 (24.11.2026)
+
+@NODE MAIN "AltKeyQ"
+
+@{B}Naam@{UB}
+
+    AltKeyQ
+
+
+@{B}Syntaxis@{UB}
+
+    CX_PRIORITY/N/K
+
+
+@{B}Locatie@{UB}
+
+    SYS:System/Commodities
+
+
+@{B}Functie@{UB}
+
+    Voer tekens in door de ALT-toets in te drukken en het ANSI-nummer
+    van het teken te typen. Het is een kloon van een Commodity die u
+    onder dezelfde naam op Aminet kunt vinden.
+
+
+@{B}Invoer@{UB}
+
+    CX_PRIORITY  --  De prioriteit van de Commodity
+
+
+@{B}Voorbeeld@{UB}
+
+    <Alt> 1 2 0 voegt 'x' in de invoerstroom in.
+
+
+@{B}Bekende fouten@{UB}
+
+    U kunt alleen tekens invoeren die in de toetsenbordindeling van uw
+    toetsenbord zijn gedefinieerd.
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE

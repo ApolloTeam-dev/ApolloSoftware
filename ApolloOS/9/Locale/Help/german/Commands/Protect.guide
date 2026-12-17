@@ -1,0 +1,70 @@
+@DATABASE Protect.guide
+
+@$VER: Protect.guide 1.0 (9.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Protect"
+
+@{B}Name@{UB}
+
+    Protect
+
+
+@{B}Übersicht@{UB}
+
+    FILE/A,FLAGS,ADD/S,SUB/S,ALL/S,QUIET/S
+
+
+@{B}Speicherort@{UB}
+
+    C:
+
+
+@{B}Funktion@{UB}
+
+    Setzt oder löscht Schutzbits einer Datei oder eines Verzeichnisses.
+
+    Protect erlaubt Mustervergleiche und das rekursive Durchsuchen von
+    Verzeichnissen, um viele Dateien/Verzeichnisse auf einmal zu
+    schützen.
+
+
+@{B}Eingaben@{UB}
+
+    FILE   --  Eine Datei, ein Verzeichnis oder ein passendes Muster.
+    FLAGS  --  Eines oder mehrere der folgenden Flags:
+
+                S - Script (Skript)
+                P - Pure (wiedereintrittsfähig)
+                A - Archive (archiviert)
+                R - Read (lesen)
+                W - Write (schreiben)
+                E - Execute (ausführen)
+                D - Delete (löschen)
+
+    ADD    --  Setzt die Bits und erlaubt damit die Aktion.
+    SUB    --  Löscht die Bits und verbietet damit die Aktion.
+    ALL    --  Durchsucht den Datenträger bzw. das Verzeichnis rekursiv.
+    QUIET  --  Unterdrückt jede Ausgabe in der Shell.
+
+
+@{B}Ergebnis@{UB}
+
+    Standard-DOS-Rückgabewerte.
+
+
+@{B}Beispiel@{UB}
+
+    Protect ram: e add all
+
+        Durchläuft den Datenträger ram: rekursiv und setzt das Bit für
+        Ausführbarkeit.
+
+
+@{B}Siehe auch@{UB}
+
+    dos.library/SetProtection()
+
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE
