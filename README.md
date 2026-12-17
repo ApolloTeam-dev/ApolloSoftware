@@ -319,7 +319,7 @@ never by hand, and come as pull requests.
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R1** | - | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
-| Tools | ApolloControl | **2.21** | 2.23-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
+| Tools | ApolloControl | **2.21** | 2.24-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
 | Tools | ApolloExpROM | **1.1** | 1.2-beta | ✓ | ✓ | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Flash Core or ROM |
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
