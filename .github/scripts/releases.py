@@ -1102,7 +1102,8 @@ def create_info(root, avl, warnings):
     Info - for all systems and, in ApolloSoftware-AVL, the Bronze level. A
     warning asks to check it. Returns the "Cat/Name" made."""
     made = []
-    for cat in sorted(c for c in os.listdir(root) if not c.startswith(".") and is_dir(root, c)):
+    for cat in sorted(c for c in os.listdir(root)
+                      if not c.startswith(".") and is_dir(root, c) and c not in OS_TREES):
         for name in sorted(os.listdir(os.path.join(root, cat)), key=str.lower):
             npath = os.path.join(root, cat, name)
             if not os.path.isdir(npath):
