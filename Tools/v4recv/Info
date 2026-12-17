@@ -1,0 +1,4 @@
+; Tools/v4recv - read by ApolloUpdate, see README.md
+MANAGED=No
+MINCORE=
+DESCRIPTION=v4recv: receive game files (Steam or GOG installs) from a PC running v4send, over the network
