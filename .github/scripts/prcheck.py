@@ -13,8 +13,9 @@ push workflow does after the merge, but without making a missing Info file:
 a Pull Request brings its own). Then what only a comparison with the base
 shows:
 
-  errors     generated files edited (README.md, ApolloSoftware.index: the
-             workflow writes them after the merge);
+  errors     generated parts edited (the README table between the
+             releases: markers, ApolloSoftware.index: the workflow writes
+             them after the merge);
              a version folder with a space; a ROM version that is
              not Rx.y-RCz (optionally -beta); a file over 95 MB (GitHub
              takes 100 MB at most)
@@ -23,7 +24,8 @@ shows:
              (Devs/x.device after Devs/Networks/x.device); a new version
              lower than the newest; an existing release changed (normally a
              new version is added instead); a whole Name or its newest
-             release removed; a file over 50 MB; changes in .github
+             release removed; a file over 50 MB; changes in .github;
+             README.md text changed outside the releases table
   ApolloOS   (errors) a released version (ApolloOS and ApolloROM) changed
              or removed; a beta changed in place (withdraw it and make the
              next number); a new version not newer than all before. A
@@ -72,6 +74,17 @@ def tree(root, avl, public=None):
         out[(cat, name)] = {"releases": rels, "info": info, "files": files, "dst": dst,
                             "row": (cat, name, tags, rels, info)}
     return out, names, errors, warnings
+
+
+def readme_table(path):
+    """The generated part of a README (between the releases: markers),
+    None when the file or a marker is missing"""
+    if not os.path.isfile(path):
+        return None
+    text = open(path, encoding="utf-8", errors="replace").read()
+    if R.MARK_START not in text or R.MARK_END not in text:
+        return None
+    return text[text.index(R.MARK_START):text.index(R.MARK_END) + len(R.MARK_END)]
 
 
 def changed_top(base, head):
@@ -246,7 +259,14 @@ def main():
     base, bnames, berr, bwarn = tree(args.base, args.avl)
     changes = []
     for f in changed_top(args.base, args.root):
-        if f in GENERATED:
+        if f == "README.md" and readme_table(os.path.join(args.base, f)) is not None and \
+                readme_table(os.path.join(args.base, f)) == readme_table(os.path.join(args.root, f)):
+            warnings.append(f"{f}: text changed outside the releases table - review it with care")
+        elif f == "README.md":
+            errors.append(f"{f}: the releases table is generated - the workflow writes it after the "
+                          "merge; leave it out of the Pull Request (or bring the branch up to date "
+                          "with the base: the workflow may have rewritten it since)")
+        elif f in GENERATED:
             errors.append(f"{f}: generated - the workflow writes it after the merge; "
                           "leave it out of the Pull Request")
         else:
