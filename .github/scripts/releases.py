@@ -614,7 +614,10 @@ def check_public(root, names, public, errors):
 
 OS_TREE, ROM_TREE = "ApolloOS", "ApolloROM"
 OS_TREES = (OS_TREE, ROM_TREE)
-OS_FIRST_MAJOR = 10
+# 9 during the R10 alpha: the OS update test runs on 9.0.0 (= tag v0.9.46),
+# 9.9.0 (= v0.9.47) and the v9.9.N tags. Back to 10 at v10.0.0-beta.1, when
+# ApolloOS/9 and ApolloROM/9 are removed (Willem, 2026-12-17).
+OS_FIRST_MAJOR = 9
 OS_KEYS = ("MANAGED", "DESCRIPTION", "MINCORE")
 V_MAJOR = re.compile(r"^(\d+)(-beta)?$")
 V_MINOR = re.compile(r"^(\d+)\.(\d+)(-beta)?$")
@@ -944,7 +947,7 @@ def os_selftest():
              ("script", {"ApolloOS/10/10.1/S/User-Startup": "s"}, None, "never changes"),
              ("ApolloUpdate drawer", {"ApolloOS/10/10.1/ApolloUpdate/x": "s"}, None, "only the Readme"),
              ("module too new", {"ApolloROM/10/ROM-Modules": "exec.library 10.1.0\n"}, None, "newer than"),
-             ("major below 10", {"ApolloOS/9/C/Dir": "x"}, None, "start at"),
+             ("major below the floor", {"ApolloOS/8/C/Dir": "x"}, None, "start at"),
              ("patch in major", {"ApolloOS/10/10.0.2/C/Dir": "x"}, None, "in its minor"),
              ("beta in one tree", {"ApolloOS/10/10.1/10.1.1-beta/C/Dir": None,
                                    "ApolloOS/10/10.1/10.1.1/C/Dir": "w"}, None, "a beta in one tree"),
