@@ -29,7 +29,8 @@ shows:
   ApolloOS   (errors) a released version (ApolloOS and ApolloROM) changed
              or removed; a beta changed in place (withdraw it and make the
              next number); a new version not newer than all before. A
-             promotion drops -beta and changes only the ROM's release name
+             promotion drops -beta and is rebuilt without it (make os-promote):
+             the same files and ROM, new bytes
 
 The result is the job summary: the errors and warnings, what the Pull
 Request adds, changes and removes, and the README rows as they will be.
@@ -212,9 +213,10 @@ def os_content(root, versions, t):
 
 def compare_os(base, head, errors, warnings, changes):
     """ApolloOS/ApolloROM: a release never changes or goes; a beta is kept
-    as it is, removed (withdrawn) or promoted (only -beta dropped, the ROM
-    changed only in its release name); a new version is newer than all
-    before."""
+    as it is, removed (withdrawn) or promoted: -beta dropped and the version
+    rebuilt without -beta in its name strings (R10-Dev make os-promote), so
+    the same files (and ROM, if it had one) with new bytes; a new version is
+    newer than all before."""
     bv, be = R.os_scan(base)
     hv, he = R.os_scan(head)
     newest = max(bv) if bv else None
@@ -233,11 +235,15 @@ def compare_os(base, head, errors, warnings, changes):
         elif b:                                     # a beta
             if not h:
                 changes.append(f"withdrawn: ApolloOS **{name}-beta**")
-            elif os_content(base, bv, t) != os_content(head, hv, t):
-                errors.append(f"ApolloOS {name}-beta: a beta never changes in place - withdraw it "
-                              "(remove it) and make the next number")
-            elif not h["beta"]:
-                changes.append(f"promoted: ApolloOS **{name}-beta** to release {name}")
+            elif h["beta"]:
+                if os_content(base, bv, t) != os_content(head, hv, t):
+                    errors.append(f"ApolloOS {name}-beta: a beta never changes in place - withdraw it "
+                                  "(remove it) and make the next number")
+            elif set(os_content(base, bv, t)) != set(os_content(head, hv, t)):
+                errors.append(f"ApolloOS {name}: a promotion keeps the beta's files (and ROM) - "
+                              "only their bytes change in the rebuild without -beta")
+            else:
+                changes.append(f"promoted: ApolloOS **{name}-beta** to release {name} (rebuilt)")
         else:                                       # new
             label = name + ("-beta" if h["beta"] else "")
             changes.append(f"new version: ApolloOS **{label}**"
