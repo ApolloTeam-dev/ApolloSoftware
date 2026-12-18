@@ -327,6 +327,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
 | Tools | ApolloMax | **1.0** | - | ✓ | ✓ | ✓ |  |  | Resize CF-Card to maximum size |
 | Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  |  | CPU Monitoring Widget |
+| Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloUpdate | **0.130** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
@@ -342,5 +343,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-59 items: 45 for ApolloOS-R9.6, 45 for ApolloOS-R10, 55 for AmigaOS, 34 for OtherOS.
+60 items: 45 for ApolloOS-R9.6, 46 for ApolloOS-R10, 55 for AmigaOS, 34 for OtherOS.
 <!-- releases:end -->
