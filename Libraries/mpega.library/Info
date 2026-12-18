@@ -1,0 +1,4 @@
+; Libraries/mpega.library - read by ApolloUpdate, see README.md
+MANAGED=No
+MINCORE=
+DESCRIPTION=MPEG audio decoder library (libmad, 68080)
