@@ -265,7 +265,8 @@ ApolloROM/<the same folders>/  ROM + ROM-Modules, only for a version whose ROM c
 - A version's Readme is its only file in the `ApolloUpdate` drawer:
   `ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt` (and its
   icon); ApolloUpdate puts it on the Workbench. An update never changes
-  S:Startup-Sequence or S:User-Startup: the Readme says what to change.
+  the user's own files S:Startup-Sequence, S:User-Startup and SYS:.backdrop
+  (the left-out icons): the Readme says what to change.
 - The ROM's release name (`AOSV` at $F800A0) is `R<version>`, with
   `-beta` for a beta. `ROM-Modules` lists the ROM's modules in ROM order,
   one `<module> <version>` per line: the version the module last changed
