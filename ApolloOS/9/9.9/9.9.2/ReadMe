@@ -1,19 +1,19 @@
 ApolloOS for the Apollo V4 (68080 + SAGA)
 =========================================
 
-Release R9.9.2-beta: a developer release of ApolloOS R10, ApolloOS
+Release R9.9.2: a developer release of ApolloOS R10, ApolloOS
 rebuilt for the Apollo V4 only. It comes in two forms:
 
-1. ApolloOS-R9.9.2-beta.img (disk image)
+1. ApolloOS-R9.9.2.img (disk image)
    A whole card: RDB with one 4 GB partition DH0:, formatted with SFS
    (the SFS filesystem is stored in the RDB). Write it onto a CF or SD card
    with balenaEtcher, or with dd on a Mac or Linux. Everything on that card
    is replaced.
 
-2. ApolloOS-R9.9.2-beta.lha (archive)
+2. ApolloOS-R9.9.2.lha (archive)
    The same files. Extract it into the root of an empty, formatted
    partition of your V4 (SFS, FFS or FAT), for example:
-       LhA x ApolloOS-R9.9.2-beta.lha DH0:
+       LhA x ApolloOS-R9.9.2.lha DH0:
    Make that partition bootable (Tools/ApolloHDToolBox) and give it a name and boot
    priority of your choice. On first boot the Startup-Sequence sets the
    script bit on the files in S: (an archive does not keep it).
