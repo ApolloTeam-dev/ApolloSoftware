@@ -298,7 +298,7 @@ never by hand, and come as pull requests.
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.47-beta; ApolloOS-R10: -, beta 2.47-beta) | 2.47-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.17-beta; ApolloOS-R10: -, beta 48.17-beta) | 48.17-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
-| Drivers | usbnmi | **-** | 1.0-beta | ✓ | ✓ | ✓ | ✓ |  | USB stack & OSD |
+| Drivers | usbnmi | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ |  | USB stack & OSD |
 | Drivers | v4net.device | **3.2** | - | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
 | Drivers | vampiregfx.card | **1.61** | 2.0-beta |  |  | ✓ | ✓ |  | Picasso 96 RTG Driver |
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
