@@ -625,7 +625,8 @@ V_PATCH = re.compile(r"^(\d+)\.(\d+)\.(\d+)(-beta)?$")
 OS_ROM_SIZE = 1048576
 OS_ROM_NAME = 0x800A0           # "AOSV" then the release name, NUL-terminated
 OS_ROM_SUM = OS_ROM_SIZE - 0x18  # the Kickstart checksum of the main ROM
-OS_NO_SCRIPTS = ("s/startup-sequence", "s/user-startup")
+# the user's own files: only the first version (the full tree) has them
+OS_NO_SCRIPTS = ("s/startup-sequence", "s/user-startup", ".backdrop")
 
 
 def os_ver(t):
@@ -852,7 +853,7 @@ def check_os(root, avl, errors, warnings):
                 if any(JUNK.match(p) for p in parts):
                     errors.append(f"{label}: macOS/Windows metadata")
                 if low in OS_NO_SCRIPTS and t != order[0]:
-                    errors.append(f"{label}: an update never changes S:{parts[-1]} - "
+                    errors.append(f"{label}: an update never changes SYS:{sub} - "
                                   "tell the user in the Readme")
                 if low.startswith("apolloupdate/") and sub not in (readme, readme + ".info"):
                     errors.append(f"{label}: SYS:ApolloUpdate/ holds only the Readme, {readme}")
@@ -945,6 +946,7 @@ def os_selftest():
              ("file in 10.0", {"ApolloOS/10/10.0/C/Ed": "e"}, None, "holds only the patches"),
              ("ROM name", {"ApolloROM/10/ROM": rom("R9.9-RC05")}, None, "release name"),
              ("script", {"ApolloOS/10/10.1/S/User-Startup": "s"}, None, "never changes"),
+             (".backdrop", {"ApolloOS/10/10.1/.backdrop": ":Personal\n"}, None, "never changes"),
              ("ApolloUpdate drawer", {"ApolloOS/10/10.1/ApolloUpdate/x": "s"}, None, "only the Readme"),
              ("module too new", {"ApolloROM/10/ROM-Modules": "exec.library 10.1.0\n"}, None, "newer than"),
              ("major below the floor", {"ApolloOS/8/C/Dir": "x"}, None, "start at"),
