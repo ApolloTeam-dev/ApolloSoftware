@@ -1,0 +1,62 @@
+@DATABASE ApolloHDToolBox.guide
+
+@$VER: ApolloHDToolBox.guide 1.0 (17.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/Tools/ApolloHDToolBox/main.c
+
+@NODE MAIN "ApolloHDToolBox"
+
+@{B}Name@{UB}
+
+    ApolloHDToolBox
+
+
+@{B}Synopsis@{UB}
+
+    LIST/S,TESTDEVICE/K,RESIZE/K,SIZE/K/N,DRIVE/K
+
+
+@{B}Location@{UB}
+
+    SYS:Tools
+
+
+@{B}Function@{UB}
+
+    Shows the drive ports of the Apollo V4 (Fast-IDE-0/1,
+    MoBo-IDE-0/1 on the IceDrake and MantiCore only, SD-Card-0/1),
+    the drive on each, its partition table
+    (RDB or MBR) and its partitions, in one window: pick a drive, see
+    its partitions in the bar, click one to see its fields.
+
+
+@{B}Inputs@{UB}
+
+    LIST       - print every drive and its partitions in the Shell.
+                 Reads only: nothing is written to any drive.
+    TESTDEVICE - <device>/<unit>, e.g. diskimage.device/0: that unit
+                 takes the place of SD-Card-1, to try everything on a
+                 disk image (Shell only).
+    RESIZE     - the device name of a partition (e.g. DH1; on an MBR
+                 drive also its volume name) to resize to SIZE MB
+                 with its data kept, as the window does: SFS, PFS3
+                 and OFS/FFS on RDB, FAT32 and exFAT on MBR. Nothing else changes; any
+                 other filesystem is refused. A mounted volume is
+                 taken offline until the next reboot.
+    SIZE       - the new size in MB, rounded to whole cylinders (MBR:
+                 whole MB).
+    DRIVE      - the port to show first in the window, e.g. SD-Card-0
+                 (with or without the colon). Workbench passes it
+                 when the icon "<SD0: unreadable>" is opened.
+
+
+@{B}Result@{UB}
+
+    Per line: the port, device and unit, the drive's model and size,
+    the table type, the geometry stored in the RDB against the drive's
+    real size (MAX possible when the drive is larger), and per
+    partition its device, volume, start, size and filesystem.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE
