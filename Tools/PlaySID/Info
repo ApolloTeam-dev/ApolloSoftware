@@ -1,0 +1,5 @@
+; Tools/PlaySID - read by ApolloUpdate, see README.md
+OS.3.0=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+MANAGED=No
+MINCORE=
+DESCRIPTION=PlaySID: C64 SID music player (PSID), Workbench, commodity and ARexx. Shareware, full archive
