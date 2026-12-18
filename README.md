@@ -309,6 +309,7 @@ never by hand, and come as pull requests.
 | Libraries | icon.library | **46.4.605** | - | ✓ | ✓ | ✓ |  |  |  |
 | Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
 | Libraries | maggie.library | **4.0** | - | ✓ | ✓ | ✓ | ✓ |  | Maggie 3DFX API library |
+| Libraries | mpega.library | **2.6.3** | - | ✓ | ✓ | ✓ | ✓ |  | MPEG audio decoder library (libmad, 68080) |
 | Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
 | Libraries | ptable.library | **2.0** | - | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
 | Libraries | VampireSupport | **40.50** | 40.51-beta |  |  | ✓ | ✓ |  | Vampire support: V4 chip/fast RAM, FPU |
@@ -345,5 +346,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-61 items: 46 for ApolloOS-R9.6, 47 for ApolloOS-R10, 56 for AmigaOS, 34 for OtherOS.
+62 items: 47 for ApolloOS-R9.6, 48 for ApolloOS-R10, 57 for AmigaOS, 35 for OtherOS.
 <!-- releases:end -->
