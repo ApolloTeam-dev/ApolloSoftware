@@ -1,0 +1,5 @@
+; Tools/ApolloPDF - read by ApolloUpdate, see README.md
+OS.0.1-beta=ApolloOS-R10
+MANAGED=Yes
+MINCORE=
+DESCRIPTION=ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build)
