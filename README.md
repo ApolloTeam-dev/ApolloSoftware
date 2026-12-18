@@ -327,7 +327,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
 | Tools | ApolloMax | **1.0** | - | ✓ | ✓ | ✓ |  |  | Resize CF-Card to maximum size |
 | Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  |  | CPU Monitoring Widget |
-| Tools | ApolloUpdate | **0.129** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
+| Tools | ApolloUpdate | **0.130** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
