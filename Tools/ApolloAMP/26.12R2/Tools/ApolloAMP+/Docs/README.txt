@@ -86,8 +86,9 @@ Playlist window:
 
 Playlist editing:
 Click selects a title (Shift: add to the selection, Ctrl / Alt: add / remove one), double click
-plays it. A click on a selected title unselects all titles, Shift + click only this one. Drag titles with the left mouse button to move them. Hold a button at the bottom of
-the window and release the mouse button on an entry:
+plays it. A click on a selected title unselects all titles, Shift + click only this one. Drag
+titles with the left mouse button to move them. Hold a button at the bottom of the window and
+release the mouse button on an entry:
 - ADD (+):     URL (stream), DIR (a drawer), FILE (files); inserted after the selection
 - REM (-):     MISC (missing files and duplicates), ALL, CROP (all but the selected), SEL
 - SEL (**):    INV, ZERO, ALL
@@ -116,7 +117,12 @@ wheel change the song (playing) or the volume; fire / middle button toggles betw
 The red (1) / yellow (2) light shows the mode; for video use mode 2. VOICE=1 gives spoken
 feedback (narrator.device, not on AROS).
 
-Shell:
+Opening files, Shell and ARexx:
+- Workbench: project icons with ApolloAMP+ as default tool (also several with shift-click)
+- Shell: ApolloAMP+ <file> [<file> ...]; tooltypes are options, with their keyword (VOLUME=128)
+- If ApolloAMP+ is already running, it plays the files (they replace its playlist).
+- ARexx port APOLLOAMP: PLAY [file ...], ADD file ..., STOP, PAUSE, NEXT, PREV, VOLUME [0-255],
+  STATUS, TITLE, QUIT (see "ARexx port" in ApolloAMP+.guide)
 Tranquillity, the audio server of ApolloAMP+, also runs in the shell: Tranquillity ?
 
 Tooltypes:
@@ -204,7 +210,7 @@ Thank you for supporting our work!
 
 RELEASE NOTES
 
-VERSION 26.12 B9 - BETA (RiVA 0.64 R4)
+VERSION 26.12 R2 - UPDATE (RiVA 0.64 R4)
 (all changes since 26.12 R1)
 
 New features:
@@ -220,8 +226,7 @@ Changes:
   program
 
 Fixes:
-- RiVA 0.64 R4: videos start from their project icon again (RiVA as default tool); with B8
-  (RiVA 0.64 R3) this could freeze or crash the Amiga
+- RiVA 0.64 R4: videos start from their project icon again (RiVA as default tool)
 - A start from another directory did not find Tranquillity, RiVA and the skins
 - A message appears when Tranquillity does not start (ApolloAMP+ waited forever)
 - A click on EJECT during the start was only seen later

@@ -23,7 +23,7 @@ More than just audio!
 @{" 05 - Equalizer       " link "ch_eq"} 10 band equalizer and presets
 @{" 06 - Playlists       " link "ch_pl"} Playlist window, cover art, titles
 @{" 07 - Remotes         " link "ch_remote"} Mouse, joystick and joypad
-@{" 08 - Shell           " link "ch_shell"} Tranquillity in the shell
+@{" 08 - Shell           " link "ch_shell"} Shell, Tranquillity, ARexx port
 @{" 09 - Menus           " link "ch_menus"} File, Video, Title and Audio menus
 @{" 10 - Architecture    " link "ch_arch"} Programs, processes, message ports
 @{" 11 - Configuration   " link "ch_config"} Tooltypes and preferences
@@ -777,6 +777,14 @@ durations and controls RiVA.
 
 @{b}COMMAND-LINE INTERFACE@{ub}
 
+ApolloAMP+ plays files given in the shell (songs, drawers, playlists; an
+ApolloAMP+ that is already running plays them):
+
+  ApolloAMP+ <file> [<file> ...]
+
+The @{"tooltypes" link "config_tooltypes"} are options here as well, with their keyword, e.g.
+VOLUME=128.
+
 Tranquillity also runs in the shell (video: only PREVIOUS / NEXT and
 STOP). Help:
 
@@ -1122,6 +1130,7 @@ developers. The diagrams need a wide window.
 @{b}MESSAGE PORTS AT A GLANCE@{ub}
 
   "ApolloAMPIntrepid"      GUI          <- Tranquillity (GUI_NOTIFY_*), RiVA, PlayAir (remote)
+  "APOLLOAMP"              GUI          <- ARexx scripts, see @{"ARexx port" link "shell_arexx"}
   "ApolloAMPTranquillity"  Tranquillity <- GUI (SPK_CMD_*)
   "playair.server"         PlayAir      <- Tranquillity (PLAYAIR_*)
   "RiVARemotePort"         RiVA         <- GUI / Tranquillity (video)
@@ -1307,7 +1316,7 @@ PRIOLO=-1, PRIONO=0, PRIOHI=2.
 
 @{b}VERSION HISTORY@{ub}
 
-@{" 26.12 B9 " link "rel_2612b"} Beta, changes since 26.12 R1 (RiVA 0.64 R4)
+@{" 26.12 R2 " link "rel_2612r2"} Update (RiVA 0.64 R4)
 @{" 26.12 R1 " link "rel_2612"} Update (RiVA 0.64 R2)
 @{" 26.11    " link "rel_2611"} Update
 @{" 26.9 R1  " link "rel_269"} Initial release
@@ -1316,12 +1325,12 @@ PRIOLO=-1, PRIONO=0, PRIOHI=2.
 
 @endnode
 
-@node rel_2612b "Version 26.12 B9"
+@node rel_2612r2 "Version 26.12 R2"
 @toc "rel_history"
 @prev "rel_history"
 @next "rel_2612"
 
-@{b}VERSION 26.12 B9 - BETA (RiVA 0.64 R4)@{ub}
+@{b}VERSION 26.12 R2 - UPDATE (RiVA 0.64 R4)@{ub}
 
 All changes since 26.12 R1.
 
@@ -1343,8 +1352,7 @@ All changes since 26.12 R1.
 @{b}Fixes@{ub}
 
 - RiVA 0.64 R4: videos start from their project icon again (RiVA as
-  default tool); with B8 (RiVA 0.64 R3) this could freeze or crash the
-  Amiga
+  default tool)
 - A start from another directory did not find Tranquillity, RiVA and the
   skins
 - A message appears when Tranquillity does not start (ApolloAMP+ waited
@@ -1362,7 +1370,7 @@ All changes since 26.12 R1.
 
 @node rel_2612 "Version 26.12 R1"
 @toc "rel_history"
-@prev "rel_2612b"
+@prev "rel_2612r2"
 @next "rel_2611"
 
 @{b}VERSION 26.12 R1 - UPDATE (RiVA 0.64 R2)@{ub}

@@ -161,7 +161,7 @@ it. RiVA then uses the tooltypes of its own icon.
 Further options include:
 
 @{b}NOLOGO/S, LOOP/S, SUBTITLES/S, SRTDELTAMS/K/N, AUDIOPRIO/K/N, VIDEOPRIO/K/N,
-ASYNCIO/K/N, START/K/N, VOLUME/K/N, CHANNEL/K/N, NOAUDIO/S, NOVIDEO/S,
+ASYNCPRIO/K/N, START/K/N, VOLUME/K/N, CHANNEL/K/N, NOAUDIO/S, HQAUDIO/S,
 NOB/S, NOP/S, NOSKIP/S, VERBOSE/S, FULLSCREEN/S, AUDIOQUALITY/K/N,
 DEFAULTDIR/K, SRT/K, SRTVPOS/K/N, SRTRGB0/K/N, SRTRGB1/K/N, TRANSPARENT/S,
 MEMORY/K/N, PREBUFFERING/K/N, NOINITSEEK/S, GUIPORT/K, PIPX/N, PIPY/N@{ub}
@@ -211,8 +211,6 @@ not free, the next free channel will be used.
 
 @{b}NOAUDIO/S@{ub}: Only do video decoding (without decoding the audio).
 
-@{b}NOVIDEO/S@{ub}: Only decode audio (without decoding the video).
-
 @{b}NOSKIP/S@{ub}: Force RiVA to play without the possibility to skip frames when the
 decoder can keep the pace. It is NOT recommended to use this options (RiVA
 will stop immediately and display a "decoder panic" in case of a buffer
@@ -229,6 +227,7 @@ correspond to one of the native SAGA resolutions).
 0 = lowest quality (fastest)
 1 = medium quality (fast)
 2 = high quality (slowest, default)
+HQAUDIO/S is the same as AUDIOQUALITY=2.
 
 @{b}DEFAULTDIR/K@{ub}: When no filename is given, the file requester will open this
 drawer to select a video file (can be used, for example, in tooltypes).
@@ -276,7 +275,7 @@ than a second, but in some rare cases no frame is found and the seek can
 take much longer (without returning a valid duration). For videos where this
 happens, the initial seek can be disabled.
 
-@{b}PIPX, PIPY/S@{ub}: Custom position for PIP window.
+@{b}PIPX/N, PIPY/N@{ub}: Custom position for PIP window.
 
 @{" Back to TOC " link "main"}
 
