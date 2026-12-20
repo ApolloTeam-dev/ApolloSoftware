@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ApolloAMPWeb</title>
+<!-- home screen app (Android: manifest; iPhone / iPad: the apple-* tags) -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ApolloAMP">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="player">
+  <canvas id="main" width="275" height="116"></canvas>
+  <canvas id="eq" width="275" height="116" hidden></canvas>
+  <canvas id="playlist" width="275" height="116" hidden></canvas>
+</div>
+<dialog id="dlg"><form method="dialog"><div id="dlg-body"></div><div id="dlg-buttons"></div></form></dialog>
+<div id="preload" hidden></div>
+<script src="layout.js"></script>
+<script src="lang.js"></script>
+<script src="app.js"></script>
+<script src="playlist.js"></script>
+<script src="eq.js"></script>
+<script src="files.js"></script>
+<script src="menu.js"></script>
+<script src="awake.js"></script>
+</body>
+</html>
