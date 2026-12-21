@@ -288,7 +288,7 @@ never by hand, and come as pull requests.
 | Cores | MantiCore-Core | **11350** | 12001-beta | ✓ | ✓ | ✓ | ✓ |  | MantiCore Core |
 | Cores | StandAlone-Core | **11350** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
 | Cores | UniCorn-Core | **12001** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
-| ROM | EXP | **48.02** | 48.20-beta | ✓ | ✓ | ✓ | ✓ | 12500 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
+| ROM | EXP | **48.02** | 48.21-beta | ✓ | ✓ | ✓ | ✓ | 12500 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.4-beta |  |  | ✓ | ✓ |  | vampire.resource |
@@ -297,8 +297,8 @@ never by hand, and come as pull requests.
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
-| Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.48-beta; ApolloOS-R10: -, beta 2.48-beta) | 2.48-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
-| Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.17-beta; ApolloOS-R10: -, beta 48.17-beta) | 48.17-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
+| Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.49-beta; ApolloOS-R10: -, beta 2.49-beta) | 2.49-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
+| Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.18-beta; ApolloOS-R10: -, beta 48.18-beta) | 48.18-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
 | Drivers | usbnmi | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ |  | USB stack & OSD |
 | Drivers | v4net.device | **3.2** | - | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
 | Drivers | vampiregfx.card | **1.61** | 2.0-beta |  |  | ✓ | ✓ |  | Picasso 96 RTG Driver |
@@ -313,7 +313,7 @@ never by hand, and come as pull requests.
 | Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
 | Libraries | ptable.library | **2.0** | - | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
 | Libraries | VampireSupport | **40.50** | 40.51-beta |  |  | ✓ | ✓ |  | Vampire support: V4 chip/fast RAM, FPU |
-| FileSystems | exfat-handler | **1.11** | - |  |  | ✓ | ✓ |  | Ex-FAT Filesystem |
+| FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.13-beta; ApolloOS-R10: -, beta 1.13-beta) | 1.13-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
 | FileSystems | fat95 | **4.0** | 5.1.2-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
@@ -346,5 +346,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-62 items: 47 for ApolloOS-R9.6, 48 for ApolloOS-R10, 57 for AmigaOS, 35 for OtherOS.
+62 items: 48 for ApolloOS-R9.6, 49 for ApolloOS-R10, 57 for AmigaOS, 35 for OtherOS.
 <!-- releases:end -->
