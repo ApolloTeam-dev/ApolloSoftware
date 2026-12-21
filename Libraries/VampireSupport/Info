@@ -1,7 +1,8 @@
 ; Libraries/VampireSupport - read by ApolloUpdate, see README.md
-OS.40.49=AmigaOS,OtherOS
-OS.40.50=AmigaOS,OtherOS
+OS.40.52-beta=AmigaOS,OtherOS
 OS.40.51-beta=AmigaOS,OtherOS
+OS.40.50=AmigaOS,OtherOS
+OS.40.49=AmigaOS,OtherOS
 MANAGED=Yes
-MINCORE=
+MINCORE=12893
 DESCRIPTION=Vampire support: V4 chip/fast RAM, FPU
