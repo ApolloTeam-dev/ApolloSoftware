@@ -1,0 +1,6 @@
+Handler = L:smb2-handler
+StackSize = 40000
+Priority = 5
+GlobVec = -1
+Activate = 0
+Startup = "smb://user:password@server/ApolloVNC VOLUME avnc"

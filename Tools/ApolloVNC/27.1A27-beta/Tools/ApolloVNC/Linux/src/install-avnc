@@ -1,0 +1,334 @@
+#!/bin/bash
+
+# this file goes into the ApolloVNCServer folder 
+# => aka "Linux" folder in release
+
+function show_title () {
+    echo "******************************"
+    echo ">>> $1"
+    echo "******************************"
+}
+show_title "ApolloVNC installer"
+echo
+echo "DISCLAIMER"
+echo
+echo "This script will install all the packages needed to run"
+echo "ApolloVNCServer on your actual system and configure various"
+echo "components (SAMBA, X11VNC etc.) to make everything work"
+echo "out-of-the-box. (It does not upgrade the rest of your system.)"
+echo
+echo "If you are not ok with this, hit CTRL-C now (or close this"
+echo "terminal)."
+echo
+echo "By running this script (and replying 'yes' to the corresponding"
+echo "items, you ACCEPT that I am NOT responsible for any damage that"
+echo "this script or ApolloVNC may cause in your actual system."
+echo
+echo "This script has been tested on:"
+echo "- Debian MATE (version 13 'trixie')"
+echo "- Ubuntu MATE (version 24.04.4 LTS and normal MATE edition)"
+echo
+# sudo: Debian (with a root password) doesn't give it to the first user.
+# An entry for the user in /etc/sudoers.d works at once - unlike the group
+# "sudo", which needs a new login.
+function may_use_sudo () {
+    command -v sudo > /dev/null || return 1
+    [ "$(id -u)" == "0" ] && return 0
+    # the groups of this session (a group added later isn't active yet)
+    id -nG | tr ' ' '\n' | grep -qxE 'sudo|admin|wheel' && return 0
+    [ -e "$sudoers_file" ] && return 0
+    sudo -n true 2> /dev/null
+}
+
+function add_sudoers_entry () {
+    # runs as root. The file is checked before it goes live (sudo ignores
+    # names with a dot): a broken one would block sudo completely.
+    su -s /bin/sh - root -c "entry='$(id -un) ALL=(ALL:ALL) ALL'; target='$sudoers_file'"'
+        if ! command -v visudo > /dev/null
+        then
+            echo "Install the sudo package ..."
+            apt-get update
+            apt-get install -y sudo || exit 1
+        fi
+        tmp=$(mktemp "$(dirname "$target")/.apollovnc.XXXXXX") || exit 1
+        trap "rm -f \"$tmp\"" EXIT
+        printf "%s\n" "# added by install-avnc (ApolloVNC)" "$entry" > "$tmp" &&
+        chmod 0440 "$tmp" &&
+        visudo -cf "$tmp" > /dev/null &&
+        mv "$tmp" "$target"'
+}
+
+sudoers_file="/etc/sudoers.d/apollovnc-$(id -u)"
+if ! may_use_sudo
+then
+    echo
+    echo "The user $(id -un) doesn't seem to have sudo rights (normal on Debian),"
+    echo "but this script needs them. It can add them now (no logout needed):"
+    echo "$(id -un) may then run ALL commands as root with sudo, permanently"
+    echo "(to undo it, delete $sudoers_file as root)."
+    read -r -p "Add the sudo rights? [y/n] " add_sudo
+    if [[ "$add_sudo" == [yY]* ]]
+    then
+        echo "Please enter the password of ROOT (not your own one):"
+        if add_sudoers_entry
+        then
+            echo "DONE - $(id -un) can use sudo now."
+        else
+            echo "The sudo rights could NOT be added (wrong root password, or root has none?)."
+        fi
+    fi
+fi
+
+# check it before anything is changed. This script is started with
+# ". install-avnc": "return" stops it, "exit" would close the terminal
+echo
+echo "From now on sudo asks for YOUR OWN login password (user $(id -un))."
+if ! sudo -v
+then
+    echo "$(id -un) can't use sudo: installation stopped, nothing was installed."
+    echo "Run install-avnc again, or ask the administrator of this PC for sudo rights."
+    return 1 2> /dev/null || exit 1
+fi
+
+echo "Where do you want to (re)install ApolloVNCServer?"
+echo "[h] In the HOME directory (recommended)"
+echo "[c] In the CURRENT directory (alternative)"
+read where
+
+launcher="$HOME/Desktop/ApolloVNCStart.desktop"
+launcherstop="$HOME/Desktop/ApolloVNCStop.desktop"
+woelauncher="$HOME/Desktop/ApolloWoE.desktop"
+
+if [[ "$where" == "c" ]]
+then
+    echo "Use CURRENT directory ..."
+else
+    echo "Install ApolloVNCServer to HOME directory ..."
+    # a reinstall only replaces the files of ApolloVNC: everything else in
+    # the folder stays (e.g. ApolloCrossDev, old versions, logs).
+    # --remove-destination: a running avs can't be overwritten ("Text file
+    # busy"), but replaced (it keeps running until it is restarted)
+    if [ -d "$HOME/ApolloVNCServer" ]
+    then
+        echo "Update the existing installation in $HOME/ApolloVNCServer"
+        echo "(other files in it are kept; restart a running ApolloVNCServer afterwards) ..."
+    fi
+    mkdir -p "$HOME/ApolloVNCServer"
+    if [ "$(cd "$HOME/ApolloVNCServer" && pwd -P)" != "$(pwd -P)" ]
+    then
+        cp -r --remove-destination ./* "$HOME/ApolloVNCServer"
+    fi
+    echo "Change to $HOME/ApolloVNCServer ..."
+    cd "$HOME/ApolloVNCServer"
+fi 
+
+echo "Save PWD"
+mkdir -p $HOME/.avnc
+echo "$PWD" > $HOME/.avnc/install_pwd
+
+# allowlist for PROGRAM=name (ApolloVNCClient): avs only starts programs listed here
+# (kept outside of ~/.avnc and ~/ApolloVNCServer so that a reinstall keeps it)
+if [ ! -f "$HOME/.config/ApolloVNC/programs" ]
+then
+    echo "Create allowlist for PROGRAM=name: ~/.config/ApolloVNC/programs"
+    mkdir -p "$HOME/.config/ApolloVNC"
+    cat > "$HOME/.config/ApolloVNC/programs" << 'EOF'
+# ApolloVNCServer: programs that ApolloVNCClient may start with PROGRAM=name
+#
+# One command line per line. PROGRAM=name must match a line exactly,
+# anything else is refused. Lines starting with # are ignored.
+# The line is run by the shell in the background (no & needed).
+#
+# Examples:
+# firefox
+# xterm
+# mousepad
+EOF
+fi
+
+echo "Update the package lists"
+sudo apt-get update
+
+echo "Install needed packages"
+sudo apt-get install samba lhasa unzip xclip libx11-dev xclip x11vnc cifs-utils caja-share ffmpeg
+
+echo "Make exes and scripts executable..."
+chmod 755 avs ApolloVNCServer avs_stop.sh e4v WoE.sh ./tools/yt-dlp
+
+# one password for x11vnc (VNC) and Samba: x11vnc uses at most 8 characters,
+# and the Amiga's mount file can't hold spaces, quotes, @, / or :
+echo
+echo "Choose the password for ApolloVNC: it is used for x11vnc (VNC) and for"
+echo "the Samba share. 1 to 8 characters (x11vnc does not support longer"
+echo "passwords), no spaces, quotes, @, / or :"
+while true
+do
+    read -r -s -p "ApolloVNC password: " avnc_pw; echo
+    if [ ${#avnc_pw} -lt 1 ] || [ ${#avnc_pw} -gt 8 ]
+    then
+        echo "Please use 1 to 8 characters (x11vnc does not support more)."
+        continue
+    fi
+    case "$avnc_pw" in
+        *[[:space:]\"\'@/:]*) echo "Please don't use spaces, quotes, @, / or :"; continue ;;
+    esac
+    read -r -s -p "The same password again: " avnc_pw2; echo
+    [ "$avnc_pw" == "$avnc_pw2" ] && break
+    echo "The two passwords differ - please try again."
+done
+unset avnc_pw2
+echo "Store the password for x11vnc (~/.vnc/passwd) ..."
+printf '%s\n' "$avnc_pw" | ./avs storepasswd
+
+echo "Adding SAMBA entry to /etc/samba/smb.conf"
+echo "Check if backup exists"
+if [ -f "$HOME/smb.conf.bak" ]; then
+    echo "Backup for /etc/samba/smb.conf already done!"
+else
+    sudo cp /etc/samba/smb.conf "$HOME/smb.conf.bak"
+    echo "Backup of /etc/samba/smb.conf written to $HOME/smb.conf.bak"
+fi
+echo "Add a new share ApolloVNC ..."
+# from the CURRENT smb.conf (not from the backup: later changes would be
+# lost). Only the section [ApolloVNC] of an earlier installation is replaced
+smb_new=$(mktemp)
+if awk '/^[ \t]*\[/ { skip = (tolower($0) ~ /^[ \t]*\[[ \t]*apollovnc[ \t]*\]/) } !skip' /etc/samba/smb.conf > "$smb_new" &&
+cat >> "$smb_new" << EOF && testparm -s "$smb_new" > /dev/null 2>&1 && sudo cp "$smb_new" /etc/samba/smb.conf
+[ApolloVNC]
+    comment = Share the Magic of ApolloVNC ;-)
+    path = $HOME
+    read only = no
+    browsable = yes
+    guest ok = no
+    valid users = $USER
+    create mask = 0775
+EOF
+then
+    echo "Share ApolloVNC written to /etc/samba/smb.conf (other settings are kept)."
+else
+    echo "ERROR: the share could NOT be added, /etc/samba/smb.conf was not changed."
+    echo "Check that file (command: testparm), then run install-avnc again."
+fi
+rm -f "$smb_new"
+unset smb_new
+
+echo "Set the same password for SAMBA (user $USER) ..."
+printf '%s\n%s\n' "$avnc_pw" "$avnc_pw" | sudo smbpasswd -s -a "$USER"
+unset avnc_pw
+
+echo "Restart SAMBA demon..."
+sudo service smbd restart
+
+if command -v ufw >/dev/null 2>&1 || [ -x /usr/sbin/ufw ]
+then
+    echo "Update firewall rules for SAMBA and ApolloVNC (5555: server and Scan, 5900: x11vnc)."
+    sudo ufw allow samba
+    sudo ufw allow 5555
+    sudo ufw allow 5900/tcp
+else
+    echo "No ufw firewall installed: no rules needed. (Another firewall: open SAMBA,"
+    echo "TCP and UDP 5555 and TCP 5900.)"
+fi
+
+echo "Update yt-dlp ..."
+cd tools
+./yt-dlp -U
+cd ..
+
+echo "Create desktop launcher (icons) ..."
+avspath=$(cat $HOME/.avnc/install_pwd)
+myip=$(ip a | grep -Eo 'inet (addr:)?([0-9]*\.){3}[0-9]*' | grep -Eo '([0-9]*\.){3}[0-9]*' | grep -v '127.0.0.1')
+myipabc=$(echo "$myip" | grep -Eo '([0-9]*\.){2}[0-9]*' | grep -Eo '([0-9]*\.){2}[0-9]*')
+myipabcr="$myipabc.0-255"
+
+# install launchers
+cat > "$launcher" <<EOF 
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=true
+Name=ApolloVNCStart
+Icon=$avspath/icons/ApolloVNCServerStart.png
+Exec=$avspath/avs pw 
+EOF
+
+cat > "$launcherstop" <<EOF 
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=true
+Name=ApolloVNCStop
+Icon=$avspath/icons/ApolloVNCServerStop.png
+Exec=$avspath/avs_stop.sh
+EOF
+
+# start ApolloVNCServer at login (MATE: ~/.config/autostart)
+autostart="$HOME/.config/autostart/ApolloVNCServer.desktop"
+# an autostart entry of its own (e.g. made in Startup Applications) is kept:
+# two of them would start two servers
+avnc_other=$(grep -l -E '^Exec=.*/avs( |$)' "$HOME"/.config/autostart/*.desktop 2>/dev/null | grep -v '/ApolloVNCServer\.desktop$')
+echo
+if [ -n "$avnc_other" ]
+then
+    echo "ApolloVNCServer already starts at login:"
+    echo "$avnc_other"
+    echo "(kept as it is - change it in Startup Applications if needed)"
+    avnc_auto=keep
+else
+    echo "Start ApolloVNCServer automatically when you log in (y/n)?"
+    read avnc_auto
+fi
+if [[ "$avnc_auto" == "keep" ]]
+then
+    :
+elif [[ "$avnc_auto" == "y" || "$avnc_auto" == "Y" ]]
+then
+    mkdir -p "$HOME/.config/autostart"
+    cat > "$autostart" <<EOF
+[Desktop Entry]
+Type=Application
+Name=ApolloVNCServer
+Comment=ApolloVNC server for the Vampire (created by install-avnc)
+Icon=$avspath/icons/ApolloVNCServerStart.png
+Exec=mate-terminal --title=ApolloVNCServer -x $avspath/avs pw
+X-MATE-Autostart-Delay=5
+X-GNOME-Autostart-enabled=true
+EOF
+    echo "Autostart entry written: $autostart"
+    echo "(remove it in Startup Applications or delete the file to stop it)"
+elif [ -f "$autostart" ]
+then
+    rm -f "$autostart"
+    echo "Autostart entry removed."
+fi
+unset avnc_auto avnc_other
+
+# install WoE
+echo "Launch WoE script ..."
+./WoE.sh install
+
+cat > "$woelauncher" <<EOF 
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=true
+Name=ApolloWoE
+Icon=$avspath/icons/wifi_red.png
+Exec=$avspath/WoE.sh start
+EOF
+
+echo
+echo "Information for the Vampire (ApolloVNCConnect finds this PC with \"Scan\"):"
+echo
+echo "Server-IP:"
+# hostname -I
+echo "$myip"
+echo "Username (Samba): $USER (your Linux user name)"
+echo "Password: the ApolloVNC password you chose above (not shown)"
+echo "(\"Create\" in ApolloVNCConnect needs both, for the Amiga drive)"
+echo
+echo "=> Now start ApolloVNCServer (the ApolloVNCStart icon on this PC),"
+echo "   then ApolloVNCConnect on the Vampire: Scan, Use, Create, password, Save."
+echo
+
+echo "Installation finished - Enjoy ApolloVNC on your Vampire!"

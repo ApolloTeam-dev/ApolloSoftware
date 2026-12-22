@@ -1,0 +1,170 @@
+#!/bin/bash
+
+# arguments: 
+# (1) url = raw url from browser (via clipboard)
+# (2) type = extraction type defined in urls.txt
+# (3) quality (resolution) = value 1, 2 or 3 <=> (N)ormal, (M)edium, (H)igh as shown in ApolloVNC title gadget
+# => quality means "conversion quality" (= used by ffmpeg)
+# => if downloaded quality is less, "blowing it up to a higher resolution wont give a better result
+# => bitrate is fix for the moment (can be changed here in the script)
+
+# print arguments for debugging purposes
+echo "url:         $1"
+echo "type:        $2"
+echo "quality:     $3"
+echo "bitrate avg: $4"
+echo "bitrate max: $5"
+
+# more readable vars
+bitrateavg="$4k"
+bitratemax="$5k"
+
+# defines
+# media folder of ApolloVNC (since 27.01 A25; was ~/Downloads): the Amiga
+# finds it as its Videopath, e.g. AVNC:Downloads/ApolloVNC/
+MEDIA="$HOME/Downloads/ApolloVNC"
+mkdir -p "$MEDIA"
+echo "define yt-dlp path ..."
+# set correct path to yt-dlp using original path from installer
+tmppwd=$(cat $HOME/.avnc/install_pwd)
+dltool=$tmppwd/tools/yt-dlp
+echo "dltool: $dltool"
+
+# update yt-dlp
+# (necessary for YT because Google constantly
+# makes adjustements to their website to combat
+# add blockers (..))
+$dltool -U
+ 
+# download with yt-dlp, up to 3 attempts
+# (YouTube refuses some downloads at random with "HTTP Error 403: Forbidden")
+# arguments: the file that must exist afterwards, then the arguments for yt-dlp
+download()
+{
+	local target=$1
+	shift
+	for attempt in 1 2 3; do
+		$dltool "$@" && [ -f "$target" ] && return 0
+		echo "download failed (attempt $attempt of 3)"
+		sleep 2
+	done
+	echo "ERROR: download failed - no video"
+	exit 1
+}
+
+# delete old files
+deleteoldvideo()
+{
+	rm -f $MEDIA/avnctmpdld.webm
+	rm -f $MEDIA/avnctmpdld.mpg
+	rm -f $MEDIA/avnctmpdld.webm.mp4
+	rm -f $MEDIA/avnctmpdld.webm.mkv
+}
+
+deleteoldaudio()
+{
+	rm -f $MEDIA/avnctmpdld.mp3
+}
+
+# ARG 3: quality
+# most videos are in landscape format
+# tiktok uses portrait most of the time
+# atm an url is either exported in landscape or portraint format
+# (even if the same site can have both formats - but variable formats are not implemented atm)
+case $3 in
+	0)
+		landscape_resolution="640:360"
+		portrait_resolution="352:626"
+		type=$2
+		deleteoldvideo
+	;;
+	1)
+		landscape_resolution="720:405"
+		portrait_resolution="384:682"
+		type=$2
+		deleteoldvideo
+	;;
+	2)
+		landscape_resolution="848:480"
+		portrait_resolution="480:848"
+		type=$2
+		deleteoldvideo
+	;;
+	3)
+		echo "only audio"
+		type="onlyaudio"
+		echo "$type"
+		deleteoldaudio
+	;;
+esac
+
+# ARG 2: type
+case $type in
+# classic youtube video (or similar)
+ 	standard) 
+		# standard extraction
+		echo "standard extraction (landscape)"
+		# eliminate everything after & in url (using sed)
+		# => necessary for example for youtube 
+		# (otherwise an entire list of videos would be downloaded)
+  		rawurl=$(printf '%s\n' "$1" | sed 's/&.*$//')
+		# yt-dlp writes avnctmpdld.webm, .webm.mp4 or .webm.mkv (depends on the formats)
+		for attempt in 1 2 3; do
+			$dltool -f 'bestvideo[height<=480]+bestaudio/best[height<=480]/bestvideo[ext=mp4]' -o $MEDIA/avnctmpdld.webm -- "$rawurl"
+			srcfile=''
+			for f in avnctmpdld.webm avnctmpdld.webm.mp4 avnctmpdld.webm.mkv; do
+				[ -f $MEDIA/$f ] && srcfile=$f
+			done
+			[ -n "$srcfile" ] && break
+			echo "download failed (attempt $attempt of 3)"
+			sleep 2
+		done
+		if [ -z "$srcfile" ]; then
+			echo "ERROR: download failed - no video"
+			exit 1
+		fi
+		echo "source file: $srcfile"
+
+		# check if reencoding is necessary
+		# => RiVA can't play videos >30 fps
+		# (because decoding time is too short in this case)
+		fps=$(ffmpeg -i $MEDIA/$srcfile 2>&1 | sed -n "s/.*, \(.*\) fp.*/\1/p" | head -1)
+		# integer part only (e.g. 29.97 => 29); empty or odd => 0
+		fps=${fps%%.*}
+		[[ "$fps" =~ ^[0-9]+$ ]] || fps=0
+		echo "detected framerate: $fps"
+		if [ "$fps" -gt 30 ]; then
+  			echo "fps > 30 => reencode"
+			if [ "$fps" -gt 59 ]; then
+  				reencodefps="-r 30"
+			elif [[ $fps == "50" ]] then
+  				reencodefps="-r 25"
+			else
+  				reencodefps="-r 25"
+			fi
+			echo "reencode: $reencodefps"
+		else
+			reencodefps=""
+			echo "no reencoding"
+		fi
+	
+		# convert to mpeg1 via ffmpeg
+		echo "ffmpeg command:"
+		echo "ffmpeg -i $MEDIA/$srcfile -vcodec mpeg1video -filter:v scale=$landscape_resolution $reencodefps -b:v 2500k -maxrate:v 3000k -bf 3 -ar 44100 -ac 2 -acodec mp2 -b:a 128k $MEDIA/avnctmpdld.mpg"
+		ffmpeg -i $MEDIA/$srcfile -vcodec mpeg1video -filter:v scale=$landscape_resolution $reencodefps -b:v $bitrateavg -maxrate:v $bitratemax -bf 3 -ar 44100 -ac 2 -acodec mp2 -b:a 128k $MEDIA/avnctmpdld.mpg
+	;;
+
+	# tiktok
+	tiktok)
+		echo "extract tiktok (landscape)"
+		download $MEDIA/avnctmpdld.webm -o $MEDIA/avnctmpdld.webm -- "$1"
+		ffmpeg -i $MEDIA/avnctmpdld.webm -vcodec mpeg1video -filter:v scale=$portrait_resolution -b:v $bitrateavg -maxrate:v $bitratemax -bf 3 -ar 44100 -ac 2 -acodec mp2 -b:a 128k $MEDIA/avnctmpdld.mpg 
+	;;
+	onlyaudio)
+		echo "extract only audio"
+		rm -f $MEDIA/avnctmpdld.mp3
+		rawurl=$(printf '%s\n' "$1" | sed 's/&.*$//')
+		download $MEDIA/avnctmpdld.mp3 -x --audio-quality 0 --audio-format mp3 -o $MEDIA/avnctmpdld.mp3 -f bestaudio -- "$rawurl"
+		# touch $MEDIA/avnctmpdld.mpg
+	;;
+esac
