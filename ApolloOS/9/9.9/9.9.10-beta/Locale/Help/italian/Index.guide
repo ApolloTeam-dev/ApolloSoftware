@@ -1,0 +1,150 @@
+@DATABASE Index.guide
+
+@$VER: Index.guide 1.1 (24.11.2026)
+
+@NODE MAIN "Sezioni della guida"
+
+    @{B}Sezione@{TAB}Posizione dei programmi@{UB}
+
+    @{" Commands " LINK "Commands"}@{TAB}C:
+    @{" System " LINK "System"}@{TAB}SYS:System, SYS:Tools e SYS:Utilities
+    @{" Programs " LINK "Programs"}@{TAB}SYS:Tools, SYS:Tools/ApolloAMP+/Docs, SYS:Tools/DOpusUltimate, SYS:Tools/iGame.Demos, SYS:Tools/iGame.Games
+@ENDNODE
+
+@NODE Commands "Commands"
+
+
+@{B}Sezione "Commands"@{UB}
+
+    @{" AROSMonDrvs " LINK "HELP:italian/Commands/AROSMonDrvs.guide/MAIN"}
+    @{" AddBuffers " LINK "HELP:italian/Commands/AddBuffers.guide/MAIN"}
+    @{" AddDataTypes " LINK "HELP:italian/Commands/AddDataTypes.guide/MAIN"}
+    @{" Alias " LINK "HELP:italian/Commands/Alias.guide/MAIN"}
+    @{" Ask " LINK "HELP:italian/Commands/Ask.guide/MAIN"}
+    @{" Assign " LINK "HELP:italian/Commands/Assign.guide/MAIN"}
+    @{" AutoMount " LINK "HELP:italian/Commands/AutoMount.guide/MAIN"}
+    @{" Avail " LINK "HELP:italian/Commands/Avail.guide/MAIN"}
+    @{" Beep " LINK "HELP:italian/Commands/Beep.guide/MAIN"}
+    @{" BindDrivers " LINK "HELP:italian/Commands/BindDrivers.guide/MAIN"}
+    @{" Break " LINK "HELP:italian/Commands/Break.guide/MAIN"}
+    @{" CD " LINK "HELP:italian/Commands/CD.guide/MAIN"}
+    @{" ChangeTaskPri " LINK "HELP:italian/Commands/ChangeTaskPri.guide/MAIN"}
+    @{" CheckMem " LINK "HELP:italian/Commands/CheckMem.guide/MAIN"}
+    @{" Clip " LINK "HELP:italian/Commands/Clip.guide/MAIN"}
+    @{" Conclip " LINK "HELP:italian/Commands/Conclip.guide/MAIN"}
+    @{" Copy " LINK "HELP:italian/Commands/Copy.guide/MAIN"}
+    @{" CopyToPAR " LINK "HELP:italian/Commands/CopyToPAR.guide/MAIN"}
+    @{" Cut " LINK "HELP:italian/Commands/Cut.guide/MAIN"}
+    @{" Date " LINK "HELP:italian/Commands/Date.guide/MAIN"}
+    @{" Debug " LINK "HELP:italian/Commands/Debug.guide/MAIN"}
+    @{" Decoration " LINK "HELP:italian/Commands/Decoration.guide/MAIN"}
+    @{" Delete " LINK "HELP:italian/Commands/Delete.guide/MAIN"}
+    @{" DevList " LINK "HELP:italian/Commands/DevList.guide/MAIN"}
+    @{" Dir " LINK "HELP:italian/Commands/Dir.guide/MAIN"}
+    @{" Diskchange " LINK "HELP:italian/Commands/Diskchange.guide/MAIN"}
+    @{" Echo " LINK "HELP:italian/Commands/Echo.guide/MAIN"}
+    @{" Eject " LINK "HELP:italian/Commands/Eject.guide/MAIN"}
+    @{" Else " LINK "HELP:italian/Commands/Else.guide/MAIN"}
+    @{" EndCLI " LINK "HELP:italian/Commands/EndCLI.guide/MAIN"}
+    @{" EndIf " LINK "HELP:italian/Commands/EndIf.guide/MAIN"}
+    @{" EndShell " LINK "HELP:italian/Commands/EndShell.guide/MAIN"}
+    @{" EndSkip " LINK "HELP:italian/Commands/EndSkip.guide/MAIN"}
+    @{" Eval " LINK "HELP:italian/Commands/Eval.guide/MAIN"}
+    @{" Execute " LINK "HELP:italian/Commands/Execute.guide/MAIN"}
+    @{" FailAt " LINK "HELP:italian/Commands/FailAt.guide/MAIN"}
+    @{" Fault " LINK "HELP:italian/Commands/Fault.guide/MAIN"}
+    @{" Filenote " LINK "HELP:italian/Commands/Filenote.guide/MAIN"}
+    @{" Get " LINK "HELP:italian/Commands/Get.guide/MAIN"}
+    @{" Getenv " LINK "HELP:italian/Commands/Getenv.guide/MAIN"}
+    @{" GfxControl " LINK "HELP:italian/Commands/GfxControl.guide/MAIN"}
+    @{" IconX " LINK "HELP:italian/Commands/IconX.guide/MAIN"}
+    @{" Identify " LINK "HELP:italian/Commands/Identify.guide/MAIN"}
+    @{" If " LINK "HELP:italian/Commands/If.guide/MAIN"}
+    @{" Info " LINK "HELP:italian/Commands/Info.guide/MAIN"}
+    @{" Install " LINK "HELP:italian/Commands/Install.guide/MAIN"}
+    @{" Iprefs " LINK "HELP:italian/Commands/Iprefs.guide/MAIN"}
+    @{" Join " LINK "HELP:italian/Commands/Join.guide/MAIN"}
+    @{" Lab " LINK "HELP:italian/Commands/Lab.guide/MAIN"}
+    @{" LeakWatch " LINK "HELP:italian/Commands/LeakWatch.guide/MAIN"}
+    @{" LibList " LINK "HELP:italian/Commands/LibList.guide/MAIN"}
+    @{" List " LINK "HELP:italian/Commands/List.guide/MAIN"}
+    @{" Lock " LINK "HELP:italian/Commands/Lock.guide/MAIN"}
+    @{" MakeDir " LINK "HELP:italian/Commands/MakeDir.guide/MAIN"}
+    @{" MakeLink " LINK "HELP:italian/Commands/MakeLink.guide/MAIN"}
+    @{" Mount " LINK "HELP:italian/Commands/Mount.guide/MAIN"}
+    @{" NewShell " LINK "HELP:italian/Commands/NewShell.guide/MAIN"}
+    @{" Partition " LINK "HELP:italian/Commands/Partition.guide/MAIN"}
+    @{" Path " LINK "HELP:italian/Commands/Path.guide/MAIN"}
+    @{" PathPart " LINK "HELP:italian/Commands/PathPart.guide/MAIN"}
+    @{" Pipe " LINK "HELP:italian/Commands/Pipe.guide/MAIN"}
+    @{" Play " LINK "HELP:italian/Commands/Play.guide/MAIN"}
+    @{" Print " LINK "HELP:italian/Commands/Print.guide/MAIN"}
+    @{" Prompt " LINK "HELP:italian/Commands/Prompt.guide/MAIN"}
+    @{" Protect " LINK "HELP:italian/Commands/Protect.guide/MAIN"}
+    @{" Quit " LINK "HELP:italian/Commands/Quit.guide/MAIN"}
+    @{" Reboot " LINK "HELP:italian/Commands/Reboot.guide/MAIN"}
+    @{" Relabel " LINK "HELP:italian/Commands/Relabel.guide/MAIN"}
+    @{" Rename " LINK "HELP:italian/Commands/Rename.guide/MAIN"}
+    @{" RequestChoice " LINK "HELP:italian/Commands/RequestChoice.guide/MAIN"}
+    @{" RequestFile " LINK "HELP:italian/Commands/RequestFile.guide/MAIN"}
+    @{" RequestString " LINK "HELP:italian/Commands/RequestString.guide/MAIN"}
+    @{" ResList " LINK "HELP:italian/Commands/ResList.guide/MAIN"}
+    @{" Resident " LINK "HELP:italian/Commands/Resident.guide/MAIN"}
+    @{" Run " LINK "HELP:italian/Commands/Run.guide/MAIN"}
+    @{" Search " LINK "HELP:italian/Commands/Search.guide/MAIN"}
+    @{" Set " LINK "HELP:italian/Commands/Set.guide/MAIN"}
+    @{" SetClock " LINK "HELP:italian/Commands/SetClock.guide/MAIN"}
+    @{" SetDate " LINK "HELP:italian/Commands/SetDate.guide/MAIN"}
+    @{" SetDefaultFont " LINK "HELP:italian/Commands/SetDefaultFont.guide/MAIN"}
+    @{" SetKeyboard " LINK "HELP:italian/Commands/SetKeyboard.guide/MAIN"}
+    @{" Setenv " LINK "HELP:italian/Commands/Setenv.guide/MAIN"}
+    @{" Shutdown " LINK "HELP:italian/Commands/Shutdown.guide/MAIN"}
+    @{" Skip " LINK "HELP:italian/Commands/Skip.guide/MAIN"}
+    @{" Sort " LINK "HELP:italian/Commands/Sort.guide/MAIN"}
+    @{" Stack " LINK "HELP:italian/Commands/Stack.guide/MAIN"}
+    @{" StackSnoop " LINK "HELP:italian/Commands/StackSnoop.guide/MAIN"}
+    @{" Status " LINK "HELP:italian/Commands/Status.guide/MAIN"}
+    @{" SymbolDump " LINK "HELP:italian/Commands/SymbolDump.guide/MAIN"}
+    @{" TaskList " LINK "HELP:italian/Commands/TaskList.guide/MAIN"}
+    @{" Touch " LINK "HELP:italian/Commands/Touch.guide/MAIN"}
+    @{" Type " LINK "HELP:italian/Commands/Type.guide/MAIN"}
+    @{" UUIDGen " LINK "HELP:italian/Commands/UUIDGen.guide/MAIN"}
+    @{" UnSetEnv " LINK "HELP:italian/Commands/UnSetEnv.guide/MAIN"}
+    @{" Unalias " LINK "HELP:italian/Commands/Unalias.guide/MAIN"}
+    @{" Unpack " LINK "HELP:italian/Commands/Unpack.guide/MAIN"}
+    @{" Unset " LINK "HELP:italian/Commands/Unset.guide/MAIN"}
+    @{" Version " LINK "HELP:italian/Commands/Version.guide/MAIN"}
+    @{" Wait " LINK "HELP:italian/Commands/Wait.guide/MAIN"}
+    @{" WaitForPort " LINK "HELP:italian/Commands/WaitForPort.guide/MAIN"}
+    @{" WaitX " LINK "HELP:italian/Commands/WaitX.guide/MAIN"}
+    @{" Which " LINK "HELP:italian/Commands/Which.guide/MAIN"}
+    @{" Why " LINK "HELP:italian/Commands/Why.guide/MAIN"}
+@ENDNODE
+
+@NODE System "System"
+
+
+@{B}Sezione "System"@{UB}
+
+    @{" ApolloControllerTest " LINK "HELP:English/System/ApolloControllerTest.guide/MAIN"}
+    @{" ApolloHDToolBox " LINK "HELP:English/System/ApolloHDToolBox.guide/MAIN"}
+    @{" ApolloSmartIcons " LINK "HELP:italian/System/ApolloSmartIcons.guide/MAIN"}
+    @{" Help " LINK "HELP:italian/System/Help.guide/MAIN"}
+    @{" IconEdit " LINK "HELP:italian/System/IconEdit.guide/MAIN"}
+@ENDNODE
+
+@NODE Programs "Programs"
+
+
+@{B}Sezione "Programs"@{UB}
+
+    @{" Anleitung " LINK "SYS:Tools/DOpusUltimate/Anleitung.guide/MAIN"}
+    @{" ApolloAMP+ " LINK "SYS:Tools/ApolloAMP+/Docs/ApolloAMP+.guide/MAIN"}
+    @{" ApolloVNC " LINK "SYS:Tools/ApolloVNC.guide/MAIN"}
+    @{" ApolloWHDSet " LINK "SYS:Tools/ApolloWHDSet.guide/MAIN"}
+    @{" iGame " LINK "SYS:Tools/iGame.Demos/iGame.guide/MAIN"}
+    @{" iGame " LINK "SYS:Tools/iGame.Games/iGame.guide/MAIN"}
+    @{" Manual " LINK "SYS:Tools/DOpusUltimate/Manual.guide/MAIN"}
+    @{" RiVA " LINK "SYS:Tools/ApolloAMP+/Docs/RiVA.guide/MAIN"}
+@ENDNODE
+
