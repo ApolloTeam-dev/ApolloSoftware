@@ -380,6 +380,13 @@ lister.
 @{b}Modify@{ub}: with lha, lzx, zip and 7z you can copy files into an opened
 archive (added at the top level) or delete entries inside it.
 
+@{b}Names@{ub}: spaces, a first @ or - and pattern characters such as ( ) [ ]
+# ? ~ are packed and deleted as they are. What a packer cannot take is
+refused before anything changes: lzx no names with # ? ( ) [ ] | ~ % *,
+7z no *, zip no \\, and lha and lzx no archive whose own path has
+one of these pattern characters. After packing, adding and deleting DOpus
+looks into the archive and reports what is missing or still there.
+
 @{b}Notes@{ub}: a .bz2 holds one file, so select exactly one file to pack.
 rar archives can only be opened and extracted: there is no free program
 that writes them. xad opens rar up to RAR 4; to extract a RAR 5 archive,
@@ -520,6 +527,8 @@ or custom button.
 
   1.4   archives: 7z (open, extract, pack, add, delete), rar (open,
         extract) and bz2 (open, extract, pack one file)
+        names with spaces, @, - and pattern characters are right in
+        archives; the result of packing and deleting is checked
   1.3   ApolloOS R10 look; 40 buttons to move, edit, delete and fill,
         a column of drives; icons (.info) stay with their file; ENV
         and T of RAM: hidden; "/" button for the parent directory;

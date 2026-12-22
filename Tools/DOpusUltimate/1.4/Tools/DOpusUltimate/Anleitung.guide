@@ -388,6 +388,14 @@ dann "Archiv". Ziel ist der andere Lister.
 @{b}Ändern@{ub}: Bei lha, lzx, zip und 7z kann man Dateien in ein geöffnetes
 Archiv ziehen (hinzufügen, nur oberste Ebene) oder im Archiv löschen.
 
+@{b}Namen@{ub}: Leerzeichen, @ oder - am Anfang und Musterzeichen wie ( ) [ ]
+# ? ~ werden unverändert gepackt und gelöscht. Was ein Packer nicht kann,
+wird abgelehnt, bevor sich etwas ändert: lzx keine Namen mit
+# ? ( ) [ ] | ~ % *, 7z kein *, zip kein \\, und lha und lzx kein Archiv,
+dessen eigener Pfad eines dieser Musterzeichen hat. Nach dem Packen,
+Hinzufügen und Löschen sieht DOpus im Archiv nach und meldet, was fehlt
+oder noch da ist.
+
 @{b}Hinweise@{ub}: Ein .bz2 enthält eine Datei, also zum Packen genau eine
 Datei wählen. rar-Archive lassen sich nur öffnen und entpacken: es gibt
 kein freies Programm, das sie schreibt. xad öffnet rar bis RAR 4; ein
@@ -532,6 +540,8 @@ oder eigenen Knopfs.
   1.4   Archive: 7z (öffnen, entpacken, packen, hinzufügen, löschen),
         rar (öffnen, entpacken) und bz2 (öffnen, entpacken, eine
         Datei packen)
+        Namen mit Leerzeichen, @, - und Musterzeichen stimmen in
+        Archiven; das Ergebnis von Packen und Löschen wird geprüft
   1.3   Aussehen von ApolloOS R10; 40 Knöpfe zum Verschieben,
         Bearbeiten, Löschen und Belegen, eine Spalte Laufwerke; Icons
         (.info) bleiben bei ihrer Datei; ENV und T in RAM: verborgen;
