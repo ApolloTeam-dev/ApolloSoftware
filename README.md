@@ -317,7 +317,7 @@ never by hand, and come as pull requests.
 | FileSystems | fat95 | **4.0** | 5.1.2-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
-| Tools | Amelinium | **2.0.8** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS, PDF, MP4 (68080 build; 68060 FPU as Amelinium.68k) |
+| Tools | Amelinium | **2.0.9** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS, PDF, MP4 (68080 build; 68060 FPU as Amelinium.68k) |
 | Tools | AmiFire | **-** | 0.9.561-beta | ✓ | ✓ | ✓ |  |  | AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on |
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
@@ -331,7 +331,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloUpdate | **0.136** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
-| Tools | ApolloVNC | **26.6R1** | - | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
+| Tools | ApolloVNC | **26.6R1** | 27.1A27-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
 | Tools | DOpusUltimate | **1.4** | 1.6.1-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
