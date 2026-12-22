@@ -1,0 +1,252 @@
+Licences of ApolloOS R9.9.9-beta
+==============================
+
+This is a developer release of ApolloOS R10 for testers. Its source code
+is available to them on request.
+
+ApolloOS is derived from AROS. Most of it is covered by the AROS Public
+License 1.1 (APL-1.1); the parts below come with their own licences. The
+licence texts are in this drawer; notices that only exist in the source
+code are quoted at the end of this file.
+
+Part                          Licence             Copyright / author        Text
+----                          -------             ------------------        ----
+AROS (the system as a whole)  APL 1.1             The AROS Development Team APL-1.1
+ram-handler                   LGPL 2.1+           Neil Cafferkey, AROS      LGPL-2.1
+Zune classes AboutWindow,     LGPL 2.1            The AROS Development Team LGPL-2.1
+  IconImage, PrefsEditor,
+  PrefsWindow, SystemPrefsWindow
+C:LoadResource, AboutAROS     GPL 2               The AROS Development Team GPL-2
+Regina REXX (regina.library,  LGPL 2+             Anders Christensen,       LGPL-2
+  RexxMast)                                         Mark Hessling and others
+AHI: ahi.device               LGPL 2+             Martin Blom, AROS         LGPL-2
+AHI: Prefs/AHI, AddAudioModes GPL 2+              Martin Blom, AROS         GPL-2
+AHI: audio drivers            public domain       Martin Blom               AHI-Drivers
+codesets.library              LGPL 2.1+           Alfonso Ranieri, codesets LGPL-2.1
+                                                    Open Source Team
+NList, NListtree, NListview,  LGPL 2.1+           Gilles Masson, Carsten    LGPL-2.1
+  NFloattext, NBalance,                             Scholling, NList Open
+  NBitmap (classes and prefs)                       Source Team
+BetterString, HotkeyString    LGPL 2.1+           Allan Odgaard, Better-    LGPL-2.1
+                                                    String Open Source Team
+sound.datatype                LGPL 2.1+           Stephan Rupprecht,        LGPL-2.1
+                                                    Bernardo Innocenti
+degas, gemimage datatypes     GPL 2+              Neil Cafferkey            GPL-2
+wave.datatype GSM codec       GSM licence         J. Degener, C. Bormann,   GSM
+                                                    TU Berlin
+FreeType 2.10.0               FreeType License    The FreeType Project      FreeType
+                                (FTL)
+expat 2.1.0                   MIT (expat)         Thai Open Source Software expat
+                                                    Center
+libjpeg 9b                    IJG licence         Independent JPEG Group    IJG
+libpng 1.6.36                 PNG Reference       The PNG Reference Library libpng
+                                Library Licence     Authors
+zlib 1.2.11                   zlib licence        Jean-loup Gailly, Mark    (below)
+                                                    Adler
+bzip2 1.0.6                   BSD-style           Julian R Seward           bzip2
+identify.library              MIT                 Matthias Rustler          (below)
+popupmenu.library             "any licence"       Henrik Isaksson           (below)
+openurl                       public domain       Troels Walsted Hansen,    -
+                                                    openurl Open Source Team
+DiskImage (diskimage.device,  BSD 2-clause        Fredrik Wikstrom          (below)
+  plug-ins, MountDiskImage,
+  MountHDF, DiskImage)
+DiskImage DMS plug-in (xDMS)  public domain       Andre Rodrigues de la     -
+                                                    Rocha
+cdrom-handler (CDVDFS)        free for non-       Frank Munkert, AROS       (below)
+                                commercial use
+AROSTCP (bsdsocket.library,   GPL 2 / LGPL 2,     AmiTCP/IP Group (HUT),    AROSTCP,
+  network C: commands)          BSD notices         Regents of the Univ. of   GPL-2
+                                                    California, BSDi, CMU
+dhclient                      ISC                 Internet Systems          ISC-dhcp
+                                                    Consortium
+smbfs (smb-handler)           GPL 2+              Olaf Barthel and others   GPL-2
+Format (BHFormat)             GPL 2+              Ben Hutchings, Pavel      GPL-2
+                                                    Fedin
+Editor, Prefs/Editor          GPL 2               T. Pierron, C. Guillaume  GPL-2
+C library (stdc, posixc)      BSD notices,        Regents of the Univ. of   C-Library
+  imported parts                Henry Spencer       California, Sun, others
+                                regex
+M68060 Software Package       Motorola licence    Motorola Inc.             (below)
+libgcc                        GPL 3 with the GCC  Free Software Foundation  -
+                                Runtime Library
+                                Exception
+Fonts: Barlow, Bellefair,     SIL Open Font       their project authors     OFL-*
+  Spectral, Work Sans           License 1.1
+Fonts: Bitstream Vera         Bitstream Vera      Bitstream, Inc.           Bitstream-Vera
+Fonts: Dustismo Roman         GPL 2+              Dustin Norlander          Dustismo, GPL-2
+
+Parts whose terms the sources do not state; to be settled before a public
+release:
+  SmartFileSystem (L:sfs-handler, SetCache) - no licence in the sources.
+  reqtools.library - (c) Nico Francois 1991-1994, Magnus Holmgren
+    1995-1996 and the AROS Development Team; no licence in the sources.
+  Prefs/PSI (Public Screen Inspector) - part of MUI 3.8 by Stefan Stuntz,
+    included with his permission (see below).
+  webp.datatype (libwebp) - Copyright 2010 Google Inc., a BSD-style
+    licence; its COPYING and PATENTS files are not in the source tree.
+  Fonts/XEN (XEN 39.0, Latin-1) - the bitmap font as shipped with ApolloOS
+    R9.6 (Fonts/xen-eu), in the source tree as workbench/fonts/XEN; author
+    and terms not stated.
+
+Not built from source, added to the release (they have their own terms):
+  workbench.library 46.0 - the native 68080 version of the AmigaOS 3.9
+    workbench.library 45.102 (Haage & Partner) from the ApolloOS R9.6
+    distribution, adapted for the 68080 by ApolloOS,
+    until an ApolloOS-native Workbench exists.
+  icon.library 51.4.602 - Peter Keunecke, shipped with his permission.
+  AmiSSL 5.27 (SYS:System/Network/AmiSSL), from ApolloSoftware
+    (Libraries/AmiSSL): AmiSSL (c) AmiSSL Open Source Team, Andrija Antonijevic,
+    Stefan Burstroem; OpenSSL (c) The OpenSSL Project Authors. Both under
+    the Apache License 2.0 (text: Apache-2.0); legal notes of the parts in
+    AMISSL:AmiSSL.doc.
+  mpega.library 2.6.3 [080] (SYS:Libs), from ApolloSoftware
+    (Libraries/mpega.library, Aminet util/libs/mpega080): libmad (c)
+    Underbit Technologies, mpega.library clone (c) Sigbjorn Skjaeret and
+    contributors, 68080 version (c) Renaud Schweingruber. GPL 2 (text:
+    GPL-2); the written offer of its source code is in
+    SYS:Libs/mpega080.readme.
+  The storage drivers and filesystems in the Apollo V4 Expansion ROM
+    ($F00000, flashed with ApolloExpROM / ApolloUpdate, the same for
+    AmigaOS and ApolloOS): scsi.device and sagasd.device (GPL 2, based on
+    lide.device by Matthew Harlum; sources from the Apollo Team on
+    request), fat95, exfat-handler, ptable.library: their own terms.
+  The Apollo Team software in Tools, C, Libs and Devs (ApolloControl,
+    ApolloUpdate, v4net.device, arne.audio, maggie.library and others) and
+    the titles from ApolloSoftware: their own terms, see their documents.
+
+
+Notices from the source code
+============================
+
+DiskImage
+---------
+Copyright 2007-2012 Fredrik Wikstrom. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS `AS IS'
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+identify.library
+----------------
+Copyright (c) 2010-2011 Matthias Rustler
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+zlib
+----
+Copyright (C) 1995-2017 Jean-loup Gailly and Mark Adler
+
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+
+cdrom-handler (CDVDFS)
+----------------------
+This code is (C) Copyright 1993,1994 by Frank Munkert.
+             (C) Copyright 2002-2012 The AROS Development Team
+All rights reserved.
+This software may be freely distributed and redistributed for
+non-commercial purposes, provided this notice is included.
+
+popupmenu.library
+-----------------
+"Any license is ok with me"
+(Henrik Isaksson, original popupmenu.library author)
+
+Public Screen Inspector (Prefs/PSI)
+-----------------------------------
+Public Screen Inspector is a part of MagicUserInterface 3.8 created by
+Stefan Stuntz. Sources of Public Screen Inspector are freely distributed in
+MUI 3.8 SDK for educational purposes. Permission from Stefan Stuntz to
+include Public Screen Inspector and its source code in AROS was given to
+Stanislaw Szymczyk.
+
+FreeType
+--------
+Portions of this software are copyright (C) 2019 The FreeType Project
+(www.freetype.org). All rights reserved.
+
+Independent JPEG Group
+----------------------
+This software is based in part on the work of the Independent JPEG Group.
+
+M68060 Software Package
+-----------------------
+MOTOROLA MICROPROCESSOR & MEMORY TECHNOLOGY GROUP
+M68000 Hi-Performance Microprocessor Division
+M68060 Software Package Production Release
+
+M68060 Software Package Copyright (C) 1993, 1994, 1995, 1996 Motorola Inc.
+All rights reserved.
+
+THE SOFTWARE is provided on an "AS IS" basis and without warranty.
+To the maximum extent permitted by applicable law,
+MOTOROLA DISCLAIMS ALL WARRANTIES WHETHER EXPRESS OR IMPLIED,
+INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS
+FOR A PARTICULAR PURPOSE and any warranty against infringement with
+regard to the SOFTWARE (INCLUDING ANY MODIFIED VERSIONS THEREOF)
+and any accompanying written materials.
+
+To the maximum extent permitted by applicable law,
+IN NO EVENT SHALL MOTOROLA BE LIABLE FOR ANY DAMAGES WHATSOEVER
+(INCLUDING WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS,
+BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION, OR OTHER PECUNIARY LOSS)
+ARISING OF THE USE OR INABILITY TO USE THE SOFTWARE.
+
+Motorola assumes no responsibility for the maintenance and support
+of the SOFTWARE.
+
+You are hereby granted a copyright license to use, modify, and distribute
+the SOFTWARE so long as this entire notice is retained without alteration
+in any modified and/or redistributed versions, and that such modified
+versions are clearly identified as such.
+No licenses are granted by implication, estoppel or otherwise under any
+patents or trademarks of Motorola, Inc.
