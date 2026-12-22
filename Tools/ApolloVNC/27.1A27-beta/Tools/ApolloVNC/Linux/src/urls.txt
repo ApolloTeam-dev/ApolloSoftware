@@ -1,0 +1,12 @@
+https://www.youtube.com/watch?v=,standard
+https://www.tiktok.com,tiktok
+https://www.arte.tv/de/videos/,standard
+https://www.bbc.com/reel/video/,standard
+https://www.foxnews.com/video/,standard
+https://www.ardmediathek.de/,standard
+https://www.zdf.de/play/,standard
+https://www.rts.ch/play,standard
+https://www.ardmediathek.de/video/,standard
+https://www.rtve.es/play/,standard
+https://www.twitch.tv/videos/,standard
+https://amigavideo.net/category/,standard

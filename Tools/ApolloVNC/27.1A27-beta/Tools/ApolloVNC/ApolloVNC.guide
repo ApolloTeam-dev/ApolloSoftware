@@ -1,0 +1,1767 @@
+@database ApolloVNC
+@autor "RedBug"
+@(c) "Copyright (c) 2025 RedBug"
+@$VER: ApolloVNC 20260510
+@font courier.font 13
+@wordwrap
+@toc "main"
+@index "main"
+@help "main"
+
+
+@node main "ApolloVNC Guide"
+                                                  
+@{b}TABLE OF CONTENTS@{ub}
+
+@{" Quick start      " link "quickstart"} Up and running in 10 steps
+@{" Introduction     " link "introduction"} What is ApolloVNC anyway ... ?
+@{" Requirements     " link "requirements"} What you need to run ApolloVNC
+@{" Glossary         " link "glossary"} Important terms and abbreviations
+@{" Versions         " link "versions"} Versions and release notes
+@{" Installing       " link "installation"} Installation & configuration
+@{" Running          " link "running"} Running the programs
+@{" Menus            " link "menus"} Changing settings during a session
+@{" Options          " link "options"} Command line / tooltype options
+@{" Caveats ...      " link "caveats" } Security - READ THIS!
+@{" License          " link "license" } License disclaimer for ApolloVNC
+@{" Alia             " link "more" } More Magic through the wormhole!
+@{" FAQ              " link "FAQ" } Frequently asked questions
+@{" Checklist        " link "Checklist" } Troubleshooting via CL
+
+Vampire(z) rule(z)! (Keep the momentum going ... :)
+
+@endnode
+
+@node quickstart "Quick start"
+
+@{b}QUICK START@{ub}
+
+@{b}On the PC (Linux)@{ub}
+ 1. Install Ubuntu or Debian with the Mate desktop.
+ 2. Unpack the .zip archive on Linux and double-click "Install-ApolloVNC" in its Linux folder. Choose the ApolloVNC password
+    (1 to 8 characters, used for VNC and Samba) and press "Install" (details: @{"Installing" link "installation"}).
+    Or in a terminal: open it in the Linux folder and run:  . install-avnc
+    (Debian: if you have no sudo rights yet, it offers to add them and asks for the root password.) Answer "y". It asks ONCE for the
+    ApolloVNC password (1 to 8 characters, used for VNC and Samba) and whether the server shall start at login.
+ 3. Start ApolloVNCServer with the "ApolloVNCStart" icon on the desktop (or log in again with the autostart).
+    With a screen of 1920x1080 or more it asks whether to use 1280x720 while the Amiga is connected.
+
+@{b}On the Vampire@{ub}
+ 4. Copy the ApolloVNC drawer to your hard disk.
+ 5. Start ApolloVNCConnect. The first start sets up the Amiga side and tells you what it did.
+ 6. It scans your network: with one server it takes it right away, else press "Use" in the row of your server.
+ 7. No Amiga drive for the server's share yet: press "Create", enter the Samba user (your Linux user) and the ApolloVNC password, then "Mount now".
+ 8. Enter the ApolloVNC password and press "Save".
+ 9. Press "Connect" - or double-click the ApolloVNCClient icon from now on.
+10. Something does not work? Press "Test" in ApolloVNCConnect, then see the @{"Checklist" link "Checklist"}.
+
+All details: @{"Installing" link "installation"} and @{"Running" link "running"}.
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node introduction "Introduction"
+
+@{b}INTRODUCTION@{ub}
+
+@{b}What is ApolloVNC (anyway:)?@{ub}
+
+ApolloVNC is a fast VNC client specifically tailored to the Vampire. This means that it uses specific features of the Vampire cards (PIP, AMMX, YUV) to make it the fastest VNC solution available at the time of writing. In addition it supports some really cool features like bidirectional clipboard and the possibility to download, convert and play videos or audio files directly via RiVA or an audio player.
+
+@{b}How does ApolloVNC compare to "classic" VNC?@{ub}
+ApolloVNC is not a full VNC suite, it relies on other programs to create a server-client environment that guarantees connecting a Linux server to a Vampire client. The most important are:
+
+@{b}Linux:@{ub}
+- x11vnc: a "classic" Linux VNC server that will handle mouse and keyboards events only ("headless setup")
+- avs: ApolloVNCServer program that converts, compresses and transmits framebuffer data to the Vampire client (avc)
+
+@{b}Vampire:@{ub}
+- zvnc4avnc: Zero VNC for ApolloVNC is an adapted version of ZVNC that collects and transmits mouse and keyboard events from the Vampire to the x11vnc server on Linux ("headless setup")
+- avc: ApolloVNCClient program that receives, decompresses and shows screenbuffer data on the Vampire.
+
+@{b}How do the clipboard and video features work?@{ub}
+When used with clipboard and video download features, ApolloVNC relies on additional tools to work correctly. To name just the most important: smbd (SAMBA for data exchange), xclip (clipboard functionalities), yt-dlp (video download), ffmpeg (video conversion).
+
+@{b}On what systems does ApolloVNC run?@{ub}
+ApolloVNC runs both on classic AmigaOS and ApolloOS. A V4 card with a recent core (>11403) is strongly recommended, but V2 is also supported (core 2.18 required, PIP and YUV are replaced by SoftPIP and RGB color modes, also V2 has to use an older version of RiVA which cannot perform at the same level as later versions on V4). Rudimentary support (= mainly for debugging purposes and not officiallz maintained at the moment) is provided for UAE (RGB8 Softpip color mode).
+
+Another short description of ApolloVNC on the Apollo Vampire Lair:
+
+@{" Apollo Vampire Lair " link "apollovampirelair"}  
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node apollovampirelair "Apollo Vampire Lair"
+
+@{b}ApolloVNC on Apollo Vampire Lair@{ub}
+
+Did you ever want to use a @{b}modern Webbrowser@{ub} (Firefox, Chromium (..)), a @{ub}fully featured office suite@{ub} (LibreOffice, Calc, Impress) or a @{b}Photoshop@{ub} tool like GIMP directly from your Vampire - and in addition @{b}easily exchange@{ub} data between the two via @{b}SAMBA@{ub} and @{b}clipboard@{ub}? Have you ever dreamed of watching any @{b}Youtube@{ub} (or other) video natively on your Vampire at @{b}full framerate@{ub} and up to 848x480 resolution? Or listen to a Youtube @{b}soundtrack@{ub}? Would you like to get an easily configurable @{b}WiFi connection@{ub} for your Vampire?
+
+Then ApolloVNC is the tool you should use!
+
+ApolloVNC is a fast (the @{b}fastest@{ub}) @{b}VNC@{ub} server-client solution available for your Vampire! It requires a @{b}Linux@{ub} box (@{b}Debian/Ubuntu MATE@{ub} recommended and officially supported) running on a fast (ideally > 2 Ghz, the faster the better) @{b}x86-64@{ub} processor. ApolloVNC uses Vampire hardware accelerations (AMMX, PIP, YUV) to get transfer rates up to 25 FPS (>40 fps peek performance in YUV2N mode). Thanks to @{b}automated installers@{ub} both on Linux and Vampire, ApolloVNC is @{b}easy@{ub} to install and works out-of-the-box. Thanks to PIP (= windowed mode) ApolloVNC integrates nicely into your AmigaOS / ApolloOS Workbench. Alternatively, it can be run in fullscreen or dual mode (which allows you use classic screen switching to go forth and back between windowed and fullscreen mode).
+
+Thanks to its @{b}bidirectional clipboard@{ub}, ApolloVNC makes it easy to copy text from and to programs running on Linux and AmigaOS/ApolloOS. The same is true for video playback: ApolloVNC contains the latest version of @{b}RiVA@{ub} which is automatically installed and configured. Youtube (and other) videos can then be played (and also stored and replayed) by @{b}a simple mouse click@{ub}!
+
+Using @{b}ApolloWoE@{ub} (= WiFi-over-Ethernet) you will not only get an even faster connection to your VNC server, but can also connect your Vampire to the internet via the Linux-WiFi.
+
+Try it out! We truly believe that ApolloVNC is a game changer that gives the ultimate possibility to use your Vampire for anything you want - even as a daily driver with access to any modern service you can think of!
+
+Link: @{" The Vampire Lair " system "OpenURL https://www.apollo-vampire-lair.com"} 
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node requirements "Requirements"
+
+@{b}Requirements@{ub}
+
+@{b}LINUX@{ub} 
+- Ubuntu Mate [24.04.3 or 24.04.4 LTS] / Debian Mate [13.4 Trixie] are the officially supported distributions and desktops (i.e. automatic installers are tested and proven to work) (*) (**)
+- These distributions contain all additional packages needed (x11vnc, xclip, ffmpeg, yt-dlp).
+- ApolloVNC must be run on a x86-64 little-endian machine in 32bit color mode (anything else is NOT supported).
+- Resolution of the Linux desktop: in a window (PIP) any resolution that fits on the Workbench screen works (since 27.01, also widths that are not a multiple of 16); FULLSCREEN needs a SAGA resolution (e.g. 1280x720, 960x540, 1024x768) or "Scale" to one. Up to 1280x720 is recommended: from 1920x1080 on, ApolloVNCServer offers to switch to 1280x720 while the Amiga is connected (see @{"lowres" link "optserv_lowres"}).
+
+(*) ApolloVNC has been successfully tested on other Linux distribution. Please make sure that if you use a different distribution X11 is used as display server (Wayland is NOT supported).
+(**) @{b}IMPORTANT:@{ub} If you intend to use @{b}ApolloCrossDev@{ub} in conjunction with ApolloVNC you must use @{b}Ubuntu Mate 24.04.3 LTS@{ub}!
+[ApolloCrossDev will NOT work on Ubuntu 25.10 and Debian 13.2. ApolloVNC, on the other hand, has been tested to work well on these versions.]
+[@{b}UPDATE 202601:@{ub} ApolloCrossDev may now work on Debian (and maybe other distributions) - but this has not yet been fully tested, so Ubuntu remains the official recommendation.]
+
+
+@{b}VAMPIRE@{ub}
+
+@{b}V4@{ub}
+- Core >11403 required (faster, support for native YUV4 and 720x405 videos)
+- RiVA 0.63 or later for video playback (RiVA 0.64 A5 included)
+
+@{b}V2@{ub}
+- Core 2.18 required
+- PIP replaced by SoftPIP (slower)
+- YUV replaced by RGB (slower and less accurate)
+- RiVA 0.64 replaced by RiVA 0.54 (slower)
+
+IMPORTANT
+
+ApolloVNC may FREEZE on older cores (especially V2) because it requires features / instructions that are NOT present on earlier cores. This version should work on the latest release cores (11350, 12xxx) and probably also older V4 cores (preferably >10000, not tested extensively). In any case, we STRONGLY recommend to update to the latest core!
+
+@{b}OPERATING SYSTEMS@{ub}
+
+ApolloVNC has been tested on ApolloOS (1), AmigaOS 3.1, AmigaOS 3.9 (Coffin), AmigaOS 3.2, Amikit XE.
+
+@{b}NETWORK STACKS@{ub}
+
+ApolloVNC has been tested with AROSTCP, AmiTCP, MiamiDX and Roadshow. (The fastest and redommended network stacks are AROSTCP and Roadshow, but the others work too.)
+
+(1) Due to still unresolved incompatibilities with ApolloOS HIDD screens, FULLSCREEN option will not work correctly on ApolloOS 9.5 (use PIP instead).
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node glossary "Glossary"
+
+@{b}Glossary@{ub}
+
+@{b}avc@{ub}
+ApolloVNCClient is the Amiga program that receives, decompresses and shows screendata from avs.
+
+@{b}avs@{ub} 
+ApolloVNCServer is the Linux program that reads, compresses and sends screendata to avc. 
+
+@{b}AVNC@{ub}
+Short for ApolloVNC (refers to the entire ApolloVNC project, client and server). The volume name AVNC: is used for the SAMBA share that allows exchanging data between Linux (server) and AmigaOS (client).
+
+@{b}e4v@{ub}
+Extract for Vampire is a bash script (Linux) which downloads and converts videos calling yt-dlp.
+
+@{b}WoE@{ub}
+Wifi-over-Ethernet allows you to connect your Vampire to your Linux box via an Ethernet cable and share the WiFi connection.
+
+@{b}x11vnc@{ub}
+This is the Linux program that handles keyboard and mouse inputs coming from zvnc4avnc and sends it to X11 display server.
+
+@{b}yt-dlp@{ub}
+YouTube DownLoad Program is a Linux program originally developped to download Youtube videos from the command line. In the meantime it can download videos from many other sites.
+
+@{b}zvnc4avnc@{ub}
+ZVNC for AVNC. Reads keyboard and mouse events on AmigaOS and sends them to x11vnc (Linux).
+
+@{b}ZVNC@{ub}
+ZeroVNC is a "headless VNC" program (= no screen data is transferred) originally developpend by David Gerber for MorphOS. ZVNC only transmits keyboard and mouse events to the X11 server (x11vnc). ZVNC has been adapted (and named zvnc4avnc) to work with ApolloVNC screens (SAGA) and windows (PIP).
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node versions "Versions"
+
+@{b}Versions@{ub}
+
+@{b}DEMO / FULL VERSION@{ub}
+ApolloVNC comes either as DEMO or FULL VERSION:
+- LE = Limited Edition = DEMO: The use of this version is limited to 5 minutes (available via purelab-tefc.ch/vampire).
+- FE = Full Edition: This version has no time limit (available via membership at apollo-vampire-lair.com).
+
+Executable:
+- XE = Hybrid Edition: The same exe is used for FE/LE (FE without license defaults to LE).
+
+Each version is tagged in the following way:
+- A = Alpha version (FE, not for public testing, license expires after 1 month)
+- B = Beta version (FE, public testing, license expires after 1 month)
+- R = Release version (FE/LE, tested official version)
+- F = Final version (legacy compile with SASC, no further development, eliminated)
+
+Each version can be clearly identified by a version string which also contains the year, month and release number of the version.
+
+@{b}27.01 ALPHA@{ub}
+
+Update with the following features:
+- New "Get" title gadget: the server copies the url of the Linux browser itself (no CTRL-L + CTRL-C needed), in FULLSCREEN via left + right mouse button in the top right corner
+- PIP for Linux resolutions whose width is not a multiple of 16 (e.g. 1366x768)
+- Automatic reconnect when the resolution of the Linux desktop is changed during a session, with a "Stand by while reconnecting" window (and a requester if the reconnect fails)
+- Faster and better scaling (SCALEWIDTH / SCALEHEIGHT): new option SCALEMODE=SMOOTH (default, area average) or RAW (nearest neighbour), "Smooth scaling" checkbox in ApolloVNCConnect
+- Menu in the PIP window (right mouse button on the title bar) and in FULLSCREEN (right mouse button in the top 4 pixel rows; from the 5th row on the button goes to Linux as before): color format, mode, PIP, scaling, mouse pointer, clipboard and media options; pointer, clipboard, smooth scaling and media options change during the session, the others reconnect automatically (needs ApolloVNCServer 27.01 A6 for the live changes)
+- Fewer color modes: the new YUV3N (luma and chroma correction, the former YUV3N_YUVC) replaces all YUV2N and YUV3N variants, YUV7 was removed (the old names still work)
+- YUV3N: more accurate brightness and hues, no more green or yellow tint on gray, weak colors are shown stronger (needs the new ApolloVNCServer); the unused option GAMMA is ignored
+- YUV4 / YUV4N: brightness and colors rounded to the nearest level the client shows (YUV4 is brighter, white is white again)
+- YUV4 / YUV4N: only the changed part of the picture is redrawn (much less CPU on a mostly still desktop)
+- Hardware PIP: the picture comes back when another program used the PIP (ApolloOS R10 moves windows with the PIP, only the pink color key was left)
+- New option KEYREPEAT: a key that is held down is repeated on Linux too ("Key repeat" in the menu and in ApolloVNCConnect)
+- New option FORCESOFTDRAG: ApolloOS R10 drags windows with soft dragging while the ApolloVNC window is in front, so the PIP picture is not lost (default YES, "Force softblit dragging" checkbox in ApolloVNCConnect)
+- SoftPIP formats (RGB16S ...): no more corrupted Workbench background when the window is dragged with the PIP on ApolloOS R10 (FORCESOFTDRAG=NO)
+- SoftPIP only draws when something has changed (much less CPU load with a still picture)
+- Faster drawing in most color modes (the check for changes stops at the first change)
+- Cores without native YUV4: YUV3N really falls back to YUV4
+- ApolloOS: SoftPIP formats, reconnect and long command lines (ApolloVNCConnect with many settings) work now
+- The requesters at the end open on the Workbench after FULLSCREEN is closed (they were hidden behind it)
+- If the client can't read its arguments, it tells why (in a requester when started by ApolloVNCConnect)
+- Updated release version for RiVA (0.64 R4)
+- ApolloAMP+ is the default audio player (client, icon and ApolloVNCConnect)
+- RiVA 0.64 A5 included: the first, automatic start of a new download (it may still be converted on the server) gives RiVA NOINITSEEK, so the sound plays to the end (before it stopped after a few seconds: RiVA measured the duration of the part that was converted at the start); "Play" and the stored videos 0-9 play with their duration (27.01 A26)
+- Videos and mp3s are stored in ~/Downloads/ApolloVNC instead of ~/Downloads (Videopath AVNC:Downloads/ApolloVNC/; an old Videopath <drive>:Downloads/ is changed automatically, the old temporary files in ~/Downloads are removed); "Test" checks the whole Videopath (27.01 A25)
+- ApolloVNCServer asks for the password by default, the option pw is no longer needed; to run without a password use the new option @{"nopw" link "optserv_pw"} (27.01 A27)
+- New graphical installer and uninstaller for Linux: "Install-ApolloVNC" and "Uninstall-ApolloVNC" (everything or only parts, e.g. the automatic login) in the Linux folder (install-avnc for the terminal is still there), see @{"Installing" link "installation"} (27.01 A27)
+- install-avnc keeps the changes you made to /etc/samba/smb.conf since the first installation (a reinstall used to undo them) and no longer upgrades the whole system (27.01 A27)
+- install-avnc offers to add missing sudo rights (Debian): make-sudo and the logout / login before the installation are not needed any more (27.01 A27)
+- "Get" also works with browsers installed as a snap package (e.g. Firefox on Ubuntu / Lubuntu: before "no browser window found") (27.01 A27)
+- "Create" in ApolloVNCConnect, install-avnc and the guide tell which user (your Linux user name) and password (the ApolloVNC password) the Samba share needs (27.01 A27)
+- install-avnc asks once for the ApolloVNC password (1 to 8 characters, used for x11vnc and Samba), offers to start ApolloVNCServer at login and opens the ports 5555/5900, keeps other files in ~/ApolloVNCServer on a reinstall and no longer installs ApolloCrossDevGeany; the ApolloVNCStop icon works again; ApolloVNCServer offers to use 1280x720 while the Amiga is connected when the Linux screen is 1920x1080 or more (option @{"lowres" link "optserv_lowres"}); the guide no longer asks for SAGA resolutions in PIP (27.01 A24)
+- Quick start page in the guide; ApolloVNCConnect shows a note under the password while it is longer than 8 characters; "Test" in ApolloVNCConnect checks most points of the checklist (ApolloVNCServer answers the test from 27.01 A23 on) (27.01 A23)
+- ApolloVNCConnect scans by itself when no server is set up and takes a single server found right away; "Create" can mount the new drive at once ("Mount now"); the client started from its icon without a server opens ApolloVNCConnect (27.01 A22)
+- ApolloVNCClientInstall is gone: the first start of ApolloVNCConnect sets up the Amiga side (C:, Vampire V2, ApolloWheel, newer Samba files from Aminet); "Create" also offers newer Samba files from Aminet (27.01 A21)
+- The client started from its icon uses the settings of ApolloVNCConnect (ENVARC:ApolloVNC.prefs); tooltypes of the icon override them, and the icon comes with all tooltypes in brackets (27.01 A20)
+- ApolloVNCConnect: "Scan" finds the ApolloVNCServers in the local network and fills in the address (ApolloVNCServer 27.01 A18 or newer; option @{"nodiscovery" link "optserv_nodiscovery"})
+- ApolloVNCConnect: "Scan" shows the servers found in a table, with the Samba share of the downloads and its Amiga drive; choosing a server also sets the Videopath (ApolloVNCServer 27.01 A19 or newer for the shares); a share without a drive can be installed as a new drive (mount file, smb2-handler and filesysbox.library if missing)
+- ApolloVNCConnect: "Show" / "Hide" button next to the password
+- Windows and requesters show the x11vnc port too
+- Connecting: a window shows how long ApolloVNC waits for the server, with a Cancel button, and gives up after @{"CONNECTTIMEOUT" link "option_connecttimeout"} seconds (it used to wait without a word when the server was busy with another client)
+- Version check: a requester tells if ApolloVNCServer has another version than the client (servers from 27.01 A17 on send their version)
+- ApolloVNCConnect: bubble help for every setting; "Format" is now "Colors", "Mode" is "Screen" (as in the menu); "ESC does not close window" (menu and ApolloVNCConnect)
+- Clear error messages instead of a silent quit: expired or wrong licence key (with the date and the key's path), server not reachable / connection rejected / broken off
+- RiVA and the audio player are found automatically (ApolloVNC drawer, command path, C:, SYS:Tools, SYS:Tools/ApolloAMP+, SYS:Utilities); a player that is missing or fails at once is reported in a requester
+- Video download: up to 3 attempts (YouTube refuses some downloads at random) and a clear error message
+- Security: PROGRAM only starts programs listed in ~/.config/ApolloVNC/programs, clipboard text and video urls can no longer reach a shell (ApolloVNCServer)
+- Bugfixes (network reading/writing, x11vnc repeat option, handshake values, server command line options and paths, window size after video playback, title gadgets of the minimized window, FULLSCREEN via ApolloVNCConnect with PIP 1/2, VBL handler after a reconnect)
+- ApolloVNCServer: readable Linux sources (GPL), compiler warnings fixed, NRLE tests
+
+@{b}26.05 BETA@{ub}
+
+Update with the following features:
+- New SAGA Pointer handling (smarthide, core >12000)
+- Dual-PIP support / parallel video playback (core >11900)
+- New YUV2N/YUV3N PIP color encodings (very fast, core >11403)
+- Optional luma/chroma correction (better contrasts YUV2N/YUV3N)
+- Hacky VBL handlers replaced by AddIntServer (ApolloVNC & RiVA)
+- Updated release version for RiVA (0.63 R3)
+- New tooltypes (task priority, parallel video)
+- Added TCP_QUICKACK for lower latency (ApolloVNCServer)
+- ApolloWoE config & launcher (Wifi for Vampire)
+- License key and validation (same exe for LE/FE)
+- Rudimentary support for m68k/UAE (RGB8/BGRA32/SOFTPIP)
+- Added around a dozen options for ApolloVNCConnect MUI GUI 
+- Added ApolloVNCConnect configuration to installer
+- Bugfixes (clipboard size, YUV4N, CKEY, VIDEOPATH, FSDEPTHGADGET, 
+  audiooptions, pointer smart/hide, memory leak AVS, yt-dlp etc.)
+- Improved overall stability (no more DEADENDS - touch wood;)
+- Included ApolloWheel installation (USB mouse wheel support)
+- Optional installation of ApolloCrossDevGeany included
+- Eliminated all legacy builds / versions
+
+@{b}26.3 R1@{ub}
+
+Update with the following features:
+- Native YUV4 (cores >11403)
+- RGB color encodings (16/12/9/8 bits)
+- V2 support (FS/SoftPIP/Scaled, installer)
+- Rewritten compression algorithm (C/ASM)
+- Seamless remote mouse pointer handling
+- Hiding / Smart hiding for AmigaOS pointer
+- Automatic extraction / playback for MP3
+- Parallel (asynchronous) video/audio playback(*)
+- Optimizations (e.g. speed-up data transmission)
+- New tooltypes / options (e.g. avg/max bitrates)
+- Shared Memory (XShm) option for ApolloVNCServer
+- Custom volume names (multiple SAMBA shares)
+- New 68080 build system (SASC => ApolloCrossDev)
+- Bugfixes (e.g. PIP, header size, video reencoding)
+- ApolloVNCConnect by TuKo (GUI for quick connections)
+- Desktop launcher for ApolloVNCServer (start / stop)
+[- WIP ApolloVNCServer for AmigaOS / ApolloOS]
+(*) when technically possible (e.g. with SoftPIP)
+
+@{b}26.2 F1@{ub}
+
+This is a legacy version (= the last one compiled with SASC) included in the 26.3 release (inside SASC folder) to guarantee some backwards compatibility on V4. It runs on the last release V4 release cores (11350) and maybe even earlier cores (not tested). This version will NOT work on V2 cores <=2.17 (core 2.18 is mandatory for V2).
+
+@{b}25.12 R1@{ub}
+
+Update with the following features:
+- Bidrectional clipboard support (text)
+- Video download (yt-dld) and conversion (ffmpeg)
+- Native video playback via RiVA (SAMBA)
+- Scaling function with smooth color filtering
+- Improved keyboard support for special characters
+- Numerous new tooltypes and configuration options
+- Automatic install scripts (Ubuntu / Debian Mate)
+- Direct launch of ApolloVNCServer at startup (optional autologin)
+- Bugfixes (stability and speed)
+
+@{b}25.10 R1@{ub}
+
+Initial version with the following main features:
+- FULLSCREEN, PIP and DUAL mode
+- Variable color compression (from YUV4 to YUV8)
+- Fast AMMX blitting and PIP hardware acceleration
+- Separate Y/U/V Run-length encoding (RLE) for data compression
+- Native AmigaOS mouse pointer for maximum reactivity
+- Password and IP restriction support
+- Full custom screen and PIP handling via VBL interrupt
+- Clean disconnect / reconnect (error) handling
+- Direct launch of a specific program on the server
+- Many options to configure / adapt the program
+- Detailed user guide in AmigaGuide format
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node installation "Installation"
+
+@{b}SETTING UP ApolloVNC@{ub}
+
+Installing ApolloVNC used to be tricky and challenging in the past. But here's the good news: Thanks to an automated install this is now as simple as running two scripts (one on Linux and one on the Vampire). This means that ANYONE now should be able to make a working installation of ApolloVNC in 30-60 mins (installing one of the Linux distributions included).
+
+@{b}(1) PRELIMINARY STEPS@{ub}
+
+@{b}(a) INSTALL LINUX@{ub}
+- Download latest Ubuntu 24.04 LTS Mate oder Debian (e.g. netinstaller) as iso or dvd image
+- Flash the image to a USB stick
+- Start you computer pressing ESC or DEL key to boot from the USB stick (depends on the compuer / BIOS you use)
+- Follow the instructions of the installer (on Debian deselect gnome desktop and install Mate instead)
+
+Tips and tricks:
+- You can chose (almost) any Linux username and any password you want.
+- install-avnc (since 27.01 A24) asks ONCE for the ApolloVNC password: it is used for x11vnc (VNC) and SAMBA. It must have 1 to 8 characters (x11vnc does not support longer passwords) and no spaces, quotes, @, / or : (the Amiga's mount file can't hold them). It does not have to be your Linux login password.
+- Example: username=vncuser, ApolloVNC password=12345678
+- On Debian, use the same password for user and root
+(Debian does not setup sudo by default.)
+PLEASE NOTE THAT LINUX IS CASE-SENSITIVE (so, 'vncuser' is NOT the same as 'VNCuser').
+
+Debian:
+- Deselect Gnome desktop and install Mate instead.
+
+Ubuntu:
+- You are given the possibility to chose with or without login (see 'Running ApolloVNC' for more details).
+- It is recommended to install 3rd party components and multimedia extensions.
+
+@{b}(b) DOWNLOAD APOLLOVNC@{ub}
+- You can get the FE = full version at apollo-vampire-lair.com (otherwise use the free LE = demo version which is limited to 5 minutes).
+- Extract the LHA file (e.g. on AmigaOS) and copy it entirely both to Linux (e.g. home directory) and the Vampire
+- For the graphical installer on Linux use the .zip archive: unpacked from the .lha, its files are not marked as executable.
+
+HINT:
+It is possible to extract the LHA file directly on Debian/Ubuntu by installing the lhasa package:
+sudo apt-get install lhasa
+
+=> Debian does not support sudo out-of-the box, so use the graphical installer (in "Control Center") instead and search for "lhasa" package.
+
+@{b}(2) INSTALLATION@{ub}
+
+@{b}(a) LINUX@{ub}
+There are two installers, use ONE of them: the graphical one (recommended, new in 27.01 A27) or install-avnc for the terminal. If the graphical one doesn't work on your PC, use install-avnc.
+
+@{b}GRAPHICAL INSTALLER (recommended)@{ub}
+Unpack the .zip archive (not the .lha) on the Linux PC and double-click @{b}Install-ApolloVNC@{ub} in the folder ApolloVNC/Linux.
+If nothing happens or the file manager can't open it, the file is not marked as executable (e.g. unpacked from the .lha or copied from the Amiga). Then open a terminal in the Linux folder and type:
+bash install-avnc-gui
+
+- Password: choose the ApolloVNC password (type it twice), for VNC and for the Samba share. The same rules as for install-avnc: 1 to 8 characters, no spaces, quotes, @, / or :. It does not have to be your Linux login password.
+- Folder: your home folder (~/ApolloVNCServer, recommended) or "Other folder". It must be a folder of its own, without other files.
+- "Start ApolloVNCServer when I log in": see @{"AUTOMATIC LAUNCH" link "running"}.
+- "Log in automatically when the PC starts": the PC then starts without asking for your password, so anyone who switches it on gets into your account. Only possible with the login manager LightDM (normally used by Debian Mate and Ubuntu Mate).
+- Press "Install". A window of the system asks for the administrator password (Ubuntu: your own login password; Debian: usually the password of root). If you cancel there, nothing is changed.
+- At the end it shows the address of the PC and the Samba user for ApolloVNCConnect.
+
+It installs the needed packages, but does not upgrade the whole system. WiFi-over-Ethernet is not included: run ./WoE.sh install in the program folder if you need it. Running the installer again (e.g. for a new version) only replaces the files of ApolloVNC. "Details" shows everything it does.
+If you used the graphical installer, go on with (b) AMIGA / VAMPIRE.
+
+@{b}INSTALLER FOR THE TERMINAL (install-avnc)@{ub}
+@{b}(1)@{ub} 
+Open a shell / terminal and go to ApolloVNC folder (adapt the command depending on where you extracted the lha-archive):
+cd ApolloVNC_FE/Linux
+[e.g. if your archive was extracted to the Downloads folder, you must type: cd Downloads/ApolloVNC_FE/Linux instead and use the TAB for autocomplection.]
+
+@{b}(2)@{ub}
+Run the install script (the dot . at the beginning is important):
+cd ApolloVNC/Linux
+. install-avnc
+
+@{b}IMPORTANT:@{ub}
+- Debian: if your user has no sudo rights yet, the script offers to add them. Answer "y" and enter the password of ROOT (the one you chose when you installed Debian). The rights work at once: no make-sudo and no logout / login needed any more. They are permanent (file /etc/sudoers.d/apollovnc-<your user id>, delete it as root to undo it).
+- After that, sudo asks for your own Linux login password (root access).
+- The script asks ONCE for the ApolloVNC password (twice to check it): 1 to 8 characters, no spaces, quotes, @, / or :. It sets it for x11vnc (~/.vnc/passwd) and for SAMBA (user = your Linux user). Use it on the Amiga as the VNC password and the Samba password ("Create").
+- It opens the ports 5555 (ApolloVNCServer and "Scan") and 5900 (x11vnc) and SAMBA in the firewall (ufw).
+- It asks whether ApolloVNCServer shall start automatically when you log in (see AUTOMATIC LAUNCH below).
+- Running it again (e.g. for a new version) only replaces the files of ApolloVNC in ~/ApolloVNCServer: other files in that folder stay (since 27.01 A24; before, the folder was deleted). Restart a running ApolloVNCServer afterwards. An autostart entry of avs that already exists (e.g. made in Startup Applications) is kept, no second one is added.
+- Confirm ALL actions by typing 'y' or 'Y' as asked by the script.
+
+=> If anything fails (e.g. you typed wrong one of the passwords), rerun the script.
+
+@{b}(b) AMIGA / VAMPIRE@{ub}
+- Copy the ApolloVNC drawer to your hard disk (anywhere)
+- Start @{b}ApolloVNCConnect@{ub} in it once (a double-click on ApolloVNCClient does the same as long as no server is set up). Its first start sets up the Amiga side and tells you what it did:
+  * ApolloVNCClient and zvnc4avnc are copied to C:
+  * Vampire V2: RiVA 0.54 (for the V2) and settings a V2 can show (RGB8, small videos, RiVA in a window)
+  * Vampire V4: if ApolloWheel isn't used yet (Startup-Sequence, User-Startup, WBStartup or running) and XMouseD isn't running, you are asked whether to install ApolloWheel (USB mouse wheel) to SYS:WBStartup and start it (choose "No" if another program handles your mouse wheel)
+  * smb2-handler / filesysbox.library (if installed): if Aminet has a newer version, you are asked whether to download and install it (the old file is kept as .old)
+- Then ApolloVNCConnect scans the network by itself (as long as no server is set up; later: press @{b}"Scan"@{ub}). If it finds exactly one ApolloVNCServer whose share already has an Amiga drive, it takes it right away. Otherwise the table shows the ApolloVNCServers in your network: press @{b}"Use"@{ub} in the row of your server.
+- If the "Amiga drive" column shows @{b}"Create"@{ub}: press it and enter as Samba user your Linux user name (the user who ran install-avnc) and as Samba password the ApolloVNC password you chose in install-avnc (not your Linux login password, unless you chose the same one). The dialog proposes the user and the drive name AVNC. If you installed with a version before 27.01 A24 or changed the password with smbpasswd, the Samba password can be a different one. This writes the mount file DEVS:DOSDrivers/AVNC and installs smb2-handler and filesysbox.library if they are missing. Then it looks on Aminet for newer versions of both and asks whether to install them. Finally choose @{b}"Mount now"@{ub} to use the drive right away (it connects to the PC at the first access), or "Later": then it is mounted at the next reboot.
+- Enter the VNC password, choose the settings you like and press @{b}"Save"@{ub}.
+
+From now on "Connect" in ApolloVNCConnect and a double-click on the ApolloVNCClient icon use these settings (see @{"Options" link "options"}). To set up again, delete ENVARC:ApolloVNC.setup and start ApolloVNCConnect.
+
+That's all - now proceed to "Running ApolloVNC".
+
+@{b}(3) UNINSTALLING (LINUX)@{ub}
+
+Double-click @{b}Uninstall-ApolloVNC@{ub} in the program folder (~/ApolloVNCServer) or in the Linux folder of the archive, or type there: bash install-avnc-gui --uninstall
+It also removes an installation made with install-avnc (start it from the Linux folder of the archive if the program folder doesn't have it).
+
+Tick what you want to remove, everything else stays:
+- Automatic login: only if the graphical installer set it up. If you changed lightdm.conf by hand, undo it there.
+- Automatic start of ApolloVNCServer at login: this alone doesn't need the administrator password. An autostart entry you made yourself is not touched: change it in "Startup Applications".
+- WiFi-over-Ethernet (only shown if it was set up)
+- Sudo rights added by install-avnc (only shown if they may exist)
+- ApolloVNCServer: stops the server (and x11vnc) and removes the program files, the desktop icons, the Samba share ApolloVNC and the firewall rules for the ports 5555 and 5900. The automatic start always goes with it; automatic login and WiFi-over-Ethernet are ticked too, but you can keep them. You can also choose:
+  * the Samba password of your user and the firewall rule for Samba (leave it off if you use other Samba shares on this PC)
+  * your settings: the VNC password and the list of allowed programs (~/.config/ApolloVNC/programs)
+
+It keeps the installed packages (samba, x11vnc, ffmpeg ...), your downloads, an autostart entry you made yourself and all files in the program folder that don't belong to ApolloVNC.
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node running "running the programs"
+
+
+@{b}RUNNING APOLLOVNC@{ub}
+
+@{b}(a) LINUX@{ub}
+
+@{b}ICON@{ub}
+The simplest way to start / stop ApolloVNCServer is to click on the two icons on the MATE main desktop. This corresponds to launching ApolloVNCServer with password and ip restriction (all clients in the subnet 255.255.255.x will be allowed to connect).
+
+@{b}SHELL@{ub}
+Another way to run avs is to launch it manually from a normal user shell (= not as ROOT):
+
+cd /path/to/apollovncserver
+./avs ip=192.168.1.0-255
+
+This means that the server will be started using a password and an ip restriction (all IP addresses from 192.168.1.x are allowed to connect).
+
+@{b}WoE@{ub}
+If you want to use WiFi-over-Ethernet click on the ApolloWoE launcher make your WiFi accessible.
+(If you did not configure it during install, run: ./WoE.sh install from the ApolloVNCServer folder.)
+
+@{b}(b) AMIGA / VAMPIRE@{ub}
+Click on the ApolloVNC icon and wait until the connection has been established. Many settings can then be changed in the @{"menus" link "menus"} (right mouse button on the title bar, in FULLSCREEN in the top 4 pixel rows).
+
+=> The server may take some seconds to respond the first time it gets the request.
+=> You can try to "wake it up" by pinging the server IP from the Vampire:
+ping 192.168.1.x
+[Replace it by your IP address.]
+
+@{b}ApolloVNCConnect@{ub}
+Another way to establish a connection between the ApolloVNCClient and the ApolloVNCServer is the GUI ApolloVNCConnect. Enter your ip, pw and a color mode, then hit "Connect" or "Save". "Test" checks the settings, the Amiga, the server and the Linux PC (most points of the @{"Checklist" link "Checklist"}, e.g. whether the server answers, the port is open, the password is right, one monitor with 24 bit colors, a fitting resolution, the Amiga drive of the Samba share) and lists what passed, failed (with a hint) or could not be tested; the password itself is never sent (the server checks an encrypted answer, as VNC does). "Scan" looks for ApolloVNCServers in the local network (27.01 A18 and newer, see @{"nodiscovery" link "optserv_nodiscovery"}) and shows them in a table: name, address, ports, version, whether a client is connected, and (servers from 27.01 A19 on) the Samba share that holds the media folder of the PC (~/Downloads/ApolloVNC; before 27.01 A25 ~/Downloads) and the Amiga drive it is mounted as. "Use" in the row of a server: its address is filled in, other ports than 5555 / 5900 go into "AVNC (opts)", and if the drive was found, the Videopath is set (e.g. AVNC:Downloads/ApolloVNC/). The drive is found by the mount file of a mounted device (DEVS:DOSDrivers or SYS:Storage/DOSDrivers, Startup = "smb://.../share") or the startup string of the handler. If the share has no drive yet, the Amiga drive column has a "Create" button: enter the drive name (AVNC, AVNC1 ...), the Samba user (your Linux user name, filled in by the server) and the Samba password (the ApolloVNC password chosen in install-avnc, not your Linux login password unless you chose the same one; it can be different if you installed with a version before 27.01 A24 or changed it with smbpasswd). Connect then writes the mount file DEVS:DOSDrivers/<drive> (with an icon: double-click it to mount the drive right away), copies smb2-handler to L: and filesysbox.library to LIBS: from the samba folder of ApolloVNC if they are missing, and shows the new drive in the table ("Use" then also sets the Videopath). The drive is active after the next reboot. Like every smb2fs mount file it holds the password in plain text; smb2fs can't take spaces, quotes, @ or / in the user or the password. The password must still be entered. Please note: This will only give you a simple VNC connection (screen + mouse/keyboard events - other functionalities like bidrectional clipboard and video/audio download/playback are not [yet] available via ApolloVNCConnect).
+
+@{b}AUTOMATIC LAUNCH@{ub}
+Launching ApolloVNCServer manually (which means clicking on the icon or opening a shell) can be a bit annoying. To launch ApolloVNCServer automatically when the user logs in do the following (the procedure is slightly different on Debian or Ubuntu, but the basic steps remain the same):
+
+install-avnc asks for it (since 27.01 A24): answer "y" and it writes ~/.config/autostart/ApolloVNCServer.desktop, which starts the server in a terminal window when you log in (answering "n" removes it again). It appears in "Startup Applications", where it can be switched off.
+The graphical installer has a checkbox for it: "Start ApolloVNCServer when I log in".
+
+By hand: on Debian, on your Mate desktop click on menu "System" => "Preferences" => "Personal" => "Startup Applications". Once the window opens, click on "+Add", use "Browse" to find up the avs executable. Finally add the necessary parameters. Your command line (for example for user "vncuser") should look like this: mate-terminal -x /home/vncuser/ApolloVNCServer/avs
+
+Ubuntu:
+Click on "Menu" => "Control Center", scroll down to "Startup Applications" and use "Add" like explained for Debian.
+
+IMPORTANT: 
+You must have installed ApolloVNC with one of the two installers before to make sure that all necessary paths and the home directory are set correctly.
+
+@{b}AUTOLOGIN@{ub}
+You can even go further and make the user login automatic (this way everything is started automatically, you only need to power on your Linux box and can directly connect to it from your Vampire once it has booted).
+
+The graphical installer has a checkbox for it: "Log in automatically when the PC starts" (run it again to switch it on or off).
+
+To do it by hand, open the configuration file of the login manager (lightdm):
+sudo pluma /etc/lightdm/lightdm.conf
+
+Then change (= complete or uncomment) the following line:
+autologin-user=vncuser
+
+The user "vncuser" will automatically be logged in (and if autostart is selected, ApolloVNC will be started automatically).
+
+PLEASE NOTE THAT ANY USER THAT CAN PHYSICALLY PRESS THE POWER BUTTON OF YOUR SYSTEM WILL HAVE ACCESS TO IT WITHOUT ENTERING A PASSWORD! (In general Ubuntu and Debian lock the screen after a certain time and you must then enter a password again - which can even be done via ApolloVNC - but your system is NOT protected at startup.)
+
+There is the possibility to lock the screen immediately after AUTOLOGIN using the 'startup' option (please refer to the sections OPTIONS or FAQ for further information).
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node menus "The ApolloVNC menus"
+
+@{b}THE APOLLOVNC MENUS@{ub}
+
+Since 27.01 ApolloVNC has menus to change its settings during a session. Most of the options of ApolloVNCConnect are there, so you don't have to quit ApolloVNC, edit the icon or ApolloVNCConnect and start it again.
+
+@{b}OPENING THE MENUS@{ub}
+- PIP: press the right mouse button on the title bar of the ApolloVNC window. Over the picture the right mouse button goes to Linux as before.
+- FULLSCREEN: press the right mouse button in the top 4 pixel rows of the screen. From the 5th row on the right mouse button goes to Linux as before (e.g. for a context menu in a title bar of Linux). The mouse pointer and the left mouse button still go to Linux in these 4 rows. The two top corners keep their LMB + RMB actions (top left: AUTOPLAY, top right: "Get"), they don't open the menu.
+- PIP + FULLSCREEN: each of them has its own menu, a choice in one shows up in the other one too.
+
+While a menu (or a requester of a menu) is open, no mouse or keyboard input goes to Linux. In FULLSCREEN the picture stays visible (and live) behind the menus: the screen is shown via the PIP for this time (with SOFTPIP formats the picture stops until the menu is closed). The PIP can't be placed to the exact pixel, so the picture moves 1 pixel to the right while a menu is open. In FULLSCREEN the menus need a V4 / Apollo 6000 (on V2 boards like the V1200, or without SAGA, only with SOFTPIP formats).
+
+The menus need zvnc4avnc of the same release (an older one sends the right mouse button in the top rows and the clicks in the menus to Linux too).
+
+@{b}LIVE OR WITH A NEW CONNECTION@{ub}
+Some settings change at once, others need a new connection: ApolloVNC then asks "Reconnect now?". With "Reconnect" the connection is closed and opened again with the new settings (the PIP window stays where it is, unless its size changes). With "Later" the change is kept and used at the next reconnect (e.g. via Project / Reconnect).
+
+@{b}THE RECONNECT WINDOW@{ub}
+During a reconnect (from the menu, or because the resolution of the Linux desktop changed) a small window on the Workbench shows the ApolloVNC logo, "Stand by while reconnecting to the server ...", the server and its port, and the attempt ("Attempt 3 of 15": ApolloVNC tries 15 times, about one second apart, while the server restarts). The window has no gadgets and closes itself as soon as the new PIP window or FULLSCREEN is open.
+
+If the reconnect fails, the window closes and a requester tells why:
+- "The server did not answer (is it running?)": no answer after all attempts (e.g. ApolloVNCServer was stopped).
+- "The server closed the connection."
+- "The server rejected the connection." (e.g. the ip restriction of the server).
+- "The connection could not be set up." (any other reason, e.g. the new window could not be opened).
+After "OK" ApolloVNC ends: start it again once the server is running.
+
+The live changes need ApolloVNCServer 27.01 A6 or newer. With an older server they need a new connection too.
+
+Settings changed in a menu are kept for this session only (also over reconnects). The next start uses the settings of ApolloVNCConnect (and the tooltypes of the icon) again.
+
+@{b}PROJECT@{ub}
+- About: version, server, size of the Linux desktop, size shown, color format and if the server takes live changes.
+- Reconnect: close the connection and open it again (with all changes).
+- Quit: like the close gadget (or LMB + RMB in FULLSCREEN).
+
+@{b}DISPLAY@{ub}
+- Colors: all formats of @{"COLORFMT" link "option_colorfmt"} (new connection).
+- Screen: PIP, FS (= FULLSCREEN) or Both, see @{"PIP / FULLSCREEN" link "option_pipfs"} (new connection). FS and Both also set @{"FSDEPTHGADGET" link "option_fsdepthgadget"}, like ApolloVNCConnect.
+- PIP: Automatic, PIP 1 or PIP 2, see @{"FORCEPIP" link "option_forcepip"} (new connection, only on cores with PIP 2).
+- Scale: none or one of the sizes of ApolloVNCConnect, see @{"SCALEWIDTH / SCALEHEIGHT" link "option_scalewh"} (new connection).
+- Scale / Smooth: smooth scaling, SCALEMODE=SMOOTH (checked) or RAW (live; without scaling it is used for the next connection that scales).
+
+@{b}OPTIONS@{ub}
+- Key repeat: @{"KEYREPEAT" link "option_keyrepeat"} (live).
+- ESC does not close window: @{"NOIDCMPCLOSE" link "option_noidcmpclose"} (new connection).
+
+@{b}MOUSE@{ub}
+- Amiga: Amiga pointer only, Linux draws no pointer.
+- Linux: Linux pointer, the Amiga pointer is hidden: @{"REMOTEPOINTER" link "option_remotepointer"} + @{"HIDEAMIGAOSPOINTER" link "option_hideamigaospointer"}.
+- Both: both pointers: REMOTEPOINTER.
+- Smart: Linux pointer, the Amiga pointer is shown only while you move the mouse: REMOTEPOINTER + @{"SMARTHIDEAMIGAOSPOINTER" link "option_smarthideamigaospointer"}.
+All of them are live, the same choices as in ApolloVNCConnect.
+
+@{b}CLIPBOARD@{ub}
+- Linux -> Amiga, Amiga -> Linux: turn each direction of the @{"clipboard" link "option_clipoptions"} on or off (live; without a frequency 24 is used).
+
+@{b}MEDIA@{ub}
+The items are ghosted while video playback is off (except Video path).
+- Quality: like @{"VIDEOQUALITY" link "option_videoquality"} and the quality title gadget (live).
+- No parallel video: @{"NOPARALLELVIDEO" link "option_noparallelvideo"} (next playback).
+- RiVA fullscreen: @{"RIVAFS" link "option_rivafspip"} (next playback).
+- RiVA options...: @{"RIVAOPTIONS" link "option_rivaoptions"} (next playback).
+- Video path...: @{"VIDEOPATH" link "option_videopath"}, the Linux download folder on the Amiga side (samba). If video playback was off, this turns it on with a new connection.
+- Audio player..., Audio options...: @{"AUDIOPLAYER" link "option_audioplayer"} and @{"AUDIOPLAYEROPTIONS" link "option_audioplayeroptions"} (next playback).
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node options "Options"
+
+@{b}OPTIONS@{ub}
+
+@{b}Where the settings come from:@{ub} ApolloVNCConnect saves its settings in ENVARC:ApolloVNC.prefs ("Save"). Since 27.01 A20 the client uses them too when it is started from its icon: a double-click on ApolloVNCClient connects with the same settings as the "Connect" button of ApolloVNCConnect. The tooltypes of the icon come first: a tooltype that is set (not in brackets) overrides the setting of ApolloVNCConnect. The icon comes with all tooltypes in brackets, so nothing is overridden; remove the brackets of a tooltype to use it. In the shell only the options of the command line count (ApolloVNCConnect starts the client with all its settings on the command line).
+
+The following options are available:
+
+@{b}SERVER:
+------@{ub}
+
+@{"pw|nopw" link "optserv_pw"} / @{"ip=a.b.c.d" link "optserv_ip"} / @{"rfbport=p" link "optserv_rfbport"} / @{"vncport=p" link "optserv_vncport"} / @{"verbose=x" link "optserv_verbose"} / @{"repeat|norepeat" link "optserv_repeat"} / @{"startup" link "optserv_startup"} / @{"timing" link "optserv_timing"} / @{"xshm" link "optserv_xshm"} / @{"nodiscovery" link "optserv_nodiscovery"} / @{"lowres=x" link "optserv_lowres"} 
+
+@{b}CLIENT:
+-------@{ub}
+
+@{"SERVER=a.b.c.d" link "option_server"} / @{"PASSWORD=xxxxxx" link "option_password"} / @{"POSX=x" link "option_posxy"} / @{"POSX=y" link "option_posxy"} / @{"RFBPORT=p" link "option_rfbport"} / @{"VNCPORT=p" link "option_vncport"} / @{"PROGRAM=name" link "option_program"} / @{"COLORFMT" link "option_colorfmt"} / @{"SCALEWIDTH=width" link "option_scalewh"} / @{"SCALEHEIGHT=height" link "option_scalewh"} / @{"SCALEMODE=SMOOTH|RAW" link "option_scalewh"} / @{"PIP" link "option_pipfs"} / @{"FULLSCREEN" link "option_pipfs"} / @{"CKEY=x" link "option_ckey"} / @{"TITLE=x" link "option_title"} / @{"MINWIDTH=x" link "option_minwh"} / @{"MINHEIGHT=y" link "option_minwh"} / @{"VERBOSE=x" link "option_verbose"} / @{"WBTOFRONT" link "option_wbtofront"} / @{"FSDEPTHGADGET" link "option_fsdepthgadget"} / @{"CLIPBOARD" link "option_clipoptions"} / @{"CLIPFREQUENCY=x" link "option_clipoptions"} / @{"CLIPFREQMIN=x" link "option_clipoptions"} / @{"CLIPV2LOFF" link "option_clipoptions"} / @{"CLIPL2VOFF" link "option_clipoptions"} / @{"VIDEOPLAYBACK" link "option_videoplayback"} / @{"AUTOPLAY" link "option_autoplay"} / @{"RIVAFS" link "option_rivafspip"} / @{"RIVAPIP" link "option_rivafspip"} / @{"RIVAOPTIONS=string" link "option_rivaoptions"} / @{"VIDEOPATH=path" link "option_videopath"} / @{"VIDEOTEXTCOLOR0" link "option_videotextcolor"} / @{"VIDEOTEXTCOLOR1" link "option_videotextcolor"} / @{"VIDEOTEXTCOLOR2" link "option_videotextcolor"} / @{"VIDEOQUALITY=x" link "option_videoquality"} / @{"VIDEOGADGETSRIGHTALIGN=x" link "option_videogadgetsrightalign"} / @{"MAGICMENUOFF" link "option_magicmenu"} / @{"NOIDCMPCLOSE" link "option_noidcmpclose"} / @{"NOKEYBOARDANDMOUSE" link "option_nokeyboardandmouse"} / @{"REMOTEPOINTER" link "option_remotepointer"} / @{"SERVERSTOP" link "option_serverstop"} / @{"SOFTPIP" link "option_softpip"} / @{"HIDEAMIGAOSPOINTER" link "option_hideamigaospointer"} / @{"SMARTHIDEAMIGAOSPOINTER" link "option_smarthideamigaospointer"} / @{"AUDIOPLAYEROPTIONS" link "option_audioplayeroptions"} / @{"AUDIOPLAYER" link "option_audioplayer"} / @{"VIDEOBITRATEAVG" link "option_videobitrateavg"} / @{"VIDEOBITRATEMAX" link "option_videobitratemax"} / @{"OPTIONS" link "option_options"} / @{"TASKPRIORITY" link "option_taskpriority"} / @{"NOPARALLELVIDEO" link "option_noparallelvideo"} / @{"FORCEPIP" link "option_forcepip"} / @{"KEYREPEAT" link "option_keyrepeat"} / @{"FORCESOFTDRAG=YES|NO" link "option_forcesoftdrag"} / @{"CONNECTTIMEOUT=s" link "option_connecttimeout"}
+
+@{b}TEMPLATE:@{ub}
+@{"LINK" link "option_template"} 
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node optserv_pw "OPTION: pw / nopw"
+
+@{b}pw@{ub} (default)
+The client must give a password to connect to x11vnc (keyboard and mouse).
+[= password set by install-avnc or x11vnc -storepasswd on server side.]
+This is the default since 27.01 A27, so pw can be left out (older versions only ask for the password with pw). If no password is set, the server tells it at the start; keyboard and mouse don't work then.
+
+@{b}nopw@{ub}
+Run without a password: everybody in your network can control the Linux PC then. Not recommended - use it at most for a test, or together with @{"ip" link "optserv_ip"}.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_ip "OPTION: ip"
+
+@{b}ip=a.b.c.d@{ub}
+@{b}ip=a.b.c.d-e@{ub}
+Connection to avs is restricted to one IP address or a range of IP addresses.
+[ip=192.168.1.5 <=> only client 192.168.1.5 can connect]
+[ip=192.168.1.0-255 <=> all clients with ip 192.168.1.x can connect]
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_rfbport "OPTION: rfbport"
+
+@{b}rfbport=p@{ub}
+Use this port (remote framebuffer data) for avs / avc communication (default: 5555).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_vncport "OPTION: vncport"
+
+@{b}vncport=p@{ub}
+Use this port (VNC event data) for zvnc4avnc / x11vnc communication (default: 5900).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_verbose "OPTION: verbose"
+
+@{b}verbose=x@{ub}
+Define verbose/debug level (0 <= x <= 9, with 0 = no output and 9 = maximum output).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_repeat "OPTION: repeat | norepeat"
+
+@{b}repeat@{ub}
+@{b}norepeat@{ub}
+Launch x11vnc in repeat or norepeat mode (i.e. when a key is pressed for a longer time it will send several or just one key). Default: norepeat - use this if you encounter problems with repeat option. Typical problems with the repeat option are characters that are generated via two keypresses, i.e. ` or ג or similar. In that case it can happen, that the first key pressed is repeated endlessly (this normally stops when other key is pressed). Better alternative: the option @{"KEYREPEAT" link "option_keyrepeat"} of ApolloVNCClient.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_startup "OPTION: startup"
+
+@{b}startup@{ub}
+The startup-script will be executed on the Linux-side. By default, this script locks the screen using the screensaver (so that the user must enter a passowrd). This option can be used in combination with autologin: the user will be logged in automatically but the screen will then be locked again (to avoid anauthorized access). To use the startup option, add a short delay (e.g. 1 second) at startup.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_timing "OPTION: timing"
+
+@{b}timing=x@{ub}
+This option can be used to benchmark ApolloVNC. Using timing=127 will show all available measurings (including an fps value). Bits 0-5 correspond to each measuring (from top do bottom looking at the printout), so setting the corresponding bit to 0 or 1 disables / enables the printout.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_xshm "OPTION: XSHM"
+
+@{b}xshm@{ub}
+
+XSHM stands for "X11 shared memory". 
+
+The ApolloVNCServer retrieves "screenshots" of the Linux desktop (which are then transformed, compressed and sent to the client). The X11 server offers basically two options to obtain such screenshots: 
+
+(1) XGetImage: In this case the screenbuffer content is sent via IPC (= interprocess communication) and each time the memory for the sent image is allocated / deallocated (which creates a certain overhead).
+
+(2) XShmGetImage: In this case, the server allocates once a shared memory space where it writes the screenbuffer content to; this same memory region can then be read by ApolloVNCServer (which, theoretically, means less overhead = faster). 
+
+On a 1280x720x24 desktop and a 2.6-3.2Ghz i5 taking a "screenshot" can typically cost around 8-9ms (for method #1) and 4-5ms (for method #2) in average (= about 50% faster). 
+
+Please note that retrieving the desktop data alone is not the only step needed in the entire process of sending data from the server to the client and that other steps (typically transform and compress) may conflict with xshm (typically when X11 and ApolloVNCServer try to access the shared memory region at the same time). So, "winning" 4-5ms here, does not automatically mean a better overall performance! But the XSHM option is there (on the server side) and when activated it works like this: 
+
+(1) ApolloVNCServer first checks if XSHM (which is part of XEXT) is available.
+(2) if it is available, it will be used - otherwise the server falls back to the classic XGetImage(). 
+
+Please note that XSHM (and the XEXT = X11 server extension) can only work on local desktops.
+
+You can find more info about XSHM here:
+https://www.xfree86.org/current/mit-shm.html
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_nodiscovery "OPTION: nodiscovery"
+
+@{b}nodiscovery@{ub}
+By default ApolloVNCServer answers the "Scan" of ApolloVNCConnect: a UDP broadcast to port 5555 (whatever rfbport / vncport are). The answer contains the version, the ports, the name of the PC, whether a client is connected, the login name (the usual Samba user) and the names of the Samba shares in /etc/samba/smb.conf (with where the media folder ~/Downloads/ApolloVNC is in them), never the password. With nodiscovery the server stays silent (it must then be entered by hand). If another program uses UDP port 5555, the server prints a message and runs without it.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node optserv_lowres "OPTION: lowres"
+
+@{b}lowres=ask|no|yes|WxH@{ub}
+A Linux screen of 1920x1080 or more is a lot for a Vampire: more data per frame, and in a window (PIP) it may not fit on the Workbench. With lowres=ask (default) ApolloVNCServer asks at its start - only for such a screen and only in a terminal - whether to switch to 1280x720 (or the largest mode up to that) while an Amiga is connected. The answer waits 20 s, no answer means "no".
+- yes: switch without asking (also smaller screens), WxH: switch to that size (e.g. lowres=1024x768)
+- no: never switch, don't ask
+When the Amiga connects, the server switches the monitor with xrandr and restarts once (the client tries again by itself, as after a resolution change). When the session ends, when the server is stopped (Ctrl-C, ApolloVNCStop) or when no client comes back within 15 s, the old mode is set again. Only for one monitor (see the @{"Checklist" link "Checklist"}). In FULLSCREEN the new size must be a SAGA resolution (1280x720 is one).
+Note: "Test" in ApolloVNCConnect opens a connection to the server too, so the screen switches for about 15 s.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_server "OPTION: SERVER"
+
+@{b}SERVER=a.b.c.d@{ub}
+IP address of the x11vnc / avs server.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_password "OPTION: PASSWORD"
+
+@{b}PASSWORD=xxxxxx@{ub}
+Connect to x11vnc with this password.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_posxy "OPTION: POSX / POSY"
+
+@{b}POSX=x or POSY=y@{ub}
+The window will be opened at this position (default: center the window horizontally / vertically).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_rfbport "OPTION: RFBPORT"
+
+@{b}RFBPORT=p@{ub}
+Use this port (remote framebuffer data) for avs / avc communication (default: 5555).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_vncport "OPTION: VNCPORT"
+
+@{b}VNCPORT=p@{ub}
+Use this port (VNC event data) for x11vnc / zvnc2avnc communication (default: 5900).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_program "OPTION: PROGRAM"
+
+@{b}PROGRAM=name@{ub}
+Open this program on Linux when connecting.
+
+For security the server only starts programs that are listed in the file ~/.config/ApolloVNC/programs on the Linux machine (one command line per line, lines starting with # are ignored). PROGRAM=name must match a line of this file exactly, anything else is refused (avs prints "PROGRAM refused" in its terminal). The installer creates this file with some examples: remove the # in front of a line to allow that program, or add your own lines.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_colorfmt "OPTION: COLORFMT"
+
+@{b}COLORFMT@{ub}
+
+Color format that should be used. There are basically two color formats: YUV (luminance + chroma) and RGB (classic reg-green-blue), with different bit depths and blitting methods. YUV can only be used on V4. RGB can used on V4 and V2: on V4 it can be used either with hardware PIP oder SoftPIP. On V2 SoftPIP and RGB are the only color mode option. There are two general rules for speed: (1) less bit depth = less colors = better compression = less data = better speed and (2) PIP = no blitting into intuition screen = faster (+ active also when PIP window is in the background).
+
+@{b}YUV@{ub}
+
+- YUV4: 4'096 colors (2 bytes / 2 pixels)
+- YUV4N: 4096 colors(*) (2 bytes / 2 pixels)
+- YUV3N: 128 colors(**) (1 byte / 2 pixels)
+- YUV5: 32'768 colors (4 bytes / 4 pixels)
+- YUV6: 262'144 colors (4 bytes / 4 pixels)
+- YUV8: 16'777'216 colors (4 bytes / 4 pixels)
+
+(*) On cores >11403 YUV4N can be selected instead of YUV4. 
+The difference is that YUV4N will open a native YUV4 SAGA mode (= data is blitted into native YUV4). With YUV4 the YUV4 data is blitted to a YUV8 SAGA screen / pip.
+(**) Core >11403 mandatory, PIP only - YUV3N is the fastest mode when something moves (8 gray levels, 4 levels each for blue and red, 2x2 pixels share a color), with luma and chroma correction.
+
+Older versions had more modes. Their names still work in icons and settings: YUV2N, YUV2N_YC, YUV2N_YUVC, YUV2N_LUT, YUV3N_YC, YUV3N_YUVC and YUV3N_LUT select YUV3N (= the former YUV3N_YUVC), YUV7 selects YUV6.
+
+@{b}RGB@{ub}
+
+- RGB8: 256 colors (R3G3B2, 1 byte / pixel)
+- RGB9: 512 colors (R3G3B3, 2 bytes / pixel)
+- RGB12: 4096 colors (R4G4B4, 2 bytes / pixel)
+- RGB16: 65536 colors (R5G6B5, 2 bytes / pixel)
+
+@{b}Recommendations:@{ub}
+- Fastest / few colors: YUV3N
+- Good performance / limited colors: YUV4N / YUV4 / RGB8
+- Reasonable performance and colors: YUV5 / RGB12
+- Best colors / low performance: YUV6 / YUV8 / RGB16
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_scalewh "OPTION: SCALEWIDTH / SCALEHEIGHT"
+
+@{b}SCALEWIDTH=width@{ub}
+@{b}SCALEHEIGHT=height@{ub}
+@{b}SCALEMODE=SMOOTH|RAW@{ub}
+Scale the original resolution of the X11 desktop down to width x height (the scaling is done by the Linux server, so less data is sent). In FULLSCREEN, width x height must be a valid SAGA resolution. In PIP any width works (since 27.01, widths that are not a multiple of 16 are padded with a few black pixels that are not shown). If only one of them is given, the other axis keeps its original size.
+
+SCALEMODE selects the filter:
+- @{b}SMOOTH@{ub} (default): area average (with color filtering). Every pixel of the desktop counts, so thin lines and small text stay readable, but they look a bit soft. Best for uneven factors (e.g. 1920x1080 => 1280x720 or 1366x768 => 1024x576) and for the YUV and RGB16 color formats.
+- @{b}RAW@{ub}: nearest neighbour (without color filtering). Sharp and the fastest, only colors of the desktop are used, flat areas compress better. Best for exact factors (e.g. 1920x1080 => 960x540) and for RGB8 / RGB9, where the mixed colors of SMOOTH are rounded to the nearest of few colors (gray can get a tint). With uneven factors some lines and columns are doubled or dropped.
+
+The AmigaOS server can't scale: it sends the screen 1:1 and the client shows the original resolution. Scaling costs some time on the server (about 11 ms for 1920x1080 => 1280x720 with SMOOTH and 1 ms with RAW on an older Core i5), so the fastest way is still to set the Linux desktop to a native resolution.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_pipfs "OPTION: PIP / FULLSCREEN"
+
+@{b}PIP@{ub} / @{b}FULLSCREEN@{ub}
+Launch avc in PIP (default) or FULLSCREEN mode. When PIP and FULLSCREEN are given together both are active and it is possible to switch forth and back between them using depth gadget (recommended, see FSDEPTHGADGET) or AMIGA-M (can have side-effects). If the resolution of the server is not available as SAGA mode, avc will automatically default to PIP. If the size of the PIP window is bigger than the WB screen avc will abort (please note that a PIP must add the window borders to the screen resolution of the server, so opening the same resolution on the Workbench will NOT work). To exit the program from FULLSCREEN press both mouse buttons (left + right) simultaneously (in windowed mode, simply click on the close gadget), or use Quit in the @{"menu" link "menus"}. The mode can also be changed in the menu (Display / Mode).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_ckey "OPTION: CKEY"
+
+@{b}CKEY=x@{ub}
+Define a CKEY for the PIP window. Default: $8f0f, meaning "use color key f0f (pink)". Value 0 = don't use a color key (PIP window will not be correctly clipped when not in front). It is STRONGLY recommended to use a color key.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_title "OPTION: TITLE"
+
+@{b}TITLE=x@{ub}
+Set a title to be shown in the window top bar (can be empty or several words separated by spaces).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_minwh "OPTION: MINWIDTH / MINHEIGHT"
+
+@{b}MINWIDTH=x / MINHEIGHT=y@{ub}
+Set minimum width / height of the window (can be used to quickly minimize / "iconify" the window using the resize gadget on top). These are also the values that will be used when video playback is started via RiVA (in this case, the PIP of the main window must be deactivated because only one PIP window can be active at once).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_verbose "OPTION: VERBOSE"
+
+@{b}VERBOSE=x@{ub}
+Set verbose value between 0 and 9 for debug output in console (0 = no output, 9 = maximum output).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_wbtofront "OPTION: WBTOFRONT"
+
+@{b}WBTOFRONT@{ub}
+When both FULLSCREEN and PIP are selected (= "dual mode"), by default the newly opened VNC screen will be shown (= in front). If you want to have WB with PIP window in front instead add this option.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_fsdepthgadget "OPTION: FSDEPTHGADGET"
+
+@{b}FSDEPTHGADGET@{ub}
+Certain Linux distributions (like Ubuntu) do not like (and go completely mad with) the AMIGA+M keypresses which is used under Amiga to switch from one screen to another. As an alternative solution, this option keeps the depth gadget on the VNC screen. The depth gadget won't be shown but it is there "in the background" and is active. Therefore clicking on the upper right corner of the VNC screen will switch to the next screen in the intuition list. The @{"menu" link "menus"} of FULLSCREEN leaves this gadget free (the right mouse button in the top rows still opens the menu).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_clipoptions "OPTION: CLIPBOARD / CLIPFREQUENCY / CLIPFREQMIN / CLIPV2LOFF / CLIPL2VOFF"
+
+@{b}CLIPBOARD@{ub}
+@{b}CLIPFREQUENCY@{ub}
+@{b}CLIPFREQMIN@{ub}
+@{b}CLIPL2VOFF / CLIPV2LOff@{ub}
+Enables bidirectional clipboard support. This has a (small) impact on performance. When enabling clipboard, several factors can be fine tuned: CLIPFREQUENCY=x sets the frequency at which clipboards are checked (both on Linux and on Amiga / Vampire). The value (ranging from 1-255) refers to the number of sent packets, thus value 16 means: ApolloVNC will first send 16 frames of pure video data and then check once the clipboard. CLIPFREQMIN=x sets the minimum frequency that can be set via CLIPFREQUENCY (default value is 16). Finally, the clipboard copying can be limited to one way only by using CLIPL2VOFF (turns of copying from Linux to Vampire) or CLIPV2LOFF (turns off copying from Vampire to Linux).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_videoplayback "OPTION: VIDEOPLAYBACK"
+ 
+@{b}VIDEOPLAYBACK@{ub}
+Enables video playback via yt-dlp, ffmpeg, samba and RiVA. All of these must be configured correctly to make it work (this is done automatically by the install script). The currently supported video sites are listed in urls.list (which can be adapted by the user). To view a video, open a webbrowser, go to youtube (or one of the supported video sites), select the video you want to watch, pause it (optional) and copy the url to the clipboard (this can be done via mouse or by pressing CTRL-L + CTRL-C) - or simply click on "Get" in the title bar: the server then copies the url of the browser itself (in FULLSCREEN: press left + right mouse button in the top right corner of the screen). Once the url is copied to the clipboard, the server (avs) will automatically detect the url and download the video/audio (using yt-dlp), convert it (using ffmpeg), notify the client when the video is ready and play it via RiVA. During the download/conversion three points "..." are visible at the top right of the ApolloVNC window. As soon as the video is ready, "Play!" will be shown and the video playback can be launched by clicking on it. During the video playback (via SAMBA and RiVA), ApolloVNC will be paused and the window minimized. After closing RiVA the ApolloVNC window will automatically be maximized and reactivated (and you can continue using VNC where you left off). The same is true when using AUTOPLAY with FULLSCREEN option (after stopping RiVA, the original ApolloVNC screen will be reactivated).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_autoplay "OPTION: AUTOPLAY"
+
+@{b}AUTOPLAY@{ub}
+Instead of launching the video playback manually, it will be automatically shown after a download. After that, a downloaded video can be replayed as often as wished by clicking manually on "Play!" at the top left of the ApolloVNC window.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_rivafspip "OPTION: RIVAFS / RIVAPIP"
+
+@{b}RIVAFS@{ub}
+@{b}RIVAPIP@{ub}
+The RiVA videoplayer will be launched in FULLSCREEN or PIP (windowed, default) mode. During playback it is possible to switch forth and back between FS and PIP by pressing RETURN. Instead of RIVAFS, you can use RIVAOPTION=FULLSCREEN.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_rivaoptions "OPTION: RIVAOPTIONS"
+
+@{b}RIVAOPTIONS=string@{ub}
+Any special options for video playback can be added here (refer to RiVA guide). For example:
+RIVAOPTION=mem 2
+Will increase the RiVA prebuffering (which can make the playback smoother if the network connecion is slow or delayed).
+Please note: Since RiVA 0.64 the values 1 and 2 of AUDIOQUALITY are swapped (1 = medium, 2 = high quality, the default is 2).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_videopath "OPTION: VIDEOPATH"
+
+@{b}VIDEOPATH=x@{ub}
+This is the SAMBA path RiVA will use to play a video. It must link to the path where ApolloVNCServer (avs) stores the videos: ~/Downloads/ApolloVNC/ (since 27.01 A25, before ~/Downloads/), e.g. VIDEOPATH=AVNC:Downloads/ApolloVNC/. A Videopath that is exactly <drive>:Downloads/ (as older versions set it) is changed to <drive>:Downloads/ApolloVNC/ automatically when ApolloVNCConnect or the client reads ENVARC:ApolloVNC.prefs (press "Save" in ApolloVNCConnect to keep it).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_videotextcolor "OPTION: VIDEOTEXTCOLOR0 / VIDEOTEXTCOLOR1 / VIDEOTEXTCOLOR2 "
+ 
+@{b}VIDEOTEXTCOLOR0=x@{ub}
+@{b}VIDEOTEXTCOLOR1=x@{ub}
+@{b}VIDEOTEXTCOLOR2=x@{ub}
+Colors used for video download / play title gadget: 0 = background, 1 = foreground, 2 = highlighted (when in copy mode).    
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_videoquality "OPTION: VIDEOQUALITY"
+
+@{b}VIDEOQUALITY=x@{ub}
+Determines the quality at which the video (or audio) should be downloaded / converted. It is the scripts e4v that determines resolution and/or bitrate of the download / conversion. At the time of writing, the quality is defined as follows: 0=640x360, 1=720x405, 2=848x480 (landscape and similar for portrait format), 3=audio (no video). Bitrate is 2500/3000 kbit for all. Default (hardcoded) value is 1 (= middle quality). Currently selected quality is shown in the title bar: S=Small, M=Medium, H=High, A=Audio.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_videogadgetsrightalign "OPTION: VIDEOGADGETSRIGHTALIGN"
+
+@{b}VIDEOGADGETSRIGHTALIGN=x@{ub}
+ApolloVNC places additional "title gadgets" for video playback on the title bar (in windowed mode). By default they are placed automatically left of the gadgets the window already has at the top right (e.g. zoom / depth gadget, also gadgets added by patches). The VIDEOGADGETSRIGHTALIGN option overrides this: x is the distance in pixels from the right edge of the window. Leave it out (or use 0) for the automatic placement.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_magicmenu "OPTION: MAGICMENUOFF"
+
+@{b}MAGICMENUOFF@{ub}
+MagicMenu is a commodity often used on AmigaOS to get context menus (in addition to title bar menus). To achieve this, it intercepts and modifies many mouse and key events and the corresponding IDCMP messages. In other terms: It works in the exact same fields as zvnc4avnc (which also intercepts and modifies mouse and keyboard events and decides if they must be sent to the server or not). This concurrency (= parallel modification of messages) may lead to problems, reason why the original author of ZVNC disabled MagicMenu by default. ApolloVNC gives you the choice to leave MagicMenu enabled (which seems to work fine most of the time) or disactivate. The latter should be done whenever you get error messages from zvnc4avnc. The @{"menus" link "menus"} of ApolloVNC work with and without MagicMenu.
+
+[To complete the info, let's add that there may be other tools that modify mouse (and eventually keyboard) events plus the corresponding IDCMP messages. Another important example is ApolloWheel (which modifies IDCMP events to generate MOUSEUP/DOWN and MIDDLEBUTTON events for the wheel of usb mice). If you encounter any problems with zvnc4avnc try to turn off ApolloWheel by typing 'ApolloWheel STOP' on the command line. Other tools / commodities in the same category are FreeWheel or the included wheel functionality in AmigaOS 3.2.x.]
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_noidcmpclose "OPTION: NOIDCMPCLOSE"
+
+@{b}NOIDCMPCLOSE@{ub}
+Certain Linux programs (notably the famous text editor vi) use the ESC key which normally is not available in ApolloVNC (it is typically used by intuition to close a window, so that an IDCMP_CLOSEWINDOW message is generated and the key is not sent to Linux. To avoid this, the NOIDCMPCLOSE option completely disables IDCMP_CLOSEWINDOW message (i.e. both for mouse clicks and keypresses). ApolloVNC then checks the hardware to replace the intuition IDCMPCLOSEWINDOW To close the window. Alternatively a simultaneous click on LMB + RMB can also be used to close ApolloVNC (like in FS). In the DEMO (LE) version of ApolloVNC, this option also disables the requester (which redirects to the full version) that normally opens when closing the window.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_keyrepeat "OPTION: KEYREPEAT"
+
+@{b}KEYREPEAT@{ub}
+Repeat a key on Linux as long as it is held down. Default: off (a key that is held down is sent only once). The repeats come from AmigaOS, so the delay and the speed are those of the Input preferences, and they stop when the key is released. Dead keys (accents) and qualifiers (SHIFT, CTRL, ALT ...) are not repeated. Needs the zvnc4avnc of ApolloVNC 27.01 A9 or newer, but no change on the server: use it with the default @{"norepeat" link "optserv_repeat"} of ApolloVNCServer (with "repeat" the keys would be repeated twice).
+
+Switch it off for Linux programs that need to see a key as held down (e.g. some games).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_nokeyboardandmouse "OPTION: NOKEYBOARDANDMOUSE"
+
+@{b}NOKEYBOARDANDMOUSE@{ub}
+Do not send keyboard / mouse event (only shows the screen - activate REMOTEPOINTER to activate the mouse pointer).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_remotepointer "OPTION: REMOTEPOINTER"
+
+@{b}REMOTEPOINTER@{ub}
+This options activates the remote (= server) mouse pointer (as a "software pointer" in the form of a red arrow). This pointer is typically less fast that the native AmigaOS / ApolloOS mouse pointer. (But it can be used if you want to use a native mouse / keyboard on your Linux box for example.)
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_serverstop "OPTION: SERVERSTOP"
+
+@{b}SERVERSTOP@{ub}
+By default, the ApolloVNCServer is restarted when a client disconnects (so that a client can reconnect after a few seconds). Alternatively, with the SERVERSTOP option the server can be shut down after a disconnect (and must then be restarted manually).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_softpip "OPTION: SOFTPIP"
+
+@{b}SOFTPIP@{ub}
+This option can be used to switch between hardware PIP (on V4) and PIP rendered via software. On V2 software rendering is the only possibility, so this option is set by default.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_hideamigaospointer "OPTION: HIDEAMIGAOSPOINTER"
+
+@{b}HIDEAMIGAOSPOINTER@{ub}
+When REMOTEPOINTER is selected, by default the AmigaOS mouse pointer stays active (which means that both the remote and the native AmigaOS pointer will be shown). You can choose HIDEAMIGAOSPOINTER (or, alternatively, SMARTHIDEAMIGAOSPOINTER) to make the AmigaOS mouse pointer disappear. If you want to switch completely off this native mouse pointer, use HIDEAMIGAMOUSEPOINTER. Currently, this only works in PIP mode (FS mode will continue to use the smart hide mode in this case).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_smarthideamigaospointer "OPTION: SMARTHIDEAMIGAOSPOINTER"
+
+@{b}SMARTHIDEAMIGAOSPOINTER@{ub}
+When REMOTEPOINTER is selected, by default the AmigaOS mouse pointer stays active (which means that both the remote and the native AmigaOS pointer will be shown). You can choose SMARTHIDEAMIGAOSPOINTER (or, alternatively, HIDEAMIGAOSPOINTER) to make the AmigaOS mouse pointer disappear. With SMARTHIDEAMIGAMOUSEPOINTER the amigaos mouse pointer will be shown as long as you move the mouse around. As soon as you stop moving the mouse, the AmigaOS mouse pointer will be hidden (so that the remote mouse pointer can be seen). It makes sense to use this option in the following use case: (1) the remote mouse pointer has too much lag (so that working is uncomfortable - the native AmigaOS mouse pointer is much more reactive in this case) and/or (2) the remote application uses different mouse pointer types (e.g. a cross in a paint program to position the pointer very precisecly, e.g. in a pixel-exact way.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_audioplayer "OPTION: AUDIOPLAYER"
+
+@{b}AUDIOPLAYER@{ub}
+With this tooltype / option it is possible to give ApolloVNC the audioplayer (including path) that should be used for mp3 playback. Default: SYS:Tools/ApolloAMP+/ApolloAMP+ (ApolloAMP+, where ApolloOS installs it), also in the icon and in ApolloVNCConnect. If the player is not found as given, ApolloVNC looks for its name in the ApolloVNC drawer, the command path, C:, SYS:Tools, SYS:Tools/ApolloAMP+ and SYS:Utilities (a drawer of that name means the program of the same name in it). If it is not found at all, or ends at once with an error (e.g. a wrong AUDIOPLAYEROPTIONS), a requester tells why. The same applies to RiVA. To select audio extraction / playback, click several times on the quality title gadget (which then cycles through the values S = small video, M = medium video, H = high video and A = audio).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_audioplayeroptions "OPTION: AUDIOPLAYEROPTIONS"
+
+@{b}AUDIOPLAYEROPTIONS@{ub}
+With this tooltype / option additional options for the audio player can be added. Leave it empty for ApolloAMP+: it takes every word on its command line as a file to play.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+
+@node option_videobitrateavg "OPTION: VIDEOBITRATEAVG"
+
+@{b}VIDEOBITRATEAVG@{ub}
+With this tooltype / option you can define the average bitrate used by ffmpeg for video conversion. Example: 2500 = average bitrate of 2500k. The value will be rounded to 100k, i.e. 2530 => 2500k.
+(Please note that setting higher bitrates does not lead to a better result if the original video has a lower bitrate format. Higher bitrates will create bigger files and need more network speed and decoding time.)
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_videobitratemax "OPTION: VIDEOBITRATEMAX"
+
+@{b}VIDEOBITRATEMAX@{ub}
+With this tooltype / option you can define the maximum bitrate used by ffmpeg for video conversion. Example: 3000 = average bitrage of 3000k. The value will be rounded to 100k, i.e. 3077 => 3000k.
+(Please note that setting higher bitrates does not lead to a better result if the original video has a lower bitrate format. Higher bitrates will create bigger files and need more network speed and decoding time.)
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_options "OPTION: OPTIONS"
+
+@{b}OPTIONS=x@{ub}
+Besides tooltypes and command line options OPTIONS introduces a third way to set options in ApolloVNC: x corresponds to a filename containing the options. The file must be in ASCII format, one option per line. 
+
+@{b}FORMAT:@{ub}
+- 1 option / line
+- Syntax: OPTIONNAME=value [identical to tooltypes]
+- Parenthesis can be used to diable an option, for example: (FULLSCREEN)
+
+@{b}IMPORTANT:@{ub}
+Basically, it is recommended to use either tooltypes / comand line options or file options.
+
+If the options are mixed (= both tooltypes / command line + file options) the following rules apply:
+
+@{b}- Tooltypes:@{ub} First, all tooltype options are parsed and set. After that, any file option will override any tooltype option. This is independent from the position of the OPTIONS keyword inside the tooltype list (file options can be at the beginning or at the end of the tooltype list, in both cases they will override the icon tooltypes).
+
+@{b}- Command line:@{ub} In thise case the options are parsed sequentially. You may first specify command line options, then a option file and then other command line options. The last option will override any previous option set.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_taskpriority "OPTION: TASKPRIORITY"
+
+@{b}TASKPRIORITY=x@{ub}
+Set the task priority for ApolloVNCClient. This value affects the multitasking behaviour of ApolloVNC, especially when (if) ApolloVNC should work with other very CPU-demanding programs (like RiVA) in parallel.
+
+The recommended values are:
+
+@{b}(1) No Tooltype (= no value): @{ub}
+@{b}(a) Cores <11900:@{ub} ApolloVNCClient will be launched with default priority on Cores <11900. Effect: In this case the core only offers one PIP which has to be shared between ApolloVNC and RiVA (= video playback via PIP is not possible in parallel to ApolloVNC). When RiVA is launched, ApolloVNC will minimize the main window and pause itself until RiVA playback has finished. 
+@{b}(b) Cores >11900:@{ub} ApolloVNCClient will be launched with a default priority of -2. Effect: Since the core offers 2 PIP, ApolloVNC will use PIP2, leaving PIP1 available for RiVA. Video playback will then occur in parallel and run with a higher priority (-1 and 0), which should garantee a fluid video experience (but ApolloVNC experience might be sluggish).
+
+@{b}(2) TASKPRIORITY=-1 (or 0): @{ub}
+@{b}(a) Cores <11900:@{ub} This will not have much effect (since ApolloVNC and RiVA will not be executed in parallel).
+@{b}(b) Cores >11900:@{ub} Since ApolloVNC now has a similar (or higher priority) than RiVA task, ApolloVNC will continue to work at full speed (= it will remain responsive even during video playback), BUT: RiVA might not get enough CPU time for video / audio decoding (= video will be sluggish, audio may stop at a certain moment and the message "decoder panic" may appear).
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_noparallelvideo "OPTION: NOPARALLELVIDEO"
+
+@{b}NOPARALLELVIDEO@{ub}
+By default, video playback is launched in parallel with ApolloVNC on cores >11900. The task priority of ApolloVNC is set to a lower (or a custom) value, so that video decoding has priority over ApolloVNC. Nonetheless, ApolloVNC might still use too much ressources, so that the video becomes sluggish. To avoid this, use the NOPARALLELVIDEO switch. In this case, the ApolloVNC window will be minimized and the program will be paused during video playback.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_forcepip "OPTION: FORCEPIP"
+
+@{b}FORCEPIP=n@{ub}
+Starting with core 11900, two hardware PIP are available. By default, the 2nd pip is used for ApolloVNC (leaving 1st PIP for RiVA or other programs). This default value can be overriden by setting n to:
+
+0 = 1st (classic) PIP
+1 = 2nd PIP
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_forcesoftdrag "OPTION: FORCESOFTDRAG"
+
+@{b}FORCESOFTDRAG=YES|NO@{ub}
+ApolloOS R10 can drag windows with the PIP ("PiP window dragging" in SYS:Prefs/Appearance). This takes the hardware PIP away from ApolloVNC while a window is dragged. With FORCESOFTDRAG=YES (default) ApolloVNC switches the system to soft window dragging while its window is active or in front, and back to the setting of the system when another window is in front or ApolloVNC ends. Only the setting that is in use changes: the preferences (ENV: / ENVARC:) are not touched.
+
+FORCESOFTDRAG=NO leaves the window dragging as set in the preferences. Also as a tooltype or in an @{"OPTIONS" link "option_options"} file, and as the "Force softblit dragging (ApolloOS R10)" checkbox in ApolloVNCConnect (shown only on ApolloOS R10).
+
+The option works on ApolloOS R10 only (the betas R9.9.x included): ApolloVNC checks the version of ApolloOS first. Older versions of ApolloOS and AmigaOS have no PIP window dragging, there the option does nothing. With @{"VERBOSE" link "option_verbose"}=1 ApolloVNC shows the version it found and if it can switch.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_connecttimeout "OPTION: CONNECTTIMEOUT"
+
+@{b}CONNECTTIMEOUT=s@{ub}
+How many seconds ApolloVNC waits for the server (default: 30, 0 = no limit). If the server does not answer within a second, a window shows the server and how long it has waited, with a Cancel button (CTRL-C works too). A server answers late when it is serving another client (it accepts the next one only when that one has gone) or when the machine is off.
+
+Also as a tooltype or in an @{"OPTIONS" link "option_options"} file.
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+@node option_template "OPTION: TEMPLATE"
+
+@{b}ApolloVNCClient@{ub}
+
+SERVER/A,RFBPORT/K/N,PROGRAM/K,REMOTEPOINTER/S,PASSWORD/K,POSX/K/N,POSY/K/N,COLORFMT/K,FULLSCREEN/S,
+PIP/S,CKEY/K/N,TITLE/K,MINWIDTH/K,MINHEIGHT/K,VNCPORT/K/N,VERBOSE/K/N,WBTOFRONT/S,FSDEPTHGADGET/S,
+CLIPBOARD/S,CLIPFREQMIN/K/N,CLIPFREQUENCY/K/N,CLIPL2VOFF/S,CLIPV2LOFF/S,VIDEOPLAYBACK/S,AUTOPLAY/S,
+RIVAFS/S,RIVAPIP/S,VIDEOPATH/K,VIDEOQUALITY/K/N,SCALEWIDTH/K/N,SCALEHEIGHT/K/N,RIVAOPTIONS/K,
+MAGICMENUOFF/S,NOIDCMPCLOSE/S,NOKEYBOARDANDMOUSE/S,SERVERSTOP/S,SOFTPIP/S,HIDEAMIGAOSPOINTER/S,
+SMARTHIDEAMIGAOSPOINTER/S,AUDIOPLAYER/K,AUDIOPLAYEROPTIONS/K,VIDEOBITRATEAVG/K/N,VIDEOBITRATEMAX/K/N
+OPTIONS/K,TASKPRIORITY/K/N,NOPARALLELVIDEO/S,FORCEPIP/K/N,GAMMA/K,SCALEMODE/K,KEYREPEAT/S,FORCESOFTDRAG/K
+
+@{" Back to OPTIONS " link "options"}
+
+@endnode
+
+
+@node caveats "What you should keep in mind when using ApolloVNC ..."
+
+@{b}Caveats@{ub}
+
+@{b}SECURITY@{ub}
+
+Please be aware of the following:
+
+- When running x11vnc and avs without password and IP restriction means that ANY computer can connect to it.
+- Data transmission between server and client is NOT encrypted (keyboard and screen data could be sniffed).
+
+Hence the following recommendations are vital:
+- Set a PASSWORD and and IP RESTRICTION when using x11vnc / avs.
+- Do not do any sensitive stuff (e.g. e-banking) when using avc.
+
+WE DECLINE ANY RESPONSIBILITY FOR ANY DAMAGE THAT MAY HAPPEN DUE TO THE USE OF APOLLOVNC!
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node license "Under what license do we release ApolloVNC"
+
+@{b}License@{ub}
+
+ApolloVNC and its parts are released under the following licences:
+
+- ApolloVNCServer: This part is released as free software under GPL to make it possible for everyone to adapt it to other platforms / architectures if desired.
+- zvnc4avnc: This commodity is based on zvnc written by David Gerber and accompanied by the following copyright notice: "Everyone is permitted to copy and distribute verbatim or modified copies of this license document, and changing it is allowed as long as the name is changed." The modified version is closed source and (c) RedBug / ApolloTeam
+- ApolloVNCClient: This program is closed source and (c) RedBug / ApolloTeam.
+
+
+Other parts: x11vnc, xclip, yt-dlp, ffmpeg, smbd etc.
+These programs/tools/demons, although necessary for running ApolloVNC, are not directly distributed(*) via the archive, but available as free software under GPL on any Linux distribution.
+
+(*) In the case of yt-dlp a basic version is included which will update itself to the latest version via the official downloads.
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node more "More Magic through the wormhole ..."
+
+@{b}More Magic through the wormhole ...@{ub}
+
+There are other programs you can (and should:) use to complete your user experience of ApolloVNC:
+
+@{b}ApolloWoE:@{ub}
+WiFi-over-Ethernet allows you to connect your Vampire directly to your Linux box using a standard Ethernet and share the WiFi connection.
+
+@{b}ApolloWheel:@{ub}
+Integrates the wheel functionality of an USB mouse seemlessly into your desktop - very practical, for example, for scrolling when doing some webbrowsing (works also with texteditors, for programming for example). Please note that ApolloWheel has TWO modes send wheel events: try which one works best for you by clicking ONCE and outside of the PIP window on the middle button of the mouse (this toggle between wheelmode 0 and 1). Read the ApolloWheel documentation for more details.
+
+@{b}ApolloExplorer:@{ub}
+Ever wanted to look back to your Vampire "from the other side"? :) Then use ApolloExplorer via ApolloVNC! It is a fantastic tool to copy data from your Linux box to your Vampire. ApolloVNC is also the default tool used by ApolloCrossDev.
+
+@{b}ApolloCrossDev:@{ub}
+Thanks to ApolloVNC you can use cross-compilers / editors on Linux directly from your Vampire (and you can use ApolloExplorer and acp to deploy and test your programs on another Vampire:). ApolloCrossDev offers also great tools to debug your program (e.g. using debug output via the serial device).
+
+@{b}Other "classics":@{ub} 
+Other classic tools like ssh (secure remote shell) or scp (secure copy) may complete the happy symbiosis between Linux and Amiga / Vampire.
+
+@{b}The Vampire as your daily driver ... ?!@{ub}
+
+The goal of ApolloVNC is clearly to make your Vampire useable for any task a "modern" computer can do by using any Linux program that may complete your needs, for example:
+
+- Firefox / Chromium: Modern webbrowsers that give you access to any website (including the possibilty to download files and use them from the Vampire)
+- Gimp: A powerful graphical program with photoshop-like features.
+- LibreOffice: A modern word processor (+ a series of other programs included in the suite)
+- Mail: You can, of course, use any modern mail program that exists under Linux.
+ 
+... etc. etc.
+
+Thanks to the integration of Linux into AmigaOS/ApolloOS via ApolloVNC, your Vampire can become your daily driver now!
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+@node FAQ "Frequently asked questions"
+
+@{b}FAQ - Frequently asked questions@{ub}
+
+The questions are divided into different topics: 
+
+(1) Problems setting up ApolloVNC
+(2) General questions about using ApolloVNC
+(3) Can ApolloVNC run on other systems (e.g. Mac / Windows / Raspberry Pi)?
+(4) Video playback
+(5) Troubleshooting
+(6) Recommendations
+(7) Miscellaneous
+
+@{b}(1) SETTING UP APOLLOVNC@{ub}
+
+@{b}I clicked on the ApolloVNC icon but it says "connect failed: -1"@{ub}
+Did you adapt the IP address of the server it should connect to using the SERVER=x option? ApolloVNC must know to which IP it can connect - otherwise it won't work. Start ApolloVNCConnect, press "Scan" (or enter the address), enter the password and press "Save": the icon uses these settings too. Or set the tooltype SERVER=x in the icon.
+
+@{b}I have adapted the IP address of the server but I still get "connect failed: -1"@{ub}
+Did you start the server on the Linux box? The server is ready when you see the message "The VNC desktop is: xyz" and "PORT=xyz" and no errors. A typical error on server side is "bind failed - address already in use". If this is the case stop the server using CTRL-C, kill both x11vnc and avs (by using kill or pkill on the command line) and restart the server after some seconds. If that doesn't help (and you still get the bind error), restart your Linux and try again.
+
+@{b}The server is running (no errors) but I still can't connect ...@{ub}
+Check the "usual suspects": Are the ports given to the server client the same (5555 for avs/avc and 5900 for x11vnc/zvnc4avnc)? What happens many times is that when you restart the server shortly after stopping it, the port might not have been freed and the server tries to use one of the following ports (e.g. 5556 or 5901).
+
+@{b}The ports are identical but I still can't connect ...@{ub}
+Maybe x11vnc and/or ApolloVNCServer has been configured to use a password? In this case you must add the PASSWORD=xxxxx option. Please refer to the "Options" section for more info.
+
+@{b}How do I start the ApolloVNC server?@{ub}
+On your Linux box open a shell and type: @{i}./avs ip=192.168.1.0-255@{ui} and hit RETURN. The server asks for the password by default (the option nopw turns this off). The parameter ip is optional, but it is highly recommended to use both a password and an ip restriction when running ApolloVNC. Please refer to the "Options" section for more info.
+
+@{b}How do I remove ApolloVNCServer from my Linux PC?@{ub}
+Double-click Uninstall-ApolloVNC in the program folder or in the Linux folder of the archive (27.01 A27 or newer). See @{"Installing" link "installation"}, (3) UNINSTALLING.
+
+@{b}How do I configure and run WoE (WiFi-over-Ethernet)?@{ub}
+To configure it, run ./WoE install from your ApolloVNCServer folder (on Linux). To run it, use ./WoE.sh start from the bash or click on the ApolloWoE launcher on your Desktop.
+
+@{b}(2) USING APOLLOVNC@{ub}
+
+@{b}I want to use ApolloVNC in fullscreen (FS) mode - how can I do that?@{ub}
+By default (and if possible) ApolloVNC opens in PIP mode. The easiest way is "Screen" in ApolloVNCConnect (then "Save": the icon uses it too). Or adapt the tooltypes: right-click on the ApolloVNCClient icon, select "Information" => "Icon" and adapt the tooltypes as needed. For example: For FULLSCREEN add the option to the list of tooltypes and click save, then launch ApolloVNCClient (by double-clicking on the icon).
+
+@{b}Can I do that via the shell also?@{ub}
+Yes, you can use any of the tooltypes indifferently via the icon or as a command line parameter in the shell. Please have a look at the "Options" section to get a list of the available tooltypes.
+
+@{b}I see that the (FULLSCREEN) option is there but with with parenthesis - what does that mean?@{ub}
+You can activate / deactivate any of the tooltypes putting parenthesis around it - this is a classic and elegant way on Amiga.
+
+@{b}Can I somehow switch from PIP to FS?@{ub}
+@{b}Can I use PIP and FS in parallel?@{ub}
+Yes. You have to open ApolloVNC client with both the PIP and and FULLSCREEN argument (tooltypes). Use the depth gadget (recommended) or Amiga+M (can have some side-effects) to switch between Workbench (with the PIP window) and the ApolloVNC screen.
+
+@{b}Will ApolloVNC be slower when I use both PIP and FULLSCREEN@{ub}
+No. When both FS and PIP are selected the screens are "cloned" (= they use the same framebuffer). Only one is active at the same time and they use the same efficient hardware accelerations (YUV color mode, AMMX routines).
+
+@{b}When I use AMIGA+M to switch from PIP to FS ApolloVNC seems "stuck" somehow ...@{ub}
+This can happen when the Linux distribution maps the Amiga-Key to something used by the distribution. For example, if the Amiga-Key is used as ALT and the distribution uses this key to activate the menus it might not react until you press the ALT/AMIGA-Key again (or use another combination, like ALT+TAB to get out of this selection). As an alternative you can use the FSDEPTHGADGET option to work around this problem. With this option it is possible to use the mouse to switch from ApolloVNC FULLSCREEN to another screen by left-clicking once on the top right corner of the screen.
+
+@{b}When I use both PIP and FULLSCREEN ApolloVNC will switch to FULLSCREEN by default - is there a way to have the PIP window in front?@{ub}
+Yes, use the WBTOFRONT option. This will show the Workbench screen with the PIP window as the active window.
+
+@{b}I am on a V2 which doesn't have hardware PIP - what can I do?@{ub}
+Add the SOFTPIP tooltype to the icon (or use it via the command line). In this case ApolloVNC will use a classic Workbench (intuition) window and blit the content of the VNC screen directly into that window. This options works also on V4 and makes it possible to have video playback and VNC in parallel.
+
+@{b}How do I exit ApolloVNC?@{ub}
+In PIP mode click on the close gadget (closes both PIP and FS if both are open). In FULLSCREEN press left and right mouse button simultaneously (this solution has been chosen because it avoids having any conflict with mapped keys and is also available with old DB9 mice).
+
+@{b}Can I disconnect / reconnect from / to the server several times in a row?@{ub}
+Yes. It is sufficient to start ApolloVNCServer once on the Linux side. After closing ApolloVNCClient on the Amiga / Vampire wait a short moment (approx. 10 seconds). The ApolloVNCServer will automatically disconnect, restart and wait for a new connection.
+
+@{b}The colors are not very good - how can I improve that?@{ub}
+Use the COLORFMT option (via tooltyes or command line). ApolloVNC supports different color formats (YUV and RGB with bit depths of 4-8 bits per color channel). Please refer to the COLORFMT description in the "Options" section for more info. Higher color resolutions means more data to transmit (= the framerate will decrease). The recommended modes are YUV4/RGB8 (e.g. when working with LibreOffice or using Discord in a Webbrowser), YUV5/YUV6/RGB12 for small video clips (e.g. Youtube) and YUV7/YUV8/RGB16 for maximum color accuracy (e.g. when working with GIMP). Please note that YUV modes cannot be used on V2.
+
+@{b}I cannot use any of the special characters (e.g. הצü, טיא, @{}[] etc.)@{ub}
+The keyboard events are sent via zvnc4avnc and all these special characters have been tested and are transmitted. What can happen, though, is that Linux maps the keypresses that are needed to produce these characters to other functions. For example many of these special characters need the ALT-Key to be pressed simultaneously with another key. If the remote system maps the ALT-Key to something else (like, for example, a hotkey that activates the menus), it will simply not work. Thus the solution is to change the keymapping on the server side.
+
+@{b}How do I disable the ALT-Key on the server to be able to type special chars like {},[] ...)?@{ub}
+1) Edit the XKB /usr/share/X11/xkb/symbols/pc 
+2) Find the line that contain include "altwin(meta_alt)" like so:
+key <ALT>  {        [ NoSymbol, Alt_L       ]       };
+include "altwin(meta_alt)"
+3) Comment it out by adding // before it like so:
+key <ALT>  {        [ NoSymbol, Alt_L       ]       };
+// include "altwin(meta_alt)"
+4) Save the file.
+5) Clear the XKB cache:
+sudo rm -rf /var/lib/xkb/*
+6) Reboot (or use: setmap -layout us)
+IMPORTANT: This will disable ALL ALT-Key combinations on Linux (for example you will not be able to use ALT-TAB any more to switch from one program to the other, it is of course possible to remap this functionality to another combination like CTRL-TAB for example).
+
+
+@{b}(3) OTHER SYSTEMS@{b}
+
+@{b}Does ApolloVNC work on Windows / Mac?@{ub}
+No. ApolloVNCServer has been tailored to Linux running on a x86-64 (little-endian) architecture, so anything else (read: other OS or other processors) will not work.
+
+@{b}Does ApolloVNC work on Raspberry Pi?@{ub}
+No (and no and no and no). And even if ApolloVNC could, theoretically, be compiled for the RPi - please: DO NOT DO THIS! (And don't ask for such a version on the RPi - there won't be official support for it!) The RPi is a cheap SOC board that is NOT suitable for VNC - you cannot by cheap stuff and the expect high (maximum) performance, that is simple not possible! Have a look also at FAQ "Recommendations".
+[PS: The fact that the RPi has hardware accelertion for video does NOT help for VNC. Framebuffer transmission does NOT pass via the graphics chip, it requires pure CPU speed that an ARM processor does NOT have.]
+
+@{b}Is it possible to make ApolloVNC work on a Linux that runs on another architecture than x86-64?@{ub}
+Yes. Most of the Debian-based distributions (especially with Mate desktop) should work out-of-the-box. For other distributions, it should work (at worst) with a recompile of the server sources (which are available under GPL).
+
+@{b}Would it eventually be possible to make ApolloVNC work on Windows / Mac too?@{ub}
+Probably - but that is not a priority now.
+
+@{b}So, I definitely can't use ApolloVNC under Windows/Mac - or is there another way to do it?@{ub}
+You can run ApolloVNC on Windows/Mac by using a virtual machine like VMWare, Virtualbox, qemu or similar. Please note though that ApolloVNC will run best natively on a Linux system.
+
+@{b}Does ApolloVNC work with "other" VNC servers, like TightVNC, RealVNC etc.?@{ub}
+No. ApolloVNC is NOT a classic VNC server/client. The RFB protocol (and a classic VNC server) is ONLY used for keyboard / mouse events. Everything else (= especially the handling of the framebuffer) has been written from scratch (to be faster and take advantage of the functionalities of the V4 cards).
+
+@{b}(4) Video playback@{ub}
+
+@{b}Can I watch Youtube (or other) videos with ApolloVNC@{ub}
+Yes! First of all any video that plays in a Linux webbrowser will automatically be compressed, transmitted and shown via VNC. This might be ok for small (embedded) videos, but in general framerates and colors are not great when watched this way. That's why there is anoter (much better!) way to watch videos with ApolloVNC: RiVA! ApolloVNC offers the possibility to automatically download, convert and play videos via RiVA if the according options (tooltypes) are set.
+
+@{b}Sounds great! - How can I watch Youtube videos with ApolloVNC then ... ?!@{ub}
+All needed tools and configurations are installed and done by the automated installers. All you have to do is:
+- Open a browser (any browser) on Linux via ApolloVNC
+- Go to a video site (e.g. Youtube)
+- Select a video and the copy the url to the clipboard (this can either be done via the mouse or the keyboard, typically CTRL-L followed by CTRL-C) - or click on "Get" in the ApolloVNC title bar, which does the same for you.
+The download (and playback if AUTOPLAY is set) will start automatically (you can see that in the ApolloVNC title bar where "Play" changes to "...").
+
+@{b}How does "Get" work?@{ub}
+When you click on "Get" (or press left + right mouse button in the top right corner in FULLSCREEN), ApolloVNCServer brings the browser window to the front (if needed), sends CTRL-L, CTRL-C and ESC to it and starts the download if the url is in urls.txt. Supported browsers: Firefox, Chromium, Google Chrome, Brave, Vivaldi, Opera, Epiphany, Falkon, Midori, LibreWolf, Waterfox, Pale Moon and SeaMonkey. Tor Browser is never used on purpose (the video would be downloaded outside of Tor). Keys are only sent to a browser window, never to another program. The screen may stop for 1-2 seconds while "Get" is working, and the url is not copied to the Amiga clipboard. In the server terminal avs tells you if something did not work (e.g. "Get: no browser window found").
+
+@{b}What resolutions are available?@{ub}
+Clicking on the title bar (PIP mode) toggles between different resolutions:
+S = small = 640x360
+M = medium = 720x405
+H = high = 848x480
+It is also possible to increase/decrease the average/maximum bitrates (have a look at "Options" for more details).
+
+@{b}Sometimes I just want to listen to a audio track - without downloading the video. Is that possible?@{ub}
+Yes! There is a 4th option labelled A = audio that you can use for that. The audio will be extracted using the best available bitrate in mp3 format. For the playback ApolloAMP+ will be used by default (a custom audio player can defined - please refer to "Options" section for more details).
+
+@{b}Can I change the bitrate (quality) of the videos?@{ub}
+Yes! Use the VIDEOBITRATEAVG and VIDEOBITRATEMAX tooltypes / options (refer to the "Options" section for more details).
+
+@{b}Which sites are supported?@{ub}
+Out-of-the-box ApolloVNC comes with more or less a dozen video sites preconfigured (have a look at urls.txt to see the entire list). You can add other sites to this list by referring to the official yt-dlp "supported sites" page.
+
+@{b}Can I only download / store / watch one video / audio at a time?@{ub}
+Every video / audio track will be download as the "actual" media and clicking on "Play!" on top right will play it. If you want to keep the video / audio track before downloading another one, press both SHIFT keys simultaneously. The numbers 0 1 2 .. 9 will now change color. Clicking on any of these numbers will then copy the media to this position (as soon as the copy has been done the numbers turn back to normal color - if this isn't the case after a few seconds reclick on the number and wait again some seconds). Clicking on any of the numbers in normal color means: Play the media stored under this number. There are 2x10 storing positions (10 for video + 10 for audio). Use S/M/H selection to access the video files and A to access the audio.
+
+@{b}Is the video playback also available in ApolloVNC FULLSCREEN mode?@{ub}
+Yes, but there is a difference: In windowed mode, you can use the title gadgets to restart / store videos and set the quality. In FULLSCREEN it is not possible to show these gadgets, so only one video (or audio) can be downloaded and played at once. To do so, set the VIDEOPLAYBACK and AUTOPLAY option (as for windowed mode). Copying the video-url to the clipboard will trigger the download, convert and playback feature as in windowed mode. If you want to what again the last downloaded (= actual) video, click simultaneously on the LEFT + RIGHT MOUSE BUTTON on the top left corner of the screen (Position 0,0). The same in the top right corner works like the "Get" title gadget: the server copies the url of the browser and starts the download (please note that this click also reaches the Linux desktop, the server closes what it may have opened with ESC).
+
+@{b}Where are the videos / audio tracks stored?@{ub}
+On Linux, the videos and mp3s are stored in ~/Downloads/ApolloVNC (since 27.01 A25; ApolloVNCServer creates the folder, the saved copies 0.mpg ... 9.mp3 are there too). To access the vidoes from the Vampire, the Linux installer (install-avnc) sets up a SAMBA share. On the Amiga, "Scan" in ApolloVNCConnect shows this share, "Create" sets up an Amiga drive for it (AVNC:) and "Use" sets the Videopath (AVNC:Downloads/ApolloVNC/).
+
+@{b}Oh my god ... this all sounds very tricky ... and it doesn't work on my machine ...  can I get some help somehow?@{ub}
+If you encounter any problem with ApolloVNC, please join our discord server and ask for help there. Please understand that every setup is different (e.g. Linux distribution used, AmigaOS/ApolloOS version used), so we cannot guarantee a solution for every usecase. 
+
+@{b}Why is the ApolloVNC window minimized during video playback@{ub}
+@{b}Can't I use ApolloVNC and watch a video at the same time?@{ub}
+By default, ApolloVNC uses hardware PIP (= picture-inside-picture) to display the remote framebuffer with a minimum latency. RiVA relies on the same hardware feature to obtain maximum speed. Only one program can use the PIP DMA at the same time. There is the possibility, though, to use the SOFTPIP tooltype / option. In this case, ApolloVNC will not use the hardware PIP feature of the Vampire (leaving it available for RiVA, which then can be executed in parallel / asynchronously). Please note that the ApolloVNC window will only be actualized when in front. Audio playback will always work in parallel (because the audio player doesn't need a hardwar PIP window).
+
+@{b}The video playback on V2 is not very good ... why is that?@{ub}
+There are several reasons for this:
+(1) The V2 lack several hardware features that are needed for fast video playback. In the first place, the V2 has no hardware PIP and no YUV support. In addition, the V2 have no ARNE (DMA) support for audio playback. This all means that an older version of RiVA (0.54) must be used for playback. In this version, all MPEG decoding (which is done in YUV by default) must be "translated" to RGB, all video data has be blitted into the workbench window and all audio data must be converted and played via AHI. All this together means a tremendous speed penalty on V2! In addition, the older RiVA 0.54 has no video prebuffering (like the latest RiVA 0.64 used on V4). 
+(2) The RAW CPU speed of a V4 is (now) much higher that a V4 (which now typically reach clock speads of 13x or 14x and also support newer cores that work faster).
+The only way to get better results is to lower the resolution / bitrate and maybe copy the remote video file to the ram disk (this might help instead of playing it via SAMBA).
+
+@{b}Download from Youtube (or other sites) does not work@{ub}
+Try updating yt-dlp by going to ApolloVNCServer/tools and typing:
+./yt-dlp -U
+(e4v also does this before each download.) YouTube sometimes refuses a download at random ("HTTP Error 403: Forbidden"): e4v then tries up to 3 times. If all attempts fail, the server terminal shows "ERROR: download failed - no video". yt-dlp also recommends a JavaScript runtime (deno) for YouTube, which can make these errors rarer.
+
+@{b}Can I make ApolloVNCServer start automatically when I login on Linux?@{ub}
+Yes. The procedure is a bit different on Debian or Ubuntu, but it uses the exact same technique:
+
+install-avnc asks for it (since 27.01 A24): answer "y" and it writes ~/.config/autostart/ApolloVNCServer.desktop, which starts the server in a terminal window when you log in (answering "n" removes it again). It appears in "Startup Applications", where it can be switched off.
+The graphical installer has a checkbox for it: "Start ApolloVNCServer when I log in".
+
+By hand: on Debian, on your Mate desktop click on menu "System" => "Preferences" => "Personal" => "Startup Applications". Once the window opens, click on "+Add", use "Browse" to find up the avs executable. Finally add the necessary parameters. Your command line (for example for user "vncuser") should look like this: mate-terminal -x /home/vncuser/ApolloVNCServer/avs
+
+Ubuntu:
+Click on "Menu" => "Control Center", scroll down to "Startup Applications" and use "Add" like explained for Debian.
+
+IMPORTANT: 
+When launching avs on startup, the program will be started from the root directory and will therefore not have a correct PWD (present working directory) environment variable. The program remends to that by loading the correct PWD from $HOME/.avnc/install_pwd which is a file created by the install script (so, you must have used the installer or create this file manually to make avs work this way).
+
+@{b}Ok, autostart works - but I have to login manually ... Can this be made changed?@{ub}
+Yes, you can make an automatic login. Please remind that in this case ANY user starting your laptop will be logged in automatically! The graphical installer has a checkbox for it ("Log in automatically when the PC starts"). To do it by hand edit the lightdm.conf file with a text editor (e.g. Pluma):
+sudo pluma /etc/lightdm/lightdm.conf
+
+Change (= uncomment) the following line (use your username if different):
+autologin-user=vncuser
+
+The user "vncuser" will automatically be logged in (and if autostart is selected, ApolloVNC will be started automatically).
+
+@{b}Ok, autologin and autostart work now - can I somehow lock the screen, so that a PW must be entered?@{ub}
+Yes, to lock the scree, the following command must be executed via the shell:
+mate-screensaver-command -l
+
+This activates the Mate desktop screensaver - which will then ask for a password. You can make a script to run this immediately after automatic login (or add it as another startup program with a slight delay, for example 1 second).
+
+@{b}(5) Troubleshooting@{ub}
+
+@{b}Can I use a 1366x768 Linux desktop?@{ub}
+Yes, in PIP (since 27.01). The PIP hardware needs a width that is a multiple of 16 pixels: the server then sends a few black pixels more on the right (e.g. 1376 instead of 1366), and the ApolloVNC window shows only the real width. In FULLSCREEN only SAGA resolutions are available (ApolloVNC falls back to PIP). With an older version, set your desktop to another resolution (e.g. 1280x720 or 960x540) or use the scaling option.
+
+@{b}When I restart the ApolloVNCClient from the Vampire I get an "Connect failed: -1"@{ub}
+After disconnecting from the server, you have to wait about 10 seconds before you can reconnect. This is the time the server needs to shutdown the x11 server, free the used ports and restart a new session (which will then start to listen for a reconnect). If you have waited longer than 10 seconds and the problems persist, then very likely there is something wrong with the server. You can try to stop the processes manually using CTRL-C and/or "pkill x11vnc" and "pkill avs" on the linux command line, then restart the server.
+
+@{b}When reconnecting, I can see the desktop but the keyboard and mouse do not respond / have no effect@{ub}
+In this case, the connection between ApolloVNCServer (avs) and ApolloVNCClient (avc) work, but not the connection between x11vnc and zvnc4avnc. You can try to close ApolloVNCClient, wait about 10 seconds and then retry (sometimes this solves the issue). If this doesn't help, open scout on the Vampire, select "Commodities" and search for "zvnc4avnc" in the list. Select the entry and click on the button "REMOVE" to shut down zvnc4avnc. Finally, relaunch ApolloVNCClient - mouse and keyboard should work now.
+
+@{b}It still doesn't work ... I can see the desktop, but it does not respond to keyboard and mouse@{ub}
+Please recheck the password of your x11vnc server both on Linux and Vampire side. The easiest is to reset a password for x11vnc:
+x11vnc -storepasswd
+Make sure your password has not more than 8 characters (x11vnc does not support longer ones). Running install-avnc again sets the password for x11vnc and Samba together.
+
+@{b}I rechecked the PW but it still doesn't work ... I can see the desktop, but it does not respond to keyboard and mouse@{ub}
+This most likely means that - for some reason (e.g. bad timing) - zvnc4avnc is not launched (correctly). You can try to launch it manually from the shell (after clicking on the ApolloVNCClient icon):
+zvnc4avnc HOST=a.b.c.d PASSWORD=xxxxxxxxx
+Replace a.b.c.d by the correct IP address and xxxxxxxxx by the password of your x11vnc server.
+
+@{b}I can't open the Samba share from Linux (e.g. with the file browser Caja)@{ub}
+Press CTRL+L in Caja and enter (with your Linux user name and the IP address of the server PC):
+smb://linuxuser@a.b.c.d/ApolloVNC
+- User: the Linux user who ran install-avnc on the server PC. Check it: the file browser may propose the user of the PC you are sitting at, which is refused if it is a different one.
+- Domain: WORKGROUP
+- Password: the ApolloVNC password you chose in install-avnc (not your Linux login password, unless you chose the same one).
+If it is still refused, set the Samba password again on the server PC (as the user who ran install-avnc): sudo smbpasswd -a $USER
+An Amiga drive that was already created keeps the old password: use the same one again, or change it in the mount file (DEVS:DOSDrivers/AVNC), too.
+
+@{b}When I open ApolloVNC in FULLSCREEN there is no mouse pointer@{ub}
+ApolloVNC uses the hardware sprite mouse pointer. Please check if you have "SOFTSPRITE" enabled in your P96 settings and disable it.
+
+@{b}When I open ApolloVNC in FULLSCREEN a click on the right mouse button has no effect.@{ub}
+Press the left CTRL key simultaneously in order to use the right mouse button.
+
+@{b}ApolloVNCServer crashes with a segfault error@{ub}
+This can occur for various reasons - the most common are:
+- You changed the resolution of your Linux desktop during an ApolloVNC session with a version older than 27.01. Since 27.01 the resolution can be changed "on-the-fly": the server ends the session and ApolloVNC reconnects automatically after a few seconds with the new resolution (see @{"the reconnect window" link "menus"}) (in FULLSCREEN only if it is a SAGA resolution, otherwise ApolloVNC falls back to PIP). With an older version, first stop ApolloVNCServer, then change the resolution and finally restart it.
+- You are using different versions for ApolloVNCServer and ApolloVNCClient. Please note that both server and client MUST use the same version (ApolloVNC does not respect any standard in this regard and does not guarantee any backwards compatibility among different versions). When upgrading ApolloVNC, most of the time you can simply replace the exes of both the server (ApolloVNCServer and avs) and the client (ApolloVNCClient and avc). If that doesn't work it means that more than just the exes have changed. In this case, please delete the old versions completely and redo a fresh install from the beginning.
+
+@{b}What does "caught signal: 15" message mean on the server side?@{ub}
+This is not an error message, but the normal behaviour when the ApolloVNCClient disconnects. In that case, it sends a kill signal to the x11vnc server (which then needs some seconds to disconnect and notifies this by this message). If you see the message "bind failed - address already in use" it means, in general, that the ApolloVNCServer has been restarted BEFORE x11vnc has disconnected. In this case you should completely stop avs, kill the x11vnc process manually and restart avs via the following lines:
+pkill avs
+pkill x11vnc
+./avs ip=192.168.x.y
+
+@{b}What does "zvnc4avnc failed returncode 10" mean?@{ub}
+
+It means that zvnc4avnc (= commodity responsible for sending mouse and keyboard events from the Vampire to Linux) has not been restarted. In this case, you will see the Linux desktop but can not control the mouse and keyboard. Most of the time, the problem can be solved by disconnecting ApolloVNCClient, then wait 10 seconds and reconnect.
+
+@{b}There's a requester that shows a DEADEND error for zvnc4avnc - when I click suspend the system freezes @{ub}
+
+The origin of this error is still not clear (the most likely reason is probably a memory corruption). It should not happen very frequently - and if it does, you can use the following sequence to avoid a freeze of the system:
+1) First close ApolloVNC (by clicking on the close gadget or double-clicking left + right mouse button in FS).
+2) Now, you can click on "Suspend" on the requester (no system freeze).
+
+If you restart ApolloVNC now, mouse and keyboard events will unfortunately not be sent to the server. To mitigate this problem:
+1) Open Scout and choose "Commodities".
+2) Search for "zvnc4avnc", select it and then choose "Remove".
+
+After that you can reopen ApolloVNC and mouse/keyboard should work again.
+
+
+@{b}(7) Recommendations@{ub}
+
+@{b}What system should I run ApolloVNCServer on?@{ub}
+
+@{b}RULE 1:@{ub} Do not use a Raspberry Pi! The Rasperry Pi is a very cheap board that does not offer sufficient performance for a good user experience.
+
+@{b}RULE 2:@{ub} Use a fast x86-64 system, fast meaning >2.0 Ghz (better >2.5 Ghz). All tests were done on a Thinkpad x230 with an i5 3320M processor that runs at 2.6 Ghz (Base) - 3.3 Ghz (Turbo Boost). At a resolution of 1280x720 on the Linux server, this can give up to 25 FPS in YUV4 mode.
+
+@{b}RULE 3:@{ub} If power consumption is a concern, a laptop board (like the x230 mentioned in RULE 2) can be used. This board uses 5 Watts (idle) - 30 Watts (under load). These values were measured without a panel / display (= headless setup).
+
+@{b}How can I setup a fully headless setup on Linux?@{ub} 
+On a laptop, you can normally close the lid to turn the screen of (and everything will run as usual). On the other hand, when you run a "fully naked" (laptop) board (like the x230 board mentioned), you may notice that ApolloVNC runs terribly slow when you suddenly disconnect the monitor and try to run it without any graphical output. The reason for this is that the X11 server now has no monitor data it can rely on and falls back to very slow standard values. To avoid this, do the following:
+
+Create a "dummy" video driver, i.e. a file named xorg.conf that contains the following definitions (for 1280x720 resolution):
+@{i}
+Section "Device"    Identifier  "Configured Video Device"
+    Driver      "dummy"
+    VideoRam 256000
+EndSection
+
+
+Section "Monitor"
+    Identifier  "Configured Monitor"
+    HorizSync 5.0 - 1000.0
+    VertRefresh 5.0 - 200.0
+    Modeline "1280x720" 27.41 1280 1312 1416 1448 720 737 740 757
+EndSection
+
+Section "Screen"
+    Identifier  "Default Screen"
+    Monitor     "Configured Monitor"
+    Device      "Configured Video Device"
+    DefaultDepth 24
+    SubSection "Display"
+    Depth 24
+    Modes "1280x720"
+    EndSubSection
+EndSection
+@{ui}
+
+Copy this file to /etc/X11 (as root) and restart the server.
+
+@{b}(7) Miscellaneous@{ub}
+
+@{b}ApolloVNC ate my hamster ... !@{ub}
+We have taken all possible precautions to make ApolloVNC a secure program to use. Nonetheless, ApolloVNC relies on a modified version of ZVNC (Zero VNC) and as the author states in the original readme, certain risks for hamsters can not be excluded.
+
+@{i}"Although zvnc has been thoroughly tested with different kind of hamsters, I cannot guarantee that there's no bug left in that area. It is highly advised that you don't let your hamster alone with zvnc especially if the room is dark."@{ui}
+
+Please understand that the Apollo Team cannot be hold responsible for unexpected things that might happen while using ApolloVNC ... ! :)
+
+@{b}Can I get some gummy bears with ApolloVCN ... ?@{ub}
+Although we do not provide gummy bears with the download of ApolloVNC, you can go to www.apollo-computer.com and order one of the brand new A6000. This wedge-case beauty featuring our new mainboard codenamed "Unicorn" will for sure be delivered to you with some gummy bears inside ... :) 
+
+@{" Back to TOC " link "main"}
+
+@endnode
+
+
+@node Checklist "Checklist"
+
+@{b}Checklist@{ub}
+
+The following points should all be answered by @{b}YES@{ub}.
+
+@{b}TIP:@{ub} Press @{b}"Test"@{ub} in ApolloVNCConnect first. It checks most of these points by itself (the numbers in brackets refer to this list) and shows what passed, what failed (with a hint what to do) and what it could not test. All checks of the Linux side need ApolloVNCServer 27.01 A23 or newer. Port 5900 (x11vnc) is not tried: x11vnc only takes one connection.
+
+@{b}[00]@{ub} Did you read this guide, especially the installation part?
+@{b}[01]@{ub} Do you use Ubuntu/Debian Mate on an x86-64 machine?
+@{b}[02]@{ub} Is your ApolloVNC password (VNC and Samba) not longer than 8 characters?
+@{b}[03]@{ub} Do you use the latest official core?
+@{b}[04]@{ub} Is the file zvnc4avnc present in the ApolloVNC_FE folder on the Vampire?
+@{b}[05]@{ub} Did you run install-avnc or the graphical installer on Linux?
+@{b}[06]@{ub} Did you set up the server in ApolloVNCConnect ("Scan", "Use", password, "Save")?
+@{b}[07]@{ub} Did you use the SAME password for samba and x11vnc (both installers set the two)?
+@{b}[08]@{ub} Did you type the username and password correctly each time it was asked?
+@{b}[09]@{ub} Did you start the server on Linux?
+@{b}[10]@{ub} Did you try to start the server without a password?
+@{b}[11]@{ub} Can you ping the server from the Vampire?
+@{b}[12]@{ub} Is the server address in ApolloVNCConnect correct (and no SERVER=x tooltype in the icon overriding it)?
+@{b}[13]@{ub} Is the password in ApolloVNCConnect correct (and no PASSWORD=x tooltype in the icon overriding it)?
+@{b}[14]@{ub} Do you have a monitor connected to your Linux box?
+@{b}[15]@{ub} Is this ONE SINGLE (not multiple) monitor(s)?
+@{b}[16]@{ub} PIP: does the Linux resolution (or "Scale") fit on your WB screen?
+@{b}[17]@{ub} Are you using a 24 bit color mode (BGRA) on your Linux box?
+@{b}[18]@{ub} FULLSCREEN: is the resolution used on Linux (or "Scale") a SAGA resolution? (PIP takes any resolution since 27.01; before, its width had to be dividable by 16.)
+@{b}[19]@{ub} Did you wait 10 seconds the first time you tried to connect?
+@{b}[20]@{ub} Did you try to reboot BOTH machines by powering them off?
+@{b}[21]@{ub} Do you have a firewall set up on your system / router?
+@{b}[22]@{ub} Are the ports 5900 / 5555 open for sending / receiving data?
+@{b}[23]@{ub} Did you run both the server and the client in verbose mode to get extra info?
+
+Here some additional hints if you answered @{b}NO@{ub} to one (or several) of the points above:
+
+@{b}[00]@{ub}
+RTFM.
+
+@{b}[01]@{ub}
+Do as it says (there are reasons for it - honestly).
+
+@{b}[02]@{ub} 
+If not, run install-avnc again and choose a password of 1 to 8 characters (x11vnc does not support longer passwords).
+[It WON'T work with >8 characters - either believe us or fail.]
+
+@{b}[03]@{ub}
+Especially important for V2 users: ApolloVNC will NOT run on cores <2.18.
+(On V4 try to use the legacy version in SASC folder.)
+
+@{b}[04]@{ub}
+Sometimes, not all files are present due to a corrupted download or extraction (apparently, some lha tools can fail).
+Redownload / extract with a different tool.
+
+@{b}[05]@{ub}
+Double-click Install-ApolloVNC in the Linux folder, or type in a Linux shell:
+. install-avnc
+
+@{b}[06]@{ub}
+Start ApolloVNCConnect, press "Scan" and "Use" (or enter the address), enter the password and press "Save".
+
+@{b}[07]
+[08]@{ub}
+Again: not more than 8 characters - type SLOWLY (it is worth the extra time).
+
+@{b}[09]@{ub}
+In a Linux shell inside the ApolloVNCServer directory, type:
+./avs
+
+@{b}[10]@{ub}
+Same as [09], but without a password (only for this test):
+./avs nopw
+
+@{b}[11]@{ub}
+In an Amiga shell, type:
+ping ip-address-of-the-server
+
+To get the ip address of the server, in a Linux shell type:
+ip a
+
+@{b}[12]
+[13]@{ub}
+Check them in ApolloVNCConnect (press "Show" to see the password). If the ApolloVNCClient icon has a SERVER= or PASSWORD= tooltype that is not in brackets, it overrides ApolloVNCConnect: select the icon and choose "Icon" => "Information" from the menu.
+
+@{b}[14]
+ -
+[18]@{ub}
+It is recommended to connect a (= one!) monitor and not go higher than 1280x720. From 1920x1080 on, ApolloVNCServer offers to switch to 1280x720 while the Amiga is connected (option @{"lowres" link "optserv_lowres"}). In PIP any resolution works that fits on the Workbench; FULLSCREEN needs a SAGA resolution ("Scale" helps with both).
+(You didn't have access to a modern browser and now you want to mirror your multiple-monitors desktop on Linux in 4K aka 3840x2160 to the Vampire - c'mon ... are you kidding me ... ?!)
+For headless setups (= without monitor) read the FAQ.
+
+@{b}[19]
+[20]@{ub}
+As explained in the guide, a certain time is necessary the first time ApolloVNC connects.
+If you tried to reconnect several times while ApolloVNC was trying to connect, this might have messed up your network - in this case a reboot is the best thing to do!
+
+@{b}[21]
+[22]@{ub}
+No firewall set up in a fresh install of Debian / Ubuntu (but check your router).
+
+@{b}[23]@{ub}
+In a Linux shell, type:
+./avs verbose=5
+
+In the icon set the following tooltype:
+VERBOSE=5
+
+(The higher the number, the more info you will get.)
+
+@{" Back to TOC " link "main"}
+
+@endnode

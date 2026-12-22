@@ -1,0 +1,76 @@
+#!/bin/bash
+# Build the Linux ApolloVNCServer (avs).
+# Stops at the first error (otherwise an old binary would be copied to avs).
+#
+# Usage: bash buildall          build, run the tests (if tests/ exists), install as avs
+#        bash buildall test     only build and run the tests
+set -e
+
+# work in the folder of this script (paths below are relative to it)
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+# IMPORTANT:
+# To use cursor compositing functions install the libraries:
+# sudo apt-get install libxcomposite-dev libxdamage-dev libxrender-dev
+
+# shared sources (nrle, version.h, ...): ../common in the repository,
+# the current directory in the exported Linux sources
+if [ -d ../common ]; then COMMON=../common; else COMMON=.; fi
+
+CFLAGS="-O3 -Wall -DLINUX -I$COMMON"
+
+# tests: NRLE codec round trip (encoder of the server, decoder of the client)
+# => with AddressSanitizer/UBSan if the compiler supports it (catches overruns)
+run_tests() {
+	[ -d tests ] || return 0		# not part of the exported sources
+	local SAN="-fsanitize=address,undefined -fno-sanitize-recover=undefined"
+	echo "Running tests ..."
+	if ! gcc -O1 -g -Wall -DLINUX -I$COMMON $SAN $COMMON/nrle.c tests/nrle_roundtrip.c -o tests/nrle_roundtrip 2>/dev/null; then
+		echo "(no sanitizer support: testing without)"
+		gcc -O1 -g -Wall -DLINUX -I$COMMON $COMMON/nrle.c tests/nrle_roundtrip.c -o tests/nrle_roundtrip
+	fi
+	./tests/nrle_roundtrip
+	rm -f tests/nrle_roundtrip
+	# scaler (SCALEWIDTH / SCALEHEIGHT): exact colors, edges, no overruns
+	if ! gcc -O1 -g -Wall -DLINUX $SAN scale.c tests/scale_test.c -lm -o tests/scale_test 2>/dev/null; then
+		gcc -O1 -g -Wall -DLINUX scale.c tests/scale_test.c -lm -o tests/scale_test
+	fi
+	./tests/scale_test
+	rm -f tests/scale_test
+}
+
+if [ "${1:-}" = "test" ]; then
+	run_tests
+	exit 0
+fi
+
+# compile
+gcc $CFLAGS -c $COMMON/nrle.c -o nrle.o
+gcc $CFLAGS -c clip.c -o clip.o
+gcc $CFLAGS -c video.c -o video.o
+gcc $CFLAGS -c geturl.c -o geturl.o
+gcc $CFLAGS -c scale.c -o scale.o
+gcc $CFLAGS -c discovery.c -o discovery.o
+gcc $CFLAGS -c lowres.c -o lowres.o
+gcc $CFLAGS -c $COMMON/vncdes.c -o vncdes.o
+gcc $CFLAGS video.o clip.o nrle.o geturl.o scale.o discovery.o lowres.o vncdes.o ApolloVNCServer.c -lX11 -lXfixes -lXext -lm -ldl -o ApolloVNCServer
+
+# clean object files
+rm *.o
+
+# Install-ApolloVNC / Uninstall-ApolloVNC: start the graphical installer /
+# uninstaller with a click
+# (not part of the exported sources in src/, see installer/launcher.c)
+if [ -f installer/launcher.c ]; then
+	gcc -O2 -Wall -Wextra -no-pie -s installer/launcher.c -o Install-ApolloVNC
+	gcc -O2 -Wall -Wextra -no-pie -s -DUNINSTALL installer/launcher.c -o Uninstall-ApolloVNC
+fi
+
+# test before replacing avs: a failing test leaves the old avs in place
+run_tests
+
+cp ApolloVNCServer avs
+chmod +x avs				# cp keeps the mode of an existing avs
+
+# the GPL sources (Linux only, without the AmigaOS code path) are exported
+# by ../ApolloVNCBuildRelease/build_release (with unifdef)
