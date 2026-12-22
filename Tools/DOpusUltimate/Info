@@ -2,6 +2,7 @@
 OS.1.1=ApolloOS-R10
 OS.1.2=ApolloOS-R10
 OS.1.4=ApolloOS-R10
+OS.1.6-beta=ApolloOS-R10
 MANAGED=No
 MINCORE=
 DESCRIPTION=DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition
