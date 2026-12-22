@@ -1,6 +1,7 @@
 ; Tools/Amelinium - read by ApolloUpdate, see README.md
 OS.2.0.1=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 OS.2.0.8=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
+OS.2.0.9=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=Amelinium web browser: tabs, JavaScript, HTTPS, PDF, MP4 (68080 build; 68060 FPU as Amelinium.68k)
