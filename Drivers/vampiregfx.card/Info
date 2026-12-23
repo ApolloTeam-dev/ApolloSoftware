@@ -1,7 +1,8 @@
 ; Drivers/vampiregfx.card - read by ApolloUpdate, see README.md
-OS.1.60=AmigaOS,OtherOS
-OS.1.61=AmigaOS,OtherOS
+OS.2.1-beta=AmigaOS,OtherOS
 OS.2.0-beta=AmigaOS,OtherOS
+OS.1.61=AmigaOS,OtherOS
+OS.1.60=AmigaOS,OtherOS
 MANAGED=Yes
-MINCORE=
+MINCORE=12923
 DESCRIPTION=Picasso 96 RTG Driver
