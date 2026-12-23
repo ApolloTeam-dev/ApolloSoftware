@@ -301,7 +301,7 @@ never by hand, and come as pull requests.
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.18-beta; ApolloOS-R10: -, beta 48.18-beta) | 48.18-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
 | Drivers | usbnmi | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ |  | USB stack & OSD |
 | Drivers | v4net.device | **3.2** | - | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
-| Drivers | vampiregfx.card | **1.61** | 2.0-beta |  |  | ✓ | ✓ |  | Picasso 96 RTG Driver |
+| Drivers | vampiregfx.card | **1.61** | 2.1-beta |  |  | ✓ | ✓ | 12923 | Picasso 96 RTG Driver |
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
 | Libraries | 680x0.library | **40.1** | - |  |  | ✓ | ✓ |  | 680x0.library, Apollo AC68080 support |
 | Libraries | AmiSSL | **5.27** | - | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
