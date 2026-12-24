@@ -340,12 +340,12 @@ never by hand, and come as pull requests.
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
 | Tools | PlaySID | **3.0** | - | ✓ | ✓ | ✓ |  |  | PlaySID: C64 SID music player (PSID), Workbench, commodity and ARexx. Shareware, full archive |
-| Tools | RiVA | **0.63R4** | - | ✓ | ✓ | ✓ |  |  | SAGA Videoplayer |
+| Tools | RiVA | **0.63R4** | - | ✓ |  | ✓ |  |  | SAGA Videoplayer |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **20.1.7190** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ |  |  | Amiga game retro-installation software launcher. |
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-63 items: 49 for ApolloOS-R9.6, 45 for ApolloOS-R10, 58 for AmigaOS, 36 for OtherOS.
+63 items: 49 for ApolloOS-R9.6, 44 for ApolloOS-R10, 58 for AmigaOS, 36 for OtherOS.
 <!-- releases:end -->

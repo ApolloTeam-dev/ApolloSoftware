@@ -58,7 +58,7 @@ Tools/GiggleDisk	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mou
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
 Tools/iGame	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (68080 build, GPL-3)
 Tools/PlaySID	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=PlaySID: C64 SID music player (PSID), Workbench,\ncommodity and ARexx. Shareware, full archive
-Tools/RiVA	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
+Tools/RiVA	OS=ApolloOS-R9.6,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
 Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
