@@ -288,7 +288,7 @@ never by hand, and come as pull requests.
 | Cores | MantiCore-Core | **11350** | 12001-beta | ✓ | ✓ | ✓ | ✓ |  | MantiCore Core |
 | Cores | StandAlone-Core | **11350** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
 | Cores | UniCorn-Core | **12001** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
-| ROM | EXP | **48.02** | 48.21-beta | ✓ | ✓ | ✓ | ✓ | 12500 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
+| ROM | EXP | **48.02** | 48.22-beta | ✓ | ✓ | ✓ | ✓ | 12500 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.4-beta |  |  | ✓ | ✓ |  | vampire.resource |
@@ -314,7 +314,7 @@ never by hand, and come as pull requests.
 | Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
 | Libraries | ptable.library | **2.0** | - | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
 | Libraries | VampireSupport | **40.50** | 40.55-beta |  |  | ✓ | ✓ | 12923 | Vampire support: V4 chip/fast RAM, FPU |
-| FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.13-beta; ApolloOS-R10: -, beta 1.13-beta) | 1.13-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
+| FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.14-beta; ApolloOS-R10: -, beta 1.14-beta) | 1.14-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
 | FileSystems | fat95 | **4.0** | 5.1.2-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
