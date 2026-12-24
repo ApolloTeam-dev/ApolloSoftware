@@ -73,7 +73,7 @@ its drawer; the other OSes install what is outside the OS drawers. OtherOS
 (an AmigaOS with its own places for software) keeps RiVA in
 SYS:Utilities, not in SYS:Tools:
 
-- Tools/RiVA/0.63R4/Tools/RiVA - ApolloOS-R9.6, ApolloOS-R10 and AmigaOS
+- Tools/RiVA/0.63R4/Tools/RiVA - ApolloOS-R9.6 and AmigaOS
 - Tools/RiVA/0.63R4/OtherOS/Utilities/RiVA - OtherOS
 
 An OS drawer is only for an OS the release is for (`OS.<release>`), and it
