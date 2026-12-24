@@ -14,6 +14,7 @@ Drivers/sagasd.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.2.44-beta
 Drivers/scsi.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.48.13=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12500	DESCRIPTION=IDE Driver for AmigaOS (ALL) and ApolloOS (R10+)
 Drivers/usbnmi	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=USB stack & OSD
 Drivers/v4net.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12000	DESCRIPTION=Network Interface Driver
+Drivers/v4usb.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12933
 Drivers/vampiregfx.card	OS=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12923	DESCRIPTION=Picasso 96 RTG Driver
 FileSystems/exfat-handler	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.1.11=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Ex-FAT Filesystem
 FileSystems/fat95	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=FAT Filesystem
