@@ -1,0 +1,4 @@
+; Drivers/v4usb.device - read by ApolloUpdate, see README.md
+MANAGED=Yes
+MINCORE=12933
+DESCRIPTION=
