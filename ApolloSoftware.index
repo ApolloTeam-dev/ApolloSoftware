@@ -42,24 +42,24 @@ Tools/AmiFXP	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=AmiFXP: two-panel FTP, FTPS,
 Tools/AmiPlexAMP	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Plex Audio Client
 Tools/ApolloAMP	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Audioplayer
 Tools/ApolloControl	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Apollo V4 Settings
-Tools/ApolloExpROM	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12500	DESCRIPTION=Flash/Dump Expansion ROM ($F0)
+Tools/ApolloExpROM	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12500	DESCRIPTION=Flash/Dump Expansion ROM ($F0)
 Tools/ApolloFlash	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Flash Core or ROM
 Tools/ApolloFloppy	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Apollo Virtual Floppy Loader
 Tools/ApolloMap	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Map ROM (SoftKick)
-Tools/ApolloMax	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=Resize CF-Card to maximum size
-Tools/ApolloMon	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=CPU Monitoring Widget
+Tools/ApolloMax	OS=ApolloOS-R9.6,AmigaOS	MANAGED=No	DESCRIPTION=Resize CF-Card to maximum size
+Tools/ApolloMon	OS=ApolloOS-R9.6,AmigaOS	MANAGED=Yes	DESCRIPTION=CPU Monitoring Widget
 Tools/ApolloPDF	OS=ApolloOS-R10	MANAGED=Yes	DESCRIPTION=ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer\nfor ApolloOS R10 (MuPDF, 68080 build)
 Tools/ApolloUpdate	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Apollo Update Manager for ApolloOS and AmigaOS
 Tools/ApolloVNC	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Fast & Easy Remote VNC Application
 Tools/ApolloWHDSet	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Set SAGA Display ToolTypes
 Tools/ApolloWheel	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Apollo MouseWheel Driver
 Tools/DOpusUltimate	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=DOpus Ultimate by tommysammy: two-lister file\nmanager in 68080 assembly, ApolloOS edition
-Tools/GiggleDisk	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mountlist Creator
+Tools/GiggleDisk	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mountlist Creator
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
 Tools/iGame	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (68080 build, GPL-3)
 Tools/PlaySID	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=PlaySID: C64 SID music player (PSID), Workbench,\ncommodity and ARexx. Shareware, full archive
 Tools/RiVA	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
-Tools/UAEMap	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
+Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
 Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date

@@ -324,28 +324,28 @@ never by hand, and come as pull requests.
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R2** | - | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.24-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
-| Tools | ApolloExpROM | **1.1** | 1.3-beta | ✓ | ✓ | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
+| Tools | ApolloExpROM | **1.1** | 1.3-beta | ✓ |  | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Flash Core or ROM |
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
-| Tools | ApolloMax | **1.0** | - | ✓ | ✓ | ✓ |  |  | Resize CF-Card to maximum size |
-| Tools | ApolloMon | **1.0e** | - | ✓ | ✓ | ✓ |  |  | CPU Monitoring Widget |
+| Tools | ApolloMax | **1.0** | - | ✓ |  | ✓ |  |  | Resize CF-Card to maximum size |
+| Tools | ApolloMon | **1.0e** | - | ✓ |  | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloUpdate | **0.137** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | 27.1A27-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
 | Tools | DOpusUltimate | **1.4** | 1.6.3-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
-| Tools | GiggleDisk | **1.23** | - | ✓ | ✓ | ✓ | ✓ |  | RDB Mountlist Creator |
+| Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
 | Tools | PlaySID | **3.0** | - | ✓ | ✓ | ✓ |  |  | PlaySID: C64 SID music player (PSID), Workbench, commodity and ARexx. Shareware, full archive |
 | Tools | RiVA | **0.63R4** | - | ✓ | ✓ | ✓ |  |  | SAGA Videoplayer |
-| Tools | UAEMap | **1.5** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
+| Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **20.1.7190** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ |  |  | Amiga game retro-installation software launcher. |
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-63 items: 49 for ApolloOS-R9.6, 50 for ApolloOS-R10, 58 for AmigaOS, 36 for OtherOS.
+63 items: 49 for ApolloOS-R9.6, 45 for ApolloOS-R10, 58 for AmigaOS, 36 for OtherOS.
 <!-- releases:end -->
