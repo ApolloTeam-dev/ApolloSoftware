@@ -1,0 +1,41 @@
+@DATABASE Clip.guide
+
+@$VER: Clip.guide 1.0 (24.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Clip"
+
+@{B}Naam@{UB}
+
+    Clip
+
+
+@{B}Formaat@{UB}
+
+    CLIP [COUNT] [UNIT <unit>] [ GET [WAIT] ] [ SET [TEXT] ]
+
+
+@{B}Sjabloon@{UB}
+
+    U=UNIT/N/K,W=WAIT/S,G=GET/S,P=PUT=S=SET/S,C=COUNT/S,TEXT
+
+
+@{B}Locatie@{UB}
+
+    C:
+
+
+@{B}Functie@{UB}
+
+    Bedient de units van het klembord (tekst lezen of schrijven) vanuit
+    de Shell.
+
+
+@{B}Resultaat@{UB}
+
+    Standaard DOS-returncodes.
+
+
+
+@TOC "HELP:dutch/Index.guide/MAIN"
+@ENDNODE
