@@ -1,4 +1,5 @@
 ; Tools/GiggleDisk - read by ApolloUpdate, see README.md
+OS.1.23=ApolloOS-R9.6,AmigaOS,OtherOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=RDB Mountlist Creator

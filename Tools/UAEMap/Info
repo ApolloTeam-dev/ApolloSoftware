@@ -1,4 +1,7 @@
 ; Tools/UAEMap - read by ApolloUpdate, see README.md
+OS.1.0=ApolloOS-R9.6,AmigaOS,OtherOS
+OS.1.1=ApolloOS-R9.6,AmigaOS,OtherOS
+OS.1.5=ApolloOS-R9.6,AmigaOS,OtherOS
 MANAGED=No
 MINCORE=
 DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)

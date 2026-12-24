@@ -1,4 +1,7 @@
 ; Tools/ApolloExpROM - read by ApolloUpdate, see README.md
+OS.1.1=ApolloOS-R9.6,AmigaOS,OtherOS
+OS.1.2-beta=ApolloOS-R9.6,AmigaOS,OtherOS
+OS.1.3-beta=ApolloOS-R9.6,AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=12500
 DESCRIPTION=Flash/Dump Expansion ROM ($F0)
