@@ -1,5 +1,5 @@
 ; Tools/ApolloSID - read by ApolloUpdate, see README.md
-OS.1.0-beta=ApolloOS-R10
+OS.1.1-beta=ApolloOS-R10
 MANAGED=Yes
 MINCORE=
 DESCRIPTION=C64 SID music player with reSID emulation, playlist and ARexx
