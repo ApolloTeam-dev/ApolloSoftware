@@ -1,4 +1,0 @@
-;Example Script To Make A Icon For Compute SID Muzak's
-list #?.mus LFORMAT "makesidicon *"%n*" NAME *"%m*" SID" >ram:script
-execute ram:script
-delete ram:script

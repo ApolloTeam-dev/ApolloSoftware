@@ -1,4 +1,0 @@
-;Example Script to convert from Onepart-files To Icon/Data files.
-list #? FILES LFORMAT "sidconv *"%n*" *"ram:%n*" ICON" >ram:script
-execute ram:script
-delete ram:script
