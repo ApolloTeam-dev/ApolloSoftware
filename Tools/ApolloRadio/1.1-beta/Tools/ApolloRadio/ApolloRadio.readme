@@ -1,0 +1,74 @@
+Short:        MUI internet radio for the Apollo 68080, MP3 and AAC
+Author:       Morten Brenna
+Uploader:     rmortenb@gmail.com
+Type:         mus/play
+Version:      1.1
+Architecture: m68k-amigaos >= 3.1; m68k-aros
+Requires:     Apollo 68080, MUI 3.8+, bsdsocket.library, AmiSSL 5
+Distribution: Aminet
+
+ApolloRadio is an internet radio player for the Apollo 68080: the Vampire
+V4 (ApolloOS) and the V2 boards (V500, V600, V1200). It plays MP3 and AAC
+streams from the Radio Browser directory of about 49,000 stations, through
+a MUI interface.
+
+New in 1.1
+
+- AAC stations: AAC-LC, HE-AAC and HE-AAC v2, with a built-in FAAD2
+  decoder whose SBR filter banks run in 68080 FPU assembly. On the V4 an
+  HE-AAC v2 stream takes about half the CPU; on the V2, HE-AAC is decoded
+  at half rate, which Paula plays anyway.
+- The directory now includes the AAC and AAC+ stations. Press Update once
+  to fetch them. HLS stations, which ApolloRadio can't play, are left out.
+- The status line shows the stream format (MP3, AAC, HE-AAC, HE-AACv2).
+- ARexx PLAY also takes a stream URL.
+- Licence: GPL 3 or later (it was LGPL 3), because FAAD2 is GPL.
+
+Features
+
+- Station directory from radio-browser.info, downloaded once in the
+  background and cached next to the program. Update refreshes it.
+- Instant search across name, country, language and genre; sorting by
+  popularity, name, country or bitrate.
+- Favourites and Recently Played pages; the last station is ready to
+  resume at the next start.
+- Hi-fi style LCD with the station, scrolling song title and stream
+  details, and a 20-band LED spectrum analyser in sync with the sound.
+- Audio straight to the hardware, without AHI: SAGA Arne 16-bit stereo
+  on the V4, Paula 8-bit stereo on the V2. Streams are resampled to the
+  exact hardware rate.
+- Built-in MP3 decoder (MPEG-1/2/2.5, Layers I-III) with AMMX and 68080
+  assembly routines, based on Stephane Tavenard's MPEGALibrary.
+- Built-in AAC decoder (ADTS streams: AAC-LC, HE-AAC, HE-AAC v2), based
+  on FAAD2.
+- HTTP and HTTPS streams (AmiSSL), redirects, .pls/.m3u playlists and
+  automatic reconnects.
+- ARexx port APOLLORADIO (PLAY, STOP, VOLUME, SEARCH, NOWPLAYING, ...).
+
+Requirements
+
+- An Apollo 68080 board (it uses 68080 and AMMX instructions and runs on
+  nothing else).
+- MUI 3.8 or newer.
+- A TCP/IP stack with bsdsocket.library (AROSTCP, Roadshow, ...).
+- AmiSSL 5 for HTTPS stations (about 60% of the directory).
+- Optional: openurl.library for the station homepage button.
+
+Installation
+
+Copy the ApolloRadio drawer anywhere and double-click the icon. The
+station cache (ApolloRadio.stations) is written into the same drawer;
+settings and favourites go to ENVARC:ApolloRadio/. When updating from
+1.0, keep your ApolloRadio.stations and press Update once for the AAC
+stations.
+
+Licence
+
+ApolloRadio is free software under the GNU General Public License,
+version 3 or later (COPYING in the archive). The MP3 decoder is
+MPEGALibrary, (C) 1997-1999 Stephane Tavenard, LGPL 3 or later
+(COPYING.LESSER). The AAC decoder is FAAD2, GPL 2 or later; code from
+FAAD2 is copyright (c) Nero AG, www.nero.com. The source code is
+available at:
+
+  https://github.com/RMortenB/ApolloRadio
