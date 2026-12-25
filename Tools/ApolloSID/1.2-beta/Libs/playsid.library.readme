@@ -35,6 +35,9 @@ Configuring with environment variables
 - Enable: reSID AHI output by specifying the AHI mode identifier:
   Variable: "PlaySIDreSIDAHI", value: 8-digit hex number
 
+- Enable: reSID output with the ARNE chip of the Apollo V4, 16-bit
+  Variable: "PlaySIDreSIDArne", values: "on,off"
+
 - Set reSID output volume boost
   Variable: "PlaySIDreSIDBoost", values: "0,1,2,3,4"
 
@@ -73,6 +76,12 @@ much of an audible effect, it may reduce the sampling noise somewhat.
 The sound is output using the Paula 14-bit mode, except in 3SID
 mode where SID 2 and SID 3 are output in 8-bit mode. AHI output 
 is available, too.
+
+On an Apollo V4 (68080 with SAGA) the ARNE sound chip can be used instead of
+the Paula 14-bit mode: 16-bit samples at 44.3 kHz, for all SIDs, and
+digisamples have a channel of their own. A program turns this on with the
+function SetARNEMode(), or set the variable "PlaySIDreSIDArne" to "on".
+GetRESIDAudioBuffer() then gives 16-bit samples instead of 8-bit ones.
 
 reSID v0.16 Amiga port and integration by K-P
 
@@ -162,3 +171,5 @@ Changelog
                - Aliens by Paul Clansey 
                - Vangelis Is Not Dead by Martin Demsky
                - Timewarp Spheres 2SID by F7sus4
+- 2026-12   - ARNE output (Apollo V4): 16-bit, 44.3 kHz
+  v1.11     - Fix reSID going silent after ForwardSong and RewindSong
