@@ -332,7 +332,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloMon | **1.0e** | - | ✓ |  | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloRadio | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
-| Tools | ApolloSID | **-** | 1.1-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
+| Tools | ApolloSID | **-** | 1.2-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
 | Tools | ApolloUpdate | **0.139** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | 27.1A27-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
