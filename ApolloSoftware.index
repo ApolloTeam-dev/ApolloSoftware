@@ -49,6 +49,7 @@ Tools/ApolloMap	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRI
 Tools/ApolloMax	OS=ApolloOS-R9.6,AmigaOS	MANAGED=No	DESCRIPTION=Resize CF-Card to maximum size
 Tools/ApolloMon	OS=ApolloOS-R9.6,AmigaOS	MANAGED=Yes	DESCRIPTION=CPU Monitoring Widget
 Tools/ApolloPDF	OS=ApolloOS-R10	MANAGED=Yes	DESCRIPTION=ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer\nfor ApolloOS R10 (MuPDF, 68080 build)
+Tools/ApolloSID	OS=ApolloOS-R10	MANAGED=Yes	DESCRIPTION=C64 SID music player with reSID emulation,\nplaylist and ARexx
 Tools/ApolloUpdate	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Apollo Update Manager for ApolloOS and AmigaOS
 Tools/ApolloVNC	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Fast & Easy Remote VNC Application
 Tools/ApolloWHDSet	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Set SAGA Display ToolTypes
@@ -57,7 +58,6 @@ Tools/DOpusUltimate	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=DOpus Ultimate by tom
 Tools/GiggleDisk	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mountlist Creator
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
 Tools/iGame	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (68080 build, GPL-3)
-Tools/PlaySID	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=PlaySID: C64 SID music player (PSID), Workbench,\ncommodity and ARexx. Shareware, full archive
 Tools/RiVA	OS=ApolloOS-R9.6,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
 Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=MUI MP3 Player

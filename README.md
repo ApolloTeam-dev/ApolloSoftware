@@ -331,6 +331,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloMax | **1.0** | - | ✓ |  | ✓ |  |  | Resize CF-Card to maximum size |
 | Tools | ApolloMon | **1.0e** | - | ✓ |  | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
+| Tools | ApolloSID | **-** | 1.0-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
 | Tools | ApolloUpdate | **0.138** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloVNC | **26.6R1** | 27.1A27-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
@@ -339,7 +340,6 @@ never by hand, and come as pull requests.
 | Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
-| Tools | PlaySID | **3.0** | 3.0R1-beta | ✓ | ✓ | ✓ |  |  | PlaySID: C64 SID music player (PSID), Workbench, commodity and ARexx. Shareware, full archive |
 | Tools | RiVA | **0.63R4** | - | ✓ |  | ✓ |  |  | SAGA Videoplayer |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
@@ -347,5 +347,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-63 items: 49 for ApolloOS-R9.6, 44 for ApolloOS-R10, 58 for AmigaOS, 36 for OtherOS.
+63 items: 48 for ApolloOS-R9.6, 44 for ApolloOS-R10, 57 for AmigaOS, 36 for OtherOS.
 <!-- releases:end -->
