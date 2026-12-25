@@ -339,7 +339,7 @@ never by hand, and come as pull requests.
 | Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
-| Tools | PlaySID | **3.0** | - | ✓ | ✓ | ✓ |  |  | PlaySID: C64 SID music player (PSID), Workbench, commodity and ARexx. Shareware, full archive |
+| Tools | PlaySID | **3.0** | 3.0R1-beta | ✓ | ✓ | ✓ |  |  | PlaySID: C64 SID music player (PSID), Workbench, commodity and ARexx. Shareware, full archive |
 | Tools | RiVA | **0.63R4** | - | ✓ |  | ✓ |  |  | SAGA Videoplayer |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | - | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
