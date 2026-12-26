@@ -1,0 +1,41 @@
+@DATABASE Clip.guide
+
+@$VER: Clip.guide 1.0 (24.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Clip"
+
+@{B}Nom@{UB}
+
+    Clip
+
+
+@{B}Format@{UB}
+
+    CLIP [COUNT] [UNIT <unit>] [ GET [WAIT] ] [ SET [TEXT] ]
+
+
+@{B}Modèle@{UB}
+
+    U=UNIT/N/K,W=WAIT/S,G=GET/S,P=PUT=S=SET/S,C=COUNT/S,TEXT
+
+
+@{B}Emplacement@{UB}
+
+    C:
+
+
+@{B}Fonction@{UB}
+
+    Gère les unités du presse-papiers (lecture ou écriture de texte)
+    depuis le Shell.
+
+
+@{B}Résultat@{UB}
+
+    Codes de retour DOS standard.
+
+
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE
