@@ -1,0 +1,87 @@
+@DATABASE IconEdit.guide
+
+@$VER: IconEdit.guide 1.0 (21.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconEdit"
+
+@{B}Name@{UB}
+
+    IconEdit
+
+
+@{B}Syntax@{UB}
+
+    ICON, PUBSCREEN/K
+
+
+@{B}Ort@{UB}
+
+    SYS:Tools
+
+
+@{B}Funktion@{UB}
+
+    Bearbeitet die Bilder und die Einstellungen eines Piktogramms und
+    speichert es als SmartIcon, das Palettenpiktogramm mit weichen
+    Kanten, das ApolloOS verwendet. Öffnet SmartIcons, Farbpiktogramme,
+    NewIcons sowie PNG-, OS4- und planare Piktogramme.
+
+    Informationen: Typ, Standardprogramm, Stapelgröße, Startart des
+    Programms, seine Priorität, die Einstellungen für WBStartup und die
+    Liste der Merkmale (Tooltypes). Ein/aus setzt ein Merkmal in
+    Klammern: Es bleibt erhalten, wird aber nicht benutzt.
+
+    Bild: die Zeichenfläche mit Stift, Füllen, Linie, Rechteck und
+    Ellipse, die Palette und vier Stufen der Deckkraft; Transparent
+    radiert. "Dual" ankreuzen, um ein eigenes Bild für das ausgewählte
+    Piktogramm zu zeichnen; ohne zeigt die Workbench das normale Bild
+    dunkler.
+
+    Importieren liest jedes Bild, für das es einen Datentyp gibt (PNG,
+    JPEG, ILBM, GIF und andere), in die aktive Zeichenfläche,
+    Exportieren schreibt das aktive Bild als PNG. Ausschneiden, Kopieren
+    und Einfügen im Menü Bearbeiten benutzen die Zwischenablage und
+    arbeiten mit anderen Programmen zusammen. Das Menü Piktogramm
+    übernimmt nur das Bild oder nur die Einstellungen eines anderen
+    Piktogramms.
+
+    Ein Piktogramm, das auf das Fenster gezogen wird, wird geöffnet; ein
+    Bild auf einer Zeichenfläche wird importiert.
+
+
+@{B}Eingaben@{UB}
+
+    ICON      - das Piktogramm, das geöffnet wird, mit oder ohne
+                ".info". Von der Workbench: das Piktogramm auswählen,
+                Umschalt halten und IconEdit doppelt anklicken.
+    PUBSCREEN - das Fenster auf diesem öffentlichen Bildschirm öffnen.
+                Auch als Merkmal.
+
+
+@{B}Ergebnis@{UB}
+
+    Das Piktogramm behält seine Position und sein Schubladenfenster. Die
+    gespeicherte Datei wird zurückgelesen und verglichen; stimmt sie
+    nicht, wird das alte Piktogramm zurückgelegt.
+
+
+@{B}Hinweise@{UB}
+
+    Ein Piktogramm, das noch kein SmartIcon ist, wird vor dem Umwandeln
+    nach SYS:Backup/ApolloSmartIcons kopiert.
+
+    Ein Bild hat höchstens 255 Farben und 256 x 256 Pixel. Bei mehr
+    Farben werden ähnliche zusammengefasst. Weiche Kanten haben zwei
+    Stufen: weich und schwach.
+
+    "Bild lassen" speichert geänderte Einstellungen und lässt das Bild
+    in seinem alten Format. Bei PNG-Piktogrammen geht das nicht.
+
+
+@{B}Siehe auch@{UB}
+
+    SYS:Tools/ApolloSmartIcons, SYS:Prefs/DefIcons
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE
