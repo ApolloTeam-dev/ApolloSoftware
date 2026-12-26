@@ -291,7 +291,7 @@ never by hand, and come as pull requests.
 | ROM | EXP | **48.02** | 48.24-beta | ✓ | ✓ | ✓ | ✓ | 12500 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
-| Resources | vampire.resource | **45.3** | 45.4-beta |  |  | ✓ | ✓ |  | vampire.resource |
+| Resources | vampire.resource | **45.3** | 45.5-beta |  |  | ✓ | ✓ |  | vampire.resource |
 | Drivers | AmiTCP | **4.1.8** | - |  |  | ✓ |  |  | TCP/IP Stack |
 | Drivers | arne.audio | **4.23** | 4.50-beta | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
