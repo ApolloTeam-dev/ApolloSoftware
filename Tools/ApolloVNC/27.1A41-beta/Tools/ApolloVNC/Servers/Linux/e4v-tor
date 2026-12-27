@@ -1,0 +1,175 @@
+#!/bin/bash
+# e4v-tor: like e4v (download and convert a video or mp3), but only through Tor
+#
+# Started by ApolloVNCServer in encrypted sessions (see private.c):
+#   e4v-tor TYPE QUALITY AVG MAX FOLDER TORPORT      the url comes from stdin
+# TYPE, QUALITY, AVG, MAX as in e4v; FOLDER = the RAM folder (tmpfs) for all files
+#
+# yt-dlp and ffmpeg run in a sandbox (bubblewrap) WITHOUT a network. Its only
+# way out is a Unix socket to the SOCKS port of Tor. So nothing can go around
+# Tor by mistake: ffmpeg and others don't know SOCKS and would connect directly.
+# Without Tor or the sandbox there is no download - never a direct one.
+#
+# Exit code: 0 = ok, 10 = Tor not reachable, 11 = no sandbox,
+#            12 = download failed, 13 = conversion failed, 14 = RAM folder full
+
+export LC_ALL=C
+
+E_TOR=10; E_SANDBOX=11; E_DOWNLOAD=12; E_CONVERT=13; E_FULL=14
+
+# ----------------------------------------------------------------------------
+# inside of the sandbox
+# ----------------------------------------------------------------------------
+if [ "$1" = "--inside" ]
+then
+	mode=$2 type=$3 quality=$4 avg=$5 max=$6
+	IFS= read -r url
+	socat TCP-LISTEN:9150,bind=127.0.0.1,fork,reuseaddr UNIX-CONNECT:/run/avnc-tor.sock &
+	for i in $(seq 50); do (: < /dev/tcp/127.0.0.1/9150) 2> /dev/null && break; sleep 0.1; done
+	# a new name for each attempt: Tor uses a new circuit for it
+	new_circuit() { proxy="socks5h://avnc$RANDOM$RANDOM$RANDOM:x@127.0.0.1:9150"; }
+	new_circuit
+
+	if [ "$mode" = "update" ]
+	then
+		timeout 90 /tools/yt-dlp --ignore-config --proxy "$proxy" -U
+		exit
+	fi
+
+	full() { [ "$(df --output=avail -k /work | tail -1)" -lt 1024 ]; }
+	give_up() { full && exit $E_FULL; exit "$1"; }
+
+	# the url through stdin: not in the process list
+	ytdlp() {
+		printf '%s\n' "$url" | /tools/yt-dlp --ignore-config --no-cache-dir --no-playlist --no-mtime \
+			--proxy "$proxy" --downloader native --socket-timeout 30 --batch-file - "$@"
+	}
+
+	# up to 3 attempts; the file that came out: $src
+	download() {
+		local i
+		for i in 1 2 3
+		do
+			rm -f /work/avncsrc.*
+			new_circuit
+			if ytdlp -o '/work/avncsrc.%(ext)s' "$@"
+			then
+				src=$(find /work -maxdepth 1 -type f -name 'avncsrc.*' ! -name '*.part' ! -name '*.ytdl' | head -1)
+				[ -n "$src" ] && return 0
+			fi
+			full && break
+			echo "download failed (attempt $i of 3)"
+			sleep 2
+		done
+		rm -f /work/avncsrc.*
+		give_up $E_DOWNLOAD
+	}
+
+	# the parameters behind & would download whole lists (as in e4v)
+	[ "$type" = "tiktok" ] || url=${url%%&*}
+
+	if [ "$quality" = "3" ]
+	then
+		download -x --audio-quality 0 --audio-format mp3 -f bestaudio/best
+		mv -f "$src" /work/avnctmpdld.mp3 || give_up $E_CONVERT
+		exit 0
+	fi
+
+	case $quality in
+		0) landscape=640:360 portrait=352:626 ;;
+		2) landscape=848:480 portrait=480:848 ;;
+		*) landscape=720:405 portrait=384:682 ;;
+	esac
+	if [ "$type" = "tiktok" ]
+	then
+		scale=$portrait
+		download
+	else
+		scale=$landscape
+		download -f 'bestvideo[height<=480]+bestaudio/best[height<=480]/bestvideo[ext=mp4]/best'
+	fi
+
+	# RiVA can't play more than 30 fps
+	fps=$(ffmpeg -nostdin -i "$src" 2>&1 | sed -n 's/.*, \([0-9.]*\) fps.*/\1/p' | head -1)
+	fps=${fps%%.*}
+	[[ "$fps" =~ ^[0-9]+$ ]] || fps=0
+	rate=()
+	if [ "$fps" -gt 59 ]; then rate=(-r 30); elif [ "$fps" -gt 30 ]; then rate=(-r 25); fi
+
+	ffmpeg -nostdin -y -loglevel warning -i "$src" -vcodec mpeg1video -filter:v "scale=$scale" "${rate[@]}" \
+		-b:v "${avg}k" -maxrate:v "${max}k" -bf 3 -ar 44100 -ac 2 -acodec mp2 -b:a 128k /work/avnctmpdld.mpg
+	rc=$?
+	if [ $rc -ne 0 ]
+	then
+		full; isfull=$?
+		rm -f "$src" /work/avnctmpdld.mpg
+		[ $isfull -eq 0 ] && exit $E_FULL
+		exit $E_CONVERT
+	fi
+	rm -f "$src"
+	exit 0
+fi
+
+# ----------------------------------------------------------------------------
+# outside
+# ----------------------------------------------------------------------------
+type=$1 quality=$2 avg=$3 max=$4 folder=$5 torport=$6
+[ -d "$folder" ] && [[ "$quality$avg$max$torport" =~ ^[0-9]+$ ]] || { echo "e4v-tor: wrong arguments"; exit 1; }
+IFS= read -r url
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+rm -f "$folder"/avnctmpdld.* "$folder"/avncsrc.*
+
+(: < "/dev/tcp/127.0.0.1/$torport") 2> /dev/null || { echo "Tor is not reachable (127.0.0.1:$torport)"; exit $E_TOR; }
+
+# Ubuntu: a copy of bwrap that may create a sandbox (see root-steps.sh)
+bwrap=/usr/local/lib/apollovnc/bwrap
+[ -x "$bwrap" ] || bwrap=$(command -v bwrap)
+[ -n "$bwrap" ] && command -v socat > /dev/null || { echo "bubblewrap or socat is not installed"; exit $E_SANDBOX; }
+
+run=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/avnc-tor.XXXXXX") || exit 1
+trap 'kill $relay 2> /dev/null; rm -rf "$run"' EXIT
+# setpriv: the relay ends with this script, even if it is killed
+setpriv --pdeathsig KILL socat "UNIX-LISTEN:$run/sock,fork,mode=600" "TCP:127.0.0.1:$torport" &
+relay=$!
+for i in $(seq 50); do [ -S "$run/sock" ] && break; sleep 0.1; done
+
+# sandbox MODE: only the programs of the system (read-only), the RAM folder
+# and the socket. No home folder, no other files, no network
+sandbox() {
+	local mode=$1 dir opts=()
+	for dir in /bin /sbin /lib /lib32 /lib64
+	do
+		if [ -L "$dir" ]; then opts+=(--symlink "$(readlink "$dir")" "$dir")
+		elif [ -d "$dir" ]; then opts+=(--ro-bind "$dir" "$dir"); fi
+	done
+	for dir in /etc/ssl /etc/ca-certificates /etc/alternatives /etc/ld.so.cache /etc/ld.so.conf /etc/ld.so.conf.d
+	do
+		opts+=(--ro-bind-try "$dir" "$dir")
+	done
+	# only the update may write to tools
+	if [ "$mode" = "update" ]; then opts+=(--bind "$here/tools" /tools)
+	else opts+=(--ro-bind "$here/tools" /tools --bind "$folder" /work); fi
+	printf '%s\n' "$url" | "$bwrap" --unshare-all --die-with-parent --new-session --clearenv \
+		--ro-bind /usr /usr "${opts[@]}" --proc /proc --dev /dev --tmpfs /tmp \
+		--bind "$run/sock" /run/avnc-tor.sock --ro-bind "$here/e4v-tor" /e4v-tor \
+		--setenv PATH /usr/bin:/bin --setenv HOME /tmp --setenv LC_ALL C.UTF-8 --chdir /tmp \
+		/bin/bash /e4v-tor --inside "$mode" "$type" "$quality" "$avg" "$max"
+}
+
+"$bwrap" --unshare-all --ro-bind / / true || { echo "The sandbox can't be started."; exit $E_SANDBOX; }
+
+# yt-dlp: look for an update once a day (through Tor; if it fails: go on)
+stamp="$HOME/.avnc/ytdlp-tor-update"
+if [ -z "$(find "$stamp" -mmin -1440 2> /dev/null)" ]
+then
+	mkdir -p "$HOME/.avnc" && touch "$stamp"
+	saved=$url url=''
+	sandbox update
+	url=$saved
+fi
+
+sandbox download
+rc=$?
+rm -f "$folder"/avncsrc.*
+[ $rc -eq 0 ] || rm -f "$folder"/avnctmpdld.*
+exit $rc

@@ -1,0 +1,4 @@
+echo "Adding $USER to sudoers ..."
+echo "Switching to ROOT (please enter password)"
+su -c "/usr/sbin/usermod -a -G sudo $USER"
+echo "DONE - now LOGOUT and LOGIN to make changes take effect!"
