@@ -1,0 +1,44 @@
+#!/bin/bash
+# Graphical installer for ApolloVNCServer (install-avnc is the installer
+# for the terminal and doesn't need this one).
+#
+# Usage: click on Install-ApolloVNC, or in a terminal:
+#        ./install-avnc-gui             or: bash install-avnc-gui
+#        ./install-avnc-gui --dry-run   only show what would be done
+#        ./install-avnc-gui --uninstall [--dry-run]   the uninstaller
+#                                       (or click on Uninstall-ApolloVNC)
+#
+# This part only makes sure that Python can open a window, the installer is
+# installer/installer.py. In a subshell: also works with ". install-avnc-gui"
+(
+	cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+
+	program=installer.py
+	if [ "$1" == "--uninstall" ]
+	then
+		program=uninstaller.py
+		shift
+	fi
+
+	have_gtk() { python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk' 2> /dev/null; }
+
+	# started with the icon there is no terminal: show the text in a window
+	say() {
+		echo "$1"
+		[ -t 1 ] && return
+		zenity --info --no-markup --width=400 --title="ApolloVNC installer" --text="$1" 2> /dev/null ||
+			xmessage -center "$1" 2> /dev/null
+	}
+
+	if ! have_gtk
+	then
+		say "First the packages for the window are installed (python3-gi, gir1.2-gtk-3.0). Please enter the administrator password; the window opens when they are ready."
+		pkexec /bin/sh -c 'apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-gi gir1.2-gtk-3.0'
+		if ! have_gtk
+		then
+			say "The window can't be opened. (There is also an installer for the terminal:  . install-avnc)"
+			exit 1
+		fi
+	fi
+	exec python3 installer/$program "$@"
+)

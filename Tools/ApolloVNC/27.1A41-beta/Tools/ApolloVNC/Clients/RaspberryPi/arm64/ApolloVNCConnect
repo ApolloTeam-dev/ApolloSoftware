@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""ApolloVNCConnect for Linux: finds the servers, keeps the settings and starts
+avc (in the same folder) with them. The same window as on Windows
+(../ApolloVNCClientWindows/connect.c).
+
+Settings: ~/.config/ApolloVNC/connect.ini. The password is only saved if the user
+wants it: connect.passwd, readable for the user only, not encrypted. avc gets it
+in the environment variable AVC_PASSWORD: command lines can be read by others.
+"""
+import configparser
+import os
+import re
+import shlex
+import sys
+
+sys.dont_write_bytecode = True
+try:
+    import gi
+    gi.require_version("Gdk", "3.0")
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import Gdk, Gio, GLib, Gtk
+except (ImportError, ValueError):
+    sys.exit("ApolloVNCConnect needs GTK 3 for Python: sudo apt-get install python3-gi gir1.2-gtk-3.0")
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+AVC = os.path.join(HERE, "avc")
+CONF = os.path.join(GLib.get_user_config_dir(), "ApolloVNC")
+INI = os.path.join(CONF, "connect.ini")
+PASSWD = os.path.join(CONF, "connect.passwd")
+ICONS = [os.path.join(HERE, "../ApolloVNCBuildRelease/icons/Apollo_VNC_on.webp")]
+
+COLORS = [("RGB16", "RGB16 - exact colors"), ("RGB12", "RGB12 - 4096 colors"), ("RGB9", "RGB9 - 512 colors"),
+          ("RGB8", "RGB8 - 256 colors"), ("YUV8", "YUV8 - for photos"), ("YUV6", "YUV6"), ("YUV5", "YUV5"),
+          ("YUV4", "YUV4 - little data"), ("YUV3", "YUV3 - least data")]
+ZOOMS = [("auto", "automatic")] + [(str(z), "%d %%" % z) for z in (50, 75, 100, 150, 200, 300)]
+CLIPS = [("both", "both directions"), ("in", "only from the server"), ("out", "only to the server"), ("off", "off")]
+SCALES = ["original", "1280x720", "1024x768", "1024x576", "960x540", "800x600", "640x512", "640x480", "640x360"]
+# setting, text, default, option of avc if it is on, if it is off, help
+CHECKS = [("fullscreen", "_Full screen (F11)", False, "fullscreen", "", "F11 switches at any time."),
+          ("smooth", "S_mooth scaling", True, "", "raw", "Off: sharp pixels."),
+          ("remotepointer", "Pointer of the server", False, "remotepointer", "", "Shows the mouse pointer of the server, too."),
+          ("repeat", "_Key repeat", True, "", "norepeat", "A key that is held down repeats. Off: it is sent once (some games need this)."),
+          ("viewonly", "Only watch", False, "viewonly", "", "Keyboard and mouse are not sent."),
+          ("crypt", "_Encrypt", False, "crypt", "", "Encrypts picture, keyboard, mouse and clipboard (server 27.01 A29 or newer, not with AmigaOS servers).")]
+
+
+class Connect(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="ApolloVNCConnect", border_width=10)
+        self.clients = 0            # avc running
+        self.first_scan = True
+        self.set_position(Gtk.WindowPosition.CENTER)
+        for icon in ICONS:
+            try:
+                self.set_icon_from_file(icon)
+            except GLib.Error:
+                pass
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.add(box)
+
+        # servers
+        row = Gtk.Box(spacing=8)
+        row.pack_start(Gtk.Label(label="Servers in the local network:"), False, False, 0)
+        self.scan_button = self.button("_Scan", self.scan, "Look for ApolloVNCServers in the local network (27.01 A18 and newer).")
+        row.pack_end(self.scan_button, False, False, 0)
+        self.status = Gtk.Label()
+        row.pack_end(self.status, False, False, 0)
+        box.pack_start(row, False, False, 0)
+        self.store = Gtk.ListStore(str, str, str, str, str, str, str)     # name ... status, port, vncport
+        self.list = Gtk.TreeView(model=self.store)
+        for i, title in enumerate(("Server", "Address", "Ports", "Version", "Status")):
+            col = Gtk.TreeViewColumn(title, Gtk.CellRendererText(), text=i)
+            col.set_resizable(True)
+            col.set_expand(i == 0)
+            self.list.append_column(col)
+        self.list.get_selection().connect("changed", self.selected)
+        self.list.connect("row-activated", lambda *a: self.connect_now())
+        win = Gtk.ScrolledWindow(shadow_type=Gtk.ShadowType.IN)
+        win.set_size_request(560, 130)
+        win.add(self.list)
+        box.pack_start(win, True, True, 0)
+
+        # server and password
+        g = self.frame(box, "Server")
+        self.host = self.entry("Address or name of the machine with the ApolloVNCServer.", 28)
+        self.port = self.entry("Port of the picture (usually 5555).", 6)
+        self.vncport = self.entry("Port of keyboard and mouse (usually 5900).", 6)
+        self.pw = self.entry("The ApolloVNC password of the server. Leave it empty if the server has none.", 28)
+        self.pw.set_visibility(False)
+        self.pw.set_input_purpose(Gtk.InputPurpose.PASSWORD)
+        self.pw.connect("changed", lambda e: self.pwnote.set_text(
+            "Only the first 8 characters of the password count." if len(e.get_text()) > 8 else ""))
+        show = Gtk.CheckButton(label="Sho_w", use_underline=True)
+        show.connect("toggled", lambda b: self.pw.set_visibility(b.get_active()))
+        self.savepw = Gtk.CheckButton(label="Sa_ve it, too", use_underline=True)
+        self.savepw.set_tooltip_text("\"Save\" keeps the password, too: in a file that only you can read (not encrypted).")
+        self.pwnote = Gtk.Label(xalign=0)
+        self.label(g, "_Address:", self.host, 0, 0)
+        self.label(g, "P_orts:", self.port, 2, 0)
+        g.attach(self.vncport, 4, 0, 1, 1)
+        self.label(g, "_Password:", self.pw, 0, 1)
+        g.attach(show, 2, 1, 1, 1)
+        g.attach(self.savepw, 3, 1, 2, 1)
+        g.attach(self.pwnote, 1, 2, 4, 1)
+
+        # picture and input
+        g = self.frame(box, "Picture and input")
+        self.colors = self.combo(COLORS, "Fewer colors = less data = faster.")
+        self.zoom = self.combo(ZOOMS, "Size of the window at the start. It can be changed with the mouse and in the menu.")
+        self.clip = self.combo(CLIPS, "Copied texts are exchanged with the server.")
+        self.scale = Gtk.ComboBoxText.new_with_entry()
+        for s in SCALES:
+            self.scale.append_text(s)
+        self.scale.set_tooltip_text("The server makes the picture smaller before it sends it: less data. Any size like 900x500 is possible.")
+        self.label(g, "_Color mode:", self.colors, 0, 0)
+        self.label(g, "W_indow:", self.zoom, 2, 0)
+        self.label(g, "Se_nt size:", self.scale, 0, 1)
+        self.label(g, "C_lipboard:", self.clip, 2, 1)
+        self.checks = {}
+        inner = Gtk.Grid(column_spacing=20, row_spacing=2, column_homogeneous=True)
+        for i, (name, text, _on, _a, _b, tip) in enumerate(CHECKS):
+            c = self.checks[name] = Gtk.CheckButton(label=text, use_underline=True)
+            c.set_tooltip_text(tip)
+            inner.attach(c, i % 3, i // 3, 1, 1)
+        g.attach(inner, 0, 2, 4, 1)
+        self.more = self.entry("More options for avc, e.g. nohotkeys noaspect. \"avc help\" shows all.", 40)
+        self.label(g, "More op_tions:", self.more, 0, 3, 3)
+
+        row = Gtk.Box(spacing=8)
+        row.pack_end(self.button("Close", self.close_window), False, False, 0)
+        row.pack_end(self.button("Save", self.save, "Save the settings for the next start."), False, False, 0)
+        self.go = self.button("Connect", self.connect_now)
+        self.go.get_style_context().add_class("suggested-action")
+        row.pack_end(self.go, False, False, 0)
+        box.pack_start(row, False, False, 0)
+        self.go.set_can_default(True)
+        self.set_default(self.go)
+
+        self.connect("delete-event", lambda *a: self.close_window() or True)
+        self.connect("key-press-event", lambda w, e: e.keyval == Gdk.KEY_Escape and (self.close_window() or True))
+        self.load()
+        self.show_all()
+        (self.go if self.host.get_text() else self.host).grab_focus()
+        self.scan()
+
+    # --- parts of the window
+    @staticmethod
+    def button(text, action, tip=None):
+        b = Gtk.Button(label=text, use_underline=True)
+        b.connect("clicked", lambda _b: action())
+        b.set_tooltip_text(tip)
+        return b
+
+    @staticmethod
+    def frame(box, title):
+        f, g = Gtk.Frame(label=" %s " % title), Gtk.Grid(column_spacing=8, row_spacing=6, border_width=8)
+        f.add(g)
+        box.pack_start(f, False, False, 0)
+        return g
+
+    @staticmethod
+    def entry(tip, width):
+        e = Gtk.Entry(width_chars=width, activates_default=True)
+        e.set_tooltip_text(tip)
+        return e
+
+    @staticmethod
+    def combo(choices, tip):
+        c = Gtk.ComboBoxText()
+        for key, text in choices:
+            c.append(key, text)
+        c.set_tooltip_text(tip)
+        return c
+
+    @staticmethod
+    def label(grid, text, widget, x, y, width=1):
+        l = Gtk.Label(label=text, use_underline=True, xalign=0)
+        l.set_mnemonic_widget(widget)
+        grid.attach(l, x, y, 1, 1)
+        widget.set_hexpand(True)
+        grid.attach(widget, x + 1, y, width, 1)
+
+    def message(self, text, kind=Gtk.MessageType.ERROR):
+        shown = self.get_visible()
+        d = Gtk.MessageDialog(transient_for=self if shown else None, modal=True, message_type=kind, buttons=Gtk.ButtonsType.OK, text=text)
+        d.set_title("ApolloVNC")
+        d.run()
+        d.destroy()
+
+    # --- settings
+    def load(self):
+        ini = configparser.ConfigParser(interpolation=None)
+        try:
+            ini.read(INI, encoding="utf-8")
+        except (configparser.Error, UnicodeDecodeError) as e:
+            print("Can't read %s: %s" % (INI, e), file=sys.stderr)
+            ini = configparser.ConfigParser(interpolation=None)
+        s = ini["ApolloVNC"] if ini.has_section("ApolloVNC") else {}
+        self.host.set_text(s.get("server", ""))
+        self.port.set_text(s.get("port", "5555"))
+        self.vncport.set_text(s.get("vncport", "5900"))
+        self.scale.get_child().set_text(s.get("serverscale", "original"))
+        self.more.set_text(s.get("options", ""))
+        for combo, name in ((self.colors, "colorfmt"), (self.zoom, "zoom"), (self.clip, "clipboard")):
+            if not combo.set_active_id(s.get(name, "")):
+                combo.set_active(0)
+        for name, _t, on, _a, _b, _h in CHECKS:
+            self.checks[name].set_active(s.get(name, "1" if on else "0") == "1")
+        try:
+            with open(PASSWD, encoding="utf-8") as f:
+                self.pw.set_text(f.read().rstrip("\n"))
+            self.savepw.set_active(True)
+        except (OSError, UnicodeDecodeError):
+            pass
+
+    def save(self):
+        ini = configparser.ConfigParser(interpolation=None)
+        ini["ApolloVNC"] = {"server": self.host.get_text().strip(), "port": self.port.get_text().strip(),
+                            "vncport": self.vncport.get_text().strip(), "serverscale": self.scale.get_active_text().strip(),
+                            "options": self.more.get_text().strip(), "colorfmt": self.colors.get_active_id(),
+                            "zoom": self.zoom.get_active_id(), "clipboard": self.clip.get_active_id()}
+        for name in self.checks:
+            ini["ApolloVNC"][name] = "1" if self.checks[name].get_active() else "0"
+        try:
+            os.makedirs(CONF, mode=0o700, exist_ok=True)
+            with open(INI, "w", encoding="utf-8") as f:
+                ini.write(f)
+            if self.savepw.get_active() and self.pw.get_text():
+                # a new file: an old one could have other rights
+                new = PASSWD + ".new"
+                if os.path.lexists(new):
+                    os.unlink(new)
+                with os.fdopen(os.open(new, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as f:
+                    f.write(self.pw.get_text() + "\n")
+                os.replace(new, PASSWD)
+            elif os.path.lexists(PASSWD):
+                os.unlink(PASSWD)
+        except OSError as e:
+            self.message("Can't write the settings:\n%s" % e)
+            return
+        self.status.set_text("Settings saved.")
+
+    # --- scan
+    def scan(self):
+        self.scan_button.set_sensitive(False)
+        self.status.set_text("Searching ...")
+        try:
+            p = Gio.Subprocess.new([AVC, "scan", "tabs"], Gio.SubprocessFlags.STDOUT_PIPE)
+            p.communicate_utf8_async(None, None, self.scanned)
+        except GLib.Error as e:
+            self.status.set_text("")
+            self.scan_button.set_sensitive(True)
+            self.message("Can't start the client:\n%s\n\navc must be in the folder of ApolloVNCConnect." % e.message)
+
+    def scanned(self, p, result):
+        try:
+            out = p.communicate_utf8_finish(result)[1] or ""
+        except GLib.Error:
+            out = ""
+        host = self.host.get_text().strip()
+        self.store.clear()
+        rows = [r for r in (l.split("\t") for l in out.splitlines()) if len(r) == 6]
+        for name, addr, port, vncport, version, busy in rows:
+            it = self.store.append([name or "?", addr, "%s / %s" % (port, vncport), version, "in use" if busy == "1" else "free", port, vncport])
+            # the first start: the only server is the right one
+            if addr == host or (self.first_scan and len(rows) == 1 and not host):
+                self.list.get_selection().select_iter(it)
+        self.first_scan = False
+        self.scan_button.set_sensitive(True)
+        self.status.set_text("%d server%s found" % (len(rows), "" if len(rows) == 1 else "s") if rows else "No server answered.")
+
+    def selected(self, selection):
+        model, it = selection.get_selected()
+        if it:
+            self.host.set_text(model[it][1])
+            self.port.set_text(model[it][5])
+            self.vncport.set_text(model[it][6])
+
+    # --- connect
+    def command(self):
+        """The command line of avc, or None after a message."""
+        info = Gtk.MessageType.INFO
+        host, scale = self.host.get_text().strip(), self.scale.get_active_text().strip()
+        ports = [e.get_text().strip() for e in (self.port, self.vncport)]
+        if not host:
+            self.message("Enter the address of the server, or select one in the list.", info)
+            self.host.grab_focus()
+            return None
+        if host.startswith("-") or re.search(r"[\s:=/\\\"]", host):
+            self.message("This is not an address: only the name or the IP address of the server, the ports have their own fields.", info)
+            self.host.grab_focus()
+            return None
+        if not all(re.fullmatch(r"[0-9]{1,5}", p) and 0 < int(p) < 65536 for p in ports):
+            self.message("The ports are numbers from 1 to 65535 (usually 5555 and 5900).", info)
+            return None
+        cmd = [AVC, "%s:%s" % (host, ports[0]), "vncport=" + ports[1], "colorfmt=" + self.colors.get_active_id(),
+               "clipboard=" + self.clip.get_active_id()]
+        if self.zoom.get_active_id() != "auto":
+            cmd.append("zoom=" + self.zoom.get_active_id())
+        if scale not in ("", "original"):
+            m = re.fullmatch(r"([0-9]{2,5})x([0-9]{2,5})", scale)
+            if not m or min(int(m[1]), int(m[2])) < 16:
+                self.message("The sent size is \"original\" or a size like 1280x720.", info)
+                return None
+            cmd.append("serverscale=" + scale)
+        for name, _t, _on, yes, no, _h in CHECKS:
+            option = yes if self.checks[name].get_active() else no
+            if option:
+                cmd.append(option)
+        try:
+            return cmd + shlex.split(self.more.get_text())
+        except ValueError as e:
+            self.message("More options: %s." % e, info)
+            return None
+
+    def connect_now(self):
+        cmd = self.command()
+        if not cmd:
+            return
+        # STDERR: the reason if it fails, shown here
+        run = Gio.SubprocessLauncher.new(Gio.SubprocessFlags.STDERR_PIPE)
+        run.setenv("AVC_FRONTEND", "1", True)
+        run.unsetenv("AVC_PASSWORD")
+        if self.pw.get_text():
+            run.setenv("AVC_PASSWORD", self.pw.get_text(), True)
+        try:
+            p = run.spawnv(cmd)
+        except GLib.Error as e:
+            self.message("Can't start the client:\n%s\n\navc must be in the folder of ApolloVNCConnect." % e.message)
+            return
+        self.clients += 1
+        self.status.set_text("Client started.")
+        p.communicate_utf8_async(None, None, self.ended)
+
+    def ended(self, p, result):
+        self.clients -= 1
+        self.status.set_text("")
+        try:
+            text = (p.communicate_utf8_finish(result)[2] or "").strip()
+        except GLib.Error:
+            text = ""
+        if not p.get_if_exited():
+            text = "The client has crashed."
+        elif p.get_exit_status() == 0:
+            text = ""
+        if text:
+            self.message(text)
+            if self.get_visible() and "password" in text:
+                self.pw.grab_focus()
+        if not self.get_visible() and not self.clients:
+            Gtk.main_quit()
+
+    def close_window(self):
+        """Stays without a window while clients run: their messages are shown here."""
+        self.hide()
+        if not self.clients:
+            Gtk.main_quit()
+
+
+if __name__ == "__main__":
+    GLib.set_prgname("ApolloVNCConnect")
+    Connect()
+    Gtk.main()

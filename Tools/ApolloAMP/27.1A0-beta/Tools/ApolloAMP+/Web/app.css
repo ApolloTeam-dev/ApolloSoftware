@@ -1,0 +1,129 @@
+/* ApolloAMPWeb */
+
+:root { --scale: 2; }
+
+html, body {
+  margin: 0;
+  touch-action: manipulation;            /* no double tap zoom on the buttons */
+  -webkit-tap-highlight-color: transparent;
+  background: #1b1b1f;
+  color: #ccc;
+  font: 13px/1.4 sans-serif;
+}
+
+#player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 16px;
+}
+
+/* the skin windows: exact pixels, scaled up */
+canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#main { width: calc(275px * var(--scale)); height: calc(116px * var(--scale)); }
+
+/* closed windows take no space (the hidden attribute alone loses against display: block above) */
+canvas[hidden] { display: none; }
+
+/* phone in landscape: one window at a time, as large as the screen allows
+ * (main window; a swipe with two fingers: equalizer, playlist) */
+html.land:not(.lv-eq) #eq, html.land:not(.lv-pl) #playlist,
+html.land.lv-eq #main, html.land.lv-pl #main { display: none; }
+html.land, html.land body { height: 100%; overflow: hidden; background: #000; }
+html.land #player { padding: 0; min-height: 100%; justify-content: center; box-sizing: border-box; }
+
+/* RemoteView: the view the phone is not held in - the player turned by 90
+ * degrees (size and transform from fitScale); menus and dialogs too */
+html.rot, html.rot body { height: 100%; overflow: hidden; background: #000; }
+html.rot #player { position: fixed; left: 0; top: 0; transform-origin: 0 0; box-sizing: border-box; overflow: auto; min-height: 0; }
+html.rot #menu { position: fixed; left: 50% !important; top: 50% !important; max-height: 80vw; max-width: 90vh; }
+html.rot-cw #menu { transform: translate(-50%, -50%) rotate(90deg); }
+html.rot-ccw #menu { transform: translate(-50%, -50%) rotate(-90deg); }
+html.rot-cw dialog { transform: rotate(90deg); }
+html.rot-ccw dialog { transform: rotate(-90deg); }
+html.rot dialog { max-width: min(90vh, 460px); max-height: 90vw; }
+html.rot #fb { width: min(92vh, 560px); }
+html.rot #fb .fb-list { height: min(50vw, 420px); }
+
+/* fullscreen / home screen app: the player fills the screen */
+html.fs, html.fs body { height: 100%; overflow: hidden; background: #000; }
+/* the bottom stays free: the system's swipe from the screen edge (home / back) would take the playlist's resize corner */
+html.fs #player { padding: 0 0 var(--fs-bottom, 28px); justify-content: flex-start; min-height: 100%; box-sizing: border-box; }
+
+/* keeps the screen on (awake.js): invisible, behind the player, but as large as the page */
+#awake { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; object-fit: fill;
+  opacity: 0; z-index: -1; pointer-events: none; }
+
+#offline {
+  position: fixed; left: 0; right: 0; top: 0;
+  padding: 6px 16px; text-align: center;
+  background: #803; color: #fff;
+}
+
+/* dialogs instead of the Amiga requesters */
+dialog {
+  border: 1px solid #556; border-radius: 6px;
+  background: #26262c; color: #ddd;
+  padding: 16px; max-width: min(90vw, 460px);
+  font: 14px/1.45 sans-serif;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+#dlg-body div { overflow-wrap: anywhere; }
+#dlg-body input { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 6px; font: inherit;
+  background: #111; color: #eee; border: 1px solid #556; border-radius: 4px; }
+#dlg-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+#dlg-buttons button { font: inherit; padding: 5px 12px; background: #3a3a44; color: #eee;
+  border: 1px solid #667; border-radius: 4px; cursor: pointer; }
+#dlg-buttons button:hover { background: #4a4a56; }
+
+/* file browser */
+#fb { width: min(92vw, 560px); padding: 0; }
+#fb .fb-title { padding: 12px 16px 6px; font-weight: bold; }
+#fb .fb-bar { display: flex; gap: 8px; align-items: center; padding: 4px 16px 8px; flex-wrap: wrap; }
+#fb .fb-path { color: #9ab; overflow-wrap: anywhere; }
+#fb .fb-list { height: min(60vh, 420px); overflow: auto; border-top: 1px solid #3a3a44; border-bottom: 1px solid #3a3a44; }
+#fb .fb-row { display: flex; gap: 8px; align-items: center; padding: 5px 16px; cursor: pointer; }
+#fb .fb-row:hover { background: #30303a; }
+#fb .fb-row.sel { background: #2c4058; }
+#fb .fb-row.dir .fb-n { color: #e8d080; }
+#fb .fb-icon { width: 1.4em; text-align: center; }
+#fb .fb-n { flex: 1; overflow-wrap: anywhere; }
+#fb .fb-s { color: #889; font-size: 12px; white-space: nowrap; }
+#fb .fb-empty { padding: 12px 16px; color: #889; }
+#fb .fb-name { padding: 8px 16px 0; }
+#fb .fb-name input { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; background: #111; color: #eee;
+  border: 1px solid #556; border-radius: 4px; }
+#fb .fb-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 16px; }
+#fb button { font: inherit; padding: 5px 12px; background: #3a3a44; color: #eee; border: 1px solid #667;
+  border-radius: 4px; cursor: pointer; }
+#fb button.primary { background: #2f5d8a; border-color: #47a; }
+#fb button:disabled { opacity: 0.4; cursor: default; }
+
+/* menus of the main window */
+#menu {
+  position: absolute; z-index: 100; min-width: 200px; max-height: 80vh; overflow: auto;
+  background: #26262c; color: #ddd; border: 1px solid #556; border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); padding: 4px 0; font: 14px/1.3 sans-serif;
+}
+#menu .mclose { position: sticky; top: 0; float: right; margin: 0 4px 0 0; padding: 4px 10px; cursor: pointer;
+  color: #aab; font-size: 18px; line-height: 1; background: #26262c; border-radius: 4px; z-index: 1; }
+#menu .mclose:hover { color: #fff; background: #3a3a44; }
+#menu .mi.mh { padding-top: 8px; padding-bottom: 8px; color: #9ab; font-weight: bold; }
+#menu .mi { display: flex; align-items: center; gap: 6px; padding: 5px 12px; cursor: pointer; }
+#menu .mi:hover { background: #33333d; }
+#menu .mi.off { color: #666; cursor: default; }
+#menu .mi.off:hover { background: none; }
+#menu .mchk { width: 1em; color: #8cf; }
+#menu .msep { height: 1px; background: #445; margin: 4px 12px 4px 0; }
+#menu .mlab { flex: 1; }
+#menu .marr { color: #889; transition: transform 0.1s; }
+#menu .mi.open .marr { transform: rotate(90deg); }
