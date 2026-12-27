@@ -1,7 +1,9 @@
 ; Tools/ApolloAMP - read by ApolloUpdate, see README.md
+OS.27.1A0-beta=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 OS.26.12R2=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 OS.26.12R1=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 OS.26.9R1=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=Yes
 MINCORE=
+MINCORE.27.1A0-beta=12981
 DESCRIPTION=SAGA Audioplayer
