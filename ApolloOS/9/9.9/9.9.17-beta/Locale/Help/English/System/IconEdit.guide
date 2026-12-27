@@ -1,0 +1,86 @@
+@DATABASE IconEdit.guide
+
+@$VER: IconEdit.guide 1.0 (21.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/Tools/IconEdit/main.c
+
+@NODE MAIN "IconEdit"
+
+@{B}Name@{UB}
+
+    IconEdit
+
+
+@{B}Synopsis@{UB}
+
+    ICON, PUBSCREEN/K
+
+
+@{B}Location@{UB}
+
+    SYS:Tools
+
+
+@{B}Function@{UB}
+
+    Edits the images and the settings of an icon and saves it as a
+    SmartIcon, the palette icon with soft edges that ApolloOS uses.
+    Opens SmartIcons, colour icons, NewIcons, PNG, OS4 and planar
+    icons.
+
+    Information: the icon type, default tool, stack size, how the
+    program starts, its priority, the WBStartup settings and the list
+    of tool types. On/off puts a tool type between brackets, so that
+    it is kept but not used.
+
+    Image: the drawing area with pencil, fill, line, box and ellipse,
+    the palette and four levels of opacity; Transparent erases. Tick
+    "Dual" to draw a separate image for the selected icon; without it
+    Workbench shows the normal image darker.
+
+    Import reads any picture that has a datatype (PNG, JPEG, ILBM,
+    GIF and others) into the active drawing area, Export writes the
+    active image as PNG. Cut, Copy and Paste in the Edit menu use the
+    clipboard and work with other programs. The Icon menu takes only
+    the image, or only the settings, of another icon.
+
+    An icon dropped on the window is opened, a picture dropped on a
+    drawing area is imported.
+
+
+@{B}Inputs@{UB}
+
+    ICON      - the icon to open, with or without ".info". From
+                Workbench: select the icon, hold Shift and double
+                click IconEdit.
+    PUBSCREEN - open the window on this public screen. Also a tool
+                type.
+
+
+@{B}Result@{UB}
+
+    The icon keeps its position and its drawer window. The saved file
+    is read back and compared; when it is not right, the old icon is
+    put back.
+
+
+@{B}Notes@{UB}
+
+    An icon that is not a SmartIcon yet is copied to
+    SYS:Backup/ApolloSmartIcons before it is converted.
+
+    An image has at most 255 colours and 256 x 256 pixels. Similar
+    colours are joined when there are more. Soft edges have two
+    levels: soft and faint.
+
+    "Keep the image" saves changed settings and leaves the image in
+    its old format. This is not possible for PNG icons.
+
+
+@{B}See also@{UB}
+
+    SYS:Tools/ApolloSmartIcons, SYS:Prefs/DefIcons
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

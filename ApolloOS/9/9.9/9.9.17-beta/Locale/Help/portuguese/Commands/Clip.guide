@@ -1,0 +1,41 @@
+@DATABASE Clip.guide
+
+@$VER: Clip.guide 1.0 (24.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "Clip"
+
+@{B}Nome@{UB}
+
+    Clip
+
+
+@{B}Formato@{UB}
+
+    CLIP [COUNT] [UNIT <unidade>] [ GET [WAIT] ] [ SET [TEXT] ]
+
+
+@{B}Modelo@{UB}
+
+    U=UNIT/N/K,W=WAIT/S,G=GET/S,P=PUT=S=SET/S,C=COUNT/S,TEXT
+
+
+@{B}Localização@{UB}
+
+    C:
+
+
+@{B}Função@{UB}
+
+    Gere as unidades da área de transferência (ler ou escrever texto) a
+    partir da Shell.
+
+
+@{B}Resultado@{UB}
+
+    Códigos de retorno DOS padrão.
+
+
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE
