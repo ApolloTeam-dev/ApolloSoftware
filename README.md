@@ -322,7 +322,7 @@ never by hand, and come as pull requests.
 | Tools | AmiFire | **-** | 0.9.561-beta | ✓ | ✓ | ✓ |  |  | AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on |
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
-| Tools | ApolloAMP | **26.12R2** | - | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
+| Tools | ApolloAMP | **26.12R2** | 27.1A0-beta | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
 | Tools | ApolloControl | **2.21** | 2.25-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
 | Tools | ApolloExpROM | **1.1** | 1.3-beta | ✓ |  | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Flash Core or ROM |
@@ -334,7 +334,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloRadio | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
 | Tools | ApolloSID | **-** | 1.2-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
 | Tools | ApolloUpdate | **0.140** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
-| Tools | ApolloVNC | **26.6R1** | 27.1A27-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
+| Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
 | Tools | DOpusUltimate | **1.4** | 1.6.3-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
