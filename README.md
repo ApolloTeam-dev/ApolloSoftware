@@ -174,9 +174,9 @@ Two kinds of image are flashed, not copied to SYS:
 
 | Category / Name | OS | Release holds | ApolloUpdate keeps it in | Flashed by |
 |---|---|---|---|---|
-| `Cores/<core>` | all | the core (FPGA logic), one file | `SYS:ApolloUpdate/Cores/` | ApolloFlash |
-| `ROM/ROM` | all | `ROM` (the 1MB Kickstart ROM: main ROM at $F80000, extended at $E00000; flash $750000-$7FFFFF, NOVA packed) and `ROM-Modules` | `SYS:ApolloUpdate/ROM/` | ApolloFlash |
-| `ROM/EXP` | all | `EXP` (the 256KB Expansion ROM at $F00000; flash $710000-$74FFFF, NOVA packed) and `ROM-Modules` | `SYS:ApolloUpdate/EXP/` | ApolloExpROM |
+| `Cores/<core>` | all | the core (FPGA logic), one file | `S:ApolloUpdate/Cores/` | ApolloFlash |
+| `ROM/ROM` | all | `ROM` (the 1MB Kickstart ROM: main ROM at $F80000, extended at $E00000; flash $750000-$7FFFFF, NOVA packed) and `ROM-Modules` | `S:ApolloUpdate/ROM/` | ApolloFlash |
+| `ROM/EXP` | all | `EXP` (the 256KB Expansion ROM at $F00000; flash $710000-$74FFFF, NOVA packed) and `ROM-Modules` | `S:ApolloUpdate/EXP/` | ApolloExpROM |
 
 The names say which ROM space of the V4 an image fills, not which OS
 uses it: the **ROM** (the regular Commodore main and extended ROM ranges)
@@ -231,7 +231,7 @@ image is exactly what its `ROM-Modules` builds. A ROM module is one file in
 its release's `EXP/` (`ROM/`) drawer.
 
 Before it copies, ApolloUpdate deletes whatever is already in its drawer in
-`SYS:ApolloUpdate`, so the drawer only holds what was just installed. Then
+`S:ApolloUpdate`, so the drawer only holds what was just installed. Then
 it starts the flash tool (for now, a requester shows what would be flashed).
 
 ## ApolloOS and ApolloROM: ApolloOS updates
@@ -262,8 +262,8 @@ ApolloROM/<the same folders>/  ROM + ROM-Modules, only for a version whose ROM c
 - A released version never changes. The pull request check refuses it,
   and a beta that changes in place.
 - `ApolloOS/Info`: `MANAGED`, `DESCRIPTION`, `MINCORE.<version>`.
-- A version's Readme is its only file in the `ApolloUpdate` drawer:
-  `ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt` (and its
+- A version's Readme is its only file in the `S/ApolloUpdate` drawer:
+  `S/ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt` (and its
   icon); ApolloUpdate puts it on the Workbench. An update never changes
   the user's own files S:Startup-Sequence, S:User-Startup and SYS:.backdrop
   (the left-out icons): the Readme says what to change.

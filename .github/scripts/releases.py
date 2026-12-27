@@ -39,7 +39,7 @@ Layout (the contract with the ApolloUpdate client):
     Category / Name / Release / ROM/<module>
                                            a ROM module: never copied to
                                            SYS:, only built into the ROM
-    Cores and ROM files are kept in SYS:ApolloUpdate/Cores, /ROM,
+    Cores and ROM files are kept in S:ApolloUpdate/Cores, /ROM,
     /EXP (the collision check uses that path).
     Category / Name / Info            KEY=VALUE lines, ";" comments:
         OS.<release>=AmigaOS,OtherOS  the systems of one release, when not
@@ -83,7 +83,7 @@ OSES = webpage.OS_NAMES   # ApolloOS-R9.6, ApolloOS-R10, AmigaOS, OtherOS (an Am
 TIERS = ("Bronze", "Silver", "Gold")                  # low to high
 KEYS = ("AVL", "MANAGED", "MINCORE", "DESCRIPTION")   # and OS.<release>, MINCORE.<release>
 INFO = "Info"
-ROM_CATS = {"Cores": "ApolloUpdate/Cores", "ROM": "ApolloUpdate"}   # flashed: not SYS:
+ROM_CATS = {"Cores": "S/ApolloUpdate/Cores", "ROM": "S/ApolloUpdate"}   # flashed: not SYS:
 ROMS = {"ROM": (OSES, (1048576, 1048576)),        # the Names in ROM: their systems (every
         "EXP": (OSES, (1, 262144))}               # one: a V4 boots any) and image size min, max
 CORE_JIC = (8388828, 8388832)   # bytes of a V4 core (.jic), as ApolloFlash takes it
@@ -413,7 +413,7 @@ def sys_drawers(root, cat, name, rel):
 def release_files(root, cat, name, rel, errors=None, os_name=None):
     """[(path below the release, lower-case path key)] of one release, junk
     left out. The key is the SYS: path - for Cores and ROM the place in
-    SYS:ApolloUpdate, for a module in a ROM/ or EXP/ drawer
+    S:ApolloUpdate, for a module in a ROM/ or EXP/ drawer
     "<drawer>:<file>" (never SYS:), for a file in a system drawer its path
     without the drawer. A ROM release's ROM-Modules is read, not
     installed. With os_name: only what that system installs (its own system
@@ -452,7 +452,7 @@ def release_files(root, cat, name, rel, errors=None, os_name=None):
                         errors.append(f"{label}/{name}: {size} bytes - an {name} is "
                                       + (f"{hi} bytes" if lo == hi else f"at most {hi} bytes"))
         if cat == "ROM":
-            return [(f, f"apolloupdate/{name}/{f}".lower()) for f in files if f != MODULES]
+            return [(f, f"s/apolloupdate/{name}/{f}".lower()) for f in files if f != MODULES]
         return [(f, f"{ROM_CATS[cat]}/{f}".lower()) for f in files]
     own = sys_drawers(root, cat, name, rel)
     for dirpath, dirs, fns in os.walk(rpath):
@@ -606,8 +606,8 @@ def check_public(root, names, public, errors):
 # numbers that do not exist (withdrawn betas) are skipped. Only the newest
 # version may be a beta (folder name ending in -beta). The minor folder
 # <major>.0 only holds the patches of <major>.0.0. A file in a version's
-# ApolloUpdate/ drawer is only its Readme:
-# ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt (and its .info).
+# S/ApolloUpdate/ drawer is only its Readme:
+# S/ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt (and its .info).
 # ROM-Modules: one "<module> <version>" line per ROM module in ROM order,
 # the version the module last changed in. The ROM's release name ("AOSV" at
 # $800A0 of the file) is R<version>, with -beta while it is a beta.
@@ -746,9 +746,9 @@ def os_files(root, path):
 
 
 def os_readme_dir(t):
-    """ApolloUpdate/10/10.1/10.1.1 - where a version's Readme goes"""
+    """S/ApolloUpdate/10/10.1/10.1.1 - where a version's Readme goes"""
     major, minor, patch = t
-    d = f"ApolloUpdate/{major}"
+    d = f"S/ApolloUpdate/{major}"
     if minor or patch:
         d += f"/{major}.{minor}"
     if patch:
@@ -855,8 +855,8 @@ def check_os(root, avl, errors, warnings):
                 if low in OS_NO_SCRIPTS and t != order[0]:
                     errors.append(f"{label}: an update never changes SYS:{sub} - "
                                   "tell the user in the Readme")
-                if low.startswith("apolloupdate/") and sub not in (readme, readme + ".info"):
-                    errors.append(f"{label}: SYS:ApolloUpdate/ holds only the Readme, {readme}")
+                if low.startswith("s/apolloupdate/") and sub not in (readme, readme + ".info"):
+                    errors.append(f"{label}: S:ApolloUpdate/ holds only the Readme, {readme}")
                 if size > 95 * 1024 * 1024:
                     errors.append(f"{label}: {size // (1024 * 1024)} MB - GitHub takes at most 100 MB")
         if v["rom"]:
@@ -934,7 +934,7 @@ def os_selftest():
         "ApolloOS/10/C/Dir": "x", "ApolloOS/10/S/Startup-Sequence": "x",
         "ApolloOS/10/10.0/10.0.1/Libs/a.library": "y",
         "ApolloOS/10/10.1/Libs/a.library": "z",
-        "ApolloOS/10/10.1/ApolloUpdate/10/10.1/Readme-ApolloOS-R10.1.0.txt": "read me",
+        "ApolloOS/10/10.1/S/ApolloUpdate/10/10.1/Readme-ApolloOS-R10.1.0.txt": "read me",
         "ApolloOS/10/10.1/10.1.1-beta/C/Dir": "w",
         "ApolloROM/Info": "MANAGED=Yes\nDESCRIPTION=ApolloOS R10 ROM\n",
         "ApolloROM/10/ROM": rom("R10.0.0"), "ApolloROM/10/ROM-Modules": "exec.library 10.0.0\n",
@@ -947,7 +947,7 @@ def os_selftest():
              ("ROM name", {"ApolloROM/10/ROM": rom("R9.9-RC05")}, None, "release name"),
              ("script", {"ApolloOS/10/10.1/S/User-Startup": "s"}, None, "never changes"),
              (".backdrop", {"ApolloOS/10/10.1/.backdrop": ":Personal\n"}, None, "never changes"),
-             ("ApolloUpdate drawer", {"ApolloOS/10/10.1/ApolloUpdate/x": "s"}, None, "only the Readme"),
+             ("S:ApolloUpdate drawer", {"ApolloOS/10/10.1/S/ApolloUpdate/x": "s"}, None, "only the Readme"),
              ("module too new", {"ApolloROM/10/ROM-Modules": "exec.library 10.1.0\n"}, None, "newer than"),
              ("major below the floor", {"ApolloOS/8/C/Dir": "x"}, None, "start at"),
              ("patch in major", {"ApolloOS/10/10.0.2/C/Dir": "x"}, None, "in its minor"),
