@@ -287,7 +287,7 @@ never by hand, and come as pull requests.
 | Cores | IceDrake-Core | **11385** | 12856-beta | ✓ | ✓ | ✓ | ✓ |  | IceDrake Core |
 | Cores | MantiCore-Core | **11350** | 12001-beta | ✓ | ✓ | ✓ | ✓ |  | MantiCore Core |
 | Cores | StandAlone-Core | **11350** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
-| Cores | UniCorn-Core | **12001** | 12979-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
+| Cores | UniCorn-Core | **12001** | 12991-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
 | ROM | EXP | **48.02** | 48.25-beta | ✓ | ✓ | ✓ | ✓ | 12979 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
