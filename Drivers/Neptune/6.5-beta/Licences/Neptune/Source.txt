@@ -1,0 +1,10 @@
+Neptune 6.5 by rondoval, the files of the archive Neptune-6.5-040, unchanged.
+
+Source: https://github.com/rondoval/neptune-usb-stack, release v6.5
+Licence: AROS Public License 1.1 (LICENSE); third-party parts in LEGAL.
+NeptuneUSB.info and USBEject.info: GNU General Public License, source in
+the AROS repository (see LEGAL, "Third-party artwork").
+
+Left out: the camera, radio, video, rocket and UPS tools, neptune.vhi,
+the datatype with its icon, the ROM kit, the Installer script, and the
+Czech and Russian catalogs. The full archive is on the page above.

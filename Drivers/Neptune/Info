@@ -1,0 +1,5 @@
+; Drivers/Neptune - read by ApolloUpdate, see README.md
+OS.6.5-beta=ApolloOS-R10
+MANAGED=No
+MINCORE=12991
+DESCRIPTION=USB stack for sticks, mice and keyboards. Needs v4usb.device; restart after installing
