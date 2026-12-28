@@ -309,7 +309,7 @@ never by hand, and come as pull requests.
 | Libraries | i2c.library | **40.0** | - | ✓ | ✓ | ✓ | ✓ |  | I2C Chip Library |
 | Libraries | icon.library | **46.4.605** | - | ✓ | ✓ | ✓ |  |  |  |
 | Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
-| Libraries | maggie.library | **4.0** | - | ✓ | ✓ | ✓ | ✓ |  | Maggie 3DFX API library |
+| Libraries | maggie.library | **4.0** | 5.0-beta | ✓ | ✓ | ✓ | ✓ |  | Maggie 3DFX API library |
 | Libraries | mpega.library | **2.6.3** | - | ✓ | ✓ | ✓ | ✓ |  | MPEG audio decoder library (libmad, 68080) |
 | Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
 | Libraries | ptable.library | **2.0** | - | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
