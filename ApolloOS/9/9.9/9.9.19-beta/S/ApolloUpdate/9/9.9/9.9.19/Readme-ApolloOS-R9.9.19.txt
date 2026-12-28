@@ -1,6 +1,17 @@
-ApolloOS R9.9.18-beta needs core 12979 or newer and EXP 48.25-beta or newer: do not install it on an older core. Coming from R9.9.16-beta or older: install this version first, then flash core 12991 or newer. Older versions stop on that core with a yellow screen.
+ApolloOS R9.9.19-beta needs core 12979 or newer and EXP 48.25-beta or newer: do not install it on an older core. Coming from R9.9.16-beta or older: install this version first, then flash core 12991 or newer. Older versions stop on that core with a yellow screen.
 
-DO THIS FIRST, before you install this update
+CORE 13011 AND NEWER: INSTALL THIS VERSION FIRST
+These cores use two old instructions for something else. ApolloOS R9.9.18-beta and older then mix up registers between programs, which can crash the V4. This version no longer uses them. Install it and restart before you flash such a core.
+Core 13017 and newer: use EXP 48.26-beta. On an older core stay with EXP 48.25-beta.
+
+NEW IN THIS VERSION
+- Task switch: ready for core 13011 and newer.
+- The data cache bit is now on. It makes no measurable difference on core 12991.
+
+IF YOU HAVE R9.9.18-beta
+Just install this update with ApolloUpdate and restart. The steps below are only for older versions.
+
+COMING FROM R9.9.17-beta OR OLDER: DO THIS FIRST
 ApolloUpdate now keeps its data in S:ApolloUpdate, no longer in SYS:ApolloUpdate. Follow this order and do not restart the V4 before step 5 is done.
 
 1. With ApolloUpdate, install only the new ApolloUpdate (0.141).
@@ -11,16 +22,16 @@ ApolloUpdate now keeps its data in S:ApolloUpdate, no longer in SYS:ApolloUpdate
      If EXISTS S:ApolloUpdate/ROM/ROM
        C:ApolloMap >NIL: S:ApolloUpdate/ROM/ROM
    Without this the V4 starts the ROM in the flash, without a message.
-5. Install ApolloOS R9.9.18-beta with ApolloUpdate, then restart.
+5. Install ApolloOS R9.9.19-beta with ApolloUpdate, then restart.
 
 If step 3 says that the object already exists, first do: Rename S:ApolloUpdate S:ApolloUpdate.old
 
-YOUR OWN MUI SETTINGS ARE REPLACED
+YOUR OWN MUI SETTINGS ARE REPLACED (from R9.9.17-beta or older)
 This update writes a new ENVARC:Zune/global.prefs. If you changed settings in Prefs/Zune, first do:
      Copy ENVARC:Zune/global.prefs ENVARC:Zune/global.prefs.old
 To get them back later, copy that file over the new one and restart.
 
-NEW: THEMES
+THEMES (since R9.9.17-beta)
 SYS:Prefs/Appearance now changes the look of the whole system at once, without a restart. Light (the standard look) and Dark are included, and you can make your own. Test shows a theme for 15 seconds, Use keeps it until the next start, Save keeps it for good.
 Accents in MUI programs are now grey instead of blue.
 
