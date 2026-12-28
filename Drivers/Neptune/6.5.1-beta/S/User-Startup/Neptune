@@ -1,0 +1,5 @@
+;BEGIN Neptune
+If EXISTS DEVS:USBHardware/v4usb.device
+  C:USBStart >NIL: v4usb.device 0
+EndIf
+;END Neptune

@@ -1,0 +1,17 @@
+Neptune 6.5 by rondoval, the files of the archive Neptune-6.5-040, unchanged
+except one: Devs/USBClasses/massstorage.usbclass, changed by the ApolloOS
+Team on 28 December 2026. It asks drives on the Control/Bulk transport (such
+as an LS-120 on USB) whether a command worked, and refuses an impossible disk
+size. 6.5.1 is the number of this package; the programs report 6.5.
+
+Source of the changed file: https://github.com/WDrijver/neptune-usb-stack,
+branch massstorage-cb-status.
+
+Source: https://github.com/rondoval/neptune-usb-stack, release v6.5
+Licence: AROS Public License 1.1 (LICENSE); third-party parts in LEGAL.
+NeptuneUSB.info and USBEject.info: GNU General Public License, source in
+the AROS repository (see LEGAL, "Third-party artwork").
+
+Left out: the camera, radio, video, rocket and UPS tools, neptune.vhi,
+the datatype with its icon, the ROM kit, the Installer script, and the
+Czech and Russian catalogs. The full archive is on the page above.
