@@ -1,0 +1,53 @@
+@DATABASE ApolloSID.guide
+
+@$VER: ApolloSID.guide 1.0 (25.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/Tools/ApolloSID/main.c
+
+@NODE MAIN "ApolloSID"
+
+@{B}Name@{UB}
+
+    ApolloSID
+
+
+@{B}Synopsis@{UB}
+
+    FILES/M, CX_POPUP/K, CX_POPKEY/K, CX_PRIORITY/N/K
+
+
+@{B}Location@{UB}
+
+    SYS:Tools
+
+
+@{B}Function@{UB}
+
+    Plays the SID tunes of the Commodore 64 (PSID files, and the older
+    tunes with their data in an icon). It has the functions of PlaySID
+    3.0 of Per Hakan Sundell and Ron Birk, in a window of its own.
+
+
+@{B}Inputs@{UB}
+
+    FILES       - tunes for the list; the first one plays.
+    CX_POPUP    - NO: start without a window.
+    CX_POPKEY   - the hotkey that shows and hides the window
+                  (ctrl shift p).
+    CX_PRIORITY - the priority as a commodity (0).
+
+    The CX_ arguments are tool types as well.
+
+
+@{B}Notes@{UB}
+
+    Needs playsid.library. The reSID emulation, the volume and tunes for
+    two or three SIDs need the library of eriQue (1.4 or later).
+
+    A second start hands its files to the program that runs.
+
+    The ARexx port is PLAYSID, with the commands of PlaySID 3.0.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE

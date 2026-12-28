@@ -1,0 +1,86 @@
+@DATABASE IconEdit.guide
+
+@$VER: IconEdit.guide 1.0 (21.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconEdit"
+
+@{B}Nom@{UB}
+
+    IconEdit
+
+
+@{B}Syntaxe@{UB}
+
+    ICON, PUBSCREEN/K
+
+
+@{B}Emplacement@{UB}
+
+    SYS:Tools
+
+
+@{B}Fonction@{UB}
+
+    Modifie les images et les réglages d'une icône et l'enregistre en
+    SmartIcon, l'icône à palette aux bords doux qu'utilise ApolloOS.
+    Ouvre les SmartIcons, les icônes en couleurs, les NewIcons et les
+    icônes PNG, OS4 et planaires.
+
+    Informations : le type, l'outil par défaut, la taille de la pile, le
+    mode de lancement du programme, sa priorité, les réglages de
+    WBStartup et la liste des types d'outil. Actif met un type d'outil
+    entre parenthèses : il est gardé mais n'est pas utilisé.
+
+    Image : la zone de dessin avec crayon, remplissage, ligne, rectangle
+    et ellipse, la palette et quatre niveaux d'opacité ; Transparent
+    efface. Cochez "Double" pour dessiner une image à part pour l'icône
+    sélectionnée ; sinon, le Workbench montre l'image normale plus
+    foncée.
+
+    Importer lit toute image pour laquelle il existe un datatype (PNG,
+    JPEG, ILBM, GIF et autres) dans la zone de dessin active, Exporter
+    écrit l'image active en PNG. Couper, Copier et Coller du menu
+    Edition utilisent le presse-papiers et fonctionnent avec les autres
+    programmes. Le menu Icône reprend seulement l'image ou seulement les
+    réglages d'une autre icône.
+
+    Une icône déposée sur la fenêtre est ouverte, une image déposée sur
+    une zone de dessin est importée.
+
+
+@{B}Entrées@{UB}
+
+    ICON      - l'icône à ouvrir, avec ou sans ".info". Depuis le
+                Workbench : sélectionnez l'icône, maintenez Maj et
+                double-cliquez sur IconEdit.
+    PUBSCREEN - ouvrir la fenêtre sur cet écran public. Aussi comme type
+                d'outil.
+
+
+@{B}Résultat@{UB}
+
+    L'icône garde sa position et la fenêtre de son tiroir. Le fichier
+    enregistré est relu et comparé ; s'il n'est pas correct, l'ancienne
+    icône est remise.
+
+
+@{B}Remarques@{UB}
+
+    Une icône qui n'est pas encore une SmartIcon est copiée dans
+    SYS:Backup/ApolloSmartIcons avant d'être convertie.
+
+    Une image a au plus 255 couleurs et 256 x 256 pixels. S'il y en a
+    plus, les couleurs proches sont réunies. Les bords doux ont deux
+    niveaux : doux et léger.
+
+    "Garder l'image" enregistre les réglages modifiés et laisse l'image
+    dans son ancien format. Ce n'est pas possible pour les icônes PNG.
+
+
+@{B}Voir aussi@{UB}
+
+    SYS:Tools/ApolloSmartIcons, SYS:Prefs/DefIcons
+
+@TOC "HELP:french/Index.guide/MAIN"
+@ENDNODE
