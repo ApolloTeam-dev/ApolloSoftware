@@ -1,0 +1,30 @@
+Amelinium and Emalinium - License
+=================================
+
+Copyright (c) 2026 Pawel Nowak (Juen). All rights reserved.
+
+Amelinium (web browser) and Emalinium (mail client), with their plugins and
+language catalogs, are freeware. "The archive" below means the original
+Amelinium.lha and the files published at juen.in.
+
+You may, free of charge:
+ 1. use the programs on any number of computers, at home and at work;
+ 2. copy and pass on the archive, complete and unmodified, including this
+    file: on web sites, Aminet, file servers, disks and cover media;
+ 3. include the archive in free software collections and distributions.
+
+You may not, without written permission of the author:
+ 4. sell the programs, or charge more than the cost of the medium;
+ 5. pass on modified versions of the programs;
+ 6. remove or change the copyright notices and license texts.
+
+Bundling with commercial products is possible after asking the author:
+biuro@cdlabel.info
+
+Third-party components keep their own licenses, listed in Amelinium.readme
+and in the *-LICENSE.txt files. Nothing in this license limits the rights
+those licenses give you.
+
+THE PROGRAMS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. THE AUTHOR IS NOT LIABLE FOR ANY DAMAGE OR LOSS OF DATA CAUSED BY
+USING THEM, TO THE EXTENT PERMITTED BY LAW.
