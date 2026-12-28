@@ -296,7 +296,7 @@ never by hand, and come as pull requests.
 | Drivers | arne.audio | **4.23** | 4.50-beta | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
-| Drivers | Neptune | **-** | 6.5-beta |  | ✓ |  |  | 12991 | USB stack for sticks, mice and keyboards. Needs v4usb.device; restart after installing |
+| Drivers | Neptune | **-** | 6.5.1-beta |  | ✓ |  |  | 12991 | USB stack for sticks, mice and keyboards. Needs v4usb.device; restart after installing |
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.50-beta; ApolloOS-R10: -, beta 2.50-beta) | 2.50-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.18-beta; ApolloOS-R10: -, beta 48.18-beta) | 48.18-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
