@@ -2,7 +2,7 @@ Short:        MUI internet radio for the Apollo 68080, MP3 and AAC
 Author:       Morten Brenna
 Uploader:     rmortenb@gmail.com
 Type:         mus/play
-Version:      1.1
+Version:      1.2
 Architecture: m68k-amigaos >= 3.1; m68k-aros
 Requires:     Apollo 68080, MUI 3.8+, bsdsocket.library, AmiSSL 5
 Distribution: Aminet
@@ -12,17 +12,20 @@ V4 (ApolloOS) and the V2 boards (V500, V600, V1200). It plays MP3 and AAC
 streams from the Radio Browser directory of about 49,000 stations, through
 a MUI interface.
 
-New in 1.1
+New in 1.2
 
-- AAC stations: AAC-LC, HE-AAC and HE-AAC v2, with a built-in FAAD2
-  decoder whose SBR filter banks run in 68080 FPU assembly. On the V4 an
-  HE-AAC v2 stream takes about half the CPU; on the V2, HE-AAC is decoded
-  at half rate, which Paula plays anyway.
-- The directory now includes the AAC and AAC+ stations. Press Update once
-  to fetch them. HLS stations, which ApolloRadio can't play, are left out.
-- The status line shows the stream format (MP3, AAC, HE-AAC, HE-AACv2).
-- ARexx PLAY also takes a stream URL.
-- Licence: GPL 3 or later (it was LGPL 3), because FAAD2 is GPL.
+- Runs on the V4 cores from 12969 on. Those cores have a new AMMX and FPU
+  instruction set; ApolloRadio picks the matching decoder routines at
+  start, by the core revision. Older V4 cores and the V2 keep theirs.
+- HE-AAC v2 takes less CPU: the parametric stereo decorrelator now runs
+  in 68080 FPU assembly (10 to 15% less CPU for such a stream).
+- The MP3 decoder rounds where it used to truncate (dequantisation, MS
+  stereo, alias reduction), which lowers its noise floor.
+- One second of decoded audio is kept queued (0.7 s on Paula), so disk
+  activity, such as saving the station list after Update, no longer
+  causes dropouts.
+- The window title bar no longer flickers while playing, and MUI 3.8
+  keeps its title bar buttons.
 
 Features
 
