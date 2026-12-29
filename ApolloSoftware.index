@@ -63,7 +63,7 @@ Tools/iGame	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and 
 Tools/RiVA	OS=ApolloOS-R9.6,AmigaOS	MANAGED=Yes	DESCRIPTION=SAGA Videoplayer
 Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	MINCORE.1.11-beta=12981	DESCRIPTION=MUI MP3 Player
-Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
+Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.21.0.7281=ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
 Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date
 ; ApolloOS<TAB>VERSIONS=<oldest first>,...<TAB>ROMS=<versions with an ApolloROM><TAB>MANAGED=...<TAB>MINCORE.<version>=...<TAB>DESCRIPTION=...
 ApolloOS	VERSIONS=9.0.0,9.9.0,9.9.1,9.9.2,9.9.20-beta	ROMS=9.0.0,9.9.0,9.9.1,9.9.2,9.9.20-beta	MANAGED=Yes	MINCORE.9.0.0=12900	MINCORE.9.9.0=12900	MINCORE.9.9.1=12900	MINCORE.9.9.2=12900	MINCORE.9.9.20-beta=12979	DESCRIPTION=ApolloOS R10 native OS updates
