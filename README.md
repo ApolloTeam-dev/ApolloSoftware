@@ -335,6 +335,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
 | Tools | ApolloSID | **-** | 1.2-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
 | Tools | ApolloUpdate | **0.144** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
+| Tools | ApolloView | **-** | 1.0-beta |  | ✓ |  |  | 12969 | Fast picture viewer: drawers as thumbnails in five sizes |
 | Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
@@ -348,5 +349,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-64 items: 48 for ApolloOS-R9.6, 46 for ApolloOS-R10, 57 for AmigaOS, 37 for OtherOS.
+65 items: 48 for ApolloOS-R9.6, 47 for ApolloOS-R10, 57 for AmigaOS, 37 for OtherOS.
 <!-- releases:end -->
