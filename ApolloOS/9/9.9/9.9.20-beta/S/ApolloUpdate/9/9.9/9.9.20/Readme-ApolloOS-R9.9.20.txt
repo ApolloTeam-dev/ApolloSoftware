@@ -5,16 +5,15 @@ Older versions of ApolloUpdate can stop this update halfway, because a file (suc
 
 CORE 13011 AND NEWER: INSTALL THIS VERSION FIRST
 These cores use two old instructions for something else. ApolloOS R9.9.18-beta and older then mix up registers between programs, which can crash the V4. If you have such a version, install R9.9.20-beta and restart before you flash such a core.
-Core 13017 and newer: use EXP 48.28-beta or newer. On an older core stay with EXP 48.25-beta.
+Core 13017 and newer: use EXP 48.27-beta (or 48.26-beta). On an older core stay with EXP 48.25-beta.
 
 NEW IN THIS VERSION
 - Task switch: the two accumulator registers ACC0 and ACC1 are now kept when the V4 switches between programs. Before, every switch cleared them.
 - ApolloHDToolBox 0.9: shows writable USB drives (with the Neptune USB stack running) and asks before it writes a table over a FAT or exFAT volume that has none.
 
-NEW IN EXP 48.28-beta (separate, core 13017 or newer)
+NEW IN EXP 48.27-beta (separate, core 13017 or newer)
 - exFAT cards: programs can now add to or change an existing file. Before, this failed with "disk is write-protected".
 - SD cards: every block that is read is checked, and read again when it is damaged.
-- CF cards and IDE disks: the status is checked after every write, so a failed write is reported. Programs can also have the drive finish its writes. Writing very small blocks (4 KB) is about 4.5% slower, large files are as fast as before.
 
 IF YOU HAVE R9.9.18-beta OR NEWER
 Install ApolloUpdate 0.144 or newer, then this update, and restart. The steps below are only for older versions.
