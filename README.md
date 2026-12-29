@@ -342,12 +342,11 @@ never by hand, and come as pull requests.
 | Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
-| Tools | RiVA | **0.63R4** | - | ✓ |  | ✓ |  |  | SAGA Videoplayer |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | 1.11-beta | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **21.0.7281** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ |  |  | Amiga game retro-installation software launcher. |
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-65 items: 49 for ApolloOS-R9.6, 46 for ApolloOS-R10, 58 for AmigaOS, 37 for OtherOS.
+64 items: 48 for ApolloOS-R9.6, 46 for ApolloOS-R10, 57 for AmigaOS, 37 for OtherOS.
 <!-- releases:end -->
