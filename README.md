@@ -293,7 +293,7 @@ never by hand, and come as pull requests.
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.5-beta |  |  | ✓ | ✓ |  | vampire.resource |
 | Drivers | AmiTCP | **4.1.8** | - |  |  | ✓ |  |  | TCP/IP Stack |
-| Drivers | arne.audio | **4.23** | 4.50-beta | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
+| Drivers | arne.audio | **4.50** | - | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
 | Drivers | Neptune | **-** | 6.5.1-beta |  | ✓ |  |  | 12991 | USB stack for sticks, mice and keyboards. Needs v4usb.device; restart after installing |
