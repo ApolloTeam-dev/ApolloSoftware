@@ -288,7 +288,7 @@ never by hand, and come as pull requests.
 | Cores | MantiCore-Core | **11350** | 12001-beta | ✓ | ✓ | ✓ | ✓ |  | MantiCore Core |
 | Cores | StandAlone-Core | **11350** | 12900-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
 | Cores | UniCorn-Core | **12001** | 12991-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
-| ROM | EXP | **48.02** | 48.26-beta | ✓ | ✓ | ✓ | ✓ | 13017 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
+| ROM | EXP | **48.02** | 48.27-beta | ✓ | ✓ | ✓ | ✓ | 13017 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.5-beta |  |  | ✓ | ✓ |  | vampire.resource |
@@ -298,7 +298,7 @@ never by hand, and come as pull requests.
 | Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
 | Drivers | Neptune | **-** | 6.5.1-beta |  | ✓ |  |  | 12991 | USB stack for sticks, mice and keyboards. Needs v4usb.device; restart after installing |
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
-| Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.50-beta; ApolloOS-R10: -, beta 2.50-beta) | 2.50-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
+| Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.51-beta; ApolloOS-R10: -, beta 2.51-beta) | 2.51-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.18-beta; ApolloOS-R10: -, beta 48.18-beta) | 48.18-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
 | Drivers | usbnmi | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ |  | USB stack & OSD |
 | Drivers | v4net.device | **3.2** | - | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
@@ -315,7 +315,7 @@ never by hand, and come as pull requests.
 | Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
 | Libraries | ptable.library | **2.0** | - | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
 | Libraries | VampireSupport | **40.50** | 40.57-beta |  |  | ✓ | ✓ | 13018 | Vampire support: V4 chip/fast RAM, FPU |
-| FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.14-beta; ApolloOS-R10: -, beta 1.14-beta) | 1.14-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
+| FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.15-beta; ApolloOS-R10: -, beta 1.15-beta) | 1.15-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
 | FileSystems | fat95 | **4.0** | 5.1.2-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
