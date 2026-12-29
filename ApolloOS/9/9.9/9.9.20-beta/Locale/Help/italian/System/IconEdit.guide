@@ -1,0 +1,85 @@
+@DATABASE IconEdit.guide
+
+@$VER: IconEdit.guide 1.0 (21.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "IconEdit"
+
+@{B}Nome@{UB}
+
+    IconEdit
+
+
+@{B}Sintassi@{UB}
+
+    ICON, PUBSCREEN/K
+
+
+@{B}Posizione@{UB}
+
+    SYS:Tools
+
+
+@{B}Funzione@{UB}
+
+    Modifica le immagini e le impostazioni di un'icona e la salva come
+    SmartIcon, l'icona a tavolozza con bordi morbidi usata da ApolloOS.
+    Apre SmartIcon, icone a colori, NewIcon e icone PNG, OS4 e planari.
+
+    Informazioni: il tipo, il programma predefinito, la dimensione dello
+    stack, il modo di avvio del programma, la sua priorità, le
+    impostazioni per WBStartup e l'elenco dei tool type. On/off mette un
+    tool type tra parentesi: resta nell'icona ma non viene usato.
+
+    Immagine: l'area di disegno con matita, riempimento, linea,
+    rettangolo ed ellisse, la tavolozza e quattro livelli di opacità;
+    Trasparente cancella. Attiva "Doppia" per disegnare un'immagine a
+    parte per l'icona selezionata; senza, il Workbench mostra l'immagine
+    normale più scura.
+
+    Importa legge ogni immagine per cui esiste un datatype (PNG, JPEG,
+    ILBM, GIF e altri) nell'area di disegno attiva, Esporta scrive
+    l'immagine attiva come PNG. Taglia, Copia e Incolla nel menu
+    Modifica usano gli appunti e funzionano con gli altri programmi. Il
+    menu Icona prende solo l'immagine o solo le impostazioni di un'altra
+    icona.
+
+    Un'icona trascinata sulla finestra viene aperta, un'immagine
+    trascinata su un'area di disegno viene importata.
+
+
+@{B}Parametri@{UB}
+
+    ICON      - l'icona da aprire, con o senza ".info". Dal Workbench:
+                seleziona l'icona, tieni premuto Shift e fai doppio clic
+                su IconEdit.
+    PUBSCREEN - apre la finestra su questo schermo pubblico. Anche come
+                tool type.
+
+
+@{B}Risultato@{UB}
+
+    L'icona mantiene la sua posizione e la finestra del suo cassetto. Il
+    file salvato viene riletto e confrontato; se non è corretto, viene
+    ripristinata la vecchia icona.
+
+
+@{B}Note@{UB}
+
+    Un'icona che non è ancora una SmartIcon viene copiata in
+    SYS:Backup/ApolloSmartIcons prima della conversione.
+
+    Un'immagine ha al massimo 255 colori e 256 x 256 pixel. Se i colori
+    sono di più, quelli simili vengono uniti. I bordi morbidi hanno due
+    livelli: morbido e tenue.
+
+    "Lascia l'immagine" salva le impostazioni modificate e lascia
+    l'immagine nel vecchio formato. Con le icone PNG non è possibile.
+
+
+@{B}Vedi anche@{UB}
+
+    SYS:Tools/ApolloSmartIcons, SYS:Prefs/DefIcons
+
+@TOC "HELP:italian/Index.guide/MAIN"
+@ENDNODE
