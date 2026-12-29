@@ -1,7 +1,7 @@
 ApolloOS R9.9.20-beta needs core 12979 or newer and EXP 48.25-beta or newer: do not install it on an older core. Coming from R9.9.16-beta or older: install this version first, then flash core 12991 or newer. Older versions stop on that core with a yellow screen.
 
-FIRST: UPDATE ApolloUpdate TO 0.143 OR NEWER
-Older versions of ApolloUpdate can stop this update halfway, because a file (such as the wallpaper) is in use. Install ApolloUpdate 0.143 or newer first, start it again, and then install ApolloOS R9.9.20-beta.
+FIRST: UPDATE ApolloUpdate TO 0.144 OR NEWER
+Older versions of ApolloUpdate can stop this update halfway, because a file (such as the wallpaper) is in use. Let ApolloUpdate update itself to 0.144 or newer first, start it again, and then install ApolloOS R9.9.20-beta.
 
 CORE 13011 AND NEWER: INSTALL THIS VERSION FIRST
 These cores use two old instructions for something else. ApolloOS R9.9.18-beta and older then mix up registers between programs, which can crash the V4. If you have such a version, install R9.9.20-beta and restart before you flash such a core.
@@ -16,12 +16,12 @@ NEW IN EXP 48.27-beta (separate, core 13017 or newer)
 - SD cards: every block that is read is checked, and read again when it is damaged.
 
 IF YOU HAVE R9.9.18-beta OR NEWER
-Install ApolloUpdate 0.143 or newer, then this update, and restart. The steps below are only for older versions.
+Install ApolloUpdate 0.144 or newer, then this update, and restart. The steps below are only for older versions.
 
 COMING FROM R9.9.17-beta OR OLDER: DO THIS FIRST
 ApolloUpdate now keeps its data in S:ApolloUpdate, no longer in SYS:ApolloUpdate. Follow this order and do not restart the V4 before step 5 is done.
 
-1. With ApolloUpdate, install only the new ApolloUpdate (0.143 or newer).
+1. With ApolloUpdate, install only the new ApolloUpdate (0.144 or newer).
 2. Start the new ApolloUpdate, click Cancel in its first requester and quit it.
 3. In a Shell:
      Rename SYS:ApolloUpdate S:ApolloUpdate
@@ -43,7 +43,7 @@ SYS:Prefs/Appearance now changes the look of the whole system at once, without a
 Accents in MUI programs are now grey instead of blue.
 
 KNOWN PROBLEMS
-- ApolloUpdate 0.143 can still stop with "This file is in use by another program" when it updates a single item, such as Neptune after a USB device was plugged in. Restart the V4, leave USB devices out, and update that item again. The ApolloOS update itself does not have this problem.
+- Only if you stay on ApolloUpdate 0.143: update right after a restart, before plugging in a USB device. Otherwise it can stop with "This file is in use by another program". ApolloUpdate 0.144 does not have this problem.
 - Renaming the same volume (a disk) more than once with pfs3aio 3.2-RC10-beta can damage memory (found in an emulator, not yet seen on a V4). Renaming a drawer, as in step 3, is something else.
 - After quick theme switches, windows can change their order.
 - Some open programs show new theme colours only when they draw again.
