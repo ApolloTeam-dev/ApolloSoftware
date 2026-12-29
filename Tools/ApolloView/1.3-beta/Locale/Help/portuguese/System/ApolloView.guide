@@ -1,0 +1,129 @@
+@DATABASE ApolloView.guide
+
+@$VER: ApolloView.guide 1.0 (30.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloView"
+
+@{B}Nome@{UB}
+
+    ApolloView
+
+
+@{B}Sintaxe@{UB}
+
+    NAME, SIZE/K/N, PUBSCREEN/K, SCRUB/K, CACHE/K, CACHEMB/K/N
+
+
+@{B}Localização@{UB}
+
+    SYS:Tools
+
+
+@{B}Função@{UB}
+
+    Mostra uma gaveta: primeiro as gavetas que contém com os seus
+    ícones, depois as suas imagens como miniaturas. Os outros ficheiros
+    não são mostrados. Um clique numa gaveta entra nela. Superior sobe
+    uma gaveta, tal como o botão direito do rato sobre as miniaturas;
+    Volumes mostra todos os volumes. Um duplo clique numa imagem
+    mostra-a em grande, na mesma janela. Até estar descodificada vê-se a
+    miniatura ampliada; a seguinte e a anterior são descodificadas
+    antecipadamente. Uma imagem maior é ajustada à janela; outro duplo
+    clique mostra-a no tamanho real, para arrastar com o rato. As
+    fotografias são endireitadas como a câmara anotou. A barra de vidro
+    tem início, anterior, seguinte e fim, depois o ecrã inteiro, a
+    apresentação e o regresso às miniaturas; esconde-se quando o rato
+    está parado.
+
+    A apresentação é em ecrã inteiro ou na área de deslocamento SAGA.
+    Apresentação, por baixo das miniaturas, abre as suas definições: o
+    tempo por imagem, a transição e a sua duração, a ordem, o que
+    acontece no fim, e se as gavetas que contém também são mostradas;
+    então funciona também a partir de uma gaveta que só contém gavetas.
+    O ecrã fica preto até a primeira imagem estar pronta. A imagem
+    seguinte é descodificada antecipadamente; enquanto uma lenta não
+    está pronta, fica a atual. Com Movimento as imagens cobrem o ecrã e
+    movem-se devagar, cada uma logo que a seguinte está descodificada;
+    uma imagem que ficaria demasiado grosseira, ou da qual se veria
+    muito pouco, é mostrada inteira e parada. Quando a apresentação
+    acaba, ou depois de Esc, o ApolloView volta ao ponto onde ela
+    começou. Ela espera enquanto outro ecrã está à frente.
+
+    Velocidade do movimento, Zoom e Início e fim suaves definem como as
+    imagens se movem. Na área de deslocamento SAGA a apresentação fica
+    por cima do Workbench, que se arrasta para baixo pela linha
+    superior; a janela mantém os botões. Para isso, Modo de deslocamento
+    SAGA tem de estar ligado em Prefs/Appearance. Música toca uma
+    música, uma lista (M3U ou PLS) ou toda a música de uma gaveta,
+    sempre de novo, com o leitor do ApolloAMP+, que tem de estar
+    instalado em SYS:Tools. Faz pausa e para com a apresentação. A
+    música que o ApolloAMP+ já toca não é alterada.
+
+    Um ficheiro é uma imagem quando o seu conteúdo o diz: um JPEG, ou um
+    ficheiro para o qual está instalado um datatype de imagem. Iniciado
+    com outro ficheiro, por exemplo um som, o ApolloView abre-o no
+    MultiView.
+
+    Um duplo clique numa imagem no Workbench abre-a no ApolloView se o
+    ApolloView estiver instalado, senão no MultiView. Prefs/DefIcons
+    muda o programa para cada tipo de ficheiro.
+
+    Teclas: as teclas do cursor, Home e End selecionam. Return entra
+    numa gaveta ou abre uma imagem, Backspace sobe uma gaveta. Page Up,
+    Page Down e a roda do rato deslocam. F mostra a imagem selecionada,
+    ou a primeira, em ecrã inteiro; P inicia a apresentação com ela.
+
+    Teclas enquanto uma imagem é mostrada: cursor esquerda e direita,
+    Espaço e a roda do rato passam a outra, Home e End à primeira e à
+    última. Cursor para cima e para baixo movem uma imagem mais alta do
+    que a janela. R muda entre o tamanho ajustado e o real, I mostra
+    nome, tamanho e data. F passa a ecrã inteiro e volta, P inicia e
+    para a apresentação. Esc volta atrás: do ecrã inteiro para onde foi
+    aberto, senão para as miniaturas. Uma imagem que não pode ser
+    mostrada aqui abre com Return em SYS:Utilities/MultiView.
+
+    As miniaturas são guardadas num ficheiro por gaveta, para que da
+    próxima vez a gaveta abra logo. Uma imagem cujo tamanho ou data
+    mudou recebe uma miniatura nova. Miniaturas cria antecipadamente as
+    miniaturas de uma gaveta ou volume, com todas as gavetas que contém.
+    Ao parar não se perde nada: da próxima vez continua com o que falta.
+
+
+@{B}Entradas@{UB}
+
+    NAME      - a gaveta, o volume ou a imagem para começar (por omissão
+                Personal:Pictures). A partir do Workbench: o ícone com
+                que o programa é iniciado. Também como tooltype.
+    SIZE      - miniaturas de 96, 128, 160 (por omissão), 240 ou 320
+                píxeis. Também como tooltype.
+    PUBSCREEN - abrir a janela neste ecrã público. Também como tooltype.
+    SCRUB     - criar as miniaturas desta gaveta ou volume, a partir de
+                uma Shell ou de um script e sem janela. Ctrl-C para.
+    CACHE     - a gaveta para os ficheiros de miniaturas (por omissão
+                SYS:Storage/ApolloView). Também como tooltype.
+    CACHEMB   - o tamanho que podem ter em conjunto, em megabytes (por
+                omissão 256). As gavetas abertas há mais tempo saem
+                primeiro. Com 0 não se guardam miniaturas. Também como
+                tooltype.
+
+
+@{B}Resultado@{UB}
+
+    Com SCRUB: 0 quando tudo está feito, 5 se foi parado ou o limite foi
+    atingido, 20 se a gaveta não pode ser lida ou nada pode ser
+    guardado.
+
+
+@{B}Notas@{UB}
+
+    Os tooltypes do ícone do ApolloView valem em cada início, também a
+    partir de uma Shell; um argumento tem precedência.
+
+    Largue uma gaveta, um volume ou uma imagem na janela para o mostrar.
+
+    Desde a versão 1.2 as fotografias estão direitas nos ficheiros de
+    miniaturas; os ficheiros de versões mais antigas são refeitos.
+
+@TOC "HELP:portuguese/Index.guide/MAIN"
+@ENDNODE

@@ -1,0 +1,133 @@
+@DATABASE ApolloView.guide
+
+@$VER: ApolloView.guide 1.0 (30.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloView"
+
+@{B}Nombre@{UB}
+
+    ApolloView
+
+
+@{B}Sintaxis@{UB}
+
+    NAME, SIZE/K/N, PUBSCREEN/K, SCRUB/K, CACHE/K, CACHEMB/K/N
+
+
+@{B}Ubicación@{UB}
+
+    SYS:Tools
+
+
+@{B}Función@{UB}
+
+    Muestra un cajón: primero los cajones que contiene con sus iconos,
+    después sus imágenes como miniaturas. Los demás archivos no se
+    muestran. Un clic en un cajón entra en él. Superior sube un cajón,
+    igual que el botón derecho del ratón sobre las miniaturas; Volúmenes
+    muestra todos los volúmenes. Un doble clic en una imagen la muestra
+    en grande, en la misma ventana. Hasta que está decodificada se ve la
+    miniatura ampliada; la siguiente y la anterior se decodifican de
+    antemano. Una imagen más grande se ajusta a la ventana; otro doble
+    clic la muestra en su tamaño real, para arrastrarla con el ratón.
+    Las fotos se enderezan como lo anotó la cámara. La barra de cristal
+    tiene inicio, anterior, siguiente y final, después la pantalla
+    completa, la presentación y la vuelta a las miniaturas; se oculta
+    cuando el ratón está quieto.
+
+    La presentación va a pantalla completa o en el área de
+    desplazamiento SAGA. Presentación, debajo de las miniaturas, abre
+    sus ajustes: el tiempo por imagen, la transición y su duración, el
+    orden, qué ocurre al final, y si se muestran también los cajones que
+    contiene; entonces funciona también desde un cajón que solo contiene
+    cajones. La pantalla queda negra hasta que la primera imagen está
+    lista. La imagen siguiente se decodifica de antemano; mientras una
+    lenta no está lista, se queda la actual. Con Movimiento las imágenes
+    cubren la pantalla y se mueven despacio, cada una en cuanto la
+    siguiente está decodificada; una imagen que quedaría demasiado
+    basta, o de la que se vería demasiado poco, se muestra entera y
+    quieta. Cuando la presentación termina, o tras Esc, ApolloView
+    vuelve a donde empezó. Espera mientras otra pantalla está delante.
+
+    Velocidad del movimiento, Zoom e Inicio y final suaves ajustan cómo
+    se mueven las imágenes. En el área de desplazamiento SAGA la
+    presentación está encima del Workbench, que se arrastra hacia abajo
+    por su línea superior; la ventana conserva los botones. Para ello,
+    Modo de desplazamiento SAGA tiene que estar activo en
+    Prefs/Appearance. Música toca una canción, una lista (M3U o PLS) o
+    toda la música de un cajón, una y otra vez, con el reproductor de
+    ApolloAMP+, que tiene que estar instalado en SYS:Tools. Se pausa y
+    se detiene con la presentación. La música que ApolloAMP+ ya toca no
+    se cambia.
+
+    Un archivo es una imagen cuando lo dice su contenido: un JPEG, o un
+    archivo para el que hay instalado un datatype de imagen. Iniciado
+    con otro archivo, por ejemplo un sonido, ApolloView lo abre en
+    MultiView.
+
+    Un doble clic en una imagen del Workbench la abre en ApolloView si
+    ApolloView está instalado, si no en MultiView. Prefs/DefIcons cambia
+    el programa para cada tipo de archivo.
+
+    Teclas: las teclas del cursor, Home y End seleccionan. Return entra
+    en un cajón o abre una imagen, Backspace sube un cajón. Page Up,
+    Page Down y la rueda del ratón desplazan. F muestra la imagen
+    seleccionada, o la primera, a pantalla completa; P inicia la
+    presentación con ella.
+
+    Teclas mientras se muestra una imagen: cursor izquierda y derecha,
+    Espacio y la rueda pasan a otra, Home y End a la primera y a la
+    última. Cursor arriba y abajo mueven una imagen más alta que la
+    ventana. R cambia entre tamaño ajustado y real, I muestra nombre,
+    tamaño y fecha. F pasa a pantalla completa y vuelve, P inicia y
+    detiene la presentación. Esc vuelve: de la pantalla completa a donde
+    se abrió, si no a las miniaturas. Una imagen que no se puede mostrar
+    aquí se abre con Return en SYS:Utilities/MultiView.
+
+    Las miniaturas se guardan en un archivo por cajón, para que la
+    próxima vez el cajón se abra enseguida. Una imagen cuyo tamaño o
+    fecha ha cambiado recibe una miniatura nueva. Miniaturas crea de
+    antemano las miniaturas de un cajón o volumen, con todos los cajones
+    que contiene. Al detenerlo no se pierde nada: la próxima vez sigue
+    con lo que falta.
+
+
+@{B}Entradas@{UB}
+
+    NAME      - el cajón, el volumen o la imagen para empezar (por
+                defecto Personal:Pictures). Desde el Workbench: el icono
+                con el que se inicia el programa. También como tooltype.
+    SIZE      - miniaturas de 96, 128, 160 (por defecto), 240 o 320
+                píxeles. También como tooltype.
+    PUBSCREEN - abrir la ventana en esta pantalla pública. También como
+                tooltype.
+    SCRUB     - crear las miniaturas de este cajón o volumen, desde un
+                Shell o un script y sin ventana. Ctrl-C lo detiene.
+    CACHE     - el cajón para los archivos de miniaturas (por defecto
+                SYS:Storage/ApolloView). También como tooltype.
+    CACHEMB   - cuánto pueden ocupar juntos, en megabytes (por defecto
+                256). Los cajones abiertos hace más tiempo se van
+                primero. Con 0 no se guardan miniaturas. También como
+                tooltype.
+
+
+@{B}Resultado@{UB}
+
+    Con SCRUB: 0 cuando todo está hecho, 5 si se detuvo o se alcanzó el
+    límite, 20 si el cajón no se puede leer o no se puede guardar nada.
+
+
+@{B}Notas@{UB}
+
+    Los tooltypes del icono de ApolloView valen en cada inicio, también
+    desde un Shell; un argumento tiene preferencia.
+
+    Suelte un cajón, un volumen o una imagen en la ventana para
+    mostrarlo.
+
+    Desde la versión 1.2 las fotos están derechas en los archivos de
+    miniaturas; los archivos de versiones anteriores se hacen de nuevo.
+
+@TOC "HELP:spanish/Index.guide/MAIN"
+@ENDNODE
