@@ -1,0 +1,20 @@
+;ApolloOS R10 WHDLoad Cleanup
+;S:WHDLoad.Prefs => ExecuteCleanup=Execute S:WHDLoad-Cleanup
+;
+;Runs after WHDLoad gave the machine back: starts the network stack
+;again if S:WHDLoad-Startup stopped it, as S:Startup-Sequence does.
+
+FailAt 21
+
+If EXISTS ENV:WHDLoad.NetStopped
+  UnSetEnv WHDLoad.NetStopped
+  If EXISTS ENV:SYS/Packages/AROSTCP
+    CD ${SYS/Packages/AROSTCP}
+    Execute S/Package-Startup
+    CD SYS:
+  Else
+    Run >NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
+  EndIf
+EndIf
+
+;ApolloWheel keeps running during the game: see S:WHDLoad-Startup.
