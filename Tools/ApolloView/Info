@@ -1,5 +1,5 @@
 ; Tools/ApolloView - read by ApolloUpdate, see README.md
-OS.1.0-beta=ApolloOS-R10
+OS.1.1-beta=ApolloOS-R10
 MANAGED=Yes
 MINCORE=12969
-DESCRIPTION=Fast picture viewer: drawers as thumbnails in five sizes
+DESCRIPTION=Fast picture viewer: drawers as thumbnails in five sizes, kept in a cache
