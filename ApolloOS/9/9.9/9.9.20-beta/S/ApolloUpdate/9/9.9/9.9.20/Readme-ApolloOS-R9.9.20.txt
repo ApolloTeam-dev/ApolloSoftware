@@ -43,6 +43,7 @@ SYS:Prefs/Appearance now changes the look of the whole system at once, without a
 Accents in MUI programs are now grey instead of blue.
 
 KNOWN PROBLEMS
+- ApolloUpdate 0.143 can still stop with "This file is in use by another program" when it updates a single item, such as Neptune after a USB device was plugged in. Restart the V4, leave USB devices out, and update that item again. The ApolloOS update itself does not have this problem.
 - Renaming the same volume (a disk) more than once with pfs3aio 3.2-RC10-beta can damage memory (found in an emulator, not yet seen on a V4). Renaming a drawer, as in step 3, is something else.
 - After quick theme switches, windows can change their order.
 - Some open programs show new theme colours only when they draw again.
