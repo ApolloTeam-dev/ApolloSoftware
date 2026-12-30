@@ -57,6 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -73,6 +74,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      # GitHub sometimes lists a new artifact only seconds later, and
+      # deploy-pages looks once: wait until it is there (at most 2 minutes)
+      - name: Wait for the artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 24); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count || echo 0)
+            if [ "$n" -gt 0 ]; then echo "listed after $i look(s)"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::the github-pages artifact is still not listed"; exit 1
 
       - id: deploy
         uses: actions/deploy-pages@v4
