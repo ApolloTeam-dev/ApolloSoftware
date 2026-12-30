@@ -2,6 +2,7 @@
 OS.4.0=AmigaOS,OtherOS
 OS.5.1.1-beta=AmigaOS,OtherOS
 OS.5.1.2-beta=AmigaOS,OtherOS
+OS.5.3-beta=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=
 DESCRIPTION=FAT Filesystem
