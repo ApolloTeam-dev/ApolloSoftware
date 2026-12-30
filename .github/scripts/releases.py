@@ -1283,12 +1283,16 @@ def write_downloads(root, names, outdir, date):
 KIT = "ApolloUpdate-Offline.zip"
 OFFLINE_DIR = "ApolloSoftware-Offline"
 OFFLINE_INFO = "ApolloSoftware.offline"
+# Titles that are only offered online: Category/Name -> why
+NOT_IN_KIT = {
+    "Tools/ApolloPOVRay": "the POV-Ray licence limits bundling; until the POV-Ray team agrees",
+}
 
 
 def write_kit(root, names, outdir, date, commit, program=None, icon=None):
     """ApolloUpdate-Offline.zip, the Offline Kit and the one offline
     archive: ApolloUpdate and its icon, and the drawer ApolloSoftware-Offline
-    with the Release and the Beta of every Name (also per OS) in the repository's own
+    with the Release and the Beta of every Name but NOT_IN_KIT (also per OS) in the repository's own
     layout (Category/Name/Release/..., the Info files), ApolloSoftware.index
     and ApolloSoftware.offline (date, commit). ApolloUpdate reads the zip
     itself (each member deflated on its own), or the drawer it is unzipped
@@ -1309,6 +1313,8 @@ def write_kit(root, names, outdir, date, commit, program=None, icon=None):
             if src and os.path.isfile(src):
                 put(z, name, open(src, "rb").read())
         for cat, name, tags, releases, info in names:
+            if f"{cat}/{name}" in NOT_IN_KIT:
+                continue
             npath = os.path.join(root, cat, name)
             if os.path.isfile(os.path.join(npath, INFO)):
                 put(z, f"{OFFLINE_DIR}/{cat}/{name}/{INFO}", open(os.path.join(npath, INFO), "rb").read())
