@@ -1,0 +1,138 @@
+@DATABASE ApolloView.guide
+
+@$VER: ApolloView.guide 1.0 (30.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloView"
+
+@{B}Name@{UB}
+
+    ApolloView
+
+
+@{B}Syntax@{UB}
+
+    NAME, SIZE/K/N, PUBSCREEN/K, SCRUB/K, CACHE/K, CACHEMB/K/N
+
+
+@{B}Ort@{UB}
+
+    SYS:Tools
+
+
+@{B}Funktion@{UB}
+
+    Zeigt eine Schublade: zuerst die Schubladen darin mit ihren
+    Piktogrammen, dann ihre Bilder als Miniaturbilder. Andere Dateien
+    werden nicht gezeigt. Ein Klick auf eine Schublade öffnet sie. Höher
+    geht eine Schublade nach oben, ebenso die rechte Maustaste auf den
+    Miniaturbildern; Datenträger zeigt alle Datenträger. Ein Doppelklick
+    auf ein Bild zeigt es groß, im selben Fenster. Bis es dekodiert ist,
+    steht dort das vergrößerte Miniaturbild; das nächste und das vorige
+    werden im Voraus dekodiert. Ein größeres Bild wird in das Fenster
+    eingepasst; ein weiterer Doppelklick zeigt es in seiner wirklichen
+    Größe, mit der Maus zu verschieben. Fotos werden so aufgerichtet,
+    wie die Kamera es vermerkt hat. Die Glasleiste hat Anfang, zurück,
+    weiter und Ende, dann den ganzen Bildschirm, die Diashow und den Weg
+    zurück zu den Miniaturbildern; sie verschwindet, wenn die Maus ruht.
+
+    Die Diashow läuft auf dem ganzen Bildschirm oder im
+    SAGA-Scrollbereich. Diashow, unter den Miniaturbildern, öffnet ihre
+    Einstellungen: die Zeit pro Bild, den Übergang und seine Dauer, die
+    Reihenfolge, was am Ende geschieht, und ob auch die Schubladen darin
+    gezeigt werden; dann läuft sie auch in einer Schublade, die nur
+    Schubladen enthält. Der Bildschirm bleibt schwarz, bis das erste
+    Bild bereit ist. Das nächste Bild wird im Voraus dekodiert; solange
+    ein langsames nicht fertig ist, bleibt das jetzige stehen. Mit
+    Bewegung füllen die Bilder den Bildschirm und bewegen sich langsam,
+    jedes sobald das nächste dekodiert ist; ein Bild, das zu grob würde
+    oder von dem zu wenig zu sehen wäre, wird ganz und unbewegt gezeigt.
+    Wenn die Diashow endet oder Esc gedrückt wird, ist ApolloView wieder
+    dort, wo sie begann. Sie wartet, solange ein anderer Bildschirm vorn
+    ist.
+
+    Tempo der Bewegung, Zoom und Sanft beginnen und enden bestimmen, wie
+    sich die Bilder bewegen. Im SAGA-Scrollbereich läuft die Diashow
+    über der Workbench, die Sie an der obersten Zeile herunterziehen;
+    das Fenster behält die Knöpfe. Dazu muss SAGA-Scrollmodus in
+    Prefs/Appearance eingeschaltet sein. Musik spielt einen Titel, eine
+    Wiedergabeliste (M3U oder PLS) oder alle Musik einer Schublade,
+    immer wieder, mit dem Spieler von ApolloAMP+, das in SYS:Tools
+    installiert sein muss. Sie pausiert und endet mit der Diashow.
+    Musik, die ApolloAMP+ schon spielt, bleibt unberührt.
+
+    Eine Datei ist ein Bild, wenn ihr Inhalt das sagt: ein JPEG oder
+    eine Datei, für die ein Bild-Datatype installiert ist. Mit einer
+    anderen Datei gestartet, zum Beispiel einem Klang, öffnet ApolloView
+    sie in MultiView.
+
+    Ein Doppelklick auf ein Bild auf der Workbench öffnet es in
+    ApolloView, wenn ApolloView installiert ist, sonst in MultiView.
+    Prefs/DefIcons ändert das Programm für jede Art von Datei.
+
+    Tasten: Die Cursortasten, Home und End wählen aus. Return öffnet
+    eine Schublade oder ein Bild, Backspace geht eine Schublade nach
+    oben. Page Up, Page Down und das Mausrad rollen. F zeigt das
+    ausgewählte Bild oder das erste auf dem ganzen Bildschirm; P startet
+    die Diashow damit.
+
+    Tasten, während ein Bild gezeigt wird: Cursor links und rechts,
+    Leertaste und Mausrad gehen zu einem anderen, Home und End zum
+    ersten und letzten. Cursor hoch und runter verschieben ein Bild, das
+    höher als das Fenster ist. R wechselt zwischen eingepasster und
+    wirklicher Größe, I zeigt Name, Größe und Datum. F geht auf den
+    ganzen Bildschirm und zurück, P startet und stoppt die Diashow. Esc
+    geht zurück: vom ganzen Bildschirm dorthin, wo er geöffnet wurde,
+    sonst zu den Miniaturbildern. Ein Bild, das hier nicht gezeigt
+    werden kann, öffnet Return in SYS:Utilities/MultiView.
+
+    Die Miniaturbilder werden für jede Schublade in einer Datei
+    aufbewahrt, so dass die Schublade beim nächsten Mal sofort
+    erscheint. Ein Bild, dessen Größe oder Datum sich geändert hat,
+    bekommt ein neues. Miniaturen erstellt im Voraus die Miniaturbilder
+    einer Schublade oder eines Datenträgers, mit allen Schubladen darin.
+    Beim Stoppen geht nichts verloren: Das nächste Mal geht es mit dem
+    weiter, was fehlt.
+
+
+@{B}Eingaben@{UB}
+
+    NAME      - die Schublade, der Datenträger oder das Bild für den
+                Anfang (Standard Personal:Pictures). Von der Workbench:
+                das Piktogramm, mit dem das Programm gestartet wird.
+                Auch als Tooltype.
+    SIZE      - Miniaturbilder von 96, 128, 160 (Standard), 240 oder 320
+                Pixeln. Auch als Tooltype.
+    PUBSCREEN - das Fenster auf diesem öffentlichen Bildschirm öffnen.
+                Auch als Tooltype.
+    SCRUB     - die Miniaturbilder dieser Schublade oder dieses
+                Datenträgers erstellen, aus einer Shell oder einem
+                Skript und ohne Fenster. Ctrl-C stoppt.
+    CACHE     - die Schublade für die Miniaturbild-Dateien (Standard
+                SYS:Storage/ApolloView). Auch als Tooltype.
+    CACHEMB   - wie groß sie zusammen werden dürfen, in Megabyte
+                (Standard 256). Die Schubladen, die am längsten nicht
+                geöffnet wurden, gehen zuerst. Bei 0 werden keine
+                Miniaturbilder aufbewahrt. Auch als Tooltype.
+
+
+@{B}Ergebnis@{UB}
+
+    Mit SCRUB: 0, wenn alles fertig ist, 5, wenn gestoppt wurde oder die
+    Grenze erreicht ist, 20, wenn die Schublade nicht gelesen oder
+    nichts gespeichert werden kann.
+
+
+@{B}Hinweise@{UB}
+
+    Die Tooltypes von ApolloViews eigenem Piktogramm gelten bei jedem
+    Start, auch aus einer Shell; ein Argument geht vor.
+
+    Eine Schublade, ein Datenträger oder ein Bild, auf das Fenster
+    gezogen, wird gezeigt.
+
+    Seit Version 1.2 stehen Fotos in den Miniaturbild-Dateien aufrecht;
+    Dateien älterer Versionen werden neu erstellt.
+
+@TOC "HELP:german/Index.guide/MAIN"
+@ENDNODE
