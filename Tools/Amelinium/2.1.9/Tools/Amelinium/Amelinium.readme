@@ -1,0 +1,2428 @@
+Short:        Web browser with JS + HTML mail client
+Uploader:     biuro@cdlabel.info (Pawel Nowak)
+Author:       Juen/APX+NAH+R3D (Pawel Nowak)
+Type:         comm/www
+Version:      2.1.9
+Architecture: m68k-amigaos; ppc-amigaos; ppc-morphos; ppc-powerup; ppc-warpup; i386-aros
+
+Amelinium 2.1.9 - web browser AND mail client for classic Amiga
+===============================================================
+
+Always new version here: http://juen.in
+          Unpacked here: http://juen.in/latest/amelinium
+            Support me?: http://juen.in/support (thx!)
+
+A browser AND a mail client. The archive holds two programs that share one
+rendering engine, so a message with HTML and CSS looks the same in your inbox
+as a page does in the browser:
+
+  Amelinium  - the web browser
+  Emalinium  - the mail client (POP3 / IMAP / SMTP). It is not a plain-text
+               reader: a message is laid out by the SAME engine as a web page.
+               A link clicked in a message opens in Amelinium.
+
+License:
+  Amelinium and Emalinium are freeware, (c) 2026 Pawel Nowak (Juen). You may
+  use them and pass on the complete, unmodified archive free of charge: web
+  sites, Aminet, disks, cover media, free collections. You may not sell them
+  or pass on modified versions. For bundling with commercial products ask
+  first: biuro@cdlabel.info. No warranty. The full text is in LICENSE.txt.
+  Third-party components keep their own licenses, listed below and in the
+  *-LICENSE.txt files.
+
+Requirements:
+- bsdsocket.library v4+ (works with IMPBOX bsdsocket.library!)
+- AmiSSL v6 or v5 for HTTPS support - the newest one installed is used
+  (without that still http:// sites works fine).
+  On a 68020 or better you can instead install the "crypto" plugin from the
+  Plugins page - HTTPS then works with no AmiSSL installed.
+- On AROS you need NEITHER of the two: the AROS builds carry their own TCP
+  through the system and TLS 1.2 / 1.3 built into the executable, so HTTPS
+  works with nothing else installed.
+- On AmigaOS 4 (PowerPC) it is the same as on 68k: bsdsocket from the system
+  and AmiSSL v6 or v5 for HTTPS.
+- On a PPC card in a classic Amiga (Blizzard PPC / CyberStorm PPC under OS 3.x)
+  the PowerUP (_PUP) and WarpOS (_WOS) builds carry their own TLS 1.2 / 1.3,
+  like the AROS ones, so HTTPS needs no AmiSSL. The PowerUP builds set up
+  their own stack. The WarpOS builds cannot, and need a BIGGER STACK than
+  the shell gives by default:
+
+      stack 600000        (from Shell, once per shell)
+      STACK=600000        (in the icon's Tool Types, for Workbench)
+
+  The icons that come with the WarpOS builds already have this stack set.
+
+  With less than 256 KB a WarpOS build says so and exits instead of stopping
+  halfway through a deep page.
+
+
+  The AROS builds (all four: i386, i386 ABI v0, x86_64 and aarch64) need NO
+  extra library at all - not AmiSSL, and nothing to copy into LIBS:. Only the
+  AROS system itself and its bsdsocket.library. Their TLS (1.2 and 1.3) is
+  BUILT INTO the executable, so the download is one file and there is no
+  library drawer to install.
+
+  Why: AmiSSL has no AROS release at all. What ships for Amiga is m68k HUNK
+  code, and an AROS system loads ELF - so the choice was a built-in TLS
+  or no https at all on that machine.
+
+Third-party code in the AROS and PPC-card builds:
+  Mbed TLS 3.6.7 (https://www.trustedfirmware.org/projects/mbed-tls/) is
+  compiled into the AROS, PowerUP (_PUP), WarpOS (_WOS) and Windows (_Win)
+  executables, unmodified. It is dual-licensed Apache-2.0 OR GPL-2.0-or-later - you may
+  take it under either. The full text is in mbedtls-LICENSE.txt next to this
+  readme. The 68k and AmigaOS 4 builds do not contain it; they use AmiSSL.
+  The optional "crypto" plugin for 68k (68020 or better) carries the same
+  Mbed TLS, unmodified, for Amigas without AmiSSL. amelarm.elf (the ARM
+  program for ZZ9000 cards) carries it too, together with stb_image.
+
+!! HTTPS is encrypted but the server's CERTIFICATE IS NOT VERIFIED - i do not
+   check who is on the other end. Treat it as protection against passive
+   eavesdropping, not against an attacker who can redirect your traffic. The
+   same applies to Emalinium's mail passwords. The red padlock in the
+   address bar says the same; click it to see the server's certificate.
+   With AmiSSL (68k and AmigaOS 4) you can turn on Settings -> Verify
+   certificates: the padlock then turns green for a valid certificate and
+   stays red, with the reason, for one that is not; the page still loads.
+
+Builds:
+- Amelinium           - 68000 (works on all Amigas, slowest)
+- Amelinium_020       - 68020+
+- Amelinium_040       - 68040 WITH FPU (not 68EC040/68LC040)
+- Amelinium_060       - 68060 WITH FPU, fastest (not 68EC060/68LC060)
+- Amelinium_low       - AmigaOS 1.3 (Kickstart 34+). No images, no downloads
+                        and NO MENU BAR - so no settings, bookmarks, tabs or
+                        About.
+- Amelinium_020_JS    - 68020+ with built-in JavaScript
+- Amelinium_040_JS    - 68040 WITH FPU, with built-in JavaScript
+- Amelinium_060_JS    - 68060 WITH FPU, with built-in JavaScript
+- Amelinium_080_JS    - Apollo 68080 (Vampire), with built-in JavaScript
+                        It uses the AMMX unit of the 68080 for pictures
+                        and video. Floating point is done in software, so
+                        JavaScript maths stays exact.
+- Emalinium           - the mail client (any 68020+)
+
+  The 040 and 060 builds use the maths coprocessor, so they need a full
+  68040 or 68060. On a 68EC040, 68LC040, 68EC060 or 68LC060 - the versions
+  sold without a coprocessor - use Amelinium_020 or Amelinium_020_JS, which
+  never use one. This only changes how fast JavaScript runs; page layout
+  uses no floating point at all. Like any 68040/68060 program, they also
+  need the CPU's own 68040.library or 68060.library in LIBS: - it supplies
+  the instructions the chip leaves to software.
+- Amelinium_AROS_i386 - AROS on i386 (32-bit x86 PC), with JavaScript
+- Amelinium_AROS_x86_64 - AROS on x86_64 (64-bit PC, ABI v11 - AROS One
+                        64-bit), with JavaScript
+- Amelinium_AROS_x86_64_v1 - AROS on x86_64, ABI v1 - the nightly builds and
+                        AROS.games, with JavaScript. Programs of ABI v1
+                        and ABI v11 do NOT mix: take the file that matches
+                        the AROS you installed.
+- Amelinium_AROS_aarch64 - AROS on 64-bit ARM (Raspberry Pi 3/4/5), with
+                        JavaScript
+- Amelinium_AROS_i386_v0 - AROS ABI v0 on i386 - the classic 32-bit line
+                        from axrt.org, with JavaScript. ABI v0 and ABI v1
+                        are DIFFERENT systems: take the file that matches
+                        the AROS you installed.
+- Emalinium_AROS_i386 - the mail client on AROS i386 (ABI v1)
+- Emalinium_AROS_x86_64 - the mail client on AROS x86_64 (ABI v11)
+- Emalinium_AROS_x86_64_v1 - the mail client on AROS x86_64 (ABI v1)
+- Emalinium_AROS_aarch64 - the mail client on AROS 64-bit ARM
+- Emalinium_AROS_i386_v0 - the mail client on AROS ABI v0 (i386)
+- Amelinium_OS4       - AmigaOS 4.x on PowerPC
+- Emalinium_OS4       - the mail client on AmigaOS 4.x (PowerPC)
+- Amelinium_PUP       - PowerUP: a PPC card in a classic Amiga (Blizzard PPC /
+                        CyberStorm PPC under OS 3.x). With JavaScript and
+                        HTTPS. Needs no AmiSSL - TLS is built in.
+- Emalinium_PUP       - the mail client on the same PowerUP cards
+- Amelinium_MOS       - MorphOS (PowerPC), with JavaScript and HTTPS. Needs no
+                        AmiSSL - TLS is built in. A young target, so it may
+                        not be perfect yet.
+- Emalinium_MOS       - the mail client on MorphOS
+- Amelinium_WOS       - WarpOS on the same PPC cards (Blizzard PPC /
+                        CyberStorm PPC under OS 3.x). With JavaScript and
+                        HTTPS. Needs no AmiSSL - TLS is built in. A young
+                        target, so it may not be perfect yet.
+- Emalinium_WOS       - the mail client on WarpOS
+- Amelinium_Win.exe   - the same browser as a 32-bit Windows program. A purely
+                        EXPERIMENTAL version: it is here to help with
+                        testing pages and reporting problems, the Amiga
+                        versions are the real thing. No Emalinium. It keeps
+                        its settings next to itself, so give it a drawer of
+                        its own.
+
+Known issues:
+- JavaScript: in the _JS builds. DOM scripting works, and so do jQuery,
+  Prototype, script.aculo.us and Lightbox - including a jQuery packed with
+  the Dean Edwards packer. Very heavy applications (youtube.com, the
+  Cloudflare "checking your browser" page) load but can take minutes. The
+  Cloudflare check passes in the Windows version; a slower Amiga may not
+  finish it in time. A page whose scripts do a great deal of work will be
+  slow: the interpreter is not fast, and that is the honest limit.
+- skew() and matrix() are parsed but not drawn. rotate() is drawn in
+  steps of 90 degrees, and only for an <svg> in the page and for simple
+  round boxes such as loading spinners; translate() and scale() are drawn
+- Some pages may still render incorrectly - please report them
+- Slow on 68000, usable on 68030+ (faster from cache)
+
+If the browser will not start after an update:
+  The update keeps the previous program next to it as <name>.old, so rename
+  that back over <name> and you are running the old version again.
+
+Command line:
+  Amelinium [URL] [options]
+
+  -screen WxH[xD]  open an own screen of that size, skipping the mode
+                   requester - e.g. `-screen 1024x768x24` on an RTG card or
+                   `-screen 1280x512` on AGA. Picks the deepest mode the size
+                   offers when D is left out. This is the quickest way to a
+                   usable window on a big screen.
+  -aga             640x512 8-bitplane PAL screen, no requester
+  -wb              open on the Workbench screen
+  -js              run page scripts everywhere, ignoring the per-site list.
+                   By default scripts are OFF until you allow a site, because
+                   one advertising bundle can exhaust the machine's memory.
+  -ttf             use TrueType fonts, downloading them first if they are not
+                   in PROGDIR:ttfonts yet. Same as the `ttf` toolbar button,
+                   but usable from a script or an icon.
+  -lang NAME       interface language for this run only, e.g. polski,
+                   deutsch, francais (the drawer names in Catalogs)
+  -proxy-host H
+  -proxy-port P    send everything through an HTTP proxy
+  -newtab          if Amelinium is already running, open URL there in a
+                   new tab and bring it to front, then quit; otherwise
+                   start normally with URL
+  -sametab         the same, but open URL in the running browser's
+                   current tab
+
+The same settings are available from the icon's Tool Types: URL, PROXYHOST,
+PROXYPORT, AGA, WB, NEWTAB, SAMETAB.
+
+Keyboard shortcuts:
+- Up/Down       - scroll
+- Shift+Up/Down - page scroll (a few lines)
+- Space         - page down (most of the visible area)
+- Backspace     - page up
+- PageUp/PageDown - page up / down (PC-style keyboards)
+- Home/End      - top / bottom of page
+- Ctrl+Up/Down  - top / bottom of page (keyboards without Home/End, A600)
+- Amiga = / -   - zoom in / out (also on the Page menu)
+- Esc           - stop loading / stop a runaway script / close
+- F5            - reload
+- Amiga-C/X/V   - copy / cut / paste: the form field you are typing in, the
+                  text you selected on the page, or the URL bar
+- Amiga-A       - select all: the form field you are typing in, the URL
+                  bar, or the whole page (also Edit -> Select all, Ctrl+A)
+- Amiga-T / W   - new tab / close tab (also on the Tabs menu)
+- Ctrl+click    - open link in a background tab
+- Middle-click  - open link in a background tab (3-button mouse)
+- Middle-drag   - scroll the page by dragging it (3-button mouse)
+- Right-click   - on a link, picture, form field or video: context menu
+                  (on a video: open the stream or the page in another
+                  program, e.g. a video player)
+- Shift+click   - open link in a new tab and go there
+- Amiga-B / F   - back / forward
+- Amiga-H       - home page
+- Amiga-L / G   - jump to the address bar, cursor at the end of the address
+- Amiga-S       - save this page
+- Amiga-/       - find on page
+- Amiga-.       - random page
+- Amiga-?       - about
+
+ARexx:
+  Port AMELINIUM.1 (a second copy running at the same time gets .2, and so
+  on). Needs RexxMast running. Commands:
+    OPEN url (or GOTO url)  BACK  FORWARD  RELOAD  STOP
+    GETURL  GETTITLE        - with OPTIONS RESULTS, answer in RESULT
+    SAVEAS [file]           - save the page; no file = the save requester
+    NEWTAB [url]  QUIT
+    SHOW  HIDE              - HIDE iconifies the window (Workbench) or puts
+                              the browser screen behind (own screen); SHOW
+                              brings it back
+    SCREENTOFRONT  WINDOWTOFRONT
+  OPEN answers once the page has loaded. RC is 0 when done, 5 when there
+  was nothing to do (BACK at the start of the history), 10 on an error and
+  20 for an unknown command.
+  Example:  rx "address AMELINIUM.1; 'OPEN https://aminet.net'"
+
+Language:
+  On the first start Amelinium asks for the interface language in a window
+  that lists the languages, each with its flag; the language of the system
+  (Prefs/Locale) is highlighted. Click a language, or use the cursor keys and
+  Return; Esc keeps English. Settings -> Language... opens the same window
+  later, and the new language is used after a restart. The translations live
+  in PROGDIR:Catalogs/<language>/Amelinium.catalog. The KS 1.3 build
+  (Amelinium_low) stays in English.
+
+Pictures:
+  GIF, JPEG, PNG, BMP and ICO are decoded on the Amiga, by the browser
+  itself. Decoded pictures are cached on disk, so a second visit paints
+  them without decoding again. Animated GIFs move on RTG screens
+  (Settings -> Animate GIF images).
+
+  SVG pictures (files and <svg> written into the page) are drawn by
+  Amelinium itself; nothing leaves the machine.
+
+  !! WebP and AVIF FILES are decoded on the Amiga only with the "images"
+  plugin (see Plugins). Without the plugin those files go out to a PUBLIC
+  RASTERISER (images.weserv.nl), which converts them to PNG and sends that
+  back. The address of the picture therefore leaves your machine and
+  reaches a third party, which is worth knowing: it is the price of seeing
+  the photos a modern site ships as WebP or AVIF. Everything else is
+  fetched straight from the site. Turning images off in the Settings menu
+  stops both.
+
+ZZ9000 cards:
+  On an Amiga with a ZZ9000 the ARM processor of the card does a large part of
+  the work: HTTPS, reading the HTML and the style sheets, computing the styles
+  of the page and decoding JPEG, PNG and SVG pictures. The 020, 040, 060 and
+  080 builds use it, with and without JavaScript; all but the 020 ones also
+  decode H.264 movies on it. aar.library (the AAR package for the ZZ9000) has
+  to be installed; the ARM program itself (amelarm.elf) is downloaded and
+  updated by Amelinium.
+  When the card is in use, the Settings menu has the item "Use ZZ9000 (ARM)"
+  with a check mark. No such item means that the card was not found.
+
+Video:
+  In the 040 and 060 builds and in the AROS, AmigaOS 4 and PPC-card builds, a
+  <video> with an MP4 file (H.264 picture, AAC sound) plays: click the picture
+  or the triangle on the player bar to start, click again to pause, click the
+  groove to jump. Sound goes through Paula, or through AHI when chosen in
+  Settings -> Sound output. MP3 radio stations and files are decoded by an
+  MHI hardware decoder when its driver is in LIBS:MHI/ (Settings -> Use MHI
+  hardware for MP3 turns it off). The 020 builds play only this way: MP3 with
+  an MHI card, no other sound and no video. The picture is
+  decoded in the background and shown as often as the machine manages -
+  Settings -> Video playback chooses how often it tries: "6 fps" is the
+  default, "Key frames only" costs least. The 68000 and 020 builds do not
+  play video.
+
+  A YouTube watch address (youtube.com/watch?v=..., youtu.be/...) opens a
+  page built by Amelinium, with the title and a picture of the movie. Click
+  the picture and the movie plays right there, in Amelinium's own player.
+  For a movie longer than about a minute YouTube asks for a check, which the
+  browser computes in the background while the movie plays. A fast Amiga is
+  done before it is needed; on a slower one the movie stops there once and
+  waits (about a minute on a 100 MHz 68060), then plays on to the end. A
+  25 MHz 68040 is too slow: it waits for minutes and the sound stutters.
+  It needs a build with JavaScript and video - Amelinium_040_JS, _060_JS,
+  _080_JS and the AROS, OS4, MorphOS and PowerPC card versions. Settings -> Video quality
+  sets the picture: 144p (the default) decodes fastest. "Key frames only" in
+  Settings -> Video playback saves the most processor time, but shows a new
+  picture only every few seconds. Without JavaScript (Amelinium_040,
+  Amelinium_060) a long film comes as 360p whatever you choose, and the page
+  says so. The page links to the original youtube.com page as well, which has
+  YouTube's own player - a much heavier program, meant for fast Amigas.
+
+  WWW -> Video -> "YouTube search (Invidious)" opens a search page that renders
+  without JavaScript. Opening one of its videos asks whether to play it in
+  Amelinium's own player.
+
+  !! Playing a YouTube video asks YouTube's servers for the stream, and the
+  search page is run by a third party (inv.nadeko.net) - so what you look for
+  and what you watch reaches them. Nothing is sent until you open such a page.
+
+PDF:
+  With the "pdf" plugin (see Plugins) a PDF opens in the browser in every
+  build except Amelinium_low, drawn by Amelinium's own renderer - the
+  fastest way. Without it,
+  in the builds with JavaScript a PDF file opens in a built-in viewer, like
+  in Firefox: a toolbar with Previous / Next, the page number, zoom and
+  Download stays at the top, and pages are drawn as you scroll to them. The
+  viewer is pdf.js and lives in the pdfjs drawer next to the program. If
+  that drawer is missing (for example after "Install now" updated only the
+  program), the browser downloads it by itself from juen.in the first time
+  you open a PDF (about 1.4 MB, once). In the builds without JavaScript and
+  without the plugin, or when that download fails, a PDF is saved to disk
+  instead (the status bar says why).
+  WWW -> PDF lists Amiga user guides (A500 to A4000, CD32) from Aminet.
+  A page drawn by pdf.js runs in JavaScript, so it takes a while on a slow
+  machine.
+
+Fonts:
+  Amelinium reads TrueType fonts ITSELF - it opens the .ttf file, reads the
+  glyph outlines and rasterises them with its own scanline renderer. That
+  path needs no FPU, no maths libraries and no external library at all, so
+  TrueType text works on every Amiga from a plain 68000 upwards. It is on by
+  default whenever the font files are present; the TT button turns it off.
+  The AA button switches edge smoothing, which needs a truecolor screen -
+  on a palette screen there is nothing to blend with, so the button is greyed.
+
+  A site's own fonts are used too, when it offers them as TrueType or WOFF
+  through @font-face - that is how icon fonts draw real symbols instead of
+  empty boxes. WOFF2 and OpenType fonts with PostScript outlines (.otf) need
+  the "fonts" plugin, which turns them into TrueType once, at download.
+  Each file is fetched once into the ttfonts drawer and reused on later
+  visits. Web fonts are frequently SUBSETS: a font served for a Latin
+  page often carries no Greek, no Cyrillic and no Polish letters, so any
+  character the site's font does not have is taken from a built-in face
+  instead of being left blank. Only that character changes face, the rest of
+  the word keeps the site's font.
+
+Plugins:
+  Optional parts, installed and switched on in Browser -> Plugins. None is
+  needed to browse; each costs memory and some processor time, so turn on
+  only what you use:
+  - pdf: PDF documents in the browser. Worth it for everyone; scanned
+    pages are slow on a 68040.
+  - depack: unpacks downloaded LHA, LZX, ZIP, 7z, RAR, gzip and tar
+    archives. Worth it when you have no unpackers installed.
+  - ftp: ftp:// addresses, Aminet included. Costs nothing until used.
+  - reader: the rd button shows only the article of a page. Cheap; helps
+    most on slow machines and small screens.
+  - translate: translates a page through Google's online service - the
+    text of the page is sent there.
+  - adblock: adverts and trackers are not downloaded, so pages load
+    faster; keeps a list of a couple of megabytes in memory, so only with
+    Fast RAM to spare.
+  - crypto (68k, 68020 or better): HTTPS without AmiSSL. Only when AmiSSL
+    is missing; the first connection to a site takes a few seconds.
+  - images: WebP, AVIF and JPEG XL decoded on your machine instead
+    of by the online proxy. Only on a fast machine (68060, PiStorm, PPC) or
+    when the proxy cannot be reached.
+  - fonts: the sites' own WOFF2 and OTF fonts, all weights of variable
+    fonts and colour emoji. Only on a fast machine (68060, PiStorm, PPC).
+  - passwords: remembers your logins and types them in again (Page ->
+    Fill saved login), kept in one file encrypted with a master password.
+    Small; unlocking takes a moment on purpose.
+  - consent: hides cookie consent pop-ups and, with JavaScript on,
+    presses their "reject" button. Tiny; costs nothing noticeable.
+
+Acknowledgments:
+  Liberation Fonts (Red Hat, SIL OFL 1.1) - metric-compatible Arial /
+    Times / Courier replacements.
+  DejaVu Sans (DejaVu Fonts project, Bitstream Vera license) - used
+    when CSS names Verdana or Tahoma; matches their wider metrics
+    where Liberation Sans (Arial-metric) would be too narrow.
+  Noto Emoji (Google, SIL OFL 1.1) - monochrome emoji font.
+  Noto Color Emoji (Google, SIL OFL 1.1) - colour emoji font, used with
+    the fonts plugin.
+  AmiSSL by Oliver Roberts - TLS for HTTPS.
+  stb_image (public domain) - PNG/GIF decoding.
+  TJpgDec by ChaN (BSD-style, 2021) - tiny JPEG decoder with
+    scale-on-decode (1/2, 1/4, 1/8). http://elm-chan.org/fsw/tjpgd/
+    Replaces stb_image for JPEG - same input, half the RAM and
+    much faster on oversized photo thumbnails.
+  AmelSans, AmelSerif and AmelMono - the bitmap fonts used when TrueType is
+    off, made from the Liberation Fonts (SIL OFL 1.1). License text:
+    fonts-LICENSE.txt next to this readme.
+  libavc H.264 decoder (The Android Open Source Project, originally by
+    Ittiam Systems; Apache-2.0) - decodes the picture of an MP4 movie.
+    Present in the 040, 060 and 080 executables, on AROS, MorphOS, PPC
+    and OS4, and in Amelinium_Win.exe. License text: libavc-LICENSE.txt
+    next to this readme.
+    Sources: github.com/ittiam-systems/libavc
+  videocodec.library headers (emu68-vchiq-library contributors,
+    BSD-3-Clause) - to hand MP4 video to the VideoCore of a Raspberry Pi
+    on a PiStorm. License text: videocodec-LICENSE.txt next to this
+    readme. github.com/rondoval/videocodec-library
+  aar.library headers (Dimitris Panokostas / BlitterStudio and
+    contributors, MIT) - to run amelarm.elf, our video, HTTPS and picture
+    decoder, on the ARM of a ZZ9000 card. License text: aar-LICENSE.txt
+    next to this readme. github.com/BlitterStudio/aar
+  minimp3 by lieff (public domain, CC0) - plays MP3 internet radio;
+    same executables as libavc. github.com/lieff/minimp3
+  pdf.js 3.11.174 by Mozilla (Apache 2.0) - the PDF viewer of the
+    JavaScript builds, in the pdfjs drawer with its LICENSE file.
+    github.com/mozilla/pdf.js
+  lhasa by Simon Howard (ISC license) - LHA decoding in the "depack"
+    plugin, which you can install from the Plugins page. License text:
+    lhasa-LICENSE.txt next to this readme. github.com/fragglet/lhasa
+  zlib by Jean-loup Gailly and Mark Adler (zlib license) - ZIP and gzip
+    decompression in the "depack" plugin. License text: zlib-LICENSE.txt.
+    zlib.net
+  LZMA SDK by Igor Pavlov (public domain) - 7z archives in the "depack"
+    plugin. www.7-zip.org/sdk.html
+  RAR readers from libarchive (BSD license) - RAR archives in the
+    "depack" plugin. License text: libarchive-COPYING.txt.
+    www.libarchive.org
+  Brotli decoder by Google (MIT license) and a C translation of the
+    WOFF2 decoder by Google (MIT license) - read WOFF2 web fonts in the
+    "fonts" plugin. License texts: brotli-LICENSE.txt and
+    woff2-LICENSE.txt next to this readme. github.com/google/brotli,
+    github.com/google/woff2
+  libwebp 1.4.0 by Google (BSD license with a patent grant) - decodes
+    WebP pictures in the "images" plugin. License texts:
+    libwebp-LICENSE.txt and libwebp-PATENTS.txt next to this readme.
+    chromium.googlesource.com/webm/libwebp
+  dav1d AV1 decoder by VideoLAN and libavif by the Alliance for Open
+    Media (both BSD license; libavif carries part of libyuv, BSD) -
+    decode AVIF pictures in the "images" plugin. License texts:
+    dav1d-LICENSE.txt and libavif-LICENSE.txt.
+    code.videolan.org/videolan/dav1d,
+    github.com/AOMediaCodec/libavif
+  Constant tables of libjxl by the JPEG XL Project Authors (BSD license
+    with a patent grant) - in the JPEG XL decoder of the "images" plugin,
+    which is otherwise Amelinium's own code. License texts:
+    libjxl-LICENSE.txt and libjxl-PATENTS.txt. github.com/libjxl/libjxl
+  zlib (see above) and the Adobe Glyph List (BSD license, Adobe) - in
+    the "pdf" plugin, whose PDF renderer is otherwise Amelinium's own
+    code. License texts: zlib-LICENSE.txt and agl-LICENSE.txt.
+    github.com/adobe-type-tools/agl-aglfn
+  Opus decoder (libopus 1.3.1) by the Xiph.Org Foundation and others
+    (BSD license), stb_vorbis by Sean Barrett (public domain or MIT) and
+    dr_flac by David Reid (public domain or MIT No Attribution) - decode
+    Opus, Ogg Vorbis and FLAC in the "audio" plugin. License texts:
+    opus-LICENSE.txt, stb_vorbis-LICENSE.txt and dr_flac-LICENSE.txt.
+    opus-codec.org, github.com/nothings/stb, github.com/mackron/dr_libs
+  wasm3 by Steven Massey and Volodymyr Shymanskyy (MIT license) -
+    runs WebAssembly in the "wasm" plugin. The full license text is in
+    wasm3-LICENSE.txt next to this readme.
+    github.com/wasm3/wasm3
+  Berkeley SoftFloat 3 by John R. Hauser (BSD license) - the arithmetic
+    of JavaScript numbers in the builds without FPU code (020_JS, 080_JS)
+    is written after it. The full license text is in
+    softfloat-LICENSE.txt next to this readme.
+    www.jhauser.us/arithmetic/SoftFloat.html
+  fdlibm - the mathematical functions of JavaScript. Copyright (C) 1993,
+    2004 by Sun Microsystems, Inc. All rights reserved. Developed at
+    SunSoft, a Sun Microsystems, Inc. business. Permission to use, copy,
+    modify, and distribute this software is freely granted, provided that
+    this notice is preserved.
+
+  libnix (public domain) - the C library of the 68k builds.
+  AROS link libraries by the AROS Development Team (AROS Public License
+    1.1) - parts of them are inside the AROS builds. Sources: aros.org
+  vbcc, vasm and vlink by Volker Barthelmann and Frank Wille - the
+    compiler of the PowerUP and WarpOS builds. sun.hasenbraten.de/vbcc
+
+  Encoding Standard by WHATWG (CC BY 4.0, BSD license for code) - the
+    names and tables of character encodings. The full license text is in
+    encoding-LICENSE.txt next to this readme. encoding.spec.whatwg.org
+  HTML Living Standard by WHATWG (CC BY 4.0) - the table of named
+    characters. html.spec.whatwg.org
+  Unicode CLDR by Unicode, Inc. (Unicode License) - English names of
+    languages, regions and currencies for JavaScript. The full license
+    text is in unicode-LICENSE.txt next to this readme. cldr.unicode.org
+  Time Zone Database by IANA (public domain) - rules and history of time
+    zones. www.iana.org/time-zones
+  MinGW-w64 runtime (ZPL and other permissive licenses) - the C runtime
+    inside Amelinium_Win.exe. The full license text is in
+    mingw-w64-LICENSE.txt next to this readme. www.mingw-w64.org
+  QR Code is a registered trademark of DENSO WAVE INCORPORATED. The
+    QR code encoder in the Page menu is Amelinium's own code.
+
+History:
+
+  2.1.9
+  - Pages: long text files (readme, logs) open much faster and can be
+    scrolled without waiting (report 261229-1)
+  - Fonts: measuring text with TrueType fonts is faster on every page
+  - Emalinium: new iconify gadget in the window frame (AmigaOS 3.2 and
+    AmigaOS 4, on the Workbench screen); the iconified program keeps
+    checking for mail and shows new messages under its icon
+    (report 261229-3)
+  - JavaScript: pages that add many style sheets or images at once no
+    longer stop loading halfway (report 261229-4)
+  - AmigaOS 4, MorphOS, WarpOS and PowerUP: JavaScript waiting for a
+    promise no longer stops the rest of the page (report 261229-2)
+  - Pages: buttons in modal dialogs and cookie windows are now drawn and
+    can be clicked (report 261229-2)
+  - JavaScript: elementFromPoint works with shadow roots
+  - JavaScript: promises settled in a load event continue before the next
+    event, like in other browsers
+  - CSS: the page behind a modal dialog or popover is dimmed (::backdrop)
+  - CSS: @layer order is worked out separately for every shadow root
+  - Forms: form.name with several fields is a live list and always the
+    same object
+  - CSS: a style sheet linked twice works at the place of the last link
+  - CSS: the background of an element no longer disappears when its content is
+    rotated, scaled, skewed, filtered or blended
+  - CSS: SVG backgrounds and masks have the right size and proportions
+  - CSS: rounded corners with several background layers
+  - HTML: areas of image maps react to the mouse as elements of the page, also
+    when the page is zoomed
+  - 68k: rotated and skewed elements are drawn much faster on AGA screens
+  - Pages: a dimmed page behind a dialog no longer turns into one solid color
+    on large screens, and page wide opacity and filters work there
+  - Layout: position: sticky works inside scrolling boxes, for example table
+    headers in a scrollable list, and also sideways
+  - Layout: boxes whose content fits no longer scroll by the size of their
+    padding, and wide content nested deeper gets its scroll bar
+  - Layout: images and buttons inside white-space: nowrap stay on one line
+  - CSS: page backgrounds support cover, contain, several layers, repeated
+    gradients (grids and dots), conic gradients and vertical position
+  - CSS: the background shorthand no longer takes lengths inside a gradient
+    as the position of the background
+  - CSS: text-overflow: ellipsis cuts whole lines like other browsers do: the
+    dots no longer disappear or stand outside the box
+  - CSS: width, max-width and auto margins work on the html element
+  - CSS: border-image shows overlapping slices and repeated tiles correctly
+  - CSS: list markers stand on the first line of the item, bullets are round
+    and in the right place, and ::marker works (color, font, content)
+  - CSS: long numbered lists scroll faster
+  - Images: pictures with a border or padding and box-sizing: border-box have
+    the right height; width: 0, min-height, max-height and aspect-ratio follow
+    the CSS rules
+  - Layout: pictures and SVG in flex containers get the size the standard says
+  - CSS: the position and size after a long data: address in "background" are
+    no longer lost
+  - CSS: shape-margin also takes percentages
+  - Layout: a table with a percentage width beside a left or right aligned
+    image now takes its width from the page, not from the space that is left,
+    and a centred one no longer sticks out on the right
+  - Layout: a block with margins in a right aligned or centred table cell
+    stands in its proper place, and header cells of a table inside such a cell
+    are centred
+  - Layout: a line of text whose lower part would run into an image or another
+    float now moves aside or below it
+  - Layout: two columns of half the width meet without a one pixel gap, and
+    centred elements stand at the pixel where other browsers put them
+  - Layout: percentages of a height that is not known no longer add margins or
+    space in table cells and in positioned boxes
+  - Fonts: text in "Courier New", Consolas or another fixed width font without
+    a given size has the normal size. The smaller default belongs to the plain
+    "monospace" family only
+  - HTML: on old pages without a document type an image with height="100%"
+    fills the window height again
+  - HTML: a legend with align= stands in the middle or on the right of the
+    frame
+  - CSS: percentage gaps and rows in a grid without a given height, percentage
+    offsets of relatively positioned boxes, baseline alignment in columns
+  - JavaScript: getClientRects() and getBoundingClientRect() of elements
+    inside a line give the same rectangles as other browsers
+  - JavaScript: pages that use field names such as _map, _gen or _re in
+    their own objects no longer crash the program
+  - JavaScript: JSON.stringify no longer crashes when a toJSON method
+    removes other fields of the object being written
+  - JavaScript: for-in loops, Object.keys, Object.assign, object spread and
+    JSON.stringify are faster on ordinary objects
+  - JavaScript: timers and animations on pages no longer stop when the
+    system clock is set back, for example by a time server
+  - JavaScript: requestIdleCallback with a timeout no longer waits behind
+    later timers on a busy page
+
+  2.1.8
+  - Window: new bookmarks page (the bookmarks button on the toolbar, or
+    Navigate -> Bookmarks) - remove bookmarks without opening them and
+    change their order; Undo brings back the one removed last
+  - Pages: white pages are white, not grey, on 256-colour screens whose
+    system palette has no pure white (AROS)
+  - Pages: when an MP3 file or a station ends, the player shows the play
+    button again and the status bar says "Done"
+  - Layout: removing the first element of a page no longer leaves an extra gap
+    at the top
+  - Layout: tiles (inline-block) next to a right float use the full width
+    again below the float
+  - Layout: a block added by a script no longer runs into a float that sticks
+    out of the block before it
+  - Layout: inline content next to a block in a display:table-row element
+    without cells no longer disappears
+  - Layout: a table that does not fit next to a float goes below it instead of
+    running over it
+  - Layout: text in a table cell lines up with the bottom of a neighbouring
+    cell that has only an image or a block (vertical-align: baseline)
+  - Layout: elements with display:table-cell and no table around them are no
+    longer a few pixels too wide
+  - Layout: margins and "clear" after a block that holds only a floating
+    element are right
+  - Layout: a display:table-row element directly inside another one no longer
+    disappears with everything in it
+  - Layout: a table or a block with overflow:hidden that starts above a
+    floating element no longer runs over it
+  - Layout: a block with padding whose content is pulled up by a negative
+    margin keeps its place
+  - Layout: links with a display:table-cell element inside stand next to each
+    other instead of one under another
+  - CSS: a style sheet with no rule used on the page is read from the disk
+    cache instead of being parsed on every visit
+  - JavaScript: adding rules to a style sheet one by one, as style
+    libraries do, no longer recalculates the whole page each time
+  - JavaScript: a style element moved within the page takes its new place in
+    the order of style sheets
+  - JavaScript: an element that a script hid or changed while it was off the
+    page no longer comes back with its old look when its new parent is
+    inserted; moving an element into a hidden block no longer reports its old
+    size
+  - JavaScript: the page height read right after adding an inline-block to a
+    page of blocks is no longer 0; moving an inline element into another block
+    no longer leaves an empty line behind
+  - JavaScript: offsetLeft and offsetTop of a link broken over two lines are
+    those of its first line
+  - JavaScript: offsetTop, offsetLeft and the offset size of a link with a
+    block inside are right
+  - JavaScript: removing a cell without a table around it no longer leaves an
+    empty space on the page
+  - JavaScript: faster classes that extend another class, functions with ?.,
+    reading the address of links, computed styles and SVG icons built by
+    scripts
+  - JavaScript: a function with a very long expression could end with
+    "arguments is not defined"
+  - JavaScript: scripts that add or remove many elements and read children,
+    childNodes or getElementsByTagName in a loop are many times faster
+  - JavaScript: setting title, tabIndex, lang, hidden and similar properties
+    no longer recalculates the page when nothing on it changes
+  - JavaScript: document.dir and document.bgColor change the page at once;
+    the length of a collection is read-only
+  - JavaScript: the select event of text fields
+  - JavaScript: new.target and arguments work in default values of arrow
+    function parameters and in nested arrow functions
+  - JavaScript: Object.assign to a property that has only a getter throws
+    TypeError
+  - Forms: a script that writes the value a field already has no longer makes
+    the page lay itself out again
+  - Forms: fields a script changes through the value or checked attribute
+    after the page was drawn (jQuery attr() and similar) now show and send
+    the new value
+  - Forms: long values of check boxes and radio buttons are sent complete
+  - Forms: only one radio button of a group can be selected when the page
+    marks two of them
+  - Forms: :invalid and :valid styles follow every change a script makes, and
+    the step of date and time fields is checked
+  - Forms: text sent together with a file uses the encoding of the page, and
+    accept-charset works (letters with accents on older forums)
+  - Forms: the button used to send a form keeps its place and its label;
+    files chosen in a form inside a frame are sent
+  - Forms: the formdata event and values of custom elements are used
+  - Forms: check boxes show the indeterminate state, and :indeterminate works
+    in style sheets
+  - Canvas: a canvas too large for the free memory no longer stops the page's
+    script; text and PNG export much faster
+  - Canvas: images and letters drawn repeatedly are kept in memory; reading
+    pixels no longer repaints the canvas
+  - Images: on a graphics card a page full of large photos no longer fills
+    the memory of the computer; pictures scrolled out of view are released
+    and read back from the disk cache when needed (report 261228-7)
+  - Images: a picture from a local file, a data: address or a script stays
+    visible when the image cache is off or the disk is full
+  - Video: when YouTube does not hand over a film, the film page says why
+    instead of only offering YouTube's own player
+  - Video: youtube.com/live/ addresses open in our own player too
+  - 68k: the 020 builds (68020 and 68030) use the ARM processor of a ZZ9000
+    card too: HTTPS, HTML, style sheets, styles and pictures
+  - 68k: a ZZ9000 card also computes the styles of pages with form controls
+    (Bootstrap) and knows the fonts declared by the page
+  - 68k: the 020 builds also play MP3 radio stations and files, only through
+    an MHI hardware decoder (a driver in LIBS:MHI/); Settings -> Use MHI
+    hardware for MP3
+
+  2.1.7
+  - Window: with ttf and aa on, the texts of the toolbar, tabs, address bar
+    and status bar are now as smooth as the text of pages, and switched-on
+    buttons use a real bold font (screens with more than 256 colors)
+  - Window: on other screens the bold letters of switched-on buttons no longer
+    run together
+  - Window: with "Respect position:fixed" on, scrolling pages with fixed or
+    sticky elements redraws only the parts that changed
+  - Window: the address bar suggestions appear faster with a long history
+  - Window: the right mouse button can no longer block the machine while a
+    question or a file requester of the browser is open
+  - Window: a report after a download that never finished says which step it
+    stopped at
+  - Window: "Use ZZ9000 (ARM)" in the Settings menu switches the right setting
+    on machines without VideoCore
+  - Pages: HTML is parsed faster, most of all long pages
+  - Pages: text in character sets other than UTF-8 is converted much faster
+  - Pages: a tag cut off at the end of the page no longer becomes an element
+  - Pages: opening the next page no longer crashes the browser on OS4
+  - HTML: tables in quirks mode pages start with plain text in the colour of
+    the page; in standards mode "white-space: nowrap" reaches nested tables
+  - HTML: blocks and tables inside a table caption are centred
+  - HTML: "align" on headings and other elements no longer moves blocks inside
+  - CSS: pages with many similar elements, for example long articles and
+    lists, get their styles faster also when the style sheet uses :nth-child,
+    ::before or attr()
+  - CSS: the size of a picture element is no longer taken from another picture
+    element on the page
+  - CSS: :nth-child(... of ...) is applied again when a script changes a class
+    of a neighbouring element
+  - CSS: the first visit to a page with large style sheets is much faster,
+    because only the rules the page can use are processed
+  - CSS: rules like li:last-child > a and tr:last-child > td work now
+  - CSS: rules for a class that a script adds later keep their order from the
+    style sheet
+  - CSS: some broken style sheets no longer crash the browser
+  - CSS: some rare selectors no longer match too many elements, for example
+    div.a > b, .a > .a > b and * > b
+  - CSS: cascade layers (@layer) also count for ::before and ::after
+  - CSS: the background shorthand resets repeat, position and size that came
+    from an earlier rule
+  - CSS: background-repeat accepts two words, and words in a picture address
+    are no longer taken for a repeat mode
+  - CSS: !important counts only for the properties that carry it, not for the
+    whole group (margins, borders, flex), and works on all parts of the
+    background shorthand
+  - CSS: a background, list or border picture set or removed with !important
+    in a style sheet wins over the style attribute
+  - CSS: the outline, animation, transition, font and grid shorthands reset
+    the parts that are left out
+  - CSS: text-wrap: balance keeps line breaks from white-space: pre-line
+  - CSS: aspect-ratio with a fraction, such as 1.667, gives the exact size
+  - CSS: menus in columns made with "flex-flow: column wrap" stay inside their
+    container
+  - CSS: growing flex items with "min-width" or "min-height" get the right
+    share of the free space
+  - CSS: "aspect-ratio" works with "min-height" and "max-height", in a flex
+    row of a given height, and keeps the bottom margin of an empty box
+  - CSS: images keep their proportions in a flex column with "max-width" and
+    in a flex row with "height: 100%"
+  - CSS: a block image next to a float no longer covers it
+  - CSS: "align-content" works on ordinary blocks
+  - CSS: "min-height" and "max-height" in percent work in grid items
+  - CSS: percent padding and margins count in boxes sized by their content
+  - CSS: button contents are centred together with their padding and margins
+  - CSS: the parts of a progress bar take the colours and rounded corners that
+    the page gives them
+  - Layout: a carriage return character inside a table cell, a float or a flex
+    item no longer locks up the browser
+  - Layout: text set by a script with line breaks and spaces mixed is measured
+    with one space, so boxes sized by their content are no longer too wide
+  - Layout: very tall floats no longer move the rest of the page above its top
+  - Layout: faster on pages with a lot of text, with long lists of hidden
+    items and with equal height columns
+  - Layout: percentage heights inside an element with height 0 and a
+    min-height are computed from the min-height (report 261228-3)
+  - Forms: clicking a text field no longer draws other fields of the page that
+    are covered, invisible or scrolled away
+  - Frames: elements are measured correctly after a frame has been removed
+  - Images: JPEG and GIF pictures are decoded faster
+  - Images: large pictures are scaled down faster
+  - Images: incomplete JPEG files show the part that arrived, without noise
+  - Images: GIF area outside the first frame is transparent, not coloured
+  - Images: some correct GIF files are no longer rejected as damaged
+  - Images: animated GIFs need less memory while loading
+  - Images: clearing one cached background no longer drops another one
+  - Images: pictures with a relative address are shown on pages that set
+    another base address, also in frames and after a script changed the
+    address of the page
+  - Fonts: letters are prepared faster on the first display
+  - SVG: icons and drawings are painted faster
+  - JavaScript: a function that gets its values from an array and changes that
+    array while it runs now reads the right values
+  - JavaScript: long numbers written in other bases, for example binary, are
+    read exactly as in other browsers
+  - JavaScript: forEach, map, filter, reduce, sort and replace with a function
+    of the page run much faster
+  - JavaScript: functions that use the spread syntax in calls and arrays run
+    faster, and spread arguments are read in the right order
+  - JavaScript: replacing, splitting, joining and padding of texts, rounding
+    numbers and coding addresses are faster
+  - JavaScript: a function that clears its own variable while forEach or map
+    calls it no longer stops working
+  - JavaScript: an error in the function given to replace stops the replacing
+    at once
+  - JavaScript: Greek letters with accents are sorted among the other Greek
+    letters
+  - JavaScript: creating, inserting, moving and removing elements is much
+    faster, and so are innerHTML, dataset, classList, element.style,
+    querySelectorAll, event listeners and event dispatch
+  - JavaScript: scripts are parsed faster; regular expressions, JSON, Map,
+    Set, typed arrays, promises and async functions are faster
+  - JavaScript: getElementById is faster on pages that keep changing
+  - JavaScript: animations that write element.style.transform cost less
+  - JavaScript: very small numbers written to element.style are kept (they
+    became 0.1), so a fade out ends invisible
+  - JavaScript: forms and images with a name are available as window.name
+  - JavaScript: a MutationObserver in a frame no longer silences the observers
+    of the page; nodes of another frame can be observed
+  - JavaScript: only real event names act as handlers (onfoo is a plain
+    property), missing on... properties of document and elements added
+  - JavaScript: currentTarget is null after dispatch on every event target
+  - JavaScript: scripts can change a <style> block in pages with CR LF line
+    ends
+  - JavaScript: JSON.parse rejects a broken second half of a surrogate pair,
+    its error texts match Chrome
+  - JavaScript: regular expressions with emoji and with \u{61} work as in
+    Chrome without the u flag; invalid classes with the v flag are errors
+  - JavaScript: a page that replaces built-in functions of the language
+    (Object.defineProperty and others) no longer breaks our own code; a login
+    button that did nothing works (report 261228-2)
+  - JavaScript: time zone names and abbreviations are the same as in current
+    browsers
+  - Video: the problem report now says where a video stopped, how much of it
+    had arrived and why the stream broke
+  - Video: YouTube videos no longer stop after a minute on systems without a
+    country and time zone set, for example AROS started from the CD (report
+    261228-1)
+  - Network: the next style sheet is requested while the current one is read
+  - Network: a server sending very long headers no longer stops a download
+  - Network: files sent in chunks with a wrong length are saved complete
+  - Network: two downloads started at the same time from a page with
+    JavaScript no longer damage each other
+  - Network: after a refused download the next one no longer asks twice where
+    to save
+  - 68k: AGA screens draw text, pictures and backgrounds much faster
+  - 68k: MP3 radio stations and files play through MHI hardware decoders
+    (drivers in LIBS:MHI/) in the 040, 060 and 080 builds, with almost no work
+    for the processor; Settings -> Use MHI hardware for MP3
+  - 68k: the images plugin shows WebP pictures in the right colours on a
+    PiStorm with an older Emu68
+  - WarpOS and PowerUP: on a PiStorm, video and large JPEG pictures can now be
+    decoded by the VideoCore of the Raspberry Pi, as in the 68k versions
+    (Settings -> Use VideoCore, shown only when videocodec.library is
+    installed and works)
+  - AROS: numbers in page scripts have exactly the same precision as in other
+    browsers (i386 and aarch64)
+  - MorphOS: the browser window has an iconify gadget on the Ambient screen
+  - Emalinium: long subjects and sender names with national letters are now
+    decoded completely in the message list
+  - Emalinium: each command to the mail server is sent in one packet, so
+    opening folders and messages waits less
+  - Emalinium: a message part without any content no longer shows its headers
+  - Emalinium: the name of a message that is a single attachment is kept
+  - Emalinium: pictures inside messages with encoded names are shown; pictures
+    are prepared faster on palette screens
+  - Emalinium: fixed a crash when typing with Shift+cursor after deleting text
+    in the message window
+  - Emalinium: scrolling a message no longer rebuilds it at every step
+  - Emalinium: opening a message that was already read waits less
+  - Emalinium: deleting many selected messages no longer waits for an answer
+    to each of them
+
+  2.1.6
+  - Images: when the network reported an error while several images were
+    loading, some of them stayed missing (seen on AmigaOS 4)
+  - 68k: with a ZZ9000 card, its ARM processor now also reads the HTML of
+    pages, parses style sheets, draws SVG pictures, decodes progressive JPEG
+    pictures and scales pictures to their size
+  - CSS: on 68k class names with letters outside English could be compared
+    wrongly, and style sheets take less memory
+  - AROS: new files for 64-bit AROS of the ABI v1 line (the nightly builds
+    and AROS.games): Amelinium_AROS_x86_64_v1 and Emalinium_AROS_x86_64_v1
+  - Pages: a page opened from disk that needs style sheets or scripts from
+    the network no longer freezes the Amiga when no TCP/IP stack is running
+  - CSS: a <style> tag with its attributes on a new line is no longer skipped
+  - 68k: long pages open faster, with and without a ZZ9000 card
+  - Layout: with JavaScript off, most pages are no longer laid out a second
+    time when their images arrive
+  - 68k: in a small window a long page is ready sooner, because its first
+    screen is no longer laid out several times
+  - Frames: animated GIF pictures now also move inside frames
+  - Forms: on pages with frames, form fields work in every frame, not only in
+    the last one
+  - Pages: when a page needs JavaScript and this version has none, the message
+    names the right file for your Amiga, and so does the problem report form
+    (report 261227-3)
+  - Pages: an empty answer from a server shows an empty page, not an error
+  - SVG: scripts and style sheets inside a drawing work like the ones of the
+    page
+  - JavaScript: href of SVG elements is an object, as in other browsers
+  - CSS: link colors and styles set for links inside a given element, for
+    example "p a:link", work
+  - CSS: a wrong value no longer cancels a correct one written before it
+  - CSS: colors mixed from the text color also work in shadows, gradients,
+    underlines, column lines and drawings
+  - CSS: an element can have several container names
+  - Forms: options of a disabled list and fields of a disabled group are
+    treated as disabled
+  - JavaScript: more selector forms are understood, and muted videos are
+    reported as muted
+  - Forms: names of option groups are shown again in lists in versions
+    without JavaScript
+  - Layout: a fieldset is never narrower than its content
+  - 68k: the 68040 and 68060 versions with JavaScript calculate correctly
+    under WinUAE with its default JIT settings; infinite values used to turn
+    into "not a number", which broke scripts on many pages
+  - 68k: rounding and remainders of zero are correct on the 68060
+  - JavaScript: styles set by scripts can be read back and removed as in
+    other browsers, also in parts of a shorthand such as border or font
+  - JavaScript: img.decode() waits until the picture is ready
+  - CSS: @import works only at the start of a style sheet, as in other
+    browsers
+
+  2.1.5
+  - Emalinium: when Outlook, Hotmail or Live refuses to sign in, the message
+    says why: Microsoft allows OAuth2 only for programs registered with a
+    credit card (report 261227-1).
+  - JavaScript: animations started with element.animate() report pending and
+    ready like other browsers, and one with zero duration ends at once.
+  - CSS: rules with :is(), :where() or :not() are no longer lost when a quoted
+    attribute value inside them contains a bracket.
+  - Layout: flex galleries with a fractional gap (gap: 7.5px) keep as many
+    items per row as other browsers.
+  - Canvas: createImageBitmap() and ImageBitmap are supported.
+  - Frames: <picture> and srcset inside a frame choose the image by the width
+    of the frame, not of the whole window.
+  - JavaScript: scripts can set scrollbar-color and color-scheme.
+  - JavaScript: a script element that gets its code after it was inserted
+    runs now, and one with an empty address no longer runs its own text.
+  - JavaScript: a syntax error names the exact place in the script.
+  - Frames: scripts inside a frame report when they are loaded or failed.
+  - CSS: styles added by a page in several pieces at once take effect, and
+    style elements report that they are ready.
+  - Images: an image with an empty address reports an error, so pages can
+    show their replacement picture.
+  - Network: scripts and style sheets of the wrong type are refused the same
+    way as in other browsers.
+  - Emalinium: a search with very many results shows the newest messages.
+  - Emalinium: invitations and other parts without a file name are listed as
+    attachments, and refusals show the reason given by the mail server.
+  - CSS: pages that offer scroll-driven effects no longer cover their
+    pictures with a dark box; they now get the version without the effect
+    (report 261227-2).
+  - AROS: the aarch64 and i386 versions also start on system builds made
+    after 23 November 2026; one program works on old and new systems.
+  - JavaScript: import maps work like in other browsers - addresses as keys,
+    scopes, several maps on a page and maps added by a script.
+  - Forms: an e-mail field for several addresses checks each of them.
+  - 68k: scripts run faster in WinUAE when its JIT is on; real processors
+    keep the faster compiled scripts as before.
+
+  2.1.4
+  - License: the archive now says clearly how you may use and share the
+    programs - see "License" above and LICENSE.txt.
+  - Fonts: new bitmap fonts AmelSans, AmelSerif and AmelMono come in the
+    archive, so the first start has far fewer files to download.
+  - Pages: when there is not enough free memory for the styles or scripts of
+    a page, a window says what is missing, how much memory was free and what
+    to do (report 261226-4).
+  - Pages: a problem report says why the connection of a picture failed
+    (report 261226-1).
+  - Video: our own sound decoder for films and AAC radio, much faster on
+    68k machines than the one used so far.
+  - Windows: the plugins are part of the program now - WebAssembly, IndexedDB,
+    web fonts, pictures, PDF and archives work at once, the others are
+    turned on in the Plugins page.
+  - WarpOS: a film opened from a link on another page could end with a
+    PowerPC exception (report 261226-3).
+  - JavaScript: scripts, modules and requests with very long addresses are no
+    longer cut off, so pages that load many modules in one file work.
+  - JavaScript: markers left by template libraries in HTML and SVG are kept,
+    so buttons, icons and menus built by scripts appear.
+  - CSS: a style sheet shared by many web components applies to all of them.
+  - CSS: adoptedStyleSheets works like in other browsers, and its styles stay
+    when the content of a shadow root is replaced.
+  - CSS: a web component built before it is inserted into the page, or removed
+    and inserted again, keeps its styles.
+  - JavaScript: bitwise arithmetic and strict comparisons run faster.
+  - JavaScript: fixed a crash that could follow when a script had stored the
+    same object in a very large array.
+  - Window: the status bar of an inactive window no longer keeps an old
+    message after the page is ready.
+  - JavaScript: a page is told when an animation started by a script ends, so
+    dialogs that wait for it can be closed.
+  - JavaScript: event handlers made with bind(), and promises that wait for an
+    event, work also on pages that wrap every event handler.
+  - JavaScript: a module that waits (top level await) no longer holds back the
+    scripts, modules and page events that follow it, also when it waits for a
+    script it has just inserted.
+  - JavaScript: every module now has its own names; modules written directly
+    in the page used to share them and overwrite each other's constants.
+  - JavaScript: export of names taken from an object or an array (export const
+    {a, b} = ...) works, and exported var variables follow later changes.
+  - JavaScript: import() runs the module after the script that asked for it,
+    so the module sees everything that script sets up.
+  - JavaScript: modules are strict code, document.currentScript is null inside
+    them, and import.meta.resolve() is available.
+  - JavaScript: a frame gets its own copy of a module instead of the one
+    loaded by the page.
+  - CSS: pages that keep changing the text of a style element are restyled
+    much faster, only the elements the changed rules can match are
+    recalculated.
+  - Windows: films play with sound (MP4 files and video pages), and so do AAC
+    and MP3 files.
+  - Video: the picture no longer jumps back and repeats a part of the film, or
+    stands still, while the sound plays on.
+  - Video: a click on a film while the page is still loading no longer freezes
+    the browser.
+  - Video: "Every frame" shows every frame of a film, not every second one.
+  - JavaScript: the functions of the WebAssembly and IndexedDB plugins behave
+    like built-in ones (toString, prototype, new).
+  - 68k: JavaScript multiplies large and negative numbers much faster.
+  - Windows: Opus, Vorbis and FLAC sound and internet radio.
+  - Windows: a film in full screen fills the monitor at once, without a screen
+    mode question; web pages can ask for it too.
+  - Canvas: shadows of shapes and text are drawn many times faster.
+  - Window: while a page script works, the status bar redraws only the changed
+    letters.
+  - Pages: a page with a missing style sheet no longer damages memory, which
+    could freeze or restart the Amiga.
+  - JavaScript: charCodeAt, push and indexOf are faster in compiled code.
+  - Network: AROS, MorphOS, PowerUP, WarpOS and Windows resume TLS sessions,
+    so further connections to the same server start faster.
+  - CSS: ::placeholder sets the colour and opacity of hints in empty fields.
+  - JavaScript: scripts written with document.write run in the right order,
+    before the next script of the page.
+  - JavaScript: scripts inserted with innerHTML never run, as in other
+    browsers.
+  - CSS: the scale property also scales the offset set by transform, so
+    windows centred that way stay on the screen.
+  - CSS: lengths in em work in 3D and rotated transforms.
+  - Pages: clicks hit scaled elements exactly where they are drawn.
+  - CSS: elements moved by transform outside their container stay visible
+    when the container scrolls out of the window.
+  - CSS: scaled boxes no longer show needless scrollbars, and words in
+    scaled text keep their spaces.
+  - CSS: elements with transform, opacity or filter are drawn above the
+    blocks that follow them, and take their clicks, as in other browsers.
+  - Images: pictures built by scripts choose the right image file; before,
+    many of them stayed empty.
+  - JavaScript: functions using let and const together with inner functions,
+    and objects with computed keys, run faster.
+  - JavaScript: scripts that compute a lot, such as checks that you are not
+    a robot, run faster.
+  - JavaScript: hashing and encryption written in JavaScript is much faster.
+  - JavaScript: strict functions that write to arguments[] read the new value
+    back.
+  - CSS: vertical-align, baselines and line heights follow the standard, also
+    in nested inline elements and ::before/::after.
+  - CSS: flex items grow and shrink correctly when minimum or maximum sizes
+    apply.
+  - CSS: grids with many columns, named areas and lines, auto-fit and
+    auto-fill in both directions.
+  - CSS: tables: row heights, percentage heights, captions, cells spanning
+    several columns or rows.
+  - CSS: multi-column text is balanced and split between lines.
+  - CSS: floats inside links stay on their own line.
+  - CSS: mask: none, none is no longer treated as a mask.
+  - CSS: deeply nested pages need much less stack.
+  - JavaScript: built-in functions called straight from a page script are
+    faster
+  - JavaScript: pages that replace DOM methods no longer slow down our own
+    code
+  - JavaScript: variables are read faster, also between a page and its frames,
+    and small arrays are created faster
+  - JavaScript: listing the properties of a style is faster and more complete
+  - CSS: scripts can read properties that follow a comment in a style
+    attribute
+  - CSS: elements that are moved and rotated together stand in the right place
+  - CSS: skew(), matrix() and mirroring (scaleX(-1)) are drawn; clicks follow
+  - CSS: arrows made from two borders of a rotated square are drawn correctly
+  - CSS: text sticking out of a block is not covered by the next background
+  - CSS: will-change makes a stacking context for all properties that need it
+  - CSS: a declaration with an invalid color-mix() is ignored as a whole
+  - CSS: outline is drawn also on elements with overflow hidden or auto
+  - Images: <picture> chooses its image again when the window width changes
+
+  2.1.3
+  - JavaScript: a script, a style sheet or an image from a server that does
+    not answer no longer stops the other scripts of a page.
+  - JavaScript: scripts added by a page run as soon as they arrive, or in
+    the order they were added when the page asks for that.
+  - JavaScript: the load event of a page and of a frame waits for scripts,
+    images, style sheets and frames added by a script.
+  - JavaScript: timers, messages and the load event run in the order they
+    were requested.
+  - JavaScript: document.timeline.
+  - JavaScript: network answers are received while a long script is running.
+  - JavaScript: Selection.modify moves by sentence, line and paragraph too.
+  - JavaScript: the text of a selection keeps the line break at the edge of
+    a block.
+  - JavaScript: interface objects without a constructor, called without new
+    or with too few arguments throw as in other browsers.
+  - JavaScript: writing to a read-only property of the page objects is
+    ignored, and throws in strict mode.
+  - JavaScript: error messages name the value and the property that caused
+    them.
+  - JavaScript: documents made by createHTMLDocument and DOMParser have
+    their own title and body.
+  - CSS: an animation in a frame no longer stops when a script adds a style
+    sheet, and frames get the animation and transition events.
+  - SVG: the mouse hits the shape inside a drawing, so clicks, links and
+    :hover work on it.
+  - SVG: style sheet rules with a link inside the drawing as the ancestor
+    work.
+  - SVG: colours set through CSS variables also work when JavaScript is off.
+  - Frames: a removed frame gives its memory back.
+  - Frames: a hidden frame reports its sizes to scripts as in other
+    browsers.
+  - WarpOS: some links on the downloads and plugins pages were wrong.
+  - JavaScript: a change made right before click(), focus() or
+    checkValidity() shows on the screen at once.
+  - Frames: a check box in a frame shows its mark right after a click.
+  - JavaScript: calls of small functions, new objects, large switch
+    statements, method calls on strings and arrays, typeof and instanceof
+    are much faster, above all on 68k machines.
+  - JavaScript: a page can replace properties of built-in objects such as
+    XMLHttpRequest or Event and sees its own version everywhere.
+  - JavaScript: assigning an option directly to a select element works.
+  - JavaScript: lists of page elements are read-only for scripts, as in
+    other browsers.
+  - JavaScript: minus and bitwise NOT work on objects that convert to a
+    number.
+  - JavaScript: transitionend arrives for every element changed at once.
+  - JavaScript: scrollWidth and scrollHeight skip content hidden in
+    children.
+  - CSS: pages with many animations no longer stay blank (report 261225-3).
+  - CSS: overflow-x: clip cuts only the sides, the page scrolls down again.
+  - CSS: very long articles no longer get the page footer drawn over the
+    text.
+  - CSS: words no longer run together at half-pixel font sizes.
+  - CSS: percentage min-height works on frames, images, canvas and form
+    fields.
+  - CSS: full-window overlays opened on a scrolled page appear in view.
+  - 68k: when Amelinium crashes, it says what happened and saves the details
+    in Amelinium_crash.txt next to the program. The report button adds them
+    to your next report, also from another version in the same drawer. A
+    start that never finished is noted the same way.
+  - Emalinium: messages are written with the font chosen in the settings, so
+    national letters look right.
+  - SVG: dotted lines that are turned keep all their dots, for example in
+    loading circles.
+  - Tabs: going back to a page without scripts, or switching to its tab, no
+    longer ends the program or loses rounded corners, shadows and
+    backgrounds.
+  - CSS: vertical text (writing-mode, text-orientation) - book spines, side
+    labels, table headings and whole vertical pages; logical properties like
+    margin-inline follow the direction of the text.
+  - JavaScript: element.style.writingMode can be set.
+  - JavaScript: functions with let and const loops, and very large
+    functions, are much faster, above all on 68k machines.
+  - JavaScript: getters and properties of page elements are read many times
+    faster.
+  - JavaScript: calling a class without new is refused every time.
+  - JavaScript: line numbers in error stacks are right for getters.
+  - JavaScript: functions that a page creates and drops free their memory at
+    once, and functions called right where they are written run much faster.
+  - JavaScript: calling a function by name inside a with block keeps the
+    right this every time, not only the first time.
+  - 68k: page scripts keep full number precision after a color emoji is
+    drawn on a canvas (680x0 with an FPU).
+  - AROS: page scripts run much faster (report 261225-6).
+  - SVG: attributes such as fill and stroke take part in the cascade, so
+    scripts can read them and rules override them correctly.
+  - SVG: currentColor uses the colour of its own element, and rules for
+    shapes work in drawings with use.
+  - CSS: words broken by break-all and overflow-wrap break where they do in
+    other browsers.
+  - CSS: margins on table cells and rows are ignored.
+  - JavaScript: innerText and the text of a selection treat images, form
+    fields and hidden parts as other browsers do.
+  - JavaScript: getSelection returns the text selected in a form field, and
+    the select event.
+  - JavaScript: a change made when an image or a style sheet loads or fails
+    shows on the screen at once.
+  - JavaScript: Reflect.construct works with page interfaces and classes
+    made for older browsers.
+  - JavaScript: new CustomElementRegistry.
+  - JavaScript: matches(':hover') also works on pages without :hover rules.
+  - Forms: a form with an empty required field or a wrong value is not sent,
+    the field gets the focus and the reason is shown.
+  - Forms: check boxes, radio buttons, popovers and dialogs react to the
+    mouse on pages without scripts when JavaScript is on.
+  - JavaScript: links with javascript: work on pages that have no scripts.
+  - Images: SVG backgrounds are not downloaded again on every visit.
+  - JavaScript: faster calls through bind() and call(), faster Map, Set,
+    WeakMap and WeakSet, faster property access with a computed name.
+  - JavaScript: shadow DOM works on custom elements with long names.
+  - JavaScript: fixed a crash in Reflect methods called from very deep code.
+  - JavaScript: added the MediaError interface.
+  - CSS: padding, border and margin of an inline element move to the next
+    line together with its first word.
+  - CSS: <wbr> and zero-width spaces allow a line break.
+  - CSS: text that does not fit beside a float starts right below it.
+  - CSS: break-all and overflow-wrap also break words in padded elements.
+  - CSS: justified text no longer moves away from the padding of its
+    element.
+  - CSS: columns and flex items are no longer too narrow for padded icons.
+  - JavaScript: the wasm and indexeddb plugins work on pages that forbid
+    eval; with them installed browser checks failed right at the start
+    (report 261225-6).
+  - JavaScript: Content-Security-Policy decides whether a page may compile
+    WebAssembly.
+  - JavaScript: Map and Set methods work on collections with a changed
+    prototype.
+  - JavaScript: crossOriginIsolated is correct on pages that also send a
+    script policy.
+  - CSS: :focus, :focus-visible, :focus-within and :active rules work, also
+    on pages without JavaScript: menus and hints that open on focus,
+    highlighted fields, pressed buttons.
+  - JavaScript: matches(), closest() and querySelector() know :active and
+    tell :focus-visible from :focus.
+  - JavaScript: focus({focusVisible: ...}) is supported.
+  - JavaScript: pressing a disabled button takes the focus away from the
+    previous element.
+
+  2.1.2
+  - New: Amelinium_Win.exe - the browser as a Windows program. It is a purely
+    experimental version that helps with testing
+  - JavaScript: code in a "finally" block always runs (it was skipped when the
+    function had more than one return)
+  - JavaScript: pages that build very long linked lists no longer crash the
+    browser
+  - JavaScript: sorting lists of numbers is much faster
+  - Emalinium: folders with long national names open, and more than 64 folders
+    are listed
+  - CSS: rules for elements added by scripts keep their place among the other
+    rules of the page
+  - Pages fit the window again after its height, JavaScript or the screen
+    changed (they kept the old sizes from the cache)
+  - Apollo 68080 (Vampire): Amelinium_080_JS no longer crashes right after
+    start, and the 68080 plugins work
+  - 68020 and 68040 versions: scripts marked as less urgent run in the
+    right order
+  - Emalinium: Get Mail opens INBOX also when the server lists it last
+  - Emalinium: new mail is announced also while you read other messages
+  - Emalinium: new mail is announced also in very large folders
+  - Emalinium: Mail/Delete and Move act on all selected messages
+  - Emalinium: messages can be deleted and marked unread with POP3 too
+  - Emalinium: POP3 mail already on disk can be read without a connection
+  - Emalinium: large POP3 mailboxes now bring the newest messages first
+  - Emalinium: a POP3 account made in the window leaves mail on the server
+  - Emalinium: Cancel in the accounts window undoes all changes
+  - Emalinium: replies and forwards quote messages that have only HTML
+  - Emalinium: Forward keeps the attachments
+  - Emalinium: long texts can be pasted into a message
+  - Emalinium: all national letters can be typed into a message
+  - Emalinium: asks before closing with an unsent message
+  - Emalinium: asks before an attachment replaces an existing file
+  - Emalinium: more pictures are shown, also in message windows
+  - Emalinium: Copy Sender Address copies the address, not the name
+  - Emalinium: the reason is shown when a folder cannot be opened or changed
+  - Emalinium: the text of some multipart messages was cut at the start
+  - CSS: sizes calculated with min, max, clamp, round, abs and similar
+    functions work everywhere
+  - CSS: calculated sizes follow the real text size of the element
+  - CSS: calculated sizes with percent work in margins, heights, gaps and
+    corners
+  - CSS: a rule with a mistake in its selector is ignored, as in other
+    browsers
+  - CSS: class names with special characters work everywhere
+  - CSS: :dir() and :lang() follow the text direction and language of the page
+  - CSS: rules for ::before and ::after no longer change the element itself
+  - CSS: numbers and quotes added by a style sheet are written as in other
+    browsers, also in Greek, Hebrew, Arabic and other scripts
+  - CSS: long values and long names of variables are no longer cut
+  - CSS: moving, turning and scaling an element can be set one by one, also in
+    animations
+  - CSS: the first and last element of its type are found among custom
+    elements and drawings too
+  - CSS: many small values are read as in other browsers (outline, borders,
+    columns, lists, fonts, grids)
+  - CSS: rules inside @supports blocks may contain layers and other conditions
+  - CSS: every element reacts to the mouse pointer on pages with very many
+    such rules
+  - Layout: pages with long grid area names no longer fall apart
+  - Layout: percent top margin works for absolutely placed elements
+  - Layout: the heading of a <details> box no longer wraps in narrow boxes
+  - Pages: a stray slash inside a tag no longer hides the attributes after it
+  - Pages: old document types choose the same page mode as other browsers
+  - Pages: only the first base address of a page counts
+  - Pages: text in more Chinese, Japanese, Korean and other encodings is
+    readable
+  - Pages: frames follow redirects also when JavaScript is off, up to 64
+    frames on a page
+  - Pages: pictures with long addresses, deep in the page and in SVG
+    backgrounds are loaded
+  - Pages: links work after going back from a page with its own base address
+  - Pages: a page that answers with a file to download or with nothing stays
+    open with the text you typed
+  - Images: pages with more than 1000 pictures keep the newest ones in the
+    cache
+  - Forms: a click on a picture button sends the place of the click
+  - Forms: the address and data of a form are read after the page changed them
+  - Forms: only one button of a radio group stays selected, also when the
+    buttons are hidden
+  - Forms: a reset button outside a form no longer clears the whole page
+  - Find in page works with national letters
+  - Saving a file to a full disk reports an error instead of "Saved"
+  - Translate: long paragraphs are translated whole
+  - JavaScript: console, proxies and event targets behave as in other browsers
+  - Style sheets and scripts changed by a site under the same address are
+    picked up when their time in the cache is over, and always by Reload
+  - Redirected style sheets, scripts, pictures and backgrounds are asked for
+    once, not twice
+  - JavaScript: requests can use every method (PUT, DELETE, PATCH, HEAD), be
+    cancelled and time out
+  - JavaScript: requests send and read forms, blobs and raw bytes the way the
+    standard describes
+  - JavaScript: pages can read data from other servers when those servers
+    allow it, like in other browsers
+  - JavaScript: the document sees the load events of pictures, scripts, style
+    sheets and frames
+  - JavaScript: listeners meant to run once run once, and pageshow is sent
+  - Canvas: scripts read a picture from another server when that server allows
+    it
+  - Frames: timers and scripts of a frame belong to that frame
+  - Web workers run in a scope of their own: errors, messages and missing
+    worker scripts behave as in other browsers
+  - JavaScript: many callbacks on one promise no longer slow a page down
+  - JavaScript: every rejected promise without a handler is reported to the
+    page
+  - JavaScript: BigInt numbers of any size
+  - JavaScript: very long variable names, very large functions and very deep
+    expressions work
+  - JavaScript: regular expressions with long word lists work
+  - JavaScript: code without semicolons runs also after x++ at the end of a
+    line
+  - JavaScript: more memory comes back after leaving a page
+  - JavaScript: a style property read or written under its -webkit- name is
+    the same property
+  - SVG: a style value that is not valid for its property is skipped
+  - Text filled with a gradient or a picture is drawn (background-clip: text)
+  - Outlined text (-webkit-text-stroke) is drawn, and fields that hide their
+    text show dots
+  - SVG: colours of gradients, text alignment, transforms, sizes and clipping
+    set in the page style sheet are applied
+  - JavaScript: documents and attributes answer all node questions as in other
+    browsers
+  - JavaScript: the lists of time zones, currencies and units offered by Intl
+    are complete
+  - JavaScript: wrong calls of page functions report the same errors as in
+    other browsers
+  - JavaScript: text ranges, selections and walking through the page follow
+    the standard
+  - JavaScript: files, blobs, form data and address parameters are read and
+    written like in other browsers
+  - JavaScript: watching for changes, sizes and visibility reports events in
+    the right order
+  - Forms: dates, times, numbers and colours set by scripts are checked the
+    way the field type asks for
+  - JavaScript: regular expressions with their own source or flags are shown
+    as the page defines them
+  - 68040 and 68060 versions: a video can be given a stream made from a canvas
+  - Lists: numbers made by styles follow when a script changes one of them
+  - JavaScript: frames learn about their changed size, so content in them
+    rearranges itself
+  - JavaScript: click handlers written in the page text get the full event,
+    like handlers added by scripts
+  - JavaScript: maps and carousels that use the mouse wheel themselves no
+    longer scroll the whole page
+  - JavaScript: opening and closing menus, details and dialogs, and resetting
+    a form send their events
+  - Forms: fields marked by the page as valid or invalid follow what is typed,
+    including patterns, steps and dates
+  - JavaScript: uploads of files and long request headers are sent complete
+  - CSS: a text size of the page given with clamp, min or max sets all sizes
+    that depend on it
+  - Frames: sizes given as a part of the window follow the size of the frame
+  - CSS: text sizes given as a part of the window keep their fractions
+  - JavaScript: lists of elements inside frames now follow the page (children,
+    childNodes, getElementsBy...)
+  - JavaScript: pages can define their own length on element lists, as in
+    other browsers
+  - JavaScript: elements of a removed frame no longer report their old size
+  - JavaScript: a script that is already loaded runs before a later server
+    answer
+  - JavaScript: powers with a whole number exponent are rounded correctly (10
+    ** -5)
+  - JavaScript: error traces name functions kept in large arrays
+  - Images: a picture that a site changed under the same address is shown in
+    its new version, also after pressing F5
+  - Network: the first style sheet or picture of a page uses the connection of
+    the page itself, so https pages start faster
+  - Images: redirected pictures work on servers with their own port number
+  - Resizing the window keeps the page as it is: typed text, opened menus,
+    loaded content and the scroll position stay, and the page rearranges
+    itself
+  - JavaScript: switching a style sheet on and off, replacing or removing it
+    works, so theme and dark mode switches change the page
+  - JavaScript: style sheets added by a script take their place in the page,
+    and no longer win over the sheets that follow them
+  - JavaScript: adding a rule to a linked style sheet works; before, it
+    stopped the script
+  - JavaScript: form fields and list options can be read by their number
+  - CSS: a declaration written after one that uses var() now wins, as it
+    should (font, margin, border, background and other shorthands)
+  - CSS: var() works in caret-color, accent-color, image-rendering and
+    color-scheme, in transform with rotate(), and in the display or size of
+    ::before and ::after
+  - CSS: margin-block, margin-inline, padding-block and padding-inline take
+    two values in a style attribute too
+  - Images: pictures with very long addresses (signed links of cloud storage)
+    are shown; before, they were loaded but never drawn
+  - Images: the right size is chosen when a page offers several in a <picture>
+    element, so smaller files are loaded
+  - Images: pictures in local pages are found also with %20 or a query in
+    their name
+  - CSS: list bullets and border images named in a style sheet are looked for
+    next to that style sheet, not next to the page; the same for pictures
+    given by a CSS variable
+  - CSS: capital letters, small capitals and hidden characters work in long
+    unbroken lines too
+  - CSS: tables with border-spacing in one direction only no longer get a gap
+    in the other one
+  - JavaScript: timers of a web worker no longer wait until the page stops
+    computing
+  - Text sizes given in rem are exact: many modern pages drew their text
+    slightly too small and wrapped it differently
+  - Buttons and form fields inside bold or italic text use normal letters
+  - Pictures, drawings and fields in a row shrink to fit instead of sticking
+    out of the page
+  - Thumbnails in page grids keep their proportions
+  - Line breaks and spaces in table-like boxes and in preformatted tables;
+    buttons beside small tables stand on the same line
+  - Empty list items keep their own line instead of drawing their marks on
+    top of each other
+  - CSS: selectors with spaces inside brackets work, as many forums write
+    them
+  - Short texts in centred boxes no longer wrap by a hair
+  - CSS: media queries, @supports, @container and @layer are now read by the
+    full grammar, also inside each other
+  - CSS: a missing or extra bracket in a style sheet no longer drops the
+    rules after it
+  - CSS: nested rules work without limits on length and depth
+  - CSS: very long class names, ids and selectors work, and so do long
+    values in custom properties (icons stored in var())
+  - CSS: inherit, initial, unset and !important work with more properties,
+    and large border-spacing works
+  - CSS: style sheets are read faster
+  - CSS: background images follow the same rules as other properties
+    (@layer, !important, var() and selector priority)
+  - CSS: revert-layer works
+  - JavaScript: long running scripts no longer lose answers or stop the
+    browser
+  - JavaScript: dragging sliders, maps and windows keeps working when the
+    pointer leaves them
+  - JavaScript: keyboard events carry everything pages look at (which key,
+    repeat, Shift, Ctrl and Alt, national letters), arrive when a key is
+    released, and a page can take a key over
+  - JavaScript: double click, right and middle button are reported, so pages
+    with their own menu can show it
+  - JavaScript: the position of selected text is reported line by line, also
+    in preformatted text, so comments and highlights land in the right place
+  - JavaScript: the size of long links and texts, of pictures with a border
+    and of picture buttons is reported correctly
+  - JavaScript: scrolling to a place given as a fraction or past the end of
+    the page goes where it should
+  - Pictures and files embedded in a page address work when the address ends
+    with a # part
+  - JavaScript: programs that load themselves as modules start, or say why
+    they cannot, instead of leaving an empty window (report 261224-1)
+  - Lists of links lined up to the right, common at the bottom of pages, no
+    longer break into several lines
+  - Texts set in columns get the right width inside boxes that fit their
+    content
+  - CSS: rules with :not() after a child selector work for plain elements
+    too
+  - JavaScript: table columns report their position and size
+  - Dialog windows and pop-up panels open above the whole page, in the
+    middle of the window, and the page behind them waits until they are
+    closed; Esc or a click outside closes them
+  - Buttons that open, close or toggle a dialog or panel work also without
+    scripts
+  - JavaScript: a click on a fold-out heading or a pop-up button is reported
+    to the page first, and the page can cancel it
+  - JavaScript: a field that is removed, hidden or disabled loses the cursor
+    properly, and the page is told about it
+  - Forms: a check written in the onsubmit attribute no longer runs twice
+  - JavaScript: "Copy" buttons work on more pages
+  - JavaScript: upload progress is reported, and the data sent is what the
+    page had at that moment
+  - JavaScript: a form field that was renamed is still found under its old
+    name, as in other browsers
+  - JavaScript: the date a page was last changed comes from the server
+  - Fixed boxes with a maximum height given in percent, such as cookie
+    windows, no longer grow past the window
+  - JavaScript: export ... from works in modules (export *, export { a },
+    export * as name), scripts from module CDNs start (report 261225-1)
+  - JavaScript: import() of blob addresses works and no longer asks for a
+    volume called blob (report 261225-1)
+  - JavaScript: dates use the real history of the time zone (summer time in
+    past years, local time before standard time was introduced)
+  - JavaScript: dates follow the summer time rules of the country set in
+    Locale preferences when they agree with the system clock
+  - JavaScript: Intl objects report the same language everywhere,
+    Intl.DisplayNames returns English names of languages, regions and
+    currencies
+  - JavaScript: preloaded images are fetched once and send their load events
+    in the right order, documents created by scripts no longer report the
+    style sheets and focus of the page
+  - JavaScript: requests use the current page address as the referrer after
+    history.replaceState and pushState
+  - CSS: calculated sizes with percent work in translate, transform and in
+    the position of backgrounds and pictures
+  - CSS: scripts read the real sizes of grid rows and columns and the real
+    place of moved elements
+  - JavaScript: replace, search, split and sort give the same results as in
+    other browsers in more cases
+  - CSS: elements with z-index inside scrolled boxes are drawn above the
+    layers next to them, cookie consent windows are no longer dark
+  - Pages: while a page loads or its scripts run, the system no longer asks
+    to insert a volume
+  - Network: pages, scripts, frames and images share the connections that
+    are already open, so pages that keep talking to their server respond
+    sooner
+  - Network: requests carry the same details as in other browsers, including
+    the language with its fallback
+  - Network: reloading a page or sending a form asks the server for a fresh
+    copy
+  - Tabs: on pages with JavaScript the site icon is fetched after the page
+    has loaded
+  - Forms: a form whose target is a frame loads the answer into that frame
+    instead of replacing the page; forms inside a frame are sent with POST
+    too
+  - Frames: links and window.open aimed at a frame load into it
+  - JavaScript: dataset works with Object.defineProperty and with names such
+    as constructor
+  - JavaScript: the Cloudflare security check passes (checked in the Windows
+    version; a slower Amiga may not finish it in time)
+  - JavaScript: Trusted Types work where a page asks for them
+  - JavaScript: caretRangeFromPoint, caretPositionFromPoint, window.find,
+    setHTMLUnsafe and parseHTMLUnsafe
+  - Frames: a frame that is not shown answers scripts like in other browsers
+    (styles, focus, selection)
+  - Frames: elementFromPoint, scrollIntoView and IntersectionObserver work
+    inside frames
+  - Forms: text editors inside a page work - typing, formatting, links,
+    lists, undo and the clipboard (report 261225-2)
+  - Forms: a button disabled during submit is no longer sent
+  - JavaScript: documents made by scripts have a working implementation object
+  - JavaScript: selected text keeps the space at its start and end
+  - JavaScript: the source text of a nested function is no longer cut short
+  - CSS: min-height in percent works on the page body
+
+  2.1.1
+  - Scripts: a function made inside a loop or block at the top level of a
+    script sees its own let and const variables (it stopped with "i is not
+    defined")
+  - Scripts: setTimeout and setInterval run code given as text (older sites
+    write it that way; nothing happened before)
+  - Scripts: an error thrown after await names the function it came from
+  - Video: "Open stream with..." starts your player on YouTube films and gives
+    it a film with sound; very long addresses reach the program
+    (report 261223-2)
+  - "Move tab to a new window" and links opened from Emalinium work with very
+    long addresses
+  - New: "Open link in new window" in the menu of links, and Page -> New
+    window
+  - Two browser windows open at once keep each other's bookmarks, history,
+    settings and logins, and each window plays its own film
+  - Pages built of script modules give their memory back when you leave them;
+    lists that load into an open section (files of a release) appear also when
+    the scripts of the page could not be loaded; with little memory the next
+    page keeps its style sheets (report 261223-4)
+  - Mouse: a page learns about the button when you press it, not when you
+    release it - menus and handles that work on press react at once
+  - Scripts: frames get keyboard focus and focus events, messages between
+    windows and frames copy data the way other browsers do
+  - Video and sound: seeking and the clock stay right in recordings longer
+    than half a day, a radio station that switches to mono keeps its speed,
+    a damaged or cut MP4 file no longer stops the browser
+  - TrueType: web fonts are spaced the way other browsers space them (many had
+    part of their kerning missing or counted twice), long dashes and inverted
+    exclamation and question marks are drawn in all fonts, large icons from
+    icon fonts are complete
+  - TrueType: a download of the fonts that was interrupted starts again next
+    time, all weights of variable fonts are recognised
+  - Video: YouTube films no longer stop after about a minute at page quality 3
+    and lower (report 261223-8)
+  - CSS: :has() after a space or >, and rules like :last-child > .name, match
+    the right elements
+  - JavaScript: scripts can read and change single rules of style sheets
+    (cssRules[0].style), and style values are reported like in other browsers
+  - JavaScript: passive listeners, nested events and window.event behave like
+    in other browsers
+  - Frames: scripts in a frame see its real size and scroll position, and
+    scroll the frame, not the whole page; hidden frames report no size
+  - Components (shadow DOM): style rules of the page no longer change their
+    inside, components in frames have their styles, and pages with many of
+    them are styled completely
+  - A script can no longer scroll a page sideways when nothing is hidden there
+  - JavaScript: built-in functions report the same names and errors as in
+    other browsers, so more scripts accept the browser
+  - CSS: !important works in variables (--name)
+  - Links, frames, scripts and pictures tell the server the address they come
+    from as the referrer policy of the page says
+  - Scripts: positions and sizes of turned and scaled elements, and lengths
+    and points of SVG shapes, are exact
+  - Canvas: curves are drawn more exactly
+  - Scroll bar: a click in it while the page is being laid out again no longer
+    jumps to the top of the page (report 261223-5)
+  - HTML: broken pages are repaired like in other browsers: unclosed tags,
+    text and tags misplaced in tables, nested links and forms, tags in lists
+    of choices
+  - JavaScript: innerHTML of tables, lists and SVG drawings gives the same
+    elements as in other browsers
+  - 68060 and 68080 versions: scripts write numbers with the right digits, and
+    some texts made by scripts are no longer empty
+  - 68000 and 68020 without FPU: numbers too large for a Float32Array no longer
+    stop the browser
+  - Tables: widths of columns with percentages, fixed widths and joined cells,
+    heights of rows under tall cells, and captions are the same as in other
+    browsers
+  - Text no longer runs over floating pictures that stand in a centered block
+    or next to one
+  - CSS grid: sizes of columns and rows follow the standard, also in grids as
+    wide as their content; items that are centered or moved to the end keep
+    their own width
+  - Flexbox: size limits, baselines and lines that wrap in columns
+  - Pictures and buttons in a line of text: margins and vertical alignment
+  - Empty blocks and percentage margins no longer move the page by some pixels
+  - Scripts can set the old flexbox properties
+  - Canvas: circles drawn counter-clockwise are visible
+  - Canvas: changing the size clears it and resets the drawing state
+  - Links: addresses are read as the URL Standard says (national letters, dots,
+    a <base> changed by a script, unusual spellings)
+  - JavaScript: a page can change location.search, pathname, host... (filters
+    and sorting on some pages did nothing) and the same parts of a link
+  - Amelinium_low: relative links work on pages with a slash in the query
+  - SVG: outlines, dashes and corners are drawn the way other browsers do
+    it, also under scaling and slanting; sizes in percent and other units,
+    drawings inside drawings, icons from symbol sheets cut to their box,
+    clip paths and masks sized by the shape, see-through groups
+  - SVG: grain, colour curves, thickening and other filter effects that were
+    missing (such a shape was drawn plain, often as a black box), and blur
+    that reaches past the edge of the drawing
+  - SVG: masks, clip paths and patterns that use a shape from another place
+    are drawn (many exported icons were empty), pictures inside drawings can
+    be turned and clipped
+  - SVG: texts take their size, weight and spacing from the page and from
+    units like 50% and .35em (labels were off centre); an outlined text no
+    longer stops the browser
+  - SVG: icons are drawn faster on slow machines
+  - Cookies: paths, domains, dates, order and long names as in other browsers
+    (staying logged in on more pages); saved cookies are kept
+  - JSON, JavaScript and CSS files open as text, not as a download
+  - Pages from servers that write headers without a space or send an interim
+    answer first
+  - Amelinium_low: needs less memory
+  - Canvas: drawings made while a page loads are shown (on slower machines the
+    canvas stayed empty)
+  - Canvas: dashed lines, sharp corners, Path2D, filters and all blend modes
+  - Canvas: images can be rotated, clipped and are smoothed when scaled
+  - Canvas: rounded rectangles with different corners
+  - JavaScript: a page whose data server does not answer is shown at once
+    instead of staying blank (report 261223-6)
+  - Fonts added by page scripts are used for text and canvas
+  - Canvas: wrong font, alignment and line style values are ignored, and
+    relative font sizes work
+  - Dates: full names of time zones
+  - HTML: all named characters of the standard are known, also without the
+    semicolon, and the page title keeps its dashes, quotation marks and euro
+  - HTML: colours of bgcolor, text and <font color> are read like in other
+    browsers: all colour names and values without #
+  - Old pages without a doctype: sizes without a unit (width: 200) and colours
+    without # work, also when a script sets them; elsewhere a wrong value does
+    not undo the right one before it
+  - JavaScript: element.style keeps long style attributes and long names of
+    variables
+  - CSS: text-transform capitalizes words after a hyphen, a quotation mark or
+    a bracket too, and knows Romanian, Vietnamese and other letters and the
+    German sharp s
+  - JavaScript: innerText gives the text as it is shown
+  - JavaScript: canvas text is measured as in other browsers, letters that
+    reach left of the text start are not cut, very large letters are drawn
+  - JavaScript: the call list of an error is right also in deeply nested calls
+  - Sites with several server addresses: when the first address does not
+    answer, the next one is tried at once; it applies to pages, pictures,
+    downloads, FTP and mail (report 261223-3)
+  - Forms: fields and buttons that stand outside their form (form="...") are
+    sent and work (report 261223-7)
+  - Forms: big forms are sent complete, also when some fields are hidden
+  - Lists: options whose text is inside another tag show it
+  - Style sheets loaded by other loaded style sheets are used; the same for
+    style sheets added by scripts
+  - Scripts: disabled, checked and open work on elements with many attributes
+  - Canvas: pictures already shown on the page can be drawn on screens
+    without a graphics card
+  - Pictures: very wide and very tall PNG and GIF files are shown (country
+    flags in phone number fields); no dark edges around reduced transparent
+    pictures
+  - Pages with animations made by scripts no longer use more and more memory
+  - JavaScript: prepend() with several arguments keeps their order;
+    append() of an element into itself throws instead of hanging the browser;
+    before(), after(), replaceWith() and insertBefore() accept the element
+    itself; MutationObserver reports one operation as one record
+  - JavaScript: text ranges follow remove(), outerHTML and table row deletion
+  - Emalinium: accounts and passwords are not lost when the settings file
+    cannot be read or replaced; long signatures and backslashes are kept
+  - Emalinium: POP3 mail stays on the list when the machine stops during
+    download, and a list that cannot be read is never overwritten
+  - Downloads: a resumed download starts again when the file on the server
+    has changed in the meantime, so two versions are never joined together
+  - Downloads: a transfer that broke off is reported as an error, never as a
+    complete file; redirects given as a relative address work
+  - Downloads: long file names keep their extension; when a finished file
+    cannot be written, the window says so and the downloaded copy is kept
+  - Scripts: results of array, Map and Set iterators are instances of Object
+  - Scripts: using a let, const or class name before its declaration is a
+    ReferenceError; a function declared in a block next to let or const
+    names is no longer missing
+  - Scripts: a character with the code zero does not cut a script file short
+  - Emalinium: when a message cannot be sent, the window stays open with
+    your text, and the status line shows the reason given by the server
+  - Emalinium: messages to several people, and addresses with names, are
+    sent
+  - Emalinium: national letters arrive correctly in the text, subject, names
+    and attachment names; replies quote them too, and quote long messages in
+    full
+  - Emalinium: servers that offer only the PLAIN login work, and so does SSL
+    on port 110
+  - Emalinium: Search shows sender, subject and date of the messages it
+    found and does not download them; national letters can be searched
+  - Emalinium: subjects with quotation marks have no extra backslashes;
+    folders of servers that separate names with a backslash open
+  - Emalinium: attachments with national letters in their names keep the
+    names; text attachments are no longer shown in place of the message; a
+    message that broke off shows its last part
+  - Emalinium: an attachment that did not fit on the disk is reported, not
+    saved in part
+  - Plugins: turning a plugin off is remembered also when many are installed
+    or two browser windows are open
+
+  2.1.0
+  - Fixed: a link to a file that opens in a new tab ended with "Empty
+    reply"; the file is downloaded now and you stay on your page
+    (report 261222-3)
+  - Windows that ask for text (find, home page, plugins, questions from pages)
+    can paste, copy and select like the address field
+  - Pages whose scripts write a style, a link or a text field in several steps
+    show correctly instead of showing pieces of code (report 261223-1)
+  - Image buttons inside frames are loaded; a background picture switched off
+    with a comment in the style sheet is no longer drawn (report 261223-1)
+  - Euro, trademark, arrow and star signs written as entities show as the real
+    character instead of a letter (report 261223-1)
+  - Video: YouTube films no longer stop after about a minute in full screen
+    (report 261222-5)
+  - A crash that could happen when a page with SVG pictures was redrawn
+  - SVG pictures: shapes left open in the file were drawn broken or not at all
+    (logos, icons) (report 261222-6)
+  - Saving over a file you already have shows the size and date of both files
+  - "Save link as" no longer deletes the old file when the server says no
+  - Tables: a cell that spans several rows has the colour of its row in its
+    whole height
+  - New plugin "wasm": pages can use WebAssembly - decoders, password tools,
+    small databases and games that ship their code this way (versions with
+    JavaScript)
+  - New plugin "indexeddb": web pages get the IndexedDB database of other
+    browsers, so web applications keep their documents and settings on your
+    disk; Plugins -> Site databases shows and deletes them (versions with
+    JavaScript)
+  - PPC cards: scripts find text that starts with an accented letter, and
+    emoji written by scripts show correctly
+  - JavaScript: a page that locks built-in objects no longer breaks scripts
+    of the pages opened after it
+  - AmigaOS 4: JavaScript calculates with the correct rounding
+  - JavaScript: classes with computed field names and classes that extend
+    String, Number or Boolean work
+  - JavaScript: pages that search text with lookbehind patterns no longer
+    freeze; text cleaning functions no longer drop the letter "b"
+  - JavaScript: reading the source text of a function with private names or a
+    template string no longer returns garbage or crashes
+  - JavaScript: old string and date methods follow the standard
+  - JavaScript: arrays keep the right length with keys like "01" and with very
+    large indexes; a class constructor may be written in quotes
+  - JavaScript: a page is told about errors in its event handlers and timers
+    (window.onerror), with the file, line and column
+  - JavaScript: a script with a syntax error is skipped as a whole, like in
+    other browsers; more syntax errors are recognised
+  - JavaScript: eval returns the right value for loops and declarations, and
+    sees the arguments of the function around it
+  - JavaScript: top level let, const and class are no longer properties of
+    window, so scripts that check for a missing object work
+  - JavaScript: variables of a function no longer leak into functions given as
+    default parameters; the same for functions made in the head of a for loop
+  - JavaScript: static getters named like built-in methods (bind, call) work
+  - JavaScript: iterators are closed and checked by the standard; a value that
+    cannot be iterated gives an error that names it
+  - JavaScript: writes through a Proxy in the prototype chain reach its traps
+  - JavaScript: a class created many times (mixins, class factories) keeps its
+    private fields apart
+  - JavaScript: Object.entries, Object.values and array methods on a Proxy go
+    through its traps, so web frameworks notice every read and change
+  - JavaScript: a page that declares its own "undefined" no longer changes it
+    for all its scripts
+  - JavaScript: "continue" with the outer of two labels on one loop works
+  - JavaScript: a script that uses "async" as a variable name runs (it was
+    skipped as a whole)
+  - JavaScript: array methods work by the standard also on array-like
+    objects, frozen arrays, arrays with holes and arrays that the script
+    changes while they work
+  - JavaScript: "super.x += 1" writes to the object, classes may extend a
+    Proxy, and classes made by Babel keep the fields of their base class
+  - JavaScript: {...copy} and object literals replace getters by the standard
+    and never change the prototype of the copy
+  - JavaScript: Reflect gives the right answers for objects wrapped in a Proxy
+  - JavaScript: promises, await and async generators run their steps in the
+    same order as in other browsers
+  - JavaScript: objects whose prototype is set by a script keep their values
+  - JavaScript: Math.pow and the ** operator give accurate results, also
+    for negative numbers, minus zero and too big results
+  - JavaScript: symbols on a page with frames keep their own Symbol object
+  - JavaScript: methods of Intl no longer show up in for-in loops
+  - WarpOS: too deep recursion in a script gives an error instead of a crash
+  - AROS 64-bit: changing the sign of a number with a fraction could give 0 in
+    JavaScript
+  - Status bar tells when a page shows nothing without JavaScript, and how to
+    turn it on (report 261222-2)
+  - Text and spacing have the right size on pages that set the base font size
+    in the html tag or with the short font rule
+  - CSS: rules for custom elements with long names work in combinations
+  - CSS: a rule for an element inside a menu, list or box that has a given
+    attribute no longer applies when another parent has that attribute, so
+    closed submenus stay closed
+  - CSS: rules with :defined no longer hide whole pages
+  - Forms: fields checked with a pattern in brackets work reliably
+  - Scripts: regular expressions with many groups no longer crash, matchAll
+    returns all groups
+  - Icons and labels are centred in buttons stretched by the page layout
+  - A page title changed by a script shows on the tab and in the window title
+  - Plugin "screenshot": the file name is suggested without a drawer
+    (report 261222-4)
+  - CSS: rules that name a link by its address (with a dot, # or colon) work
+    (report 261222-1)
+  - CSS: size, position and repeat of gradients; blending and size of the page
+    background image
+  - CSS: galleries sized with calc() and em no longer wrap a column too early
+  - Web fonts split into many parts keep their bold weights
+  - Page styles reach the inside of inline SVG icons with JavaScript off
+  - Scripts: generator functions no longer run parts of a line twice, which
+    gave wrong results in some libraries
+  - Scripts: waiting inside an async generator no longer stops the browser
+  - Scripts: a backslash at the end of a line in a text continues the line
+  - Scripts: Iterator.prototype.includes, join, chunks and windows; the other
+    iterator methods check their arguments first, as the standard says
+
+  2.0.9
+  - Fixed: versions with JavaScript could change memory of another program
+    on every page and tab switch (since 2.0.5, on machines without a
+    Raspberry Pi VideoCore or ZZ9000)
+  - New plugin "feeds": RSS and Atom feeds open as a light page, sites can
+    be subscribed from the Plugins menu, and Plugins -> Feeds shows what is
+    new since the last visit, podcasts included
+  - Buttons that light up under the mouse pointer could stop reacting to
+    clicks, so a form could not be sent; its fields also went out twice
+  - New look of the download window: buttons, fonts and colours of the main
+    window, a clearer progress bar with percent and a state icon
+  - Refreshed start page: smaller, quicker to show, buttons and boxes react
+    to the mouse
+  - Plugin "passwords": keeps two-factor keys too and makes the six-digit
+    login codes - Plugins -> Two-factor codes, or right mouse button on
+    the field
+  - New plugin "subtitles": subtitles in the browser's own film player -
+    tracks offered by the page, a .srt or .vtt file next to a film on disk
+    or a file you pick (right mouse button on the film). Films from
+    YouTube: the subtitles of the film, automatic ones too, in the same
+    menu. The C key turns them on and off in full screen
+  - Started with one of its own pages (amelinium://...), the browser reacts
+    to the keyboard at once, without a click in the window first
+  - Versions with JavaScript redraw the toolbar and rebuild the menus only
+    when a setting changed, not after every page and tab switch
+  - "Report a problem" says more about stuttering sound: how long interrupts
+    were held up and by which step, which program had to wait
+  - Scripts: pictures made by a script and passed on through fetch, such as
+    QR codes for signing in, are shown whole; long link addresses too
+  - Pages with a background picture show it, and their large images, on the
+    first visit too, not only after a reload
+  - Scripts can set, change and remove the background picture of the whole
+    page
+  - A login page that starts only in browsers it recognises opens now
+  - JavaScript: Iterator.zip and Iterator.zipKeyed
+  - Scripts: RegExp.escape, Math.sumPrecise, Iterator.concat, JSON.rawJSON
+    and the source text in JSON.parse revivers
+  - New plugin "audio": plays Ogg Vorbis, Opus and FLAC files, internet
+    radio and podcasts in the background while you browse
+  - New plugin "dict": look up a selected word in a dictionary (DICT
+    servers such as dict.org), also as dict:// addresses
+  - New "Plugins" menu with the items of installed plugins
+  - New plugin "bookmarks-import": bookmarks from AWeb, IBrowse, Voyager
+    and bookmarks.html, with their folders
+  - New plugin "screenshot": saves the whole page as a PNG, JPEG or IFF
+    picture from the page's context menu
+  - New plugin "torrent": magnet links and .torrent files download into a
+    drawer you choose, with every piece checked; WWW menu has a Torrents
+    section with legal torrent sites
+  - Scripts: "super" in classes without a parent and "finally" on promises
+    with a replaced "then" behave as in other browsers
+  - Memory: page styling no longer allocates and frees a large table for
+    every page, which fragmented memory in long sessions
+  - Scripts: replaceAll, matchAll and split follow the standard, array
+    methods work on array-like objects, typed arrays get at/with/toSorted
+  - Scripts: eval inside a class can use its private fields, older code with
+    functions in switch cases runs as in other browsers
+  - Scripts: case-insensitive Unicode regular expressions match long s and
+    the Kelvin sign, "for await" over arrays keeps the right order
+
+  2.0.8
+  - WebSocket: no memory damage when a server sends a lot of data at once
+  - OS4, MorphOS and PowerPC cards: no crash when page scripts wait for
+    something inside a timer
+  - Video: YouTube films opened from a short link or from another front end
+    no longer stop after about a minute
+  - Frames created by scripts follow redirects (blank login windows)
+  - Scripts: "let" and "await" work as plain names in older code, and
+    regular expressions accept (?i:...) style modifiers
+  - Scripts: functions declared inside blocks follow the old-code rules
+    more closely
+  - Scripts: Promise.all and related work with subclasses and custom then,
+    and no longer hang on endless iterators
+  - Icons and logos kept in one hidden sheet of the page are drawn
+  - Elements a page moves off screen with calc() in translate stay hidden
+  - With "fix" on, menus and other parts of a docked header react and redraw
+    after the page has been scrolled
+  - Scripts: using "this" before super() in a subclass is an error
+  - Scripts: more invalid code is rejected as a syntax error, as in other
+    browsers
+  - Scripts: generators - "yield*" and "yield" inside "yield" work as in
+    other browsers, errors passed to throw() are no longer lost
+  - Scripts: private class fields can change in frozen objects
+  - Scripts: Object.hasOwn works with symbol keys
+  - Scripts: variables created by eval() inside a block stay visible in the
+    whole function
+  - Video: players embedded in web pages work - clicks reach them, and they
+    see the position, length and size of the film
+  - Music and other programs keep running smoothly while a page is loading:
+    the browser now steps back (priority -1) unless it is playing a film
+  - Report a problem: also lists expansion cards, PiStorm, sound and graphics
+    drivers and how long the system has been running
+  - Pages built with Next.js no longer lose their whole style after the
+    scripts have run (broken since 2.0.6)
+  - Scripts: Promise.finally waits for the promise its function returns,
+    classes extending Array, Promise and WeakMap, super in plain classes,
+    and custom instanceof rules now work
+  - Links with a separately styled first letter react to clicks again
+  - Scripts: dates and times respect the time zone asked for by the page (all
+    IANA zones with daylight saving), some news sites fell apart without it
+  - HTTPS: servers that close the connection when they do not know our fast
+    cipher get a second try (fixed "TLS handshake failed, ssl err 6")
+  - Pictures: a damaged file in the disk cache is downloaded again at once,
+    the picture no longer stays missing until the next visit
+  - Report a problem: national characters arrive correctly also after visiting
+    a page that is not in UTF-8
+  - Video: films without a sound track, or with sound in an unknown format,
+    now play (silently) instead of being refused
+  - Vimeo films play: the address of a film opens its player directly, and
+    the WWW menu (Video) has a search for Vimeo films
+  - Pages can read XML (news feeds, icons and playlists loaded by scripts)
+  - Scripts: ++ and -- on BigInt keep it a BigInt; typed arrays follow the
+    standard (subclasses, from/of, errors in conversions, sort, copyWithin)
+  - Scripts: all Proxy traps work, and their results are checked
+  - Scripts: objects made without a prototype no longer inherit anything
+  - Scripts: subtitle tracks of a film (TextTrack, VTTCue) are available
+  - Scripts: "new" on a bound Date, Array or Map works
+  - Scripts: Map and Set - endless iterators no longer hang the page, the
+    second argument of forEach is used
+  - Scripts: text, BigInt, JSON, Date and Object functions check their
+    arguments as other browsers do
+  - Scripts: regular expressions may repeat a group name in alternatives
+
+  2.0.7
+  - Report a problem: a new page in the Browser menu and a button next to
+    "quality". Describe what went wrong and press Send - the report goes
+    straight to the author, with the version, system and settings added
+  - Tab titles show national letters with their accents
+  - With "fix" on, clicks reach a window docked to the screen edge (a quick
+    reply form, a cookie bar) after the page has been scrolled
+  - The text cursor appears in a field a script selects, and stays visible
+    when the page is redrawn
+  - Empty multi-line fields show their hint text
+  - A picture whose download broke off half way is fetched again instead of
+    being dropped
+  - Pages with large hidden menus appear much sooner on slower Amigas
+  - AROS in a virtual machine: new connections no longer stall, pages and
+    pictures arrive without long pauses
+  - Hidden elements no longer advance CSS counters
+  - Check boxes and radio buttons show the click at once on pages using
+    JavaScript
+  - AGA: the first page with scripts after the start is no longer drawn
+    under the toolbar
+  - JavaScript: match and search accept numbers and objects, and sort puts
+    undefined at the end
+  - JavaScript: objects with their own toString work in encodeURI, sort,
+    replaceAll and other functions
+  - JavaScript: scripts using words such as yield or public as names load
+  - JavaScript: array methods called with a huge length no longer hang
+  - JavaScript: for...of also visits items added while the loop runs
+  - JavaScript: {a, ...rest} no longer comes out empty for some objects
+  - JavaScript: pages built from template strings redraw only what changed
+  - JavaScript: sorting understands numbers in names (file 2 before file 10)
+  - JavaScript: Promise.all with a wrong argument reports an error instead
+    of waiting forever
+  - JavaScript: (a?.b)() keeps its object, so scripts written this way work
+  - JavaScript: classes may have fields named static, async, get and set
+  - JavaScript: yield* works on streams in async generators
+  - JavaScript: {...object} copies objects built with Proxy
+  - JavaScript: fill, copyWithin, set and includes of byte arrays follow the
+    standard
+  - New status bar: separated from the page, with its own progress bar, and
+    the download and upload speed on the right
+
+  2.0.6
+  - JavaScript: calling a class without new throws the same TypeError as other
+    browsers
+  - JavaScript: width and height of pictures that are hidden, not inserted
+    yet or inside a frame are no longer zero
+  - JavaScript: style sheets can be switched off and on with disabled and
+    media, and insertRule no longer changes the text of the style element
+  - JavaScript: text ranges follow changes of the text, and rows inserted
+    into a table as HTML get their missing tbody
+  - JavaScript: performance entries for pictures, and long Server-Timing
+    headers are no longer dropped
+  - JavaScript: pages using Proxy objects no longer lose them after
+    Array.isArray (wrong values, scripts stopping at random)
+  - JavaScript: Proxy functions work as callbacks, getters and methods
+  - JavaScript: typed arrays - from with a mapping function, filter result
+    type, errors thrown inside callbacks
+  - JavaScript: ?.() on something that is not a function throws an error
+  - Pages no longer lose their colours, text sizes and background images
+    after the window is resized
+  - Forms: a click right beside a check box or radio button, between it and
+    its label, now toggles it too
+  - Forms: number fields check their step, e-mail addresses without a dot
+    are accepted, and messages name the allowed value
+  - Forms: date and time fields check their min and max
+  - JavaScript: DOMMatrix accepts CSS transform lists such as rotate(45deg)
+  - JavaScript: canvas captureStream, MediaStream, processing instructions
+  - JavaScript: lists held by reactive frameworks are sent to the server as
+    lists, not as objects
+  - JavaScript: navigator.appVersion matches the user agent; error stack
+    traces start where the page asks them to
+  - WarpOS: AltiVec on PCI cards with a PowerPC G4 (powerpc.library 17) for
+    video, JPEG and transparency
+  - ZZ9000: the styles of larger pages are computed by the ARM of the card
+    (amelarm.elf version 3, downloaded automatically)
+  - CSS animations run to their end in frames and in shadow DOM, and the last
+    keyframe stays (forwards with a delay)
+  - JavaScript: styles can be read by names with a hyphen (font-size) and
+    listed with Object.keys, JSON and for-in
+  - JavaScript: faster reads of variables of the enclosing functions
+  - JavaScript: delete of a plain name removes variables made by eval and no
+    longer throws for a name that does not exist
+  - JavaScript: typed array length getters taken from the prototype return the
+    real size instead of zero
+  - JavaScript: event, shadow root and property options are honoured when a
+    page passes them through a proxy or a getter
+  - JavaScript: an error inside a worker reaches its onerror handler
+  - JavaScript: workers have their own location, navigator and name
+  - JavaScript: @keyframes rules list their frames in cssRules
+  - JavaScript: strict mode reports assignment to undeclared names
+  - JavaScript: for ([a, b] of list) assigns the variables
+  - VideoCore: pictures scaled down by the hardware came out broken or
+    missing; choose Page -> Clear cache once to drop the broken ones
+  - JavaScript: catch ({message}) no longer stops the whole script
+  - JavaScript: a subclass keeps its own private field when the base class
+    uses the same name
+  - JavaScript: resizable ArrayBuffer, transfer, DataView range errors, and
+    buffer of a typed array is always the same object
+  - JavaScript: an iterator that throws while being read no longer hangs
+  - JavaScript: object keys with a zero character, searching and replacing
+    half of an emoji, upper and lower case for all alphabets
+  - JavaScript: array methods work on strings and array-like objects, and
+    wrong arguments throw the same errors as in other browsers
+  - JavaScript: wrong code is refused before it runs, with the same errors
+    as in other browsers
+  - JavaScript: Date.UTC, Object.assign, Object.fromEntries, Map and Symbol
+    methods check their arguments like other browsers do
+  - AROS 64-bit: starts also on machines without memory below 2 GB (Apple
+    Silicon), and says so when there is no memory for the stack
+  - Emalinium: for a Gmail address the servers are filled in, and the new
+    button Gmail help explains the app password and opens its page
+  - long pages on slow Amigas: the first screen is shown while the rest of
+    the page is still being prepared
+
+  2.0.5
+  - ZZ9000: the ARM of the card decodes MP4 video (full screen straight into
+    card memory), HTTPS and JPEG/PNG pictures; Settings -> Use ZZ9000 (ARM)
+    The menu item shows up in the 040, 060 and 080 versions only, and only
+    when aar.library (the AAR package for the ZZ9000) is installed
+  - ZZ9000: the ARM program (amelarm.elf) downloads and updates itself
+  - Pages that lock scrolling under a cookie banner no longer lay out the
+    whole page again
+  - A cookie dialog hidden by its script no longer leaves empty space at the
+    bottom of the page
+  - :empty keeps matching an element whose only content is a ::before icon,
+    also after a script changes the page
+  - Absolutely positioned ::before and ::after no longer float after a script
+    changes the page
+  - PiStorm (Raspberry Pi): full-screen video goes from the VideoCore straight
+    onto the screen, without copying by the Amiga
+  - MorphOS: video frames, JPEG colours and see-through images use AltiVec
+    on G4 processors (G3 keeps the plain code)
+  - Web fonts with class-based kerning open much faster, so pages that use
+    them lay out sooner
+  - Scrolling done by a page script redraws the screen again (the view and
+    scrolled boxes stayed as they were)
+  - The page is redrawn when a script adds content above the scrolled view and
+    starts scrolling in the same step (a form preview could leave old
+    buttons on screen)
+  - A click on a page that is already shown but still loading (scripts or
+    pictures) now takes effect once loading ends instead of being lost
+  - Script focus changes no longer undo a cancelled click, so quick reply
+    boxes open in place instead of following the link
+  - Pages with many style rules and CSS variables work out their styles
+    faster on slower Amigas
+
+  2.0.4
+  - New build Amelinium_080_JS for the Apollo 68080 (Vampire), with
+    JavaScript: code made for the 68080, and its AMMX unit draws see-through
+    images, decodes JPEG colours and converts video frames
+  - Plugins come in 68080 versions too
+  - New setting "Mouse wheel: double step per notch": each wheel notch
+    moves the page twice as many lines (not faster, just a bigger step)
+  - Images that load as they come into view no longer stop scrolling every
+    few lines: they load when scrolling pauses, laying out the page once
+  - Drop-down menus opened by the mouse pointer and images that arrive
+    after the page has loaded lay out only their own part of the page
+  - A long re-layout caused by arriving images no longer freezes the page:
+    you can scroll the current view while it runs, and Esc stops it,
+    keeping the page as it was
+  - A script adding or removing an element directly in a long page no
+    longer lays out the whole page again
+  - Empty blocks with negative margins at the end of a page no longer
+    leave a few pixels too much space below it
+  - On a PiStorm with a Raspberry Pi 4 and Emu68, videos and large JPEG
+    pictures are decoded by the Pi's VideoCore when videocodec.library is
+    installed; Settings -> Use VideoCore (shown only when it works) turns
+    it off. With it, videos start at 720p, play their sound through AHI
+    (videocore.audio) unless chosen otherwise, and 1080p can be picked
+
+  2.0.3
+  - Pages that animate a canvas (snow, games) redraw only the canvas instead
+    of laying out the whole page again for every frame
+  - Content added by a script at the end of a page no longer restyles or
+    lays out the whole page again
+  - A script changing many small parts of a page at once lays out only
+    those parts instead of the whole page
+  - Pages whose monitoring script wraps the network requests show their
+    content again; a bank login page stayed empty
+  - Enter in a form field clicks the form's submit button first, as the
+    HTML rules say, so pages that log in from a script no longer reload
+  - A script moving elements at the start of a page or switching a :has()
+    rule restyles only the elements concerned, not whole sections
+  - Scripts measuring text on a page whose body is positioned no longer
+    lay out the whole page again for every measurement
+  - The bottom margin of the last element on a page no longer adds extra
+    height below the content
+  - Rewriting an element's class list without changing its classes no
+    longer lays out the whole page again
+  - Old style sheet hacks for other browsers no longer make every change
+    at the start of a page restyle the whole page
+  - Scripts changing hidden drop-down menus no longer lay out the whole page
+  - Changes inside a page widget's shadow tree no longer restyle the
+    elements next to it
+  - Laying out an embedded frame no longer forces the next change on the
+    page to lay out the whole page again
+  - Feature tests of common script libraries and pop-up windows shown by
+    a script no longer lay out the whole page again
+  - Pages with image maps or large script-built sections lay out only what
+    a script changed
+  - Fixed a crash on some script-heavy sites (seen on AmigaOS 4) when a
+    text replacement callback reused the same regular expression
+  - Scripts reading the size or style of an element inside a web component
+    right after changing it now get the new values
+  - Positioned elements added by a script outside the page body now have a
+    size, which some script libraries check when they start
+  - A script adding or removing an element at the very top of a page moves
+    the page instead of laying it out again
+  - A script moving an element to another place on a page lays out only that
+    element again
+  - Pages with large hidden menus or empty markers between sections lay
+    out only what a script changed
+  - Switching a page between light and dark themes no longer lays out the
+    whole page again
+  - Text and links placed directly in the page body no longer force a full
+    layout when a script changes them
+  - Fixed a crash on pages whose scripts assign a function's prototype to
+    itself
+  - Very large films on FFS hard disk partitions play instead of reporting
+    not enough memory
+
+  2.0.2
+  - YouTube films have their controls back under the picture: play and pause,
+    the position bar, the time and the full screen button
+  - Toolbar: the buttons, the tabs and set quality use the same light font as
+    the address bar, national letters included; the buttons are a little
+    taller and rounded at the top as well as at the bottom; a switch that is
+    on (img, ttf, aa, ...) has a bold label
+  - AmigaOS 2.x: the full browser and Emalinium start there again instead of
+    stopping with a software failure when the window opens
+  - AmigaOS 2.04 to 3.9: the page scrollers now sit in the window border, like
+    in Workbench windows, as they already did on AmigaOS 3.2
+  - Pages whose scripts keep changing small things work much faster: only the
+    changed part of the page is styled and laid out again, not the whole page
+  - Boxes whose content a script replaces keep the icons and the spacing that
+    the style sheet adds before and after it
+  - Style rules that name a neighbour by its id and class together apply only
+    while the neighbour really has that class
+  - Icons and spacing that a style sheet adds before or after a box go away
+    again when a script takes the class off that box
+  - An empty block at the end of a box no longer counts its margin twice,
+    which moved the content below it by a few pixels
+  - Style rules that depend on a neighbour of an outer box follow the change
+    when a script gives that neighbour another class
+  - A style sheet cut short by low memory is no longer kept in the disk cache,
+    so the page gets its full look on the next visit
+  - Table cells with a height in percent never get lower than their content
+  - Page grids: items that state only their row, only their column or a span go
+    where other browsers put them, also when the grid fills by columns
+  - Page grids: columns share the space of an item that spans several of them
+    the way the CSS rules say, so narrow columns are not stretched
+  - Scripts can set over 90 more style properties by name, among them the
+    columns and rows of a grid and the margins of the text direction
+  - SVG: drawings longer than 60000 characters are drawn, they were left blank
+  - SVG: a colour filter on a clipped group inside a clipped group works,
+    and a clipped shape with its own transform is cut in the right place
+  - SVG: layers hidden with display or visibility are no longer drawn
+  - SVG: a drawing without its own size keeps its exact proportions; its
+    height no longer changes by a pixel with the width of the window
+  - JavaScript: fixed a crash that could hit any page with scripts after a
+    while, and lists of page elements that could lose some of their items
+  - A block pushed below floating boxes no longer gets its top margin added
+    below them, and no longer moves the whole section down
+  - Background pictures of rules that ask for an attribute on an outer element
+    (section[role=x] a) are drawn only inside that element
+  - Style rules with a case-insensitive attribute test on an outer box work
+  - Frames: scripts in a frame of a classic frameset see the mouse, so menus
+    that change their buttons under the pointer work
+  - Addresses with | ^ { } after the question mark are sent like other browsers
+    do, so old visitor counters show the right picture
+
+  2.0.1
+  - Tabs menu: close all tabs to the right or to the left of the current one
+  - The "Set quality" button lines up with the toolbar buttons above it
+  - Scripts read outline, border and column-rule values in the same word
+    order as current browsers, and background-blend-mode lists in full
+  - Scripts load addresses that start with two slashes from the right
+    server, so more page features and statistics calls work
+  - Scripts that ask which iframe sandbox options are supported get an
+    answer instead of an error
+  - Built-in functions called on a wrong object report an error, as the web
+    standards require, instead of quietly returning a value
+  - Privacy: other servers get only the site name of the page you came from,
+    not its full address
+  - JavaScript: document.referrer works, malformed addresses passed to
+    decodeURIComponent are reported as errors
+  - YouTube films with automatic dubbing start again, with the original
+    sound track
+  - JavaScript: symbols and the constructors of async and generator functions
+    keep working on every page of a session, not only on the first one
+  - JavaScript: asking for the prototype of a Proxy object no longer damages
+    the object behind it, which could break a page's stored data
+  - JavaScript: outerWidth and outerHeight follow changes of the window
+  - JavaScript in the 68020 version: comparing two negative numbers that are
+    very close to each other no longer gives the opposite answer
+  - Web video players that stream in pieces (Media Source Extensions) work:
+    the film plays inside the page's own player, with its own controls, on
+    builds that can play films (68040 and 68060 with JavaScript, AROS, OS4,
+    MorphOS, PowerPC cards)
+  - Long YouTube movies play to the end again in Amelinium's own player, in
+    every quality
+  - YouTube movies whose authors do not allow embedding play as well
+  - The picture of high quality movies no longer freezes for good while the
+    sound plays on
+  - Movies show motion by default instead of only the key frames
+    (Settings -> Video playback; a choice you have already saved stays)
+  - The status line keeps showing what the movie does while page scripts
+    work, also when it plays in the page's own player
+  - The area of a movie that has no picture yet shows the page behind it when
+    the page has its own player controls
+  - Pages with scripts open faster after the first one, and so do frames with
+    scripts: the built-in script library is prepared only once per run (when
+    there is enough free memory; it is given back when memory runs short)
+  - Faster arithmetic on negative and large numbers and faster building of long
+    texts in page scripts; long loops switch to machine code while running
+  - Busy pages no longer starve the network: downloads, pictures and video keep
+    going while the page scripts work, and background work of a page waits for
+    the important one
+  - The remainder of a division by a negative number is right in page scripts
+  - Links take the colour of the surrounding text when a page asks for it with
+    "currentColor" instead of staying blue
+  - Scripts inside frames run in the same order of steps as on a normal page,
+    so embedded players and widgets start where they used to stop
+  - Page scripts that split their work into small pieces finish much sooner,
+    and animation frames keep coming while a page is busy
+  - The browser no longer claims to support WebGPU, which made some players
+    stop early
+  - navigator.userActivation tells the truth about clicks and key presses
+  - Binary files fetched by scripts arrive unchanged even if the server
+    labels them as text
+  - JavaScript: changing a constant and deleting a property of undefined are
+    reported as errors; error reports name functions and positions like
+    current browsers do
+  - Pictures ordered by a page script appear before the scripts the page
+    adds later, so picture-heavy script pages no longer stay empty for long
+  - Page scripts run faster: function calls, variables, names, sparse lists
+    and comparisons cost less, and busy pages switch to machine code sooner
+  - The sound of films takes much less of the processor on 68060, so more of
+    it is left for the picture and for the page
+  - Pages with large styles added by scripts open faster from the second visit
+  - JavaScript: getters and setters named by a symbol are called, and classes
+    derived from Array keep their type in slice, map, concat and flat
+  - JavaScript: sorting, filling or pushing to a frozen or sealed array
+    reports an error instead of silently doing nothing or breaking its length
+  - Emalinium: sent messages are kept in the account's own Sent folder,
+    whatever its name, exactly as they went out, with date and attachments;
+    POP3 accounts get a Sent folder on the disk
+  - Emalinium: folders with national letters in their names can be opened
+  - Emalinium: a paper clip in the message list marks messages with
+    attachments, without opening them
+  - Emalinium: larger text of the folder and message lists, and of the window
+    for writing, on large screens (Settings -> Font still overrides it)
+  - Emalinium: when writing, dragging past the edge scrolls the text and keeps
+    selecting, Del removes the selection, Shift with the cursor keys selects
+    whole lines and the mouse wheel scrolls
+  - Emalinium: letters with accents can be typed into a message, and subjects
+    with accents arrive intact
+  - Emalinium: replies quote long messages in full
+
+  2.0.0
+  - New "Set quality" button at the right end of the tab bar: five levels
+    from Full (pages exactly as designed) to Minimal; each lower level trades
+    effects, pictures and scripts for speed. Hovering over a level lists
+    exactly what changes; also in Settings -> Page quality
+  - On first start the browser measures the speed of the computer and
+    picks a suitable quality level, and says so
+  - Working out page styles is much faster on pages with large modern
+    stylesheets, at every quality level
+  - Pictures that a page marks to load lazily are fetched only when
+    scrolling brings them near the view, as in other browsers, so long
+    pages with many pictures finish loading much sooner
+  - Tabs menu: new "Close other tabs" item closes every tab except the
+    current one
+  - With pictures switched off (img button) the page background picture is
+    no longer downloaded either
+  - TrueType text inside boxes with rounded corners that clip their content
+    draws several times faster on graphics cards
+  - Status bar: an image that cannot be shown is reported in a plain,
+    translated sentence instead of an internal code
+  - Gradient backgrounds honour background-origin, so a gradient meant to
+    start under a transparent border no longer leaves a dark stripe there
+  - SVG pictures are kept in the disk cache after they are drawn: returning
+    to a page, reloading it or starting the browser again shows them
+    without downloading or drawing them again
+  - JavaScript: Web Crypto gains elliptic-curve keys (P-256), key derivation
+    and key wrapping, so file-sharing sites that encrypt files in the browser
+    can download and decrypt them
+  - Files a page builds in memory and offers for download now show the usual
+    save requester, download window and download history entry
+  - JavaScript: asynchronous functions that wait inside blocks, declarations
+    or "??" expressions run in the fast interpreter without a separate stack,
+    so script-heavy pages use far less memory and no longer stop with "not
+    enough free memory" after running for a while
+  - JavaScript: the same regular expression is compiled only once
+  - After a page script changes the document, styles are worked out again
+    only for the elements the change can reach, so busy script pages stall
+    less often
+  - Settings: the image proxy item names WebP and AVIF only; SVG pictures
+    are drawn by the browser itself and never go through the proxy
+  - Graphics cards: with high-quality shadows switched off (sha button),
+    filter drop shadows and blur are skipped as well, so pages using them
+    draw many times faster
+  - Background pictures that arrive after the page text was first drawn
+    appear at once again, not only after scrolling
+  - Content wider than its column no longer drops below a float that does
+    not narrow that column (a header logo stays in the header)
+  - Flexible columns shrink full-height items to fit when a stretched
+    title sits beside them, so video lists no longer spill over the page
+  - Text in a line with line-height set to zero is drawn centred on it, so
+    pill-shaped tags show their labels in the middle again
+  - Elements rotated by any angle are drawn rotated, not only by quarter
+    turns, so small arrows and chevrons point the right way
+  - Check boxes and radio buttons with a custom look show their tick mark
+    drawn by the page
+  - Resizing the window re-applies the page styles meant for the new width,
+    so responsive menus and search bars rearrange as they do on loading
+  - JavaScript: very long selector lists that pages test against every new
+    element are prepared once, so script-heavy pages finish loading sooner
+  - Large vector pictures built by page scripts (animated logos) are shown
+    as their first frame instead of staying empty
+  - Scripts animating such a picture no longer make the page redraw itself
+    over and over without any visible change
+  - Long-running page scripts no longer freeze scrolling and keys: the browser
+    answers input several times a second while they run
+  - Blurred vector pictures (SVG blur filters) are drawn faster
+  - Style sheets with mostly lowercase values and SVG pictures are read faster
+  - Pages whose articles carry very long class lists (one class per post tag)
+    work out their styles faster
+  - Secure (HTTPS) pages load much faster on 68k: connections start with
+    TLS 1.2, whose resumed sessions are far cheaper to compute, and servers
+    are no longer steered to the cipher slowest without hardware help; a
+    server that refuses is retried with TLS 1.3 and the full cipher offer
+  - Settings: "Prefer ChaCha20 over AES" picks the cipher that is fastest on
+    68k; switch it off if your AmiSSL is built for a CPU with fast AES
+  - Scripts that read and write typed arrays (picture data) run much faster
+  - Text searches in scripts skip ahead much faster on pages with national
+    letters or emoji
+  - Emoji written as surrogate pairs in script patterns are matched like
+    other browsers do, so blog emoji pictures appear completely
+  - A script page no longer checksums the whole built-in script library at
+    every start
+  - Image and PDF plugins are loaded only when a page needs them, which
+    leaves much more memory free on Amigas with little RAM
+  - The status bar follows a movie played from disk instead of staying on
+    "Painting..." or "Playing the soundtrack" while the picture plays
+  - AROS 64-bit (Raspberry Pi, x86-64): fixed a crash on pages whose scripts
+    compare fractional numbers or text in a condition
+  - Pages with scripts download their pictures in parallel again, so the
+    first view appears sooner
+  - CSS transitions started by a script that reads an element's size right
+    after changing it now run
