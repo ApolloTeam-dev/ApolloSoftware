@@ -335,7 +335,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
 | Tools | ApolloSID | **-** | 1.2-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
 | Tools | ApolloUpdate | **0.144** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
-| Tools | ApolloView | **-** | 1.2-beta |  | ✓ |  |  | 12969 | Fast picture viewer: thumbnails in five sizes, full screen and slideshow |
+| Tools | ApolloView | **-** | 1.3-beta |  | ✓ |  |  | 12969 | Fast picture viewer: thumbnails in five sizes, full screen and slideshow |
 | Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
