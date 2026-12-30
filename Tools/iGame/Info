@@ -1,7 +1,8 @@
 ; Tools/iGame - read by ApolloUpdate, see README.md
+OS.2.6.0R3=ApolloOS-R10,AmigaOS
 OS.2.6.0R2=ApolloOS-R10
 OS.2.6.0R1=ApolloOS-R10
 OS.2.6.0=ApolloOS-R10
 MANAGED=No
 MINCORE=
-DESCRIPTION=iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3)
+DESCRIPTION=iGame: front end to find and start WHDLoad games and demos (R10: 68080, AmigaOS: 68040 build, GPL-3)
