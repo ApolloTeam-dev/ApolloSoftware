@@ -305,7 +305,7 @@ never by hand, and come as pull requests.
 | Drivers | vampiregfx.card | **1.61** | 2.2-beta |  |  | ✓ | ✓ | 12979 | Picasso 96 RTG Driver |
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
 | Libraries | 680x0.library | **40.1** | - |  |  | ✓ | ✓ |  | 680x0.library, Apollo AC68080 support |
-| Libraries | AmiSSL | **5.27** | - | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
+| Libraries | AmiSSL | **5.27** | 6.2-beta | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
 | Libraries | i2c.library | **40.0** | - | ✓ | ✓ | ✓ | ✓ |  | I2C Chip Library |
 | Libraries | icon.library | **46.4.607** | - | ✓ | ✓ | ✓ |  |  |  |
 | Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
