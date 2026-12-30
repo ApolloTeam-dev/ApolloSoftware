@@ -59,7 +59,7 @@ Tools/DOpusUltimate	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=DOpus Ultimate by tom
 Tools/GiggleDisk	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mountlist Creator
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
 Tools/iGame	OS=ApolloOS-R10,AmigaOS	OS.2.6.0R2=ApolloOS-R10	OS.2.6.0R1=ApolloOS-R10	OS.2.6.0=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (R10: 68080, AmigaOS: 68040 build,\nGPL-3)
-Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
+Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	MINCORE.1.11-beta=12981	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.21.0.7281=ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
 Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date
