@@ -292,10 +292,10 @@ never by hand, and come as pull requests.
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.5-beta |  |  | ✓ | ✓ |  | vampire.resource |
-| Drivers | AmiTCP | **4.1.8** | - |  |  | ✓ |  |  | TCP/IP Stack |
 | Drivers | arne.audio | **4.50** | - | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
+| Drivers | lwIP | **1.9** | - |  |  | ✓ |  |  | TCP/IP Stack, one network interface at a time |
 | Drivers | Neptune | **-** | 6.5.1-beta |  | ✓ |  |  | 12991 | USB stack for sticks, mice and keyboards. Needs v4usb.device; restart after installing |
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.51-beta; ApolloOS-R10: -, beta 2.51-beta) | 2.51-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
@@ -342,12 +342,12 @@ never by hand, and come as pull requests.
 | Tools | DOpusUltimate | **1.4** | 1.6.3-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
 | Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
-| Tools | iGame | **2.6.0R2** | - |  | ✓ |  |  |  | iGame: front end to find and start WHDLoad games and demos (68080 build, GPL-3) |
+| Tools | iGame | **2.6.0R3** | - |  | ✓ | ✓ |  |  | iGame: front end to find and start WHDLoad games and demos (R10: 68080, AmigaOS: 68040 build, GPL-3) |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
 | Tools | VaMP3 | **1.1** | 1.11-beta | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **21.0.7281** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ |  |  | Amiga game retro-installation software launcher. |
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-65 items: 48 for ApolloOS-R9.6, 47 for ApolloOS-R10, 57 for AmigaOS, 37 for OtherOS.
+65 items: 48 for ApolloOS-R9.6, 47 for ApolloOS-R10, 58 for AmigaOS, 37 for OtherOS.
 <!-- releases:end -->

@@ -5,10 +5,10 @@ Cores/IceDrake-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DE
 Cores/MantiCore-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=MantiCore Core
 Cores/StandAlone-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=StandAlone Core
 Cores/UniCorn-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=UniCorn Core
-Drivers/AmiTCP	OS=AmigaOS	MANAGED=No	DESCRIPTION=TCP/IP Stack
 Drivers/arne.audio	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=AHI Audio Driver
 Drivers/cd.device	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=CD32-Driver
 Drivers/Keymaps	OS=ApolloOS-R9.6,AmigaOS	MANAGED=No	DESCRIPTION=Keyboard Configurations
+Drivers/lwIP	OS=AmigaOS	MANAGED=No	DESCRIPTION=TCP/IP Stack, one network interface at a time
 Drivers/Neptune	OS=ApolloOS-R10	MANAGED=No	MINCORE=12991	DESCRIPTION=USB stack for sticks, mice and keyboards. Needs\nv4usb.device; restart after installing
 Drivers/sagagfx.hidd	OS=ApolloOS-R9.6	MANAGED=Yes	MINCORE.1.0=12000	DESCRIPTION=CyberGraphics RTG Driver
 Drivers/sagasd.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.2.44-beta=AmigaOS,OtherOS	OS.2.43-beta=AmigaOS,OtherOS	OS.2.42-beta=AmigaOS,OtherOS	OS.2.41=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12000	DESCRIPTION=SD-Card Driver
@@ -60,7 +60,7 @@ Tools/ApolloWheel	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=
 Tools/DOpusUltimate	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=DOpus Ultimate by tommysammy: two-lister file\nmanager in 68080 assembly, ApolloOS edition
 Tools/GiggleDisk	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mountlist Creator
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
-Tools/iGame	OS=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (68080 build, GPL-3)
+Tools/iGame	OS=ApolloOS-R10,AmigaOS	OS.2.6.0R2=ApolloOS-R10	OS.2.6.0R1=ApolloOS-R10	OS.2.6.0=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (R10: 68080, AmigaOS: 68040 build,\nGPL-3)
 Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	MINCORE.1.11-beta=12981	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.21.0.7281=ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
