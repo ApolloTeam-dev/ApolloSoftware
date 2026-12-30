@@ -308,7 +308,7 @@ never by hand, and come as pull requests.
 | Libraries | 680x0.library | **40.1** | - |  |  | ✓ | ✓ |  | 680x0.library, Apollo AC68080 support |
 | Libraries | AmiSSL | **5.27** | - | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
 | Libraries | i2c.library | **40.0** | - | ✓ | ✓ | ✓ | ✓ |  | I2C Chip Library |
-| Libraries | icon.library | **46.4.605** | - | ✓ | ✓ | ✓ |  |  |  |
+| Libraries | icon.library | **46.4.607** | - | ✓ | ✓ | ✓ |  |  |  |
 | Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
 | Libraries | maggie.library | **4.0** | 5.0-beta | ✓ | ✓ | ✓ | ✓ |  | Maggie 3DFX API library |
 | Libraries | mpega.library | **2.6.3** | - | ✓ | ✓ | ✓ | ✓ |  | MPEG audio decoder library (libmad, 68080) |
@@ -319,7 +319,7 @@ never by hand, and come as pull requests.
 | FileSystems | fat95 | **4.0** | 5.1.2-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
-| Tools | Amelinium | **2.1.6** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68080 build) |
+| Tools | Amelinium | **2.1.9** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68080 build) |
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R2** | 27.1A0-beta | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
