@@ -1,4 +1,4 @@
 ; Cores/UniCorn - read by ApolloUpdate, see README.md
-MANAGED=No
+MANAGED=Yes
 MINCORE=
 DESCRIPTION=UniCorn Core
