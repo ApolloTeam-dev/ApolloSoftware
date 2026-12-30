@@ -13,7 +13,6 @@ Drivers/Neptune	OS=ApolloOS-R10	MANAGED=No	MINCORE=12991	DESCRIPTION=USB stack f
 Drivers/sagagfx.hidd	OS=ApolloOS-R9.6	MANAGED=Yes	MINCORE.1.0=12000	DESCRIPTION=CyberGraphics RTG Driver
 Drivers/sagasd.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.2.44-beta=AmigaOS,OtherOS	OS.2.43-beta=AmigaOS,OtherOS	OS.2.42-beta=AmigaOS,OtherOS	OS.2.41=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12000	DESCRIPTION=SD-Card Driver
 Drivers/scsi.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	OS.48.13=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12500	DESCRIPTION=IDE Driver for AmigaOS (ALL) and ApolloOS (R10+)
-Drivers/usbnmi	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=USB stack & OSD
 Drivers/v4net.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12000	DESCRIPTION=Network Interface Driver
 Drivers/v4usb.device	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12933
 Drivers/vampiregfx.card	OS=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=12979	DESCRIPTION=Picasso 96 RTG Driver
