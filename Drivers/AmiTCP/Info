@@ -1,6 +1,0 @@
-; Drivers/AmiTCP - read by ApolloUpdate, see README.md
-OS.4.1.8=AmigaOS
-OS.4.1.7=AmigaOS
-MANAGED=No
-MINCORE=
-DESCRIPTION=TCP/IP Stack

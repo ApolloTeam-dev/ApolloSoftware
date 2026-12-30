@@ -1,0 +1,5 @@
+; Drivers/lwIP - read by ApolloUpdate, see README.md
+OS.1.9=AmigaOS
+MANAGED=No
+MINCORE=
+DESCRIPTION=TCP/IP Stack, one network interface at a time
