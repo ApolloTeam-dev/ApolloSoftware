@@ -320,7 +320,6 @@ never by hand, and come as pull requests.
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
 | Tools | Amelinium | **2.1.6** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68080 build) |
-| Tools | AmiFire | **-** | 0.9.561-beta | ✓ | ✓ | ✓ |  |  | AmiFire web browser (beta): tabs, bookmarks, https through AmiSSL 5, JavaScript add-on |
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R2** | 27.1A0-beta | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
@@ -329,7 +328,6 @@ never by hand, and come as pull requests.
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Flash Core or ROM |
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
-| Tools | ApolloMax | **1.0** | - | ✓ |  | ✓ |  |  | Resize CF-Card to maximum size |
 | Tools | ApolloMon | **1.0e** | - | ✓ |  | ✓ |  |  | CPU Monitoring Widget |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
@@ -349,5 +347,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-65 items: 48 for ApolloOS-R9.6, 47 for ApolloOS-R10, 58 for AmigaOS, 37 for OtherOS.
+63 items: 46 for ApolloOS-R9.6, 46 for ApolloOS-R10, 56 for AmigaOS, 37 for OtherOS.
 <!-- releases:end -->
