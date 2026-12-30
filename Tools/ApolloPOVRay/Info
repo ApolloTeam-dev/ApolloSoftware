@@ -1,0 +1,5 @@
+; Tools/ApolloPOVRay - read by ApolloUpdate, see README.md
+OS.0.3-beta=ApolloOS-R10
+MANAGED=Yes
+MINCORE.0.3-beta=13035
+DESCRIPTION=Ray tracer with a MUI window: unofficial version of POV-Ray 3.6.1 for the 68080
