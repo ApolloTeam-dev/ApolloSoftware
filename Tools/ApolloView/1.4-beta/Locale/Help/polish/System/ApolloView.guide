@@ -1,0 +1,129 @@
+@DATABASE ApolloView.guide
+
+@$VER: ApolloView.guide 1.0 (31.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+
+@NODE MAIN "ApolloView"
+
+@{B}Nazwa@{UB}
+
+    ApolloView
+
+
+@{B}Skîadnia@{UB}
+
+    NAME, SIZE/K/N, PUBSCREEN/K, SCRUB/K, CACHE/K, CACHEMB/K/N
+
+
+@{B}Poîoûenie@{UB}
+
+    SYS:Tools
+
+
+@{B}Dziaîanie@{UB}
+
+    Pokazuje szufladë: najpierw szuflady w ôrodku z ich ikonami, potem
+    jej obrazy jako miniatury. Inne pliki nie sâ pokazywane. Klikniëcie
+    szuflady otwiera jâ. Nadrzëdny przechodzi o jednâ szufladë wyûej,
+    tak samo jak prawy przycisk myszy na miniaturach; Wolumeny pokazuje
+    wszystkie wolumeny. Podwójne klikniëcie obrazu pokazuje go w duûym
+    rozmiarze, w tym samym oknie. Dopóki nie jest zdekodowany, widaê
+    powiëkszonâ miniaturë; nastëpny i poprzedni sâ dekodowane z góry.
+    Wiëkszy obraz jest dopasowany do okna; kolejne podwójne klikniëcie
+    pokazuje go w rzeczywistym rozmiarze, do przesuwania myszâ. Zdjëcia
+    sâ obracane tak, jak zapisaî to aparat. Szklany pasek ma poczâtek,
+    wstecz, dalej i koniec, potem peîny ekran, pokaz slajdów i powrót do
+    miniatur; znika, gdy mysz sië nie rusza.
+
+    Pokaz slajdów dziaîa na peînym ekranie lub w obszarze przewijania
+    SAGA. Pokaz, pod miniaturami, otwiera jego ustawienia: czas na
+    obraz, przejôcie i jego czas, kolejnoôê, co dzieje sië na koïcu i
+    czy pokazywaê teû szuflady w ôrodku; wtedy dziaîa takûe z szuflady,
+    która zawiera tylko szuflady. Ekran pozostaje czarny, dopóki
+    pierwszy obraz nie jest gotowy. Nastëpny obraz jest dekodowany z
+    góry; dopóki wolny nie jest gotowy, zostaje bieûâcy. Z opcjâ Ruch
+    obrazy wypeîniajâ ekran i poruszajâ sië powoli, kaûdy gdy nastëpny
+    jest zdekodowany; obraz, który byîby zbyt gruby lub z którego byîoby
+    widaê za maîo, jest pokazywany w caîoôci i nieruchomo. Gdy pokaz sië
+    koïczy lub po Esc, ApolloView wraca tam, gdzie sië zaczâî. Pokaz
+    czeka, dopóki inny ekran jest z przodu.
+
+    Szybkoôê ruchu, Zoom oraz Îagodny poczâtek i koniec ustalajâ, jak
+    poruszajâ sië obrazy. W obszarze przewijania SAGA pokaz dziaîa nad
+    Workbenchem, który przeciâga sië w dóî za górnâ linië; okno
+    zachowuje przyciski. Tryb przewijania SAGA musi byê wîâczony w
+    Prefs/Appearance. Muzyka gra utwór, listë odtwarzania (M3U lub PLS)
+    albo caîâ muzykë z szuflady, wciâû od nowa, odtwarzaczem ApolloAMP+,
+    który musi byê zainstalowany w SYS:Tools. Wstrzymuje sië i koïczy
+    razem z pokazem. Muzyka, którâ ApolloAMP+ juû gra, pozostaje bez
+    zmian.
+
+    Plik jest obrazem, gdy mówi to jego zawartoôê: JPEG lub plik, dla
+    którego zainstalowany jest datatype obrazów. Uruchomiony z innym
+    plikiem, na przykîad dúwiëkiem, ApolloView otwiera go w MultiView.
+
+    Podwójne klikniëcie obrazu na Workbenchu otwiera go w ApolloView,
+    jeôli ApolloView jest zainstalowany, w przeciwnym razie w MultiView.
+    Prefs/DefIcons zmienia program dla kaûdego rodzaju pliku.
+
+    Klawisze: klawisze kursora, Home i End wybierajâ. Return wchodzi do
+    szuflady lub otwiera obraz, Backspace przechodzi o szufladë wyûej.
+    Page Up, Page Down i kóîko myszy przewijajâ. F pokazuje wybrany
+    obraz lub pierwszy na peînym ekranie; P uruchamia od niego pokaz
+    slajdów.
+
+    Klawisze, gdy pokazywany jest obraz: kursor w lewo i w prawo, spacja
+    i kóîko myszy przechodzâ do innego, Home i End do pierwszego i
+    ostatniego. Kursor w górë i w dóî przesuwajâ obraz wyûszy niû okno.
+    R przeîâcza miëdzy rozmiarem dopasowanym i rzeczywistym, I pokazuje
+    nazwë, rozmiar i datë. F przechodzi na peîny ekran i z powrotem, P
+    uruchamia i zatrzymuje pokaz slajdów. Esc wraca: z peînego ekranu
+    tam, gdzie zostaî otwarty, w przeciwnym razie do miniatur. Obraz,
+    którego nie moûna tu pokazaê, Return otwiera w
+    SYS:Utilities/MultiView.
+
+    Miniatury sâ przechowywane w jednym pliku dla kaûdej szuflady, wiëc
+    nastëpnym razem szuflada otwiera sië od razu. Obraz, którego rozmiar
+    lub data sië zmieniîy, dostaje nowâ miniaturë. Miniatury tworzy z
+    góry miniatury szuflady lub wolumenu, ze wszystkimi szufladami w
+    ôrodku. Zatrzymanie niczego nie traci: nastëpnym razem praca idzie
+    dalej od tego, czego brakuje.
+
+
+@{B}Parametry@{UB}
+
+    NAME      - szuflada, wolumen lub obraz na poczâtek (domyôlnie
+                PACKS:Pictures). Z Workbencha: ikona, z którâ
+                uruchomiono program. Takûe jako tooltype.
+    SIZE      - miniatury o wielkoôci 96, 128, 160 (domyôlnie), 240 lub
+                320 pikseli. Takûe jako tooltype.
+    PUBSCREEN - otwiera okno na tym ekranie publicznym. Takûe jako
+                tooltype.
+    SCRUB     - tworzy miniatury tej szuflady lub wolumenu, z Shella lub
+                skryptu i bez okna. Ctrl-C zatrzymuje.
+    CACHE     - szuflada na pliki miniatur (domyôlnie
+                SYS:Storage/ApolloView). Takûe jako tooltype.
+    CACHEMB   - jak duûe mogâ byê razem, w megabajtach (domyôlnie 256).
+                Szuflady otwierane najdawniej znikajâ pierwsze. Przy 0
+                miniatury nie sâ przechowywane. Takûe jako tooltype.
+
+
+@{B}Wynik@{UB}
+
+    Z SCRUB: 0, gdy wszystko jest gotowe, 5, gdy zatrzymano lub
+    osiâgniëto limit, 20, gdy szuflady nie moûna odczytaê lub niczego
+    nie moûna zapisaê.
+
+
+@{B}Uwagi@{UB}
+
+    Tooltype'y wîasnej ikony ApolloView obowiâzujâ przy kaûdym
+    uruchomieniu, takûe z Shella; argument ma pierwszeïstwo.
+
+    Upuôê szufladë, wolumen lub obraz na okno, aby je pokazaê.
+
+    Od wersji 1.2 zdjëcia w plikach miniatur sâ ustawione prosto; pliki
+    starszych wersji sâ tworzone na nowo.
+
+@TOC "HELP:polish/Index.guide/MAIN"
+@ENDNODE
