@@ -328,6 +328,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
 | Tools | ApolloMon | **1.0e** | - | ✓ |  | ✓ |  |  | CPU Monitoring Widget |
+| Tools | ApolloPacks | **-** | 0.3-beta |  | ✓ |  |  | 12969 | Pack manager: download, update and remove the Apollo packs with games, demos, music and more |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloPOVRay | **-** | 0.3-beta |  | ✓ |  |  | 13035 | Ray tracer with a MUI window: unofficial version of POV-Ray 3.6.1 for the 68080 |
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
@@ -347,5 +348,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-63 items: 45 for ApolloOS-R9.6, 46 for ApolloOS-R10, 55 for AmigaOS, 36 for OtherOS.
+64 items: 45 for ApolloOS-R9.6, 47 for ApolloOS-R10, 55 for AmigaOS, 36 for OtherOS.
 <!-- releases:end -->
