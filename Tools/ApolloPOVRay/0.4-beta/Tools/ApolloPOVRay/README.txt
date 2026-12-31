@@ -1,4 +1,4 @@
-ApolloPOVRay 0.3
+ApolloPOVRay 0.4
 ================
 
 POV-Ray 3.6.1, the ray tracer, for the Apollo V4 (68080), with a MUI window.
@@ -11,7 +11,7 @@ Starting
 --------
 Double-click ApolloPOVRay, choose a scene from the "scenes" drawer and press
 Render. The picture is saved beside the scene, unless you fill in "Save as".
-Skyvase (scenes/advanced/skyvase.pov) takes over a minute at 320x240;
+Skyvase (scenes/advanced/skyvase.pov) takes about a minute at 320x240;
 other scenes can take hours. For a quick look use a small size, a lower
 Quality and no "Smooth edges".
 
@@ -22,7 +22,7 @@ In a shell, from this drawer:
 The return code is 0 when all went well, 5 after a stop (Ctrl-C) and 10
 after an error.
 
-This is a beta. Tested on core 13062 with ApolloOS R10. Keep the files in
+This is a beta. Tested on core 13067 with ApolloOS R10. Keep the files in
 this drawer together: the program looks for "include" beside itself.
 
 In this drawer
