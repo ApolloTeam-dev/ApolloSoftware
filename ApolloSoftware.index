@@ -46,7 +46,7 @@ Tools/ApolloFlash	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESC
 Tools/ApolloFloppy	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	DESCRIPTION=Apollo Virtual Floppy Loader
 Tools/ApolloMap	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Map ROM (SoftKick)
 Tools/ApolloMon	OS=ApolloOS-R9.6,AmigaOS	MANAGED=Yes	DESCRIPTION=CPU Monitoring Widget
-Tools/ApolloPacks	OS=ApolloOS-R10	MANAGED=Yes	MINCORE.0.3-beta=12969	DESCRIPTION=Pack manager: download, update and remove the\nApollo packs with games, demos, music and more
+Tools/ApolloPacks	OS=ApolloOS-R10	MANAGED=Yes	MINCORE.0.4-beta=12969	MINCORE.0.3-beta=12969	DESCRIPTION=Pack manager: download, update and remove the\nApollo packs with games, demos, music and more
 Tools/ApolloPDF	OS=ApolloOS-R10	MANAGED=Yes	DESCRIPTION=ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer\nfor ApolloOS R10 (MuPDF, 68080 build)
 Tools/ApolloPOVRay	OS=ApolloOS-R10	MANAGED=Yes	MINCORE.0.3-beta=13035	DESCRIPTION=Ray tracer with a MUI window: unofficial version\nof POV-Ray 3.6.1 for the 68080
 Tools/ApolloRadio	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Internet radio with MUI: MP3 and AAC stations,\nsearch, favourites, spectrum analyser, ARexx
