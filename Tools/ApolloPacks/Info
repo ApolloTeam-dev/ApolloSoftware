@@ -1,5 +1,7 @@
 ; Tools/ApolloPacks - read by ApolloUpdate, see README.md
+OS.0.4-beta=ApolloOS-R10
 OS.0.3-beta=ApolloOS-R10
 MANAGED=Yes
+MINCORE.0.4-beta=12969
 MINCORE.0.3-beta=12969
 DESCRIPTION=Pack manager: download, update and remove the Apollo packs with games, demos, music and more
