@@ -1,0 +1,126 @@
+@DATABASE ApolloView.guide
+
+@$VER: ApolloView.guide 1.0 (31.12.2026)
+@(C) Copyright (C) 2026, The AROS Development Team. All rights reserved.
+@MASTER sys/Tools/ApolloView/main.c
+
+@NODE MAIN "ApolloView"
+
+@{B}Name@{UB}
+
+    ApolloView
+
+
+@{B}Synopsis@{UB}
+
+    NAME, SIZE/K/N, PUBSCREEN/K, SCRUB/K, CACHE/K, CACHEMB/K/N
+
+
+@{B}Location@{UB}
+
+    SYS:Tools
+
+
+@{B}Function@{UB}
+
+    Shows a drawer: first the drawers in it with their icons, then its
+    pictures as thumbnails. Other files are not shown. Click a drawer to
+    enter it. Parent goes one drawer up, and so does the right mouse
+    button on the thumbnails; Volumes shows all volumes.
+    Double-click a picture to see it large, in the same window. Its
+    thumbnail is shown enlarged until the picture is decoded; the next
+    and the previous one are decoded in advance. A larger picture is
+    fitted to the window; another double-click shows it in its real
+    size, to be dragged with the mouse. Photos are turned upright as
+    the camera noted it. The glass bar has beginning, back, next and
+    end, then the full screen, the slideshow and the way back to the
+    thumbnails; it hides when the mouse rests.
+
+    The slideshow runs on the full screen, or in the SAGA Scroll Area.
+    Slideshow, below the thumbnails, opens its settings: the time per
+    picture, the transition and its time, the order, what happens at the
+    end, and whether the drawers inside are shown too; then it also
+    plays from a drawer that has only drawers. The screen stays black
+    until the first picture is ready to be shown. The next picture is
+    decoded in advance; while a slow one is not ready the current one
+    stays. With Movement the pictures cover the screen and move slowly,
+    each once the next one is decoded; one that would get too coarse, or
+    of which too little would be seen, is shown whole and still. When
+    the slideshow ends, or when Esc is pressed, ApolloView is back where
+    it began. It waits while another screen is in front.
+
+    Speed of the movement, Zoom and Soft start and stop set how the
+    pictures move. In the SAGA Scroll Area the slideshow plays above the
+    Workbench, which you drag down by its top line, and the window keeps
+    the buttons; SAGA Scroll Mode has to be on in Prefs/Appearance.
+    Music plays a song, a playlist (M3U or PLS) or all music of a
+    drawer, again and again, with the player of ApolloAMP+, which has to
+    be installed in SYS:Tools. It pauses and stops with the slideshow.
+    Music that ApolloAMP+ plays already is left alone.
+
+    A file is a picture when its contents say so: a JPEG, or a file for
+    which a picture datatype is installed. Started with any other file,
+    a sound for example, ApolloView opens it in MultiView.
+
+    A double-click on a picture on the Workbench opens it in ApolloView
+    when ApolloView is installed, else in MultiView. Prefs/DefIcons
+    changes the program for each type of file.
+
+    Keys: the cursor keys, Home and End select. Return enters a drawer
+    or opens a picture, Backspace goes to the parent. Page Up, Page
+    Down and the mouse wheel scroll. F shows the selected picture, or
+    the first one, on the full screen; P starts the slideshow with it.
+
+    Keys while a picture is shown: cursor left and right, Space and the
+    mouse wheel go to another one, Home and End to the first and last.
+    Cursor up and down move a picture that is higher than the window. R
+    changes between fitted and real size, I shows name, size and date.
+    F goes to the full screen and back, P starts and stops the
+    slideshow. Esc goes back: from the full screen to where it was
+    opened, else to the thumbnails. A picture that cannot be shown here
+    opens in SYS:Utilities/MultiView with Return.
+
+    Thumbnails are kept in one file for each drawer, so the next time
+    the drawer opens at once. A picture whose size or date changed gets
+    a new thumbnail. Scrub makes the thumbnails of a drawer or
+    volume, with all the drawers in it, in advance. Stopping it loses
+    nothing: the next time it goes on with what is missing.
+
+
+@{B}Inputs@{UB}
+
+    NAME      - the drawer, volume or picture to start with (default
+                PACKS:Pictures). From the Workbench: the icon the
+                program is started with. Also a tool type.
+    SIZE      - thumbnails of 96, 128, 160 (default), 240 or 320 pixels.
+                Also a tool type.
+    PUBSCREEN - open the window on this public screen. Also a tool type.
+    SCRUB     - make the thumbnails of this drawer or volume, from a Shell
+                or script and without a window. Ctrl-C stops.
+    CACHE     - the drawer for the thumbnail files (default
+                SYS:Storage/ApolloView). Also a tool type.
+    CACHEMB   - how large they may get together, in megabytes (default
+                256). The drawers opened longest ago go first. 0 keeps
+                no thumbnails. Also a tool type.
+
+
+@{B}Result@{UB}
+
+    With SCRUB: 0 when all is done, 5 when it was stopped or the limit
+    was reached, 20 when the drawer cannot be read or nothing can be
+    saved.
+
+
+@{B}Notes@{UB}
+
+    The tool types of ApolloView's own icon count for every start, also
+    from a Shell; an argument goes before them.
+
+    Drop a drawer, a volume or a picture on the window to show it.
+
+    Photos are kept upright in the thumbnail files since version 1.2;
+    files of older versions are made again.
+
+
+@TOC "HELP:English/Index.guide/MAIN"
+@ENDNODE
