@@ -5,6 +5,7 @@ Cores/IceDrake-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DE
 Cores/MantiCore-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=MantiCore Core
 Cores/StandAlone-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=StandAlone Core
 Cores/UniCorn-Core	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=UniCorn Core
+Drivers/apollogfx.card	OS=AmigaOS,OtherOS	MANAGED=Yes	MINCORE=13108
 Drivers/arne.audio	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=AHI Audio Driver
 Drivers/cd.device	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=CD32-Driver
 Drivers/Keymaps	OS=ApolloOS-R9.6,AmigaOS	MANAGED=No	DESCRIPTION=Keyboard Configurations

@@ -292,6 +292,7 @@ never by hand, and come as pull requests.
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.5-beta |  |  | ✓ | ✓ |  | vampire.resource |
+| Drivers | apollogfx.card | **-** | 2.3-beta |  |  | ✓ | ✓ | 13108 |  |
 | Drivers | arne.audio | **4.50** | - | ✓ | ✓ | ✓ | ✓ |  | AHI Audio Driver |
 | Drivers | cd.device | **40.29** | - |  |  | ✓ | ✓ |  | CD32-Driver |
 | Drivers | Keymaps | **1.0** | - | ✓ |  | ✓ |  |  | Keyboard Configurations |
@@ -350,5 +351,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-66 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 56 for AmigaOS, 37 for OtherOS.
+67 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 57 for AmigaOS, 38 for OtherOS.
 <!-- releases:end -->
