@@ -181,6 +181,9 @@ def min_core(info, latest):
     return info.get("MINCORE." + latest) or info.get("MINCORE") or ""
 
 
+EXPLORER = "https://github.com/WDrijver/ApolloExplorer/releases"
+
+
 def build(names, outdir, assets, program, version, stamp, downloads=None, offline=0):
     """names: [(cat, name, {os}, [releases newest first], info)] as releases.py
     reads them; assets: the folder with SITE_FILES (.github/site), copied
@@ -297,6 +300,12 @@ def one_page(names, rows, os_key, cat_key, sort_key, cat_items, size, version, s
     out.append(f'<td align="right" valign="middle" class="dim small" nowrap width="100%">'
                f'{len(rows)} of {len(names)} items</td>')
     out.append("</tr></table>")
+
+    # the PC side of Tools/ApolloExplorer: its packages are on GitHub Releases
+    out.append('<table border="0" cellspacing="0" cellpadding="3"><tr>'
+               '<td nowrap class="dim"><b>For your PC or Mac:</b></td><td>'
+               + chip(f'<a href="{EXPLORER}" title="Copy files between your computer and your V4">'
+                      'ApolloExplorer for Windows, Linux and macOS</a>', CARD) + '</td></tr></table>')
 
     # the table
     cols = [("Category", "category", ""), ("Name", "name", ""), ("Release", None, ""),
