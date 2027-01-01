@@ -1,4 +1,5 @@
 ; Tools/ApolloControl - read by ApolloUpdate, see README.md
 MANAGED=Yes
-MINCORE=13108
+MINCORE=
+MINCORE.2.26-beta=13108
 DESCRIPTION=Apollo V4 Settings
