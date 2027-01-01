@@ -342,7 +342,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
-| Tools | DOpusUltimate | **1.4** | 1.6.3-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
+| Tools | DOpusUltimate | **1.4** | 1.6.4-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
 | Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R3** | - |  | ✓ | ✓ |  |  | iGame: front end to find and start WHDLoad games and demos (R10: 68080, AmigaOS: 68040 build, GPL-3) |
