@@ -24,6 +24,7 @@ Icons/def_SDROM	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=Def
 Libraries/68040.library	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=68040.library for the AC68080
 Libraries/680x0.library	OS=AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=680x0.library, Apollo AC68080 support
 Libraries/AmiSSL	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=AmiSSL 5.27 - OpenSSL 3.6 as a shared library:\nTLS/HTTPS for ApolloUpdate and network programs
+Libraries/ApolloSupport	OS=AmigaOS,OtherOS	MANAGED=Yes
 Libraries/i2c.library	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=I2C Chip Library
 Libraries/icon.library	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No
 Libraries/IX-Libraries	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=ixemul.library and ixnet.library 80.2: BSD/Unix\nruntime for ported Unix programs (68060 FPU\nbuild)

@@ -306,6 +306,7 @@ never by hand, and come as pull requests.
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
 | Libraries | 680x0.library | **40.1** | - |  |  | ✓ | ✓ |  | 680x0.library, Apollo AC68080 support |
 | Libraries | AmiSSL | **5.27** | 6.2-beta | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
+| Libraries | ApolloSupport | **-** | 40.58-beta |  |  | ✓ | ✓ |  |  |
 | Libraries | i2c.library | **40.0** | - | ✓ | ✓ | ✓ | ✓ |  | I2C Chip Library |
 | Libraries | icon.library | **46.4.607** | - | ✓ | ✓ | ✓ |  |  |  |
 | Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
@@ -349,5 +350,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-65 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 55 for AmigaOS, 36 for OtherOS.
+66 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 56 for AmigaOS, 37 for OtherOS.
 <!-- releases:end -->
