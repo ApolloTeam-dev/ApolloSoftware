@@ -1,0 +1,13 @@
+; EXP 48.30-beta - its modules in ROM order (the order matters)
+; written by the ApolloSoftware-Manager
+Libraries/68040.library/40.6-beta
+Libraries/680x0.library/40.1
+Resources/processor.resource/44.7-beta
+Libraries/ptable.library/3.1-beta
+FileSystems/fat95/6.0-beta
+FileSystems/exfat-handler/1.15-beta
+Drivers/scsi.device/48.19-beta
+Drivers/sagasd.device/2.51-beta
+FileSystems/ODFileSystem/0.8.0
+Libraries/ApolloSupport/40.58-beta
+Resources/apollo.resource/45.6-beta
