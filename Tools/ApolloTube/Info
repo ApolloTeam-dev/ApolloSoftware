@@ -1,5 +1,5 @@
 ; Tools/ApolloTube - read by ApolloUpdate, see README.md
-OS.0.6-beta=ApolloOS-R10
+OS.0.7-beta=ApolloOS-R10
 MANAGED=Yes
 MINCORE=12969
 DESCRIPTION=Video player: H.264 films from disk and the web, with search. Needs ApolloOS 9.9.14 or newer
