@@ -1,4 +1,4 @@
 ; Drivers/v4net.device - read by ApolloUpdate, see README.md
 MANAGED=Yes
-MINCORE=12000
+MINCORE=13108
 DESCRIPTION=Network Interface Driver
