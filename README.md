@@ -286,8 +286,8 @@ never by hand, and come as pull requests.
 | Cores | FireBird-Core | **11350** | 12205-beta | ✓ | ✓ | ✓ | ✓ |  | FireBird Core |
 | Cores | IceDrake-Core | **11385** | 12856-beta | ✓ | ✓ | ✓ | ✓ |  | IceDrake Core |
 | Cores | MantiCore-Core | **11350** | 12001-beta | ✓ | ✓ | ✓ | ✓ |  | MantiCore Core |
-| Cores | StandAlone-Core | **11350** | 13110-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
-| Cores | UniCorn-Core | **12001** | 13110-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
+| Cores | StandAlone-Core | **11350** | 13067-beta | ✓ | ✓ | ✓ | ✓ |  | StandAlone Core |
+| Cores | UniCorn-Core | **12001** | 13083-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
 | ROM | EXP | **48.02** | 48.30-beta | ✓ | ✓ | ✓ | ✓ | 13017 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
 | Resources | apollo.resource | **-** | 45.6-beta |  |  | ✓ | ✓ | 13108 |  |
