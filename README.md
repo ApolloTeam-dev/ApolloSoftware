@@ -315,10 +315,10 @@ never by hand, and come as pull requests.
 | Libraries | ptable.library | **2.0** | 3.1-beta | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
 | Libraries | VampireSupport | **40.50** | 40.57-beta |  |  | ✓ | ✓ | 13018 | Vampire support: V4 chip/fast RAM, FPU |
 | FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.15-beta; ApolloOS-R10: -, beta 1.15-beta) | 1.15-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
-| FileSystems | fat95 | **4.0** | 5.3-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
+| FileSystems | fat95 | **4.0** | 6.0-beta |  |  | ✓ | ✓ |  | FAT Filesystem |
 | FileSystems | ODFileSystem | **0.8.0** | - |  |  | ✓ | ✓ |  | CD (ISO9660) Filesystem |
 | FileSystems | pfs3aio | **-** | 3.2-RC10-beta | ✓ | ✓ | ✓ | ✓ |  | PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor |
-| Tools | Amelinium | **2.1.9** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68080 build) |
+| Tools | Amelinium | **2.2.1** | - | ✓ | ✓ | ✓ |  |  | Amelinium web browser: tabs, JavaScript, HTTPS via AmiSSL, PDF, MP4 video, ARexx (68080 build) |
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R2** | 27.1A0-beta | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
