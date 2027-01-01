@@ -1,0 +1,61 @@
+ApolloPacks 0.5
+===============
+
+Downloads, updates and removes the Apollo packs of ApolloOS R10: Games,
+Demos, WHD Games, WHD Demos, Video, Audio, Pictures, Office, Graphics and
+Emulators. This is a beta.
+
+Needs an Apollo V4 with ApolloOS R10, a network connection and AmiSSL.
+
+Use
+---
+Double-click ApolloPacks and choose a pack on the left. Tick what you want on
+the card, or choose Full or Basic, and press Sync Pack.
+
+  Green    on the card and up to date
+  Orange   not on the card yet, or there is a newer version
+  Grey     for members, or it needs a newer core
+
+The bar of a pack shows how many of its items are green, orange and grey.
+
+Sync downloads what is ticked and removes what you unticked; it asks first
+before it removes something. You can stop at any time: the next Sync goes on
+where it stopped. Files that you changed or added yourself stay.
+
+Everybody sees all items. Items for members of Apollo-Vampire-Lair are grey
+and can't be ticked without an AVL token. Click "Apollo Vampire Lair" to
+import your token. ApolloPacks and ApolloUpdate use the same one.
+
+The WHD packs
+-------------
+WHD Games and WHD Demos have titles that run with WHDLoad. The games start
+from iGame.Games and the demos from iGame.Demos. Sync puts what you
+downloaded in iGame's list and takes out what you removed. Your favourites,
+play counts and own titles stay.
+
+Quit iGame during a Sync: it writes its old list back when it quits. When it
+was open, quit it and click in the window of ApolloPacks; then the list is
+brought up to date.
+
+They start only when A-GAMES: points to PACKS:WHD/Games and A-DEMOS: to
+PACKS:WHD/Demos, as in the S:Startup-Sequence of ApolloOS R10 9.9.22. An
+update doesn't change your Startup-Sequence: the Readme of 9.9.22 says what
+to change.
+
+Some older demos ask for a Kickstart file in DEVS:Kickstarts, such as
+kick34005.a500. That file is not in the pack.
+
+Where the packs are
+-------------------
+In PACKS:, normally SYS:Packs. Choose another drawer in ApolloUpdate, on the
+line "Packs". A partition with the name PACKS is used by itself.
+
+PACKS:.ApolloPacks holds the program's own records. Leave it there.
+
+Without a network
+-----------------
+From a Shell: ApolloPacks FROM <drawer> takes the packs from a download set
+in a drawer, for example on a USB stick.
+
+The maker and the licence of an item are shown in the window, and are in
+CREDITS.txt in the pack's drawer.
