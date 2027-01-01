@@ -290,6 +290,7 @@ never by hand, and come as pull requests.
 | Cores | UniCorn-Core | **12001** | 13083-beta | ✓ | ✓ | ✓ | ✓ |  | UniCorn Core |
 | ROM | EXP | **48.02** | 48.29-beta | ✓ | ✓ | ✓ | ✓ | 13017 | AmigaOS Expansion ROM ($F0): the Apollo drivers, filesystems and resources for all AmigaOS releases |
 | ROM | ROM | **R9.6-RC06** | R9.9-RC05-beta | ✓ | ✓ | ✓ | ✓ |  | ApolloOS Kickstart ROM, 1MB: main ($F8) and extended ($E0) ROM |
+| Resources | apollo.resource | **-** | 45.6-beta |  |  | ✓ | ✓ | 13108 |  |
 | Resources | processor.resource | **44.4** | 44.7-beta |  |  | ✓ | ✓ |  | processor.resource |
 | Resources | vampire.resource | **45.3** | 45.5-beta |  |  | ✓ | ✓ |  | vampire.resource |
 | Drivers | apollogfx.card | **-** | 2.3-beta |  |  | ✓ | ✓ | 13108 |  |
@@ -301,7 +302,7 @@ never by hand, and come as pull requests.
 | Drivers | sagagfx.hidd | **1.0** | - | ✓ |  |  |  | 12000 | CyberGraphics RTG Driver |
 | Drivers | sagasd.device | **2.41** (ApolloOS-R9.6: -, beta 2.51-beta; ApolloOS-R10: -, beta 2.51-beta) | 2.51-beta | ✓ | ✓ | ✓ | ✓ | 12000 | SD-Card Driver |
 | Drivers | scsi.device | **48.13** (ApolloOS-R9.6: -, beta 48.19-beta; ApolloOS-R10: -, beta 48.19-beta) | 48.19-beta | ✓ | ✓ | ✓ | ✓ | 12500 | IDE Driver for AmigaOS (ALL) and ApolloOS (R10+) |
-| Drivers | v4net.device | **3.2** | 3.3-beta | ✓ | ✓ | ✓ | ✓ | 12000 | Network Interface Driver |
+| Drivers | v4net.device | **3.2** | 3.4-beta | ✓ | ✓ | ✓ | ✓ | 13108 | Network Interface Driver |
 | Drivers | v4usb.device | **-** | 1.1-beta | ✓ | ✓ | ✓ | ✓ | 13097 |  |
 | Drivers | vampiregfx.card | **1.61** | 2.2-beta |  |  | ✓ | ✓ | 12979 | Picasso 96 RTG Driver |
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
@@ -324,7 +325,7 @@ never by hand, and come as pull requests.
 | Tools | AmiFXP | **0.1** | - |  | ✓ |  |  |  | AmiFXP: two-panel FTP, FTPS, SFTP and FXP client (MUI), needs AmiSSL 5 for FTPS/SFTP |
 | Tools | AmiPlexAMP | **0.54** | - | ✓ | ✓ | ✓ |  |  | Plex Audio Client |
 | Tools | ApolloAMP | **26.12R2** | 27.1A0-beta | ✓ | ✓ | ✓ |  |  | SAGA Audioplayer |
-| Tools | ApolloControl | **2.21** | 2.25-beta | ✓ | ✓ | ✓ | ✓ |  | Apollo V4 Settings |
+| Tools | ApolloControl | **2.21** | 2.26-beta | ✓ | ✓ | ✓ | ✓ | 13108 | Apollo V4 Settings |
 | Tools | ApolloExpROM | **1.1** | 1.3-beta | ✓ |  | ✓ | ✓ | 12500 | Flash/Dump Expansion ROM ($F0) |
 | Tools | ApolloFlash | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Flash Core or ROM |
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
@@ -351,5 +352,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | - | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-67 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 57 for AmigaOS, 38 for OtherOS.
+68 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 58 for AmigaOS, 39 for OtherOS.
 <!-- releases:end -->
