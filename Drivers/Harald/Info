@@ -1,0 +1,5 @@
+; Drivers/Harald - read by ApolloUpdate, see README.md
+OS.0.1-beta=ApolloOS-R10
+MANAGED=No
+MINCORE=12991
+DESCRIPTION=Bluetooth keyboards, mice and headphones on a USB adapter. Needs Neptune; restart after installing

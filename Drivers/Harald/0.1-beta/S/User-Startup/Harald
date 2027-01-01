@@ -1,0 +1,5 @@
+;BEGIN Harald
+If EXISTS DEVS:USBClasses/bthci.usbclass
+  C:Harald >NIL: start
+EndIf
+;END Harald
