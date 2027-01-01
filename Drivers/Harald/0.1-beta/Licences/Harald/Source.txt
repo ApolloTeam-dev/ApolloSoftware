@@ -1,0 +1,13 @@
+Harald 0.1 by rondoval, the files of the archive Harald-0.1-040-20261216.lha,
+unchanged.
+
+Source: https://github.com/rondoval/harald, release v0.1
+Licence: Mozilla Public License 2.0 (LICENSE).
+
+Devs/Firmware holds the firmware of Realtek USB adapters, unchanged, by
+Realtek Semiconductor Corporation, under its own licence
+(LICENCE.rtlwifi_firmware.txt).
+
+Left out: btuart.device and the BCM firmware (for the built-in chip of a
+Raspberry Pi only), the SDK and the Installer script. The full archive is on
+the page above.
