@@ -333,7 +333,7 @@ never by hand, and come as pull requests.
 | Tools | ApolloPOVRay | **-** | 0.4-beta |  | ✓ |  |  | 13035 | Ray tracer with a MUI window: unofficial version of POV-Ray 3.6.1 for the 68080 |
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
 | Tools | ApolloSID | **-** | 1.3-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
-| Tools | ApolloTube | **-** | 0.6-beta |  | ✓ |  |  | 12969 | Video player: H.264 films from disk and the web, with search. Needs ApolloOS 9.9.14 or newer |
+| Tools | ApolloTube | **-** | 0.7-beta |  | ✓ |  |  | 12969 | Video player: H.264 films from disk and the web, with search. Needs ApolloOS 9.9.14 or newer |
 | Tools | ApolloUpdate | **0.146** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloView | **-** | 1.4-beta |  | ✓ |  |  | 12969 | Fast picture viewer: thumbnails in five sizes, full screen and slideshow |
 | Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
