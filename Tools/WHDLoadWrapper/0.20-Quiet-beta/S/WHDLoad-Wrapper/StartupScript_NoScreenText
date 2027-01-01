@@ -75,7 +75,7 @@ ENDIF
 ; Install Bplcon3Hack if running on Emu68
 ;------------------------------------------------------------------------------
 
-IF {EMU68}
+IF "{EMU68}" NOT EQ ""
     Version C:WHDLoad.ori Version 20 >NIL:
     IF WARN
         c:Bplcon3Hack INSTALL QUIET
@@ -88,36 +88,36 @@ ENDIF
 
 SET OPTIONS1 ""
 
-IF {EMU68}
-    IF {NFC}
+IF "{EMU68}" NOT EQ ""
+    IF "{NFC}" NOT EQ ""
         SET OPTIONS1 $OPTIONS1 NOCACHE
     ENDIF
 
-    IF {SC}
+    IF "{SC}" NOT EQ ""
         SET OPTIONS1 $OPTIONS1 SC
     ENDIF
 
-    IF {NBW}
+    IF "{NBW}" NOT EQ ""
         SET OPTIONS1 $OPTIONS1 NBW
     ELSE
         SET OPTIONS1 $OPTIONS1 BW
     ENDIF
 
-    IF {SCS}
-        IF {SC}
+    IF "{SCS}" NOT EQ ""
+        IF "{SC}" NOT EQ ""
             SET OPTIONS1 $OPTIONS1 SCS {SCS}
         ELSE
             SET OPTIONS1 $OPTIONS1 SC SCS {SCS}
         ENDIF
     ENDIF
 
-    IF {ICNT}
+    IF "{ICNT}" NOT EQ ""
         SET OPTIONS1 $OPTIONS1 ICNT {ICNT}
     ELSE
         SET OPTIONS1 $OPTIONS1 ICNT=2
     ENDIF 
 
-    IF {CCRD}
+    IF "{CCRD}" NOT EQ ""
         SET OPTIONS1 $OPTIONS1 CCRD {CCRD}
     ELSE
         SET OPTIONS1 $OPTIONS1 CCRD=0
@@ -134,7 +134,7 @@ ENDIF
 SET OPTIONS2I ""
 SET OPTIONS2D ""
 
-IF {EMU68}
+IF "{EMU68}" NOT EQ ""
     IF {MHZ} VAL GT 0
         IF {MHZ} VAL GT 600
             SET OPTIONS2I $OPTIONS2I SETCLOCKRATE {MHZ}
@@ -143,7 +143,7 @@ IF {EMU68}
         ENDIF
     ENDIF
 
-    IF {NOTURBO}
+    IF "{NOTURBO}" NOT EQ ""
         SET OPTIONS2I $OPTIONS2I SetTurbo=0
     ENDIF
 
@@ -165,33 +165,33 @@ ENDIF
 
 SET OPTIONSV ""
 
-IF {VAMP}
+IF "{VAMP}" NOT EQ ""
 
-    IF {DM}
+    IF "{DM}" NOT EQ ""
         SET OPTIONSV $OPTIONSV DM={DM}
     ENDIF
 
-    IF {FM}
+    IF "{FM}" NOT EQ ""
         SET OPTIONSV $OPTIONSV FM={FM}
     ENDIF
 
-    IF {SS}
+    IF "{SS}" NOT EQ ""
         SET OPTIONSV $OPTIONSV SS={SS}
     ENDIF
 
-    IF {TU}
+    IF "{TU}" NOT EQ ""
         SET OPTIONSV $OPTIONSV TU={TU}
     ENDIF
 
-    IF {ZO}
+    IF "{ZO}" NOT EQ ""
         SET OPTIONSV $OPTIONSV ZO={ZO}
     ENDIF
 
-    IF {ZV}
+    IF "{ZV}" NOT EQ ""
         SET OPTIONSV $OPTIONSV ZV={ZV}
     ENDIF
 
-    IF {ZH}
+    IF "{ZH}" NOT EQ ""
         SET OPTIONSV $OPTIONSV ZH={ZH}
     ENDIF
 
@@ -208,7 +208,7 @@ ENDIF
 
 SET OPTIONSU2 ""
 
-IF {NOCACHE}
+IF "{NOCACHE}" NOT EQ ""
     SET OPTIONSU2 $OPTIONSU2 nocache
 ENDIF
 
@@ -223,13 +223,13 @@ ENDIF
 
 SET OPTIONSU ""
 
-IF {UAE}
+IF "{UAE}" NOT EQ ""
 
-    IF {NOJIT}
+    IF "{NOJIT}" NOT EQ ""
         SET OPTIONSU $OPTIONSU cachesize 0
         uae-configuration cachesize > ENV:UAECACHESIZE
     ENDIF
-    IF {ECS}
+    IF "{ECS}" NOT EQ ""
         checkagatest
         IF $RC EQ 0
             SET AGAMode 1
@@ -239,17 +239,17 @@ IF {UAE}
             SET AGAMode 0
         ENDIF
     ENDIF
-    IF {SLOW}
+    IF "{SLOW}" NOT EQ ""
         SET OPTIONSU $OPTIONSU cpu_speed real
         uae-configuration cpu_speed > ENV:UAECPUSPEED
     ENDIF
-    IF {CYCLE}
+    IF "{CYCLE}" NOT EQ ""
         SET OPTIONSU $OPTIONSU cpu_cycle_exact true
         uae-configuration cpu_cycle_exact > ENV:UAECYCLE
     ENDIF
 
     IF "$OPTIONSU" NOT EQ ""
-        IF {ECS}
+        IF "{ECS}" NOT EQ ""
             IF $AGAMode VAL EQ 1
                 tude chipset=ecs >NIL:
                 remakedisplay
@@ -273,15 +273,15 @@ SET OPTIONS3 "{WHD}"
 
 SET >NIL: WHDA {WHDARGS} 
 
-IF {WNC}
+IF "{WNC}" NOT EQ ""
     SET OPTIONS3 "$OPTIONS3 NOCACHE"
 ENDIF
 
-IF {WEC}
+IF "{WEC}" NOT EQ ""
     SET OPTIONS3 "$OPTIONS3 EXPCHIP"
 ENDIF
 
-IF {EMU68}
+IF "{EMU68}" NOT EQ ""
     SET WHDA $WHDA NOAUTOVEC
 ENDIF
 
@@ -311,7 +311,7 @@ ENDIF
 ; Restore default values
 ;------------------------------------------------------------------------------
 
-IF {EMU68}
+IF "{EMU68}" NOT EQ ""
     IF "$OPTIONS2D" NOT EQ ""
 ;        ECHO "Emu68Downclocker CLOCKRATE 0 >NIL:"
         Emu68Downclocker CLOCKRATE 0 >NIL:
@@ -334,28 +334,29 @@ IF {EMU68}
 
 ENDIF
 
-IF {VAMP}
+IF "{VAMP}" NOT EQ ""
 
     IF "$OPTIONSV" NOT EQ ""
-;        ECHO "ApolloControl >NIL: TU=0 SS=1 ZO=0 DM=0 ZV=0 FM=0"
-        ApolloControl >NIL: TU=0 SS=1 ZO=0 DM=0 ZV=0 FM=0
+;        ECHO "ApolloControl >NIL: TU=0 SS=1 ZO=0 ZV=0 ZH=0"
+        ApolloControl >NIL: TU=0 SS=1 ZO=0 ZV=0 ZH=0
+        ApolloControl >NIL: DM=0 FM=0
     ENDIF
     
 ENDIF
     
-IF {UAE}
+IF "{UAE}" NOT EQ ""
 
     IF "$OPTIONSU" NOT EQ ""
 
-        IF {CYCLE}
+        IF "{CYCLE}" NOT EQ ""
 ;            ECHO "UAE-Configuration cpu_cycle_exact $UAECYCLE >NIL:"
             UAE-Configuration cpu_cycle_exact $UAECYCLE >NIL:
         ENDIF
-        IF {SLOW}
+        IF "{SLOW}" NOT EQ ""
 ;            ECHO "UAE-Configuration cpu_speed $UAECPUSPEED >NIL:"
             UAE-Configuration cpu_speed $UAECPUSPEED >NIL:
         ENDIF
-        IF {ECS}
+        IF "{ECS}" NOT EQ ""
             IF $AGAMode VAL EQ 1
                tude chipset=aga >NIL:
 ;               ECHO "UAE-Configuration chipset $UAECHIPSET >NIL:"
@@ -363,7 +364,7 @@ IF {UAE}
                remakedisplay
             ENDIF
         ENDIF
-        IF {NOJIT}
+        IF "{NOJIT}" NOT EQ ""
 ;            ECHO "UAE-Configuration cachesize $UAECACHESIZE >NIL:"
             UAE-Configuration cachesize $UAECACHESIZE >NIL:
         ENDIF
