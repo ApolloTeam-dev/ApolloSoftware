@@ -38,7 +38,7 @@ HEAD = "#131417"            # the logo band, as in the ApolloUpdate window
 
 # the categories by priority: the filter and the "by category" order
 CATEGORY_ORDER = ("Cores", "ROM", "Resources", "Drivers", "Libraries", "FileSystems",
-                  "Tools", "Icons")
+                  "Tools", "Utilities", "Icons")
 
 
 def cat_rank(cat):
