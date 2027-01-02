@@ -28,7 +28,7 @@ is in the separate ApolloSoftware-AVL repository; ApolloUpdate shows it to membe
 
 ## Folder Convention
 
-Level-1 = Category (Drivers, FileSystems, Libraries, Resources, Tools, Icons, Cores, ROM, ...)
+Level-1 = Category (Drivers, FileSystems, Libraries, Resources, Tools, Utilities, Icons, Cores, ROM, ...)
 
 Level-2 = Name (Official name of the Apollo Software title)
 
