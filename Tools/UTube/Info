@@ -1,0 +1,5 @@
+; Tools/UTube - read by ApolloUpdate, see README.md
+OS.0.9-beta=ApolloOS-R10
+MANAGED=Yes
+MINCORE=12969
+DESCRIPTION=Video player: H.264 films from open sites and disk. Was ApolloTube. Needs ApolloOS 9.9.14+
