@@ -346,7 +346,7 @@ never by hand, and come as pull requests.
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R3** | - |  | ✓ | ✓ |  |  | iGame: front end to find and start WHDLoad games and demos (R10: 68080, AmigaOS: 68040 build, GPL-3) |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
-| Tools | UTube | **-** | 0.9-beta |  | ✓ |  |  | 12969 | Video player: H.264 films from open sites and disk. Was ApolloTube. Needs ApolloOS 9.9.14+ |
+| Tools | UTube | **-** | 0.9.1-beta |  | ✓ |  |  | 12969 | Video player: H.264 films from open sites and disk. Was ApolloTube. Needs ApolloOS 9.9.14+ |
 | Tools | VaMP3 | **1.1** | 1.11-beta | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **21.0.7281** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ |  |  | Amiga game retro-installation software launcher. |
 | Tools | WHDLoadWrapper | **0.20** | 0.20-Quiet-beta | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
