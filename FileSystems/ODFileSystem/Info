@@ -1,4 +1,4 @@
-; FileSystems/ODFileSystem - read by ApolloUpdate, see README.md
+; FileSystems/ODFileSystem - read by ApStore, see README.md
 OS.0.8.0=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=

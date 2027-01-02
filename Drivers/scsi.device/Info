@@ -1,4 +1,4 @@
-; Drivers/scsi.device - read by ApolloUpdate, see README.md
+; Drivers/scsi.device - read by ApStore, see README.md
 OS.48.13=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=12500

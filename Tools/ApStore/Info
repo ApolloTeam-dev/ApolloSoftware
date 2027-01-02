@@ -1,0 +1,4 @@
+; Tools/ApStore - read by ApStore, see README.md
+MANAGED=Yes
+MINCORE=
+DESCRIPTION=The Apollo store: OS, cores, ROMs and software on one side, games, demos and media on the other

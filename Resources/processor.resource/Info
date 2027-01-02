@@ -1,4 +1,4 @@
-; Resources/processor.resource - read by ApolloUpdate, see README.md
+; Resources/processor.resource - read by ApStore, see README.md
 OS.44.3=AmigaOS,OtherOS
 OS.44.4=AmigaOS,OtherOS
 OS.44.4-beta=AmigaOS,OtherOS

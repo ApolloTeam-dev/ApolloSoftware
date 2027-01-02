@@ -128,7 +128,7 @@ def hunks(data, label="module"):
 # ---------------------------------------------------------------------------
 # the packed size: the EXP is flashed NOVA-packed into 256KB of flash
 # ($710000-$74FFFF, the ROM starts at $750000); the core's boot ROM unpacks
-# it to $F00000. Port of ApolloUpdate's
+# it to $F00000. Port of ApStore's
 # nova.c (pknova7 of ApolloFlash / ApolloExpROM): the same length, byte for
 # byte. Only the length is needed here.
 # ---------------------------------------------------------------------------

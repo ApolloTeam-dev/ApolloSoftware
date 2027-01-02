@@ -1,4 +1,4 @@
-; Tools/ApolloRadio - read by ApolloUpdate, see README.md
+; Tools/ApolloRadio - read by ApStore, see README.md
 MANAGED=Yes
 MINCORE=
 DESCRIPTION=Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx

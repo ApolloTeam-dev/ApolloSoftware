@@ -1,4 +1,4 @@
-; Icons/def_SDROM - read by ApolloUpdate, see README.md
+; Icons/def_SDROM - read by ApStore, see README.md
 OS.1.0=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=

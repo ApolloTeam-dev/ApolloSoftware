@@ -34,7 +34,7 @@ LINE = "#e2e2df"
 CHIPLINE = "#c4c4c0"        # the hairline around a filter box
 DIM = "#6b6b70"
 INK = "#1c1c1e"
-HEAD = "#131417"            # the logo band, as in the ApolloUpdate window
+HEAD = "#131417"            # the logo band, as in the ApStore window
 
 # the categories by priority: the filter and the "by category" order
 CATEGORY_ORDER = ("Cores", "ROM", "Resources", "Drivers", "Libraries", "FileSystems",
@@ -57,7 +57,7 @@ SORTS = (("category", "Category"), ("name", "Name"))
 
 FONTS = ('Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, '
          '"Helvetica Neue", "DejaVu Sans", Helvetica, Arial, sans-serif')
-SITE_FILES = ("ApolloUpdate-logo.png", "ApolloUpdate-icon.png", "Offline-icon.png", "Inter-latin.woff2",
+SITE_FILES = ("ApStore-logo.png", "ApStore-icon.png", "Offline-icon.png", "Inter-latin.woff2",
               "Inter-LICENSE.txt")
 
 CSS = """
@@ -126,7 +126,7 @@ def rel_oses(info, rel):
 
 
 def for_os(releases, info, os_name):
-    """The releases (newest first) that are for os_name - what ApolloUpdate
+    """The releases (newest first) that are for os_name - what ApStore
     lists on that OS"""
     return [r for r in releases if os_name in rel_oses(info, r)]
 
@@ -187,10 +187,10 @@ EXPLORER = "https://github.com/WDrijver/ApolloExplorer/releases"
 def build(names, outdir, assets, program, version, stamp, downloads=None, offline=0):
     """names: [(cat, name, {os}, [releases newest first], info)] as releases.py
     reads them; assets: the folder with SITE_FILES (.github/site), copied
-    next to the pages; program: the newest ApolloUpdate program, copied beside
-    them as "ApolloUpdate" (may be None); version: its version; downloads: {(cat, name, release): link}
+    next to the pages; program: the newest ApStore program, copied beside
+    them as "ApStore" (may be None); version: its version; downloads: {(cat, name, release): link}
     for the Release and Beta cells (releases.py write_downloads); offline:
-    the size of the Offline Kit (ApolloUpdate-Offline.zip) beside the pages,
+    the size of the Offline Kit (ApStore-Offline.zip) beside the pages,
     0 for none.
     Returns the number of pages written."""
     os.makedirs(outdir, exist_ok=True)
@@ -198,7 +198,7 @@ def build(names, outdir, assets, program, version, stamp, downloads=None, offlin
         shutil.copyfile(os.path.join(assets, f), os.path.join(outdir, f))
     size = 0
     if program and os.path.exists(program):         # the program itself: no LhA needed
-        shutil.copyfile(program, os.path.join(outdir, "ApolloUpdate"))
+        shutil.copyfile(program, os.path.join(outdir, "ApStore"))
         size = os.path.getsize(program)
     with open(os.path.join(outdir, "style.css"), "w", encoding="latin-1") as f:
         f.write(CSS)
@@ -237,7 +237,7 @@ def one_page(names, rows, os_key, cat_key, sort_key, cat_items, size, version, s
     out = ['<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">',
            "<html><head>",
            '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">',
-           "<title>ApolloUpdate - ApolloSoftware Library</title>",
+           "<title>ApStore - ApolloSoftware Library</title>",
            '<link rel="stylesheet" type="text/css" href="style.css">',
            "</head>",
            f'<body bgcolor="{PAGE}" text="{INK}" link="{ACCENT}" vlink="{ACCENT}" '
@@ -246,28 +246,28 @@ def one_page(names, rows, os_key, cat_key, sort_key, cat_items, size, version, s
     # the logo band, the download (icon and words) on its right
     dl = ""
     if size:
-        tip = (f"ApolloUpdate {esc(version)}, {(size + 1023) // 1024} KB: start it - "
+        tip = (f"ApStore {esc(version)}, {(size + 1023) // 1024} KB: start it - "
                "its first start installs it into SYS:Tools, icon and all")
         dl = ('<table border="0" cellspacing="0" cellpadding="0"><tr>'
-              f'<td valign="middle"><a href="ApolloUpdate"><img src="ApolloUpdate-icon.png" '
+              f'<td valign="middle"><a href="ApStore"><img src="ApStore-icon.png" '
               f'width="48" height="48" border="0" alt="Download" title="{tip}"></a></td>'
               f'<td width="10"></td><td valign="middle" class="dl" nowrap>'
               '<table border="0" cellspacing="0" cellpadding="0">'
-              f'<tr><td nowrap><a href="ApolloUpdate" title="{tip}">'
+              f'<tr><td nowrap><a href="ApStore" title="{tip}">'
               f'<font color="#ffffff"><b>Download and Execute on V4</b></font></a></td></tr>'
               '<tr><td height="6"></td></tr>'                  # a little air between the lines
               f'<tr><td nowrap><font color="#a9a9a8"><b>{esc(stamp)}</b></font></td></tr>'
               '</table></td>'
               '</tr></table>')
     if offline:
-        otip = (f"ApolloUpdate-Offline.zip, {(offline + 524288) // 1048576} MB: ApolloUpdate, its icon and "
+        otip = (f"ApStore-Offline.zip, {(offline + 524288) // 1048576} MB: ApStore, its icon and "
                 "every Release and Beta - copy it, or what it unzips to, onto an SD card or USB stick")
         off = ('<table border="0" cellspacing="0" cellpadding="0"><tr>'
-               f'<td valign="middle"><a href="ApolloUpdate-Offline.zip"><img src="Offline-icon.png" '
+               f'<td valign="middle"><a href="ApStore-Offline.zip"><img src="Offline-icon.png" '
                f'width="48" height="48" border="0" alt="Offline Archive" title="{otip}"></a></td>'
                f'<td width="10"></td><td valign="middle" class="dl" nowrap>'
                '<table border="0" cellspacing="0" cellpadding="0">'
-               f'<tr><td nowrap><a href="ApolloUpdate-Offline.zip" title="{otip}">'
+               f'<tr><td nowrap><a href="ApStore-Offline.zip" title="{otip}">'
                f'<font color="#ffffff"><b>Offline Archive</b></font></a></td></tr>'
                '<tr><td height="6"></td></tr>'
                '<tr><td nowrap><font color="#a9a9a8"><b>(Only if you have NO network)</b></font></td></tr>'
@@ -275,8 +275,8 @@ def one_page(names, rows, os_key, cat_key, sort_key, cat_items, size, version, s
         dl = ('<table border="0" cellspacing="0" cellpadding="0"><tr>'
               f'<td valign="middle">{dl}</td><td width="24"></td><td valign="middle">{off}</td></tr></table>')
     out.append(f'<table width="100%" border="0" cellspacing="0" cellpadding="12" bgcolor="{HEAD}">'
-               f'<tr><td valign="middle"><img src="ApolloUpdate-logo.png" width="545" height="44" '
-               f'alt="ApolloUpdate" border="0"></td>'
+               f'<tr><td valign="middle"><img src="ApStore-logo.png" width="318" height="44" '
+               f'alt="ApStore" border="0"></td>'
                f'<td align="right" valign="middle">{dl}</td></tr></table>')
 
     # filters

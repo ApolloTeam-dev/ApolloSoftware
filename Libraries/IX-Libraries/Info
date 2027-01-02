@@ -1,4 +1,4 @@
-; Libraries/IX-Libraries - read by ApolloUpdate, see README.md
+; Libraries/IX-Libraries - read by ApStore, see README.md
 OS.80.2=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No
 MINCORE=

@@ -1,4 +1,4 @@
-; FileSystems/pfs3aio - read by ApolloUpdate, see README.md
+; FileSystems/pfs3aio - read by ApStore, see README.md
 MANAGED=No
 MINCORE=
 DESCRIPTION=PFS3 All-In-One Filesystem (L:pfs3aio) with C:pfsdoctor

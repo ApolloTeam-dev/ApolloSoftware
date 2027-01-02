@@ -1,4 +1,4 @@
-; Drivers/apollogfx.card - read by ApolloUpdate, see README.md
+; Drivers/apollogfx.card - read by ApStore, see README.md
 OS.2.3-beta=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=13108

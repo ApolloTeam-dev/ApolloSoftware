@@ -1,4 +1,4 @@
-; Tools/ApolloWHDSet - read by ApolloUpdate, see README.md
+; Tools/ApolloWHDSet - read by ApStore, see README.md
 OS.0.3.3=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=Yes
 MINCORE=

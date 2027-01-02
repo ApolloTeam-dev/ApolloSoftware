@@ -1,4 +1,4 @@
-; Drivers/sagagfx.hidd - read by ApolloUpdate, see README.md
+; Drivers/sagagfx.hidd - read by ApStore, see README.md
 OS.1.0=ApolloOS-R9.6
 OS.0.9=ApolloOS-R9.6
 MINCORE.1.0=12000

@@ -28,7 +28,7 @@ jobs:
           git fetch -q --depth=1 origin ${{ github.event.pull_request.base.sha }}
           git worktree add -q .base ${{ github.event.pull_request.base.sha }}
 
-      - name: Release order matches ApolloUpdate
+      - name: Release order matches ApStore
         run: python3 .base/.github/scripts/releases.py --selftest
 
       - name: Check the proposed changes
