@@ -5,13 +5,19 @@
 ;settings (turtle, superscalar, NoCache, ...) come from the game's
 ;ApolloWHDSet tooltypes and the WHDLoadWrapper database, not from here.
 ;
-;The network stack is stopped here, before WHDLoad opens bsdsocket.library
-;(once it has, AROSTCP waits for it and does not quit), and before the
-;splash (ApolloWHDSet writes its own ExecutePostDisk tooltype, which
-;replaces a PostDisk script). With AROSTCP gone, v4net.device 3.2 switches
-;the V4 Ethernet interrupt off (INTENA2 bit 13, vector 18 = $48); left on,
-;it stops games with WHDLoad Exception "18". S:WHDLoad-Cleanup starts the
-;network again when ENV:WHDLoad.NetStopped exists.
+;WHDLoad and a running network stack do not go together: the V4's Ethernet
+;interrupt (INTENA2 bit 13, vector 18 = $48) stops games with WHDLoad
+;Exception "18". So AROSTCP is always ended here, before WHDLoad opens
+;bsdsocket.library and before the splash; with it gone, v4net.device
+;switches that interrupt off. What uses the network lets go first:
+; - ApolloExplorer's server (port AEServerMaster) is ended;
+; - network shares log off by themselves when AROSTCP asks (smb2-handler),
+;   not while a file on them is open, such as during a copy.
+;When something still holds the network, AROSTCP stays. The game then waits
+;behind a message until the network is free: WHDLoad 21 only warns when this
+;script fails, does not look at Ctrl-C, and would start the game anyway.
+;S:WHDLoad-Cleanup starts again what was ended here (ENV:WHDLoad.NetStopped,
+;ENV:WHDLoad.Explorer).
 
 FailAt 21
 ;ApolloWheel is not stopped and restarted around a game: ApolloWheel 0.1i
@@ -21,13 +27,25 @@ FailAt 21
 ;down during the game, so ApolloWheel can keep running.
 Avail >NIL: FLUSH
 
+SYS:Rexxc/RX >NIL: "exit show('P','AROSTCP') * show('P','AEServerMaster') * 5"
+If WARN
+  SetEnv WHDLoad.Explorer 1
+  Break >NIL: PORT AEServerMaster C
+  SYS:Rexxc/RX >NIL: "call addlib('rexxsupport.library',0,-30,0);do 110 while show('P','AEServerMaster');call delay(5);end"
+EndIf
+
+Lab stopnet
 SYS:Rexxc/RX >NIL: "exit show('P','AROSTCP') * 5"
 If WARN
   SetEnv WHDLoad.NetStopped 1
   Break >NIL: PORT AROSTCP C
-  ;AROSTCP asks its socket users to close and quits; wait up to 5 s,
-  ;looking every 1/10 s (Wait knows whole seconds only). Its port goes after
-  ;it closed v4net.device.
-  SYS:Rexxc/RX >NIL: "call addlib('rexxsupport.library',0,-30,0);do 50 while show('P','AROSTCP');call delay(5);end"
+  ;AROSTCP asks its users to close and quits, or stays after 3 s. Look every
+  ;1/10 s (Wait knows whole seconds only). Its port goes after it closed
+  ;v4net.device.
+  SYS:Rexxc/RX >NIL: "call addlib('rexxsupport.library',0,-30,0);do 50 while show('P','AROSTCP');call delay(5);end;exit show('P','AROSTCP') * 5"
+  If WARN
+    RequestChoice >NIL: "WHDLoad" "The game can't start yet: the network is still in use.*N*NWait until copying to or from a network share is done,*Nor quit the program that uses the network." "Try again"
+    Skip stopnet BACK
+  EndIf
 EndIf
 Quit 0

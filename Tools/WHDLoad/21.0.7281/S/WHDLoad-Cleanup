@@ -8,12 +8,25 @@ FailAt 21
 
 If EXISTS ENV:WHDLoad.NetStopped
   UnSetEnv WHDLoad.NetStopped
-  If EXISTS ENV:SYS/Packages/AROSTCP
-    CD ${SYS/Packages/AROSTCP}
-    Execute S/Package-Startup
-    CD SYS:
+  SYS:Rexxc/RX >NIL: "exit show('P','AROSTCP') * 5"
+  If NOT WARN
+    If EXISTS ENV:SYS/Packages/AROSTCP
+      CD ${SYS/Packages/AROSTCP}
+      Execute S/Package-Startup
+      CD SYS:
+    Else
+      Run >NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
+    EndIf
+  EndIf
+EndIf
+
+;ApolloExplorer's server waits for the network by itself
+If EXISTS ENV:WHDLoad.Explorer
+  UnSetEnv WHDLoad.Explorer
+  If EXISTS SYS:Tools/ApolloExplorer
+    Run >NIL: <NIL: QUIET SYS:Tools/ApolloExplorer
   Else
-    Run >NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
+    Run >NIL: <NIL: QUIET C:ApolloExplorerSrv
   EndIf
 EndIf
 
