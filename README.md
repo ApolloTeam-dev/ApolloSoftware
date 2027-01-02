@@ -336,7 +336,6 @@ never by hand, and come as pull requests.
 | Tools | ApolloPOVRay | **-** | 0.4-beta |  | ✓ |  |  | 13035 | Ray tracer with a MUI window: unofficial version of POV-Ray 3.6.1 for the 68080 |
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
 | Tools | ApolloSID | **-** | 1.3-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
-| Tools | ApolloTube | **-** | 0.7-beta |  | ✓ |  |  | 12969 | Video player: H.264 films from disk and the web, with search. Needs ApolloOS 9.9.14 or newer |
 | Tools | ApolloUpdate | **0.146** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloView | **-** | 1.4-beta |  | ✓ |  |  | 12969 | Fast picture viewer: thumbnails in five sizes, full screen and slideshow |
 | Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
@@ -347,6 +346,7 @@ never by hand, and come as pull requests.
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
 | Tools | iGame | **2.6.0R3** | - |  | ✓ | ✓ |  |  | iGame: front end to find and start WHDLoad games and demos (R10: 68080, AmigaOS: 68040 build, GPL-3) |
 | Tools | UAEMap | **1.5** | - | ✓ |  | ✓ | ✓ |  | Map ROM on UAE (counterpart of ApolloMap) |
+| Tools | UTube | **-** | 0.9-beta |  | ✓ |  |  | 12969 | Video player: H.264 films from open sites and disk. Was ApolloTube. Needs ApolloOS 9.9.14+ |
 | Tools | VaMP3 | **1.1** | 1.11-beta | ✓ | ✓ | ✓ |  |  | MUI MP3 Player |
 | Tools | WHDLoad | **21.0.7281** (ApolloOS-R9.6: 19.2.6915) | - | ✓ | ✓ | ✓ |  |  | Amiga game retro-installation software launcher. |
 | Tools | WHDLoadWrapper | **0.20** | 0.20-Quiet-beta | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |

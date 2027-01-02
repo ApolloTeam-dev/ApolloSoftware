@@ -54,7 +54,6 @@ Tools/ApolloPDF	OS=ApolloOS-R10	MANAGED=Yes	DESCRIPTION=ApolloPDF: fast PDF, XPS
 Tools/ApolloPOVRay	OS=ApolloOS-R10	MANAGED=Yes	MINCORE.0.4-beta=13035	DESCRIPTION=Ray tracer with a MUI window: unofficial version\nof POV-Ray 3.6.1 for the 68080
 Tools/ApolloRadio	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Internet radio with MUI: MP3 and AAC stations,\nsearch, favourites, spectrum analyser, ARexx
 Tools/ApolloSID	OS=ApolloOS-R10	MANAGED=Yes	DESCRIPTION=C64 SID music player with reSID emulation,\nplaylist and ARexx
-Tools/ApolloTube	OS=ApolloOS-R10	MANAGED=Yes	MINCORE=12969	DESCRIPTION=Video player: H.264 films from disk and the web,\nwith search. Needs ApolloOS 9.9.14 or newer
 Tools/ApolloUpdate	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Apollo Update Manager for ApolloOS and AmigaOS
 Tools/ApolloView	OS=ApolloOS-R10	MANAGED=Yes	MINCORE=12969	DESCRIPTION=Fast picture viewer: thumbnails in five sizes,\nfull screen and slideshow
 Tools/ApolloVNC	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=Yes	MINCORE.27.1A41-beta=12981	DESCRIPTION=Fast & Easy Remote VNC Application
@@ -65,6 +64,7 @@ Tools/GiggleDisk	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=RDB Mou
 Tools/i2clock	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS,OtherOS	MANAGED=No	DESCRIPTION=Load/Save date & time to RTC
 Tools/iGame	OS=ApolloOS-R10,AmigaOS	OS.2.6.0R2=ApolloOS-R10	OS.2.6.0R1=ApolloOS-R10	OS.2.6.0=ApolloOS-R10	MANAGED=No	DESCRIPTION=iGame: front end to find and start WHDLoad games\nand demos (R10: 68080, AmigaOS: 68040 build,\nGPL-3)
 Tools/UAEMap	OS=ApolloOS-R9.6,AmigaOS,OtherOS	MANAGED=Yes	DESCRIPTION=Map ROM on UAE (counterpart of ApolloMap)
+Tools/UTube	OS=ApolloOS-R10	MANAGED=Yes	MINCORE=12969	DESCRIPTION=Video player: H.264 films from open sites and\ndisk. Was ApolloTube. Needs ApolloOS 9.9.14+
 Tools/VaMP3	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	MINCORE.1.11-beta=12981	DESCRIPTION=MUI MP3 Player
 Tools/WHDLoad	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	OS.21.0.7281=ApolloOS-R10,AmigaOS	OS.20.1.7190=ApolloOS-R10,AmigaOS	OS.19.2.6915=ApolloOS-R9.6	MANAGED=No	DESCRIPTION=Amiga game retro-installation software launcher.
 Tools/WHDLoadWrapper	OS=ApolloOS-R9.6,ApolloOS-R10,AmigaOS	MANAGED=No	DESCRIPTION=WHDLoadWrapper keeps WHDLoad Up-To-Date
