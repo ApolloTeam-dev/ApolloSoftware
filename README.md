@@ -307,14 +307,14 @@ never by hand, and come as pull requests.
 | Drivers | vampiregfx.card | **1.61** | 2.2-beta |  |  | ✓ | ✓ | 12979 | Picasso 96 RTG Driver |
 | Libraries | 68040.library | **40.2** | 40.6-beta |  |  | ✓ | ✓ |  | 68040.library for the AC68080 |
 | Libraries | 680x0.library | **40.1** | - |  |  | ✓ | ✓ |  | 680x0.library, Apollo AC68080 support |
-| Libraries | AmiSSL | **5.27** | 6.2-beta | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApolloUpdate and network programs |
+| Libraries | AmiSSL | **5.27** | 6.2-beta | ✓ | ✓ | ✓ |  |  | AmiSSL 5.27 - OpenSSL 3.6 as a shared library: TLS/HTTPS for ApStore and network programs |
 | Libraries | ApolloSupport | **-** | 40.58-beta |  |  | ✓ | ✓ |  |  |
 | Libraries | i2c.library | **40.0** | - | ✓ | ✓ | ✓ | ✓ |  | I2C Chip Library |
 | Libraries | icon.library | **46.4.607** | - | ✓ | ✓ | ✓ |  |  |  |
 | Libraries | IX-Libraries | **80.2** | - | ✓ | ✓ | ✓ |  |  | ixemul.library and ixnet.library 80.2: BSD/Unix runtime for ported Unix programs (68060 FPU build) |
 | Libraries | maggie.library | **4.0** | 5.1-beta | ✓ | ✓ | ✓ | ✓ |  | Maggie 3DFX API library |
 | Libraries | mpega.library | **2.6.3** | - | ✓ | ✓ | ✓ | ✓ |  | MPEG audio decoder library (libmad, 68080) |
-| Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApolloUpdate and many programs use |
+| Libraries | MUI | **5.0** | - | ✓ |  | ✓ |  |  | MUI 5.0 - Magic User Interface, the GUI system ApStore and many programs use |
 | Libraries | ptable.library | **2.0** | 3.1-beta | ✓ | ✓ | ✓ | ✓ |  | ptable.library is part of fat95 (4.0+) filesystem |
 | Libraries | VampireSupport | **40.50** | 40.57-beta |  |  | ✓ | ✓ | 13018 | Vampire support: V4 chip/fast RAM, FPU |
 | FileSystems | exfat-handler | **1.11** (ApolloOS-R9.6: -, beta 1.15-beta; ApolloOS-R10: -, beta 1.15-beta) | 1.15-beta | ✓ | ✓ | ✓ | ✓ |  | Ex-FAT Filesystem |
@@ -331,16 +331,15 @@ never by hand, and come as pull requests.
 | Tools | ApolloFloppy | **1.3** | - | ✓ | ✓ | ✓ |  |  | Apollo Virtual Floppy Loader |
 | Tools | ApolloMap | **2.31** | - | ✓ | ✓ | ✓ | ✓ |  | Map ROM (SoftKick) |
 | Tools | ApolloMon | **1.0e** | - | ✓ |  | ✓ |  |  | CPU Monitoring Widget |
-| Tools | ApolloPacks | **-** | 0.5-beta |  | ✓ |  |  | 12969 | Pack manager: download, update and remove the Apollo packs with games, demos, music and more |
 | Tools | ApolloPDF | **-** | 0.1-beta |  | ✓ |  |  |  | ApolloPDF: fast PDF, XPS, EPUB and CBZ viewer for ApolloOS R10 (MuPDF, 68080 build) |
 | Tools | ApolloPOVRay | **-** | 0.4-beta |  | ✓ |  |  | 13035 | Ray tracer with a MUI window: unofficial version of POV-Ray 3.6.1 for the 68080 |
 | Tools | ApolloRadio | **-** | 1.2-beta | ✓ | ✓ | ✓ | ✓ |  | Internet radio with MUI: MP3 and AAC stations, search, favourites, spectrum analyser, ARexx |
 | Tools | ApolloSID | **-** | 1.3-beta |  | ✓ |  |  |  | C64 SID music player with reSID emulation, playlist and ARexx |
-| Tools | ApolloUpdate | **0.146** | - | ✓ | ✓ | ✓ | ✓ |  | Apollo Update Manager for ApolloOS and AmigaOS |
 | Tools | ApolloView | **-** | 1.4-beta |  | ✓ |  |  | 12969 | Fast picture viewer: thumbnails in five sizes, full screen and slideshow |
 | Tools | ApolloVNC | **26.6R1** | 27.1A41-beta | ✓ | ✓ | ✓ |  |  | Fast & Easy Remote VNC Application |
 | Tools | ApolloWHDSet | **0.3.3** | - | ✓ | ✓ | ✓ |  |  | Set SAGA Display ToolTypes |
 | Tools | ApolloWheel | **0.1i** | 0.1j-beta | ✓ | ✓ | ✓ |  |  | Apollo MouseWheel Driver |
+| Tools | ApStore | **0.147** | - | ✓ | ✓ | ✓ | ✓ |  | The Apollo store: OS, cores, ROMs and software on one side, games, demos and media on the other |
 | Tools | DOpusUltimate | **1.4** | 1.6.4-beta |  | ✓ |  |  |  | DOpus Ultimate by tommysammy: two-lister file manager in 68080 assembly, ApolloOS edition |
 | Tools | GiggleDisk | **1.23** | - | ✓ |  | ✓ | ✓ |  | RDB Mountlist Creator |
 | Tools | i2clock | **0.7** | - | ✓ | ✓ | ✓ | ✓ |  | Load/Save date & time to RTC |
@@ -352,5 +351,5 @@ never by hand, and come as pull requests.
 | Tools | WHDLoadWrapper | **0.20** | 0.20-Quiet-beta | ✓ | ✓ | ✓ |  |  | WHDLoadWrapper keeps WHDLoad Up-To-Date |
 | Icons | def_SDROM | **1.0** | - | ✓ | ✓ | ✓ |  |  | Default SD-Card Icon |
 
-68 items: 45 for ApolloOS-R9.6, 48 for ApolloOS-R10, 58 for AmigaOS, 39 for OtherOS.
+67 items: 45 for ApolloOS-R9.6, 47 for ApolloOS-R10, 58 for AmigaOS, 39 for OtherOS.
 <!-- releases:end -->
