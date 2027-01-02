@@ -1,4 +1,4 @@
-; Tools/ApolloFloppy - read by ApolloUpdate, see README.md
+; Tools/ApolloFloppy - read by ApStore, see README.md
 OS.1.3=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 OS.1.2=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=Yes

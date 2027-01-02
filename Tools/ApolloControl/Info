@@ -1,4 +1,4 @@
-; Tools/ApolloControl - read by ApolloUpdate, see README.md
+; Tools/ApolloControl - read by ApStore, see README.md
 MANAGED=Yes
 MINCORE=
 MINCORE.2.26-beta=13108

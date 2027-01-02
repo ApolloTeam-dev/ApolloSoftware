@@ -1,4 +1,4 @@
-; Drivers/v4usb.device - read by ApolloUpdate, see README.md
+; Drivers/v4usb.device - read by ApStore, see README.md
 MANAGED=Yes
 MINCORE=12933
 MINCORE.1.1-beta=13097

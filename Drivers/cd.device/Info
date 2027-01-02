@@ -1,4 +1,4 @@
-; Drivers/cd.device - read by ApolloUpdate, see README.md
+; Drivers/cd.device - read by ApStore, see README.md
 OS.40.29=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=

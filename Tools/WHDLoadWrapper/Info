@@ -1,4 +1,4 @@
-; Tools/WHDLoadWrapper - read by ApolloUpdate, see README.md
+; Tools/WHDLoadWrapper - read by ApStore, see README.md
 OS.0.20-Quiet-beta=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 OS.0.20=ApolloOS-R9.6,ApolloOS-R10,AmigaOS
 MANAGED=No

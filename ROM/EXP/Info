@@ -1,4 +1,4 @@
-; ROM/EXP - read by ApolloUpdate, see README.md
+; ROM/EXP - read by ApStore, see README.md
 MANAGED=Yes
 MINCORE=13017
 MINCORE.48.30-beta=13108

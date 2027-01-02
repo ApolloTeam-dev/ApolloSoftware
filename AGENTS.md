@@ -1,6 +1,6 @@
 # AGENTS.md: ApolloSoftware
 
-The public software library for the Apollo V4. ApolloUpdate installs from
+The public software library for the Apollo V4. ApStore installs from
 it, and apolloupdate.com is built from it. README.md has the full layout
 rules (Category / Name / Version / SYS-root, the Info file, cores and ROMs,
 startup-script fragments). This file is about how to work in the
@@ -21,7 +21,7 @@ On every push to main, `.github/workflows/releases.yml` runs
 - **rewrites** the table in README.md and `ApolloSoftware.index`, and
   commits them as github-actions[bot];
 - **publishes** apolloupdate.com through GitHub Pages: web pages,
-  downloads, `ApolloSoftware.tree`, ApolloUpdate-Offline.zip;
+  downloads, `ApolloSoftware.tree`, ApStore-Offline.zip;
 - **notifies** ApolloSoftware-Sources.
 
 Consequences:
@@ -67,8 +67,8 @@ Add `--site <dir>` to build the web pages too.
 - Entries are normally added through the ApolloSoftware-Manager
   (apolloupdate.com/manager). It opens pull requests, and Maintainers merge
   them.
-- Releasing a new ApolloUpdate is done from the ApolloUpdate repository
-  (`make release`), which commits `Tools/ApolloUpdate/<version>` here.
+- Releasing a new ApStore is done from the ApolloUpdate repository
+  (`make release`), which commits `Tools/ApStore/<version>` here.
 
 ## Network share pitfall
 

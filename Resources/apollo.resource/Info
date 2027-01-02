@@ -1,4 +1,4 @@
-; Resources/apollo.resource - read by ApolloUpdate, see README.md
+; Resources/apollo.resource - read by ApStore, see README.md
 OS.45.6-beta=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=13108

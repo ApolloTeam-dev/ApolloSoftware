@@ -1,4 +1,4 @@
-; Drivers/Keymaps - read by ApolloUpdate, see README.md
+; Drivers/Keymaps - read by ApStore, see README.md
 OS.1.0=ApolloOS-R9.6,AmigaOS
 MANAGED=No
 MINCORE=

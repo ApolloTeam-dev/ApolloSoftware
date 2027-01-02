@@ -1,10 +1,10 @@
 # Checks the ApolloSoftware layout on every push, keeps the releases table
 # in README.md up to date and writes ApolloSoftware.index (from the Info
-# files) for ApolloUpdate.
+# files) for ApStore.
 # A new Name without an Info file gets a template one (both OSes
 # and, in ApolloSoftware-AVL, Bronze).
 # A second job publishes the web page (releases.py --site, webpage.py) with
-# the newest ApolloUpdate program to https://apolloteam-dev.github.io/ApolloSoftware/
+# the newest ApStore program to https://apolloteam-dev.github.io/ApolloSoftware/
 # The script: .github/scripts/releases.py
 #
 # A push that only changes README.md / the index does not start it, and its own commit
@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Release order matches ApolloUpdate
+      - name: Release order matches ApStore
         run: python3 .github/scripts/releases.py --selftest
 
       - name: Check the layout, update the table and the index
@@ -50,7 +50,7 @@ jobs:
           git pull --rebase
           git push
 
-  # The web page for Amiga browsers, with the ApolloUpdate program beside it, on
+  # The web page for Amiga browsers, with the ApStore program beside it, on
   # GitHub Pages. From main as the job above left it (its commit included).
   pages:
     needs: table

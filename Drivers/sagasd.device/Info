@@ -1,4 +1,4 @@
-; Drivers/sagasd.device - read by ApolloUpdate, see README.md
+; Drivers/sagasd.device - read by ApStore, see README.md
 OS.2.44-beta=AmigaOS,OtherOS
 OS.2.43-beta=AmigaOS,OtherOS
 OS.2.42-beta=AmigaOS,OtherOS

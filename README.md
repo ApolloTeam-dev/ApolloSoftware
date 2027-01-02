@@ -1,22 +1,22 @@
 # ApolloSoftware
 Master repository for all current and legacy releases of Apollo specific drivers, tools and libraries 
 
-Install and update with **ApolloUpdate** (`Tools/ApolloUpdate`). To get it
+Install and update with **ApStore** (`Tools/ApStore`). To get it
 the first time, download the program from this fixed address and start it
 - no LhA needed: its first start installs it into SYS:Tools, icon and all,
 and from then on it keeps itself up to date:
 
-    https://apolloupdate.com/ApolloUpdate
+    https://apolloupdate.com/ApStore
 
 No network on the Amiga (a new install, a broken TCP/IP stack)? Take the
-**Offline Kit** from the web page (Offline Archive, `ApolloUpdate-Offline.zip`)
-on a PC or Mac, unzip it onto an SD card or USB stick and start ApolloUpdate
+**Offline Kit** from the web page (Offline Archive, `ApStore-Offline.zip`)
+on a PC or Mac, unzip it onto an SD card or USB stick and start ApStore
 from there: it brings its icon and installs from the ApolloSoftware-Offline
-drawer beside it - MUI too, when the Amiga has none. ApolloUpdate also reads
+drawer beside it - MUI too, when the Amiga has none. ApStore also reads
 the zip itself, copied onto the card as it is.
 
 With an Amiga browser (IBrowse, AWeb, NetSurf) or from the Shell, e.g.
-`curl -o RAM:ApolloUpdate https://apolloupdate.com/ApolloUpdate`. The same
+`curl -o RAM:ApStore https://apolloupdate.com/ApStore`. The same
 address also works over plain `http://`, for a tool on an Amiga without
 AmiSSL yet.
 
@@ -24,7 +24,7 @@ The library as a web page for Amiga browsers (IBrowse, AWeb, NetSurf), with
 the same download: https://apolloteam-dev.github.io/ApolloSoftware/
 
 Software for members of [Apollo-Vampire-Lair](https://ko-fi.com/apollovampirelair)
-is in the separate ApolloSoftware-AVL repository; ApolloUpdate shows it to members.
+is in the separate ApolloSoftware-AVL repository; ApStore shows it to members.
 
 ## Folder Convention
 
@@ -34,7 +34,7 @@ Level-2 = Name (Official name of the Apollo Software title)
 
 Level-3 = Version (Official version -no spaces- example: 1.0e or 26.9R1).
 A version ending in `-beta` (lower case, e.g. `12556E-beta`) is a **beta**;
-any other is a **release**. ApolloUpdate shows betas only with its Beta
+any other is a **release**. ApStore shows betas only with its Beta
 switch on. The version decides what is newest - the `-beta` suffix is left
 out of the comparison, and of two equal versions the release wins
 (`1.2` is newer than `1.2-beta`). The overviews show the newest **Release**
@@ -43,7 +43,7 @@ The ROM uses `Rx.y-RCz` (major, minor, release candidate): numbers
 compare as numbers, and a release candidate `-RC<n>` is older than its
 release (`R9.6-RC05` < `R9.6-RC06` < `R9.6` < `R9.7-RC01`).
 
-Level-4 = Deployment (Folder structure for copy to SYS: by ApolloUpdate)
+Level-4 = Deployment (Folder structure for copy to SYS: by ApStore)
 
 Example (single file):
 - Tools/ApolloMap/Info
@@ -59,7 +59,7 @@ Example (multiple files):
 ### The OSes
 
 There are four OSes: **ApolloOS-R9.6**, **ApolloOS-R10**, **AmigaOS** and
-**OtherOS** (an AmigaOS with its own places for software). ApolloUpdate
+**OtherOS** (an AmigaOS with its own places for software). ApStore
 tells the two ApolloOS lines apart by the release name in the running ROM
 ("AOSV" at $F800A0): R9.9-RCxx (the R10 port) and R10 or newer are
 ApolloOS-R10, anything older (R9.6-RCxx, or a ROM without a release name,
@@ -127,7 +127,7 @@ endif
 ;END MUI
 ```
 
-ApolloUpdate does not copy a fragment to SYS:. It merges each block into
+ApStore does not copy a fragment to SYS:. It merges each block into
 the script, once all the other files of the release are installed:
 
 - A block that is already in the script (same `;BEGIN`/`;END` name) is
@@ -151,20 +151,20 @@ OS.1.1=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=11000
 MINCORE.1.0e=10900
-DESCRIPTION=One line of text, shown in the bubble help of ApolloUpdate.
+DESCRIPTION=One line of text, shown in the bubble help of ApStore.
 ```
 
 | Key | |
 |---|---|
 | `OS.<release>` | the OSes of one release, when it is not for all four: one or more of `ApolloOS-R9.6`, `ApolloOS-R10`, `AmigaOS` and `OtherOS`, comma separated (no other names). Without it a release is for every OS. A Name is for the OSes of its releases, and each OS gets the newest release that is for it: `OS.20.1.7190=AmigaOS,OtherOS` keeps ApolloOS-R9.6 and ApolloOS-R10 on the release before 20.1.7190. Not for Cores and ROM (both for every OS) |
 | `MANAGED` | `Yes` when ApolloTeam (or one of its members) maintains it, else `No`; required. The Manager's "Managed by ApolloTeam" tick, its Apollo column (from `ApolloSoftware.index`). Who and where is kept in the team's ApolloSoftware-Sources, never here |
-| `MINCORE` | the lowest Apollo core it runs on (core number); ApolloUpdate shows the entry in blue and does not install it on an older core |
+| `MINCORE` | the lowest Apollo core it runs on (core number); ApStore shows the entry in blue and does not install it on an older core |
 | `MINCORE.<release>` | the same for one release, overrides `MINCORE` |
-| `DESCRIPTION` | one line, at most 100 characters (the check refuses a longer one); ApolloUpdate wraps it at about 48 characters per line, `\n` forces a break. Plain ASCII: typographic quotes and accents are converted |
+| `DESCRIPTION` | one line, at most 100 characters (the check refuses a longer one); ApStore wraps it at about 48 characters per line, `\n` forces a break. Plain ASCII: typographic quotes and accents are converted |
 
 Leave a value empty when unknown. On every push a GitHub workflow checks the
 layout and the `Info` files, and writes the table below and
-`ApolloSoftware.index`, the file ApolloUpdate reads (do not edit it).
+`ApolloSoftware.index`, the file ApStore reads (do not edit it).
 A new Name without an `Info` gets one from the workflow (every OS).
 Check it and fill in the rest.
 
@@ -172,7 +172,7 @@ Check it and fill in the rest.
 
 Two kinds of image are flashed, not copied to SYS:
 
-| Category / Name | OS | Release holds | ApolloUpdate keeps it in | Flashed by |
+| Category / Name | OS | Release holds | ApStore keeps it in | Flashed by |
 |---|---|---|---|---|
 | `Cores/<core>` | all | the core (FPGA logic), one file | `S:ApolloUpdate/Cores/` | ApolloFlash |
 | `ROM/ROM` | all | `ROM` (the 1MB Kickstart ROM: main ROM at $F80000, extended at $E00000; flash $750000-$7FFFFF, NOVA packed) and `ROM-Modules` | `S:ApolloUpdate/ROM/` | ApolloFlash |
@@ -183,7 +183,7 @@ uses it: the **ROM** (the regular Commodore main and extended ROM ranges)
 holds a Kickstart of ApolloOS or of AmigaOS, the **EXP** (Expansion ROM) is
 used by AmigaOS now and by ApolloOS later. Both are for every OS, as
 the core is (a V4 boots either, and a core flash overwrites both), so
-ApolloUpdate always lists them together, whatever OS runs.
+ApStore always lists them together, whatever OS runs.
 
 `ROM-Modules` in a ROM release says which modules, in which version, make
 up that ROM - **in ROM order** (the order matters, as in a Remus build
@@ -230,13 +230,13 @@ matter: a module is only built into the ROM); the image sizes (ROM 1MB, EXP at m
 image is exactly what its `ROM-Modules` builds. A ROM module is one file in
 its release's `EXP/` (`ROM/`) drawer.
 
-Before it copies, ApolloUpdate deletes whatever is already in its drawer in
+Before it copies, ApStore deletes whatever is already in its drawer in
 `S:ApolloUpdate`, so the drawer only holds what was just installed. Then
 it starts the flash tool (for now, a requester shows what would be flashed).
 
 ## ApolloOS and ApolloROM: ApolloOS updates
 
-From ApolloOS R10 10.0.0 on, ApolloUpdate also updates the native ApolloOS
+From ApolloOS R10 10.0.0 on, ApStore also updates the native ApolloOS
 parts: the files the ApolloOS-R10-Dev build compiles, and its ROM. The
 software ApolloOS ships (the other categories) and the EXP are updated as
 before. The versions are `major.minor.patch`, and each is one folder
@@ -253,7 +253,7 @@ ApolloROM/<the same folders>/  ROM + ROM-Modules, only for a version whose ROM c
 ```
 
 - A minor rolls up every patch of the minor before it, a major every
-  version of the major before it. ApolloUpdate applies what a V4 lacks
+  version of the major before it. ApStore applies what a V4 lacks
   oldest first: majors, then minors, then patches. It only adds and
   replaces files, it never deletes one.
 - Only the newest version may be a beta (`10.1.1-beta`), shown with the
@@ -264,7 +264,7 @@ ApolloROM/<the same folders>/  ROM + ROM-Modules, only for a version whose ROM c
 - `ApolloOS/Info`: `MANAGED`, `DESCRIPTION`, `MINCORE.<version>`.
 - A version's Readme is its only file in the `S/ApolloUpdate` drawer:
   `S/ApolloUpdate/10/10.1/10.1.1/Readme-ApolloOS-R10.1.1.txt` (and its
-  icon); ApolloUpdate puts it on the Workbench. An update never changes
+  icon); ApStore puts it on the Workbench. An update never changes
   the user's own files S:Startup-Sequence, S:User-Startup and SYS:.backdrop
   (the left-out icons): the Readme says what to change.
 - The ROM's release name (`AOSV` at $F800A0) is `R<version>`, with

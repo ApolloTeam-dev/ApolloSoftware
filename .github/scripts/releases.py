@@ -13,7 +13,7 @@ ApolloSoftware-AVL (every Name needs AVL=Bronze|Silver|Gold, the minimum
 membership level), and --public points at a checkout of the public
 repository to find SYS: files installed by both.
 
-Layout (the contract with the ApolloUpdate client):
+Layout (the contract with the ApStore client):
 
     Category / Name / Release / <copied 1:1 to SYS:>
     Cores / Name / Release / file          the FPGA core (both OSes),
@@ -54,11 +54,11 @@ Layout (the contract with the ApolloUpdate client):
         MINCORE.<release>=            the same for one release
         DESCRIPTION=                  one line, at most 100 characters
     ApolloSoftware.index              generated from the Info files: what
-                                      ApolloUpdate reads (do not edit)
+                                      ApStore reads (do not edit)
     ApolloOS / ApolloROM              the native ApolloOS updates, nested
                                       by major/minor/patch (see check_os)
 
-"Release" (and with Beta on, the newest version) must be what ApolloUpdate
+"Release" (and with Beta on, the newest version) must be what ApStore
 picks, so version_cmp() below is a
 line-by-line port of Repo_VersionCmp() in ApolloUpdate's repo.c, and the
 self-test uses the same cases as its hosttest.c. Change both together.
@@ -601,7 +601,7 @@ def check_public(root, names, public, errors):
 #                                            only for a version whose ROM changed
 #
 # A version holds only the files that changed against its parent, copied
-# 1:1 to SYS: (ApolloUpdate never deletes). ApolloUpdate applies the
+# 1:1 to SYS: (ApStore never deletes). ApStore applies the
 # versions a V4 lacks oldest first: majors, then minors, then patches;
 # numbers that do not exist (withdrawn betas) are skipped. Only the newest
 # version may be a beta (folder name ending in -beta). The minor folder
@@ -901,7 +901,7 @@ def check_os(root, avl, errors, warnings):
 
 def os_index(versions, info):
     """The ApolloOS line of ApolloSoftware.index (no Category/Name, so
-    ApolloUpdate before the OS updates skips it): every version oldest
+    ApStore before the OS updates skips it): every version oldest
     first, the ones with a ROM, and the per-version minimum cores."""
     if not versions:
         return None
@@ -1045,7 +1045,7 @@ STARTUP_MARK = re.compile(r";(BEGIN|END) +(\S.{0,59})$", re.I)
 
 def check_startup(root, cat, name, rel, errors):
     """S/User-Startup/<Name> and S/Startup-Sequence/<Name>: fragments that
-    ApolloUpdate merges into the shared scripts (never copied to SYS:).
+    ApStore merges into the shared scripts (never copied to SYS:).
     Each holds only ;BEGIN <block> ... ;END <block> blocks, a block named
     <Name> or "<Name> <more>"; the scripts themselves are not in a release."""
     label = f"{cat}/{name}/{rel}"
@@ -1115,7 +1115,7 @@ def create_info(root, avl, warnings):
                 continue
             if not any(os.path.isdir(os.path.join(npath, e)) for e in ents):
                 continue
-            lines = [f"; {cat}/{name} - read by ApolloUpdate, see README.md"]
+            lines = [f"; {cat}/{name} - read by ApStore, see README.md"]
             if avl:
                 lines.append("AVL=" + TIERS[0])
             lines += ["MANAGED=Yes", "MINCORE=", "DESCRIPTION="]
@@ -1280,7 +1280,7 @@ def write_downloads(root, names, outdir, date):
     return links
 
 
-KIT = "ApolloUpdate-Offline.zip"
+KIT = "ApStore-Offline.zip"
 OFFLINE_DIR = "ApolloSoftware-Offline"
 OFFLINE_INFO = "ApolloSoftware.offline"
 # Titles that are only offered online: Category/Name -> why
@@ -1290,11 +1290,11 @@ NOT_IN_KIT = {
 
 
 def write_kit(root, names, outdir, date, commit, program=None, icon=None):
-    """ApolloUpdate-Offline.zip, the Offline Kit and the one offline
-    archive: ApolloUpdate and its icon, and the drawer ApolloSoftware-Offline
+    """ApStore-Offline.zip, the Offline Kit and the one offline
+    archive: ApStore and its icon, and the drawer ApolloSoftware-Offline
     with the Release and the Beta of every Name but NOT_IN_KIT (also per OS) in the repository's own
     layout (Category/Name/Release/..., the Info files), ApolloSoftware.index
-    and ApolloSoftware.offline (date, commit). ApolloUpdate reads the zip
+    and ApolloSoftware.offline (date, commit). ApStore reads the zip
     itself (each member deflated on its own), or the drawer it is unzipped
     in on a PC or Mac. ZIP because Windows and macOS open it themselves.
     Returns its size."""
@@ -1309,7 +1309,7 @@ def write_kit(root, names, outdir, date, commit, program=None, icon=None):
 
     path = os.path.join(outdir, KIT)
     with zipfile.ZipFile(path, "w") as z:
-        for src, name in ((program, "ApolloUpdate"), (icon, "ApolloUpdate.info")):
+        for src, name in ((program, "ApStore"), (icon, "ApStore.info")):
             if src and os.path.isfile(src):
                 put(z, name, open(src, "rb").read())
         for cat, name, tags, releases, info in names:
@@ -1337,10 +1337,10 @@ TREE = "ApolloSoftware.tree"
 
 
 def write_tree(root, outdir):
-    """ApolloSoftware.tree for ApolloUpdate, on the web page: the commit the
+    """ApolloSoftware.tree for ApStore, on the web page: the commit the
     page was made from and every file of it with its size, as the GitHub
     API's recursive tree ({"sha": ..., "tree": [{"path", "type", "size"}],
-    "truncated": false}). ApolloUpdate reads the repository from it, not
+    "truncated": false}). ApStore reads the repository from it, not
     from api.github.com (60 requests an hour per IP address without a
     token), and the files from raw.githubusercontent.com at that commit.
     Returns the number of files; 0 when root is no git checkout."""
@@ -1442,12 +1442,12 @@ def main():
         changed = write_index(args.index, names, args.avl, args.root, os_index(os_versions, os_info))
         print(f"{args.index}: {'updated' if changed else 'unchanged'} ({len(names)} items)")
     if args.site:
-        au = [n for n in names if (n[0], n[1]) == ("Tools", "ApolloUpdate")]
+        au = [n for n in names if (n[0], n[1]) == ("Tools", "ApStore")]
         version = release_beta(au[0][3])[0] if au else ""
         version = "" if version == "-" else version
-        stamp = f"ApolloUpdate {version}" if version else ""
+        stamp = f"ApStore {version}" if version else ""
         if au:      # the date of its $VER string: "(07.10.26)" -> 7-Oct-2026
-            prog = os.path.join(args.root, "Tools", "ApolloUpdate", version, "Tools", "ApolloUpdate")
+            prog = os.path.join(args.root, "Tools", "ApStore", version, "Tools", "ApStore")
             m = re.search(rb"\$VER: \S+ \S+ \((\d\d)\.(\d\d)\.(\d\d)\)",
                           open(prog, "rb").read()) if os.path.isfile(prog) else None
             if m:
@@ -1459,17 +1459,17 @@ def main():
         downloads = {} if args.avl else write_downloads(args.root, names, args.site, day)
         offline = 0
         if not args.avl:
-            tools = os.path.join(args.root, "Tools", "ApolloUpdate", version, "Tools") if version else None
+            tools = os.path.join(args.root, "Tools", "ApStore", version, "Tools") if version else None
             offline = write_kit(args.root, names, args.site, day, os.environ.get("GITHUB_SHA", "local")[:12],
-                                tools and os.path.join(tools, "ApolloUpdate"),
-                                tools and os.path.join(tools, "ApolloUpdate.info"))
+                                tools and os.path.join(tools, "ApStore"),
+                                tools and os.path.join(tools, "ApStore.info"))
             print(f"{KIT}: {offline // 1024} KB")
             files = write_tree(args.root, args.site)
             print(f"{TREE}: {files} files" if files else f"{TREE}: not written (no git checkout)")
         pages = webpage.build(
             names, args.site,
             assets=os.path.join(args.root, ".github", "site"),
-            program=os.path.join(args.root, "Tools", "ApolloUpdate", version, "Tools", "ApolloUpdate")
+            program=os.path.join(args.root, "Tools", "ApStore", version, "Tools", "ApStore")
                     if version else None,
             version=version, stamp=stamp, downloads=downloads, offline=offline)
         print(f"{args.site}: {pages} pages")

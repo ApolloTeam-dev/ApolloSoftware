@@ -1,4 +1,4 @@
-; Libraries/680x0.library - read by ApolloUpdate, see README.md
+; Libraries/680x0.library - read by ApStore, see README.md
 OS.40.1=AmigaOS,OtherOS
 MANAGED=Yes
 MINCORE=
